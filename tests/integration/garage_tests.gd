@@ -13,7 +13,7 @@ var verify: Callable
 func run(check: Callable) -> void:
 	verify = check
 	var settings := Settings.new(path)
-	verify.call(settings.ids.has("s1") and settings.ids.has("lada"), "Both bundled cars")
+	verify.call(settings.ids.has("s1") and settings.ids.has("lada") and settings.ids.has("lada_2106"), "All bundled cars")
 	verify.call(settings.selected == "s1" and not settings.select("unknown"), "Default and unknown car")
 	_test_specs(settings)
 	_test_storage(settings)

@@ -10,7 +10,10 @@ func _initialize() -> void:
 	fh.store_line("LADA 2107 by tiunov.se (https://sketchfab.com/tiunov.se)")
 	fh.store_line("https://sketchfab.com/3d-models/lada-2107-31201f80892b404a8e49c272490a664c")
 	fh.store_line("CC BY 4.0 https://creativecommons.org/licenses/by/4.0/")
-	fh.store_line("Adapted in Godot with chassis alignment, wheel animation and brake lights.\n")
+	fh.store_line("Adapted in Godot with chassis alignment, wheel animation and brake lights.")
+	fh.store_line("LADA 2106 by ivsxworx (https://sketchfab.com/ivsxworx)")
+	fh.store_line("https://sketchfab.com/3d-models/lada-2106-644ffb3c222241ca9ee1a1047deffb14")
+	fh.store_line("CC BY 4.0 https://creativecommons.org/licenses/by/4.0/\n")
 	fh.store_line(Engine.get_license_text())
 	for item in Engine.get_copyright_info():
 		fh.store_line("\n" + str(item.name))

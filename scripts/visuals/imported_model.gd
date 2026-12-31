@@ -1,11 +1,15 @@
 extends Node3D
 ## GLB adapter. Wheel order is front left, front right, rear left, rear right.
+## A wheel may be made of several nodes: list them joined with "+". With
+## pivot_from_bounds the spin axis goes through the centre of the wheel geometry,
+## which is needed when the GLB keeps the origin at the model centre.
 @export var source: PackedScene
 @export var offset := Vector3.ZERO
 @export var yaw_degrees := 0.0
 @export var model_scale := 1.0
 @export var wheel_names := PackedStringArray(["FL", "FR", "RL", "RR"])
 @export var brake_material := ""
+@export var pivot_from_bounds := false
 
 var _wheels: Array[Node3D] = []
 var _rest: Array[Basis] = []
@@ -23,19 +27,60 @@ func _ready() -> void:
 	inst.scale *= model_scale
 	add_child(inst)
 	for i in 4:
-		var node := inst.find_child(wheel_names[i], true, false) as Node3D
-		if node == null:
+		var parts: Array[Node3D] = []
+		for part_name in wheel_names[i].split("+"):
+			var part := inst.find_child(part_name, true, false) as Node3D
+			if part:
+				part.reparent(self, true)
+				parts.append(part)
+		if parts.is_empty():
 			push_warning(str(name) + ": missing wheel " + wheel_names[i])
 			_wheels.append(null)
 			_rest.append(Basis.IDENTITY)
 			continue
-		node.reparent(self, true)
-		_wheels.append(node)
-		_rest.append(node.transform.basis)
+		var wheel: Node3D = parts[0]
+		if pivot_from_bounds or parts.size() > 1:
+			wheel = _group_wheel(parts)
+		_wheels.append(wheel)
+		_rest.append(wheel.transform.basis)
 	_collect_brakes(inst)
 	for i in 4:
 		if _wheels[i] != null:
 			set_wheel(i, _wheels[i].position, 0.0, 0.0)
+
+
+# Moves the parts under a new pivot at the centre of their combined geometry.
+func _group_wheel(parts: Array[Node3D]) -> Node3D:
+	var box := AABB()
+	var found := false
+	for part in parts:
+		for bounds in _mesh_bounds(part):
+			box = bounds if not found else box.merge(bounds)
+			found = true
+	var pivot := Node3D.new()
+	pivot.name = "WheelPivot"
+	pivot.transform = Transform3D(parts[0].transform.basis, box.get_center())
+	add_child(pivot)
+	for part in parts:
+		part.reparent(pivot, true)
+	return pivot
+
+
+# Bounds of every mesh under `root`, expressed in this node's space.
+func _mesh_bounds(root: Node3D) -> Array[AABB]:
+	var boxes: Array[AABB] = []
+	var stack: Array = [[root, root.transform]]
+	while not stack.is_empty():
+		var item: Array = stack.pop_back()
+		var node: Node3D = item[0]
+		var to_self: Transform3D = item[1]
+		var mesh := node as MeshInstance3D
+		if mesh:
+			boxes.append(to_self * mesh.get_aabb())
+		for child in node.get_children():
+			if child is Node3D:
+				stack.append([child, to_self * child.transform])
+	return boxes
 
 
 func _collect_brakes(node: Node) -> void:
