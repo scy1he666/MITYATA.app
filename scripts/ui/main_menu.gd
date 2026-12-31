@@ -4,10 +4,10 @@ signal action_requested(action: String)
 
 const RED := Color("#ff5848")
 const ROWS := [
-	["play", "ИГРАТЬ"],
-	["garage", "ГАРАЖ"],
-	["settings", "НАСТРОЙКИ"],
-	["exit", "ВЫХОД"],
+	["play", "ИГРАТЬ", "Заезд на полигоне"],
+	["garage", "ГАРАЖ", "Выбор и тюнинг машины"],
+	["settings", "НАСТРОЙКИ", "Настройки игры"],
+	["exit", "ВЫХОД", "Выход из игры"],
 ]
 const SETTINGS := [
 	["sound", "Звук меню"],
@@ -18,11 +18,11 @@ const GARAGE_SIZE := Vector2(452, 524)
 const LOGO_PATH := "res://assets/menu/logo.png"
 const LOGO_WIDTH := 360.0
 const LEFT := 64.0
-const BTN_W := 380.0
-const BTN_H := 54.0
-const BTN_GAP := 10.0
-const BTN_Y := 352.0
-const RAKE := 14.0
+const SIDE_X := 0.0
+const SIDE_W := 480.0
+const ROW_Y := 270.0
+const ROW_H := 84.0
+const SIDE_BAND := Color("#d8184f")
 
 var _selected := 0
 var _hover: Array[float] = [0.0, 0.0, 0.0, 0.0]
@@ -158,10 +158,13 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+func _row_rect(i: int) -> Rect2:
+	return Rect2(SIDE_X, ROW_Y + i * ROW_H, SIDE_W, ROW_H)
+
+
 func _hit_button(point: Vector2) -> int:
 	for i in ROWS.size():
-		var rect := Rect2(LEFT, BTN_Y + i * (BTN_H + BTN_GAP), BTN_W, BTN_H)
-		if rect.has_point(point):
+		if _row_rect(i).has_point(point):
 			return i
 	return -1
 
@@ -330,46 +333,36 @@ func _header() -> void:
 
 
 func _main() -> void:
-	var a := _appear(0.06)
-	if a > 0.0:
-		var e := _ease(a)
-		var title_y := 300.0 + (1.0 - e) * 16.0
-		text("ГЛАВНОЕ МЕНЮ", LEFT, title_y, 44, Color(WHITE, a), heavy)
-		draw_rect(Rect2(LEFT, title_y + 14.0, 56.0, 4.0), Color(AMBER, a))
 	_buttons()
 	_car_card()
 
 
 func _buttons() -> void:
-	var glow := 0.08 * (0.5 + 0.5 * sin(_time * 2.4))
+	var glow := 0.06 * (0.5 + 0.5 * sin(_time * 2.4))
 	for i in ROWS.size():
 		var t := _appear(0.12 + i * 0.055)
 		if t <= 0.0:
 			continue
 		var e := _ease(t)
 		var hov: float = _hover[i]
-		var y := BTN_Y + i * (BTN_H + BTN_GAP) + (1.0 - e) * 18.0
-		var x := LEFT
-		var accent := RED if ROWS[i][0] == "exit" else AMBER
-		var hot := accent.lerp(WHITE, glow)
-		var bg := Color(INK, 0.82 * e).lerp(Color(hot, 0.94 * e), hov)
-		wedge(x, y, BTN_W, BTN_H, RAKE, bg)
-		if hov > 0.02:
-			# Slanted marker parallel to the button's left edge.
-			var s0 := 6.0 / BTN_H
-			var s1 := 1.0 - 6.0 / BTN_H
-			var a := Vector2(x + RAKE * (1.0 - s0), y + s0 * BTN_H)
-			var b := Vector2(x + RAKE * (1.0 - s1), y + s1 * BTN_H)
-			draw_colored_polygon(PackedVector2Array([a, a + Vector2(5.0, 0.0), b + Vector2(5.0, 0.0), b]),
-				Color(INK, e * hov))
-		var content_x := x + hov * 8.0
-		var tint := Color(WHITE, 0.86 * e).lerp(Color(INK, e), hov)
-		_icon(i, Vector2(content_x + 34.0, y + BTN_H * 0.5), tint)
-		text(ROWS[i][1], content_x + 62.0, y + 35.0, 22, tint, heavy)
-		if hov > 0.02:
-			var c := Vector2(content_x + BTN_W - 26.0, y + BTN_H * 0.5)
-			draw_polyline(PackedVector2Array([c + Vector2(-5, -8), c + Vector2(4, 0), c + Vector2(-5, 8)]),
-				Color(INK, hov * e), 2.4, true)
+		var rect := _row_rect(i)
+		var x := rect.position.x - (1.0 - e) * 40.0
+		var y := rect.position.y
+		var h := ROW_H - 1.0
+		# Dark glass row; the selected row gets a red band that fades to the right.
+		draw_rect(Rect2(x, y, SIDE_W, h), Color(INK, 0.45 * e))
+		if hov > 0.01:
+			var band := SIDE_BAND.lerp(WHITE, glow * hov)
+			var fade := Color(band, 0.95 * e * hov)
+			var clear := Color(band, 0.0)
+			draw_polygon(PackedVector2Array([Vector2(x, y), Vector2(x + SIDE_W, y),
+				Vector2(x + SIDE_W, y + h), Vector2(x, y + h)]),
+				PackedColorArray([fade, clear, clear, fade]))
+		draw_rect(Rect2(x, y + h, SIDE_W, 1.0), Color(HAIRLINE, HAIRLINE.a * e))
+		var tint := Color(WHITE, (0.72 + 0.28 * hov) * e)
+		_icon(i, Vector2(x + 100.0, y + h * 0.5), tint)
+		text(ROWS[i][1], x + 146.0, y + 38.0, 28, tint, heavy)
+		text(ROWS[i][2], x + 146.0, y + 60.0, 14, Color(MUTED, 0.9 * e), normal)
 
 
 func _icon(index: int, c: Vector2, color: Color) -> void:
