@@ -27,13 +27,20 @@ const PIECES := [
 	["line", 90.0, 0.03],
 ]
 
-const ASPHALT := Color("3b3e44")
+const ASPHALT := Color("2f3237")
 const LINE := Color("e9e9e4")
 const GRASS := Color("7d7b4c")
 const GRASS_DARK := Color("5d6139")
 const STONE := Color("6f6a60")
 const STEEL := Color("9aa3ab")
 const GROUND := Color("6c6a45")
+const SPRUCE := Color("1d3a2a")
+const MAPLE := Color("b3361f")
+const TORII := Color("c8302a")
+const LANTERN := Color("8e8c86")
+const ROCK := Color("67645e")
+const WOOD := Color("4a3a2c")
+const SIGN := Color("2c3e50")
 
 var _points: Array[Vector3] = []
 var _headings := PackedFloat32Array()
@@ -52,6 +59,8 @@ func _ready() -> void:
 		return
 	add_child(ALPINE_RIDGES.build())
 	_build_environment()
+	_build_scenery()
+	_build_landmarks()
 
 
 # Shared ground interface used by main.gd.
@@ -254,6 +263,9 @@ func _build_environment() -> void:
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.76, 0.84, 1.0)
 	env.ambient_light_energy = 0.56
+	env.fog_enabled = true
+	env.fog_light_color = Color(0.72, 0.78, 0.84)
+	env.fog_density = 0.0035
 	var world := WorldEnvironment.new()
 	world.environment = env
 	add_child(world)
@@ -276,3 +288,142 @@ func _material(roughness: float) -> StandardMaterial3D:
 	material.roughness = roughness
 	material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	return material
+
+
+# Distance-based height of the shoulder: the road edge is at -0.35 and the slope bottom at -SHOULDER_DROP.
+func _slope_dy(distance: float) -> float:
+	var t := clampf((distance - (ROAD_HALF + 0.6)) / SHOULDER, 0.0, 1.0)
+	return -0.35 - t * (SHOULDER_DROP - 0.35)
+
+
+# Keeps a tree or rock away from any other part of the route.
+func _clear(point: Vector3, index: int) -> bool:
+	for j in _points.size():
+		if absi(j - index) > 25 and point.distance_to(_points[j]) < ROAD_HALF + SHOULDER + 6.0:
+			return false
+	return true
+
+
+func _build_scenery() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4211
+	var spruce: Array[Transform3D] = []
+	var maple: Array[Transform3D] = []
+	var rock: Array[Transform3D] = []
+	var last := _points.size() - 1
+	for i in range(0, last, 4):
+		for side in [-1, 1]:
+			if rng.randf() < 0.45:
+				continue
+			var offset: float = side * (ROAD_HALF + 9.5 + rng.randf() * 24.0)
+			var base := _corner(i, offset, 0.0)
+			base.y = GROUND_Y
+			if not _clear(base, i):
+				continue
+			var s := rng.randf_range(0.8, 1.6)
+			if rng.randf() < 0.14:
+				maple.append(Transform3D(Basis().scaled(Vector3.ONE * s * 0.9), base + Vector3(0.0, 2.6 * s, 0.0)))
+			else:
+				spruce.append(Transform3D(Basis().scaled(Vector3.ONE * s), base + Vector3(0.0, 3.5 * s, 0.0)))
+		if rng.randf() < 0.08:
+			var side: int = 1 if rng.randf() < 0.5 else -1
+			var offset: float = side * (ROAD_HALF + 7.0 + rng.randf() * 7.0)
+			var point := _corner(i, offset, _slope_dy(absf(offset)))
+			if _clear(point, i):
+				var sx := rng.randf_range(1.5, 3.5)
+				var sy := rng.randf_range(1.0, 2.0)
+				rock.append(Transform3D(Basis().scaled(Vector3(sx, sy, sx * 0.8)), point + Vector3(0.0, sy * 0.2, 0.0)))
+
+	var trunk := CylinderMesh.new()
+	trunk.top_radius = 0.05
+	trunk.bottom_radius = 1.8
+	trunk.height = 7.0
+	trunk.radial_segments = 7
+	_multimesh("Spruce", trunk, _solid(SPRUCE), spruce)
+
+	var crown := SphereMesh.new()
+	crown.radius = 1.6
+	crown.height = 3.2
+	_multimesh("MapleTrees", crown, _solid(MAPLE), maple)
+
+	var boulder := SphereMesh.new()
+	boulder.radius = 1.0
+	boulder.height = 2.0
+	_multimesh("Boulders", boulder, _solid(ROCK), rock)
+
+
+func _multimesh(node_name: String, mesh: Mesh, material: Material, transforms: Array[Transform3D]) -> void:
+	if transforms.is_empty():
+		return
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = mesh
+	mm.instance_count = transforms.size()
+	for k in transforms.size():
+		mm.set_instance_transform(k, transforms[k])
+	var node := MultiMeshInstance3D.new()
+	node.name = node_name
+	node.multimesh = mm
+	node.material_override = material
+	add_child(node)
+
+
+# Torii gate, stone lanterns and a roadside marker at the first hairpin.
+func _build_landmarks() -> void:
+	var apex := 99
+	var outer := -1.0 if _turns[apex] > 0.0 else 1.0
+	var torii := _anchor(apex, outer * (ROAD_HALF + 4.0))
+	torii.transform.basis = Basis(Vector3.UP, -_headings[apex])
+	_part(torii, _cylinder(0.25, 9.0), TORII, Vector3(-2.2, 1.5, 0.0))
+	_part(torii, _cylinder(0.25, 9.0), TORII, Vector3(2.2, 1.5, 0.0))
+	_part(torii, _box(5.8, 0.42, 0.6), TORII, Vector3(0.0, 5.3, 0.0))
+	_part(torii, _box(4.4, 0.32, 0.5), TORII, Vector3(0.0, 4.6, 0.0))
+
+	for distance in [ROAD_HALF + 2.6, ROAD_HALF + 5.0]:
+		var lantern := _anchor(apex, outer * distance)
+		_part(lantern, _box(0.6, 0.5, 0.6), LANTERN, Vector3(0.0, 0.25, 0.0))
+		_part(lantern, _box(0.3, 1.0, 0.3), LANTERN, Vector3(0.0, 1.0, 0.0))
+		_part(lantern, _box(0.8, 0.25, 0.8), LANTERN, Vector3(0.0, 1.6, 0.0))
+
+	var marker_index := 40
+	var marker := _anchor(marker_index, ROAD_HALF + 1.3)
+	marker.transform.basis = Basis(Vector3.UP, -_headings[marker_index])
+	_part(marker, _cylinder(0.08, 1.6), WOOD, Vector3(0.0, 0.8, 0.0))
+	_part(marker, _box(0.5, 0.6, 0.05), SIGN, Vector3(0.0, 1.45, 0.0))
+
+
+# A node placed on the shoulder at `offset` metres from sample `index`, on the slope.
+func _anchor(index: int, offset: float) -> Node3D:
+	var node := Node3D.new()
+	node.transform.origin = _corner(index, offset, _slope_dy(absf(offset)))
+	add_child(node)
+	return node
+
+
+func _part(parent: Node3D, mesh: Mesh, color: Color, at: Vector3) -> void:
+	var node := MeshInstance3D.new()
+	node.mesh = mesh
+	node.material_override = _solid(color)
+	node.position = at
+	parent.add_child(node)
+
+
+func _solid(color: Color) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.roughness = 0.8
+	return material
+
+
+func _box(x: float, y: float, z: float) -> BoxMesh:
+	var mesh := BoxMesh.new()
+	mesh.size = Vector3(x, y, z)
+	return mesh
+
+
+func _cylinder(radius: float, height: float) -> CylinderMesh:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius
+	mesh.bottom_radius = radius
+	mesh.height = height
+	return mesh
