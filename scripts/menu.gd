@@ -59,7 +59,8 @@ func _process(delta: float) -> void:
 
 func _update_camera() -> void:
 	var p := car.global_position
-	var angle := 0.6 + sin(_time * 0.13) * 0.16
+	# The car's nose points along -Z, so the camera sits on the -Z side to face it.
+	var angle := 0.6 + PI + sin(_time * 0.13) * 0.16
 	var lift := 2.2
 	if ui.parallax_enabled():
 		angle += _mouse.x * 0.08
