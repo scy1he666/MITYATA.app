@@ -1,0 +1,11 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/surface_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Снег"
+peak = 0.42
+sliding = 0.32
+rolling = 0.035
+slip_scale = 1.14

@@ -1,0 +1,480 @@
+extends "res://scripts/ui/hud_canvas.gd"
+
+signal action_requested(action: String)
+
+const RED := Color("#ff5848")
+const ROWS := [
+	["play", "ИГРАТЬ"],
+	["garage", "ГАРАЖ"],
+	["settings", "НАСТРОЙКИ"],
+	["exit", "ВЫХОД"],
+]
+const SETTINGS := [
+	["sound", "Звук меню"],
+	["parallax", "Параллакс фона"],
+]
+const Spec = preload("res://scripts/vehicle/vehicle_spec.gd")
+const GARAGE_SIZE := Vector2(452, 524)
+const LEFT := 64.0
+const BTN_W := 380.0
+const BTN_H := 54.0
+const BTN_GAP := 10.0
+const BTN_Y := 352.0
+const RAKE := 14.0
+
+var _selected := 0
+var _hover: Array[float] = [0.0, 0.0, 0.0, 0.0]
+var _time := 0.0
+var _intro := 0.0
+var _tab := "main"
+var _tab_anim := 1.0
+var _setting_sel := 0
+var _hot := ""
+var _spec: Spec
+var _index := 0
+var _count := 0
+var selection_error := false
+var _sound_on := true
+var _parallax := true
+var _panel_origin := Vector2.ZERO
+var _panel_size := Vector2.ZERO
+var _click_player: AudioStreamPlayer
+var _hover_stream: AudioStreamWAV
+var _move_stream: AudioStreamWAV
+var _confirm_stream: AudioStreamWAV
+
+
+func _ready() -> void:
+	super()
+	_setup_sound()
+
+
+func show_car(spec: Spec, index: int, count: int) -> void:
+	_spec = spec
+	_index = index
+	_count = count
+	selection_error = false
+	queue_redraw()
+
+
+func in_garage() -> bool:
+	return _tab == "garage"
+
+
+func parallax_enabled() -> bool:
+	return _parallax
+
+
+func _setup_sound() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	_hover_stream = _tone(1320.0, 0.035, 60.0)
+	_move_stream = _tone(880.0, 0.05, 42.0)
+	_confirm_stream = _tone(620.0, 0.09, 26.0)
+	_click_player = AudioStreamPlayer.new()
+	_click_player.volume_db = -12.0
+	add_child(_click_player)
+
+
+func _tone(freq: float, duration: float, decay: float) -> AudioStreamWAV:
+	const RATE := 22050
+	var count := int(RATE * duration)
+	var data := PackedByteArray()
+	data.resize(count * 2)
+	for i in count:
+		var t := float(i) / RATE
+		var env := exp(-t * decay) * minf(1.0, t * 400.0)
+		var value := sin(TAU * freq * t) * env * 0.5
+		data.encode_s16(i * 2, int(clampf(value, -1.0, 1.0) * 32000.0))
+	var stream := AudioStreamWAV.new()
+	stream.format = AudioStreamWAV.FORMAT_16_BITS
+	stream.mix_rate = RATE
+	stream.data = data
+	return stream
+
+
+func _play(kind: String) -> void:
+	if not _sound_on or _click_player == null:
+		return
+	match kind:
+		"hover": _click_player.stream = _hover_stream
+		"move": _click_player.stream = _move_stream
+		_: _click_player.stream = _confirm_stream
+	_click_player.play()
+
+
+func _process(delta: float) -> void:
+	_time += delta
+	_intro = minf(1.0, _intro + delta / 0.8)
+	_tab_anim = minf(1.0, _tab_anim + delta / 0.28)
+	for i in ROWS.size():
+		var target := 1.0 if (_tab == "main" and i == _selected) else 0.0
+		_hover[i] = lerpf(_hover[i], target, 1.0 - exp(-delta * 16.0))
+	queue_redraw()
+
+
+func _appear(delay: float) -> float:
+	return clampf((_intro - delay) / 0.38, 0.0, 1.0)
+
+
+func _ease(t: float) -> float:
+	return t * t * (3.0 - 2.0 * t)
+
+
+func _input(event: InputEvent) -> void:
+	if not visible:
+		return
+	if event is InputEventMouseMotion:
+		_hover_mouse(event.position / _scale_factor)
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		_click(event.position / _scale_factor)
+	elif event is InputEventJoypadButton and event.pressed:
+		match event.button_index:
+			JOY_BUTTON_DPAD_UP: _move(-1)
+			JOY_BUTTON_DPAD_DOWN: _move(1)
+			JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_LEFT_SHOULDER: _adjust(-1)
+			JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_RIGHT_SHOULDER: _adjust(1)
+			JOY_BUTTON_A: _activate()
+			JOY_BUTTON_B: _back()
+			_: return
+		get_viewport().set_input_as_handled()
+	elif event is InputEventKey and event.pressed and not event.echo:
+		match event.physical_keycode:
+			KEY_W, KEY_UP: _move(-1)
+			KEY_S, KEY_DOWN: _move(1)
+			KEY_A, KEY_LEFT: _adjust(-1)
+			KEY_D, KEY_RIGHT: _adjust(1)
+			KEY_ENTER, KEY_KP_ENTER, KEY_SPACE: _activate()
+			KEY_ESCAPE: _back()
+			_: return
+		get_viewport().set_input_as_handled()
+
+
+func _hit_button(point: Vector2) -> int:
+	for i in ROWS.size():
+		var rect := Rect2(LEFT, BTN_Y + i * (BTN_H + BTN_GAP), BTN_W, BTN_H)
+		if rect.has_point(point):
+			return i
+	return -1
+
+
+func _garage_buttons() -> Dictionary:
+	return {
+		"previous": Rect2(24, 77, 52, 56),
+		"next": Rect2(376, 77, 52, 56),
+		"back": Rect2(24, 442, 132, 54),
+		"play": Rect2(168, 442, 260, 54)
+	}
+
+
+func _garage_hit(point: Vector2) -> String:
+	var buttons := _garage_buttons()
+	for action in buttons:
+		if buttons[action].has_point(point - _panel_origin):
+			return action
+	return ""
+
+
+func _setting_rect(index: int) -> Rect2:
+	return Rect2(_panel_origin.x + 36.0, _panel_origin.y + 116.0 + index * 64.0, _panel_size.x - 72.0, 52.0)
+
+
+func _hit_setting(point: Vector2) -> int:
+	if _panel_size == Vector2.ZERO:
+		return -1
+	for i in SETTINGS.size() + 1:
+		if _setting_rect(i).has_point(point):
+			return i
+	return -1
+
+
+func _hover_mouse(point: Vector2) -> void:
+	if _tab == "main":
+		var row := _hit_button(point)
+		if row >= 0 and row != _selected:
+			_selected = row
+			_play("hover")
+	elif _tab == "garage":
+		var action := _garage_hit(point)
+		if _hot != action:
+			_hot = action
+			if not action.is_empty():
+				_play("hover")
+	elif _tab == "settings":
+		var row := _hit_setting(point)
+		if row >= 0 and row != _setting_sel:
+			_setting_sel = row
+			_play("hover")
+
+
+func _click(point: Vector2) -> void:
+	match _tab:
+		"main":
+			var row := _hit_button(point)
+			if row >= 0:
+				_selected = row
+				_activate()
+		"garage":
+			match _garage_hit(point):
+				"previous": _adjust(-1)
+				"next": _adjust(1)
+				"back": _back()
+				"play": _activate()
+		"settings":
+			var row := _hit_setting(point)
+			if row >= 0:
+				_setting_sel = row
+				if row < SETTINGS.size():
+					_toggle_setting()
+				else:
+					_back()
+
+
+func _move(direction: int) -> void:
+	if _tab == "main":
+		_selected = posmod(_selected + direction, ROWS.size())
+		_play("move")
+	elif _tab == "settings":
+		_setting_sel = posmod(_setting_sel + direction, SETTINGS.size() + 1)
+		_play("move")
+
+
+func _adjust(direction: int) -> void:
+	if in_garage() and _count > 1:
+		_play("move")
+		action_requested.emit("previous" if direction < 0 else "next")
+	elif _tab == "settings" and _setting_sel < SETTINGS.size():
+		_toggle_setting()
+
+
+func _toggle_setting() -> void:
+	if _setting_sel == 0:
+		_sound_on = not _sound_on
+	else:
+		_parallax = not _parallax
+	_play("move")
+
+
+func _activate() -> void:
+	_play("confirm")
+	match _tab:
+		"main":
+			var action: String = ROWS[_selected][0]
+			if action == "garage":
+				_set_tab("garage")
+			elif action == "settings":
+				_set_tab("settings")
+			else:
+				action_requested.emit(action)
+		"garage":
+			action_requested.emit("play")
+		"settings":
+			if _setting_sel < SETTINGS.size():
+				_toggle_setting()
+			else:
+				_back()
+
+
+func _back() -> void:
+	if _tab != "main":
+		_play("move")
+		_set_tab("main")
+
+
+func _set_tab(name: String) -> void:
+	_tab = name
+	_tab_anim = 0.0
+	_setting_sel = 0
+	_hot = ""
+
+
+func _draw() -> void:
+	if not _spec:
+		return
+	begin()
+	_backdrop()
+	_header()
+	if _tab == "main":
+		_main()
+	elif in_garage():
+		_garage_panel(_tab_anim)
+	else:
+		_tab_overlay()
+	_footer()
+
+
+func _backdrop() -> void:
+	var dark := Color(INK, 0.94)
+	var clear := Color(INK, 0.0)
+	var edge := area.x * 0.5
+	draw_polygon(PackedVector2Array([Vector2(0, 0), Vector2(edge, 0), Vector2(edge, area.y), Vector2(0, area.y)]),
+		PackedColorArray([dark, clear, clear, dark]))
+	var foot := area.y - 190.0
+	draw_polygon(PackedVector2Array([Vector2(0, foot), Vector2(area.x, foot), Vector2(area.x, area.y), Vector2(0, area.y)]),
+		PackedColorArray([clear, clear, dark, dark]))
+
+
+func _header() -> void:
+	logo(Vector2(LEFT, 44.0), 1.9)
+	text("ИСПЫТАТЕЛЬНЫЙ ПОЛИГОН    /    01", LEFT, 104.0, 15, AMBER, heavy)
+
+
+func _main() -> void:
+	var a := _appear(0.06)
+	if a > 0.0:
+		var e := _ease(a)
+		var title_y := 300.0 + (1.0 - e) * 16.0
+		text("ГЛАВНОЕ МЕНЮ", LEFT, title_y, 44, Color(WHITE, a), heavy)
+		draw_rect(Rect2(LEFT, title_y + 14.0, 56.0, 4.0), Color(AMBER, a))
+	_buttons()
+	_car_card()
+
+
+func _buttons() -> void:
+	var glow := 0.08 * (0.5 + 0.5 * sin(_time * 2.4))
+	for i in ROWS.size():
+		var t := _appear(0.12 + i * 0.055)
+		if t <= 0.0:
+			continue
+		var e := _ease(t)
+		var hov: float = _hover[i]
+		var y := BTN_Y + i * (BTN_H + BTN_GAP) + (1.0 - e) * 18.0
+		var x := LEFT
+		var accent := RED if ROWS[i][0] == "exit" else AMBER
+		var hot := accent.lerp(WHITE, glow)
+		var bg := Color(INK, 0.82 * e).lerp(Color(hot, 0.94 * e), hov)
+		wedge(x, y, BTN_W, BTN_H, RAKE, bg)
+		if hov > 0.02:
+			# Slanted marker parallel to the button's left edge.
+			var s0 := 6.0 / BTN_H
+			var s1 := 1.0 - 6.0 / BTN_H
+			var a := Vector2(x + RAKE * (1.0 - s0), y + s0 * BTN_H)
+			var b := Vector2(x + RAKE * (1.0 - s1), y + s1 * BTN_H)
+			draw_colored_polygon(PackedVector2Array([a, a + Vector2(5.0, 0.0), b + Vector2(5.0, 0.0), b]),
+				Color(INK, e * hov))
+		var content_x := x + hov * 8.0
+		var tint := Color(WHITE, 0.86 * e).lerp(Color(INK, e), hov)
+		_icon(i, Vector2(content_x + 34.0, y + BTN_H * 0.5), tint)
+		text(ROWS[i][1], content_x + 62.0, y + 35.0, 22, tint, heavy)
+		if hov > 0.02:
+			var c := Vector2(content_x + BTN_W - 26.0, y + BTN_H * 0.5)
+			draw_polyline(PackedVector2Array([c + Vector2(-5, -8), c + Vector2(4, 0), c + Vector2(-5, 8)]),
+				Color(INK, hov * e), 2.4, true)
+
+
+func _icon(index: int, c: Vector2, color: Color) -> void:
+	match index:
+		0:
+			draw_colored_polygon(PackedVector2Array([c + Vector2(-6, -8), c + Vector2(9, 0), c + Vector2(-6, 8)]), color)
+		1:
+			draw_colored_polygon(PackedVector2Array([c + Vector2(-11, -1), c + Vector2(0, -11), c + Vector2(11, -1)]), color)
+			draw_rect(Rect2(c.x - 7.0, c.y, 14.0, 10.0), color, false, 2.0)
+		2:
+			draw_arc(c, 5.0, 0.0, TAU, 20, color, 2.2, true)
+			for i in 6:
+				var dir := Vector2.from_angle(i * PI / 3.0)
+				draw_line(c + dir * 7.5, c + dir * 11.5, color, 2.2, true)
+		3:
+			draw_line(c + Vector2(-10, -9), c + Vector2(-10, 9), color, 2.2, true)
+			draw_line(c + Vector2(-10, 0), c + Vector2(9, 0), color, 2.2, true)
+			draw_polyline(PackedVector2Array([c + Vector2(2, -7), c + Vector2(9, 0), c + Vector2(2, 7)]), color, 2.2, true)
+
+
+func _car_card() -> void:
+	var a := _appear(0.26)
+	if a <= 0.0:
+		return
+	var e := _ease(a)
+	var w := 370.0
+	var h := 120.0
+	var x := area.x - LEFT - w
+	var y := area.y - 64.0 - h + (1.0 - e) * 16.0
+	draw_rect(Rect2(x, y, w, h), Color(INK, 0.92 * a))
+	draw_rect(Rect2(x, y, w, 3), Color(AMBER, a))
+	text(_spec.body_style.to_upper() + "   /   RWD", x + 20, y + 32, 13, Color(AMBER, a), heavy)
+	text(_spec.title, x + 20, y + 68, 28, Color(WHITE, a), racing)
+	var stats := "%d кг    /    %d Н·м    /    %d° выворот" % [_spec.mass_kg, _spec.peak_torque(), _spec.max_lock_deg]
+	text(stats, x + 20, y + 97, 16, Color(MUTED, a), heavy)
+
+
+func _footer() -> void:
+	if in_garage():
+		text("ЛКМ   /   Вращать машину", area.x * 0.68, area.y - 74, 16, WHITE, heavy, HORIZONTAL_ALIGNMENT_CENTER)
+	text("MITYATA  ·  v0.2", area.x - LEFT, area.y - 34.0, 12, Color(MUTED, 0.85), heavy, HORIZONTAL_ALIGNMENT_RIGHT)
+
+
+func _tab_overlay() -> void:
+	var a := _tab_anim
+	var e := _ease(a)
+	draw_rect(Rect2(0, 0, area.x, area.y), Color(0.01, 0.03, 0.06, 0.55 * e))
+	_panel_size = Vector2(640, 400)
+	_panel_origin = ((area - _panel_size) * 0.5).round()
+	_panel_origin.x += (1.0 - e) * 24.0
+	draw_rect(Rect2(_panel_origin, _panel_size), Color(INK, 0.97 * e))
+	draw_rect(Rect2(_panel_origin.x, _panel_origin.y, _panel_size.x, 4), Color(AMBER, e))
+	_settings_panel(a)
+
+
+func _garage_panel(a: float) -> void:
+	var e := _ease(a)
+	_panel_origin = Vector2(LEFT - (1.0 - e) * 28, roundf((area.y - GARAGE_SIZE.y) * 0.5) + 22)
+	origin(_panel_origin)
+	draw_rect(Rect2(Vector2.ZERO, GARAGE_SIZE), Color(INK, 0.96 * e))
+	draw_rect(Rect2(0, 0, GARAGE_SIZE.x, 4), Color(AMBER, a))
+	var white := Color(WHITE, a)
+	var muted := Color(MUTED, a)
+	var accent := Color(AMBER, a)
+	text("ГАРАЖ", 24, 51, 29, white, racing)
+	text("%02d   /   %02d" % [_index + 1, _count], 428, 49, 18, accent, heavy, HORIZONTAL_ALIGNMENT_RIGHT)
+	text(_spec.title, 226, 115, 28, white, heavy, HORIZONTAL_ALIGNMENT_CENTER)
+	text(_spec.body_style.to_upper() + "    /    ЗАДНИЙ ПРИВОД", 226, 164, 14, accent, heavy, HORIZONTAL_ALIGNMENT_CENTER)
+	var stats := [
+		["Масса", "%d кг" % _spec.mass_kg],
+		["Пиковый момент", "%d Н·м" % _spec.peak_torque()],
+		["Передачи", "%d   /   АТ + МТ" % _spec.gears.size()],
+		["Главная пара", "%.2f" % _spec.final_drive],
+		["Угол выворота", "%d°" % _spec.max_lock_deg]
+	]
+	for i in stats.size():
+		var y := 189 + i * 41
+		draw_rect(Rect2(24, y, 404, 1), Color(HAIRLINE, HAIRLINE.a * a))
+		text(stats[i][0], 24, y + 27, 17, muted)
+		text(stats[i][1], 428, y + 27, 18, white, heavy, HORIZONTAL_ALIGNMENT_RIGHT)
+	var hint := "A / D    Сменить машину      ·      Enter    На трассу"
+	text("Не удалось сохранить выбор" if selection_error else hint, 226, 419, 14,
+		RED if selection_error else muted, heavy, HORIZONTAL_ALIGNMENT_CENTER)
+	var buttons := _garage_buttons()
+	for key in buttons:
+		var rect: Rect2 = buttons[key]
+		var hot: bool = _hot == key
+		var tint := Color(INK, a) if hot or key == "play" else white
+		var fill := Color("#233449", a)
+		if hot or key == "play":
+			fill = white if hot and key == "play" else accent
+		draw_rect(rect, fill)
+		var c := rect.get_center()
+		if key == "previous" or key == "next":
+			var dx := 6.0 if key == "previous" else -6.0
+			draw_polyline(PackedVector2Array([c + Vector2(dx, -10), c - Vector2(dx, 0), c + Vector2(dx, 10)]), tint, 3.0, true)
+		else:
+			text("НА ТРАССУ" if key == "play" else "НАЗАД", c.x, c.y + 7, 18, tint, heavy, HORIZONTAL_ALIGNMENT_CENTER)
+	origin(Vector2.ZERO)
+
+
+func _settings_panel(a: float) -> void:
+	var p := _panel_origin
+	var s := _panel_size
+	text("НАСТРОЙКИ", p.x + 36.0, p.y + 64.0, 40, Color(WHITE, a), racing)
+	draw_rect(Rect2(p.x + 36.0, p.y + 86.0, s.x - 72.0, 1.0), Color(HAIRLINE, HAIRLINE.a * a))
+	for i in SETTINGS.size() + 1:
+		var rect := _setting_rect(i)
+		var focus := i == _setting_sel
+		var bg := Color(0.1, 0.16, 0.23, 0.85 * a).lerp(Color(AMBER, 0.94 * a), 1.0 if focus else 0.0)
+		wedge(rect.position.x, rect.position.y, rect.size.x, rect.size.y, 12.0, bg)
+		var tint := Color(WHITE, a).lerp(Color(INK, a), 1.0 if focus else 0.0)
+		if i < SETTINGS.size():
+			text(SETTINGS[i][1], rect.position.x + 22.0, rect.position.y + 32.0, 20, tint, heavy)
+			var on: bool = _sound_on if i == 0 else _parallax
+			text("ВКЛ." if on else "ВЫКЛ.", rect.end.x - 24.0, rect.position.y + 32.0, 18, tint, heavy, HORIZONTAL_ALIGNMENT_RIGHT)
+		else:
+			text("НАЗАД", rect.position.x + 22.0, rect.position.y + 32.0, 20, tint, heavy)

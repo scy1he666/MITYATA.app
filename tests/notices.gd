@@ -1,0 +1,24 @@
+extends SceneTree
+
+func _initialize() -> void:
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://.tools"))
+	var fh := FileAccess.open("res://.tools/Notices.txt", FileAccess.WRITE)
+	if fh == null:
+		push_error("Cannot write .tools/Notices.txt")
+		quit(1)
+		return
+	fh.store_line("LADA 2107 by tiunov.se (https://sketchfab.com/tiunov.se)")
+	fh.store_line("https://sketchfab.com/3d-models/lada-2107-31201f80892b404a8e49c272490a664c")
+	fh.store_line("CC BY 4.0 https://creativecommons.org/licenses/by/4.0/")
+	fh.store_line("Adapted in Godot with chassis alignment, wheel animation and brake lights.\n")
+	fh.store_line(Engine.get_license_text())
+	for item in Engine.get_copyright_info():
+		fh.store_line("\n" + str(item.name))
+		for part in item.parts:
+			fh.store_line(str(part.copyright))
+			fh.store_line("License: " + str(part.license))
+	var licenses := Engine.get_license_info()
+	for key in licenses:
+		fh.store_line("\n" + key + "\n" + str(licenses[key]))
+	fh.close()
+	quit()

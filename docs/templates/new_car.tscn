@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/visuals/imported_model.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/new_car.glb" id="2"]
+
+[node name="NewCar" type="Node3D"]
+script = ExtResource("1")
+source = ExtResource("2")
+offset = Vector3(0, 0, 0)
+yaw_degrees = 0.0
+model_scale = 1.0
+wheel_names = PackedStringArray("FL", "FR", "RL", "RR")
+brake_material = ""
