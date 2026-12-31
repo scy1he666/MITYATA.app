@@ -15,14 +15,12 @@ const SETTINGS := [
 ]
 const Spec = preload("res://scripts/vehicle/vehicle_spec.gd")
 const GARAGE_SIZE := Vector2(452, 524)
-const LOGO_PATH := "res://assets/menu/logo.png"
-const LOGO_WIDTH := 360.0
 const LEFT := 64.0
 const SIDE_X := 0.0
-const SIDE_W := 480.0
-const ROW_Y := 270.0
-const ROW_H := 84.0
-const SIDE_BAND := Color("#d8184f")
+const SIDE_W := 500.0
+const ROW_CENTERS := [315.0, 409.0, 492.0, 574.0]
+const ROW_HALF := 42.0
+const SIDE_BAND := Color("#a10141")
 
 var _selected := 0
 var _hover: Array[float] = [0.0, 0.0, 0.0, 0.0]
@@ -33,7 +31,6 @@ var _tab_anim := 1.0
 var _setting_sel := 0
 var _hot := ""
 var _spec: Spec
-var _logo: Texture2D
 var _index := 0
 var _count := 0
 var selection_error := false
@@ -50,11 +47,6 @@ var _confirm_stream: AudioStreamWAV
 func _ready() -> void:
 	super()
 	_setup_sound()
-	var image := Image.load_from_file(LOGO_PATH)
-	if image:
-		_logo = ImageTexture.create_from_image(image)
-	else:
-		push_error("Не удалось загрузить логотип: " + LOGO_PATH)
 
 
 func show_car(spec: Spec, index: int, count: int) -> void:
@@ -159,7 +151,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _row_rect(i: int) -> Rect2:
-	return Rect2(SIDE_X, ROW_Y + i * ROW_H, SIDE_W, ROW_H)
+	return Rect2(SIDE_X, ROW_CENTERS[i] - ROW_HALF, SIDE_W, ROW_HALF * 2.0)
 
 
 func _hit_button(point: Vector2) -> int:
@@ -326,10 +318,8 @@ func _backdrop() -> void:
 
 
 func _header() -> void:
-	if _logo:
-		var height := LOGO_WIDTH * _logo.get_height() / _logo.get_width()
-		draw_texture_rect(_logo, Rect2(LEFT, 18.0, LOGO_WIDTH, height), false)
-	text("ИСПЫТАТЕЛЬНЫЙ ПОЛИГОН    /    01", LEFT, 180.0, 15, AMBER, heavy)
+	logo(Vector2(56.0, 44.0), 1.85)
+	text("ИСПЫТАТЕЛЬНЫЙ ПОЛИГОН    /    01", 58.0, 104.0, 15, AMBER, heavy)
 
 
 func _main() -> void:
@@ -338,49 +328,46 @@ func _main() -> void:
 
 
 func _buttons() -> void:
-	var glow := 0.06 * (0.5 + 0.5 * sin(_time * 2.4))
 	for i in ROWS.size():
 		var t := _appear(0.12 + i * 0.055)
 		if t <= 0.0:
 			continue
 		var e := _ease(t)
 		var hov: float = _hover[i]
-		var rect := _row_rect(i)
-		var x := rect.position.x - (1.0 - e) * 40.0
-		var y := rect.position.y
-		var h := ROW_H - 1.0
-		# Dark glass row; the selected row gets a red band that fades to the right.
-		draw_rect(Rect2(x, y, SIDE_W, h), Color(INK, 0.45 * e))
+		var cy: float = ROW_CENTERS[i]
+		var x := SIDE_X - (1.0 - e) * 40.0
+		var top := cy - ROW_HALF
+		var h := ROW_HALF * 2.0
+		# The selected row gets a red band that fades out to the right.
 		if hov > 0.01:
-			var band := SIDE_BAND.lerp(WHITE, glow * hov)
-			var fade := Color(band, 0.95 * e * hov)
-			var clear := Color(band, 0.0)
-			draw_polygon(PackedVector2Array([Vector2(x, y), Vector2(x + SIDE_W, y),
-				Vector2(x + SIDE_W, y + h), Vector2(x, y + h)]),
+			var fade := Color(SIDE_BAND, 0.95 * e * hov)
+			var clear := Color(SIDE_BAND, 0.0)
+			draw_polygon(PackedVector2Array([Vector2(x, top), Vector2(x + SIDE_W, top),
+				Vector2(x + SIDE_W, top + h), Vector2(x, top + h)]),
 				PackedColorArray([fade, clear, clear, fade]))
-		draw_rect(Rect2(x, y + h, SIDE_W, 1.0), Color(HAIRLINE, HAIRLINE.a * e))
 		var tint := Color(WHITE, (0.72 + 0.28 * hov) * e)
-		_icon(i, Vector2(x + 100.0, y + h * 0.5), tint)
-		text(ROWS[i][1], x + 146.0, y + 38.0, 28, tint, heavy)
-		text(ROWS[i][2], x + 146.0, y + 60.0, 14, Color(MUTED, 0.9 * e), normal)
+		_icon(i, Vector2(x + 117.0, cy), tint, lerpf(1.6, 1.95, hov))
+		var tx := x + 170.0 + hov * 6.0
+		text(ROWS[i][1], tx, cy - 2.0 + 7.0 * hov, roundi(lerpf(26.0, 34.0, hov)), tint, heavy)
+		text(ROWS[i][2], tx, cy + 16.0 + 9.0 * hov, roundi(lerpf(14.0, 15.0, hov)), Color(MUTED, 0.9 * e), normal)
 
 
-func _icon(index: int, c: Vector2, color: Color) -> void:
+func _icon(index: int, c: Vector2, color: Color, k: float) -> void:
 	match index:
 		0:
-			draw_colored_polygon(PackedVector2Array([c + Vector2(-6, -8), c + Vector2(9, 0), c + Vector2(-6, 8)]), color)
+			draw_colored_polygon(PackedVector2Array([c + Vector2(-6, -8) * k, c + Vector2(9, 0) * k, c + Vector2(-6, 8) * k]), color)
 		1:
-			draw_colored_polygon(PackedVector2Array([c + Vector2(-11, -1), c + Vector2(0, -11), c + Vector2(11, -1)]), color)
-			draw_rect(Rect2(c.x - 7.0, c.y, 14.0, 10.0), color, false, 2.0)
+			draw_colored_polygon(PackedVector2Array([c + Vector2(-11, -1) * k, c + Vector2(0, -11) * k, c + Vector2(11, -1) * k]), color)
+			draw_rect(Rect2(c.x - 7.0 * k, c.y, 14.0 * k, 10.0 * k), color, false, 2.0 * k)
 		2:
-			draw_arc(c, 5.0, 0.0, TAU, 20, color, 2.2, true)
+			draw_arc(c, 5.0 * k, 0.0, TAU, 20, color, 2.2 * k, true)
 			for i in 6:
 				var dir := Vector2.from_angle(i * PI / 3.0)
-				draw_line(c + dir * 7.5, c + dir * 11.5, color, 2.2, true)
+				draw_line(c + dir * 7.5 * k, c + dir * 11.5 * k, color, 2.2 * k, true)
 		3:
-			draw_line(c + Vector2(-10, -9), c + Vector2(-10, 9), color, 2.2, true)
-			draw_line(c + Vector2(-10, 0), c + Vector2(9, 0), color, 2.2, true)
-			draw_polyline(PackedVector2Array([c + Vector2(2, -7), c + Vector2(9, 0), c + Vector2(2, 7)]), color, 2.2, true)
+			draw_line(c + Vector2(-10, -9) * k, c + Vector2(-10, 9) * k, color, 2.2 * k, true)
+			draw_line(c + Vector2(-10, 0) * k, c + Vector2(9, 0) * k, color, 2.2 * k, true)
+			draw_polyline(PackedVector2Array([c + Vector2(2, -7) * k, c + Vector2(9, 0) * k, c + Vector2(2, 7) * k]), color, 2.2 * k, true)
 
 
 func _car_card() -> void:
