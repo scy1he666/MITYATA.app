@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1")
+engine_sound = "res://assets/audio/lada_2107_engine.wav"
 title = "LADA 2107"
 body_style = "Седан"
 visual_path = "res://scenes/vehicles/lada.tscn"

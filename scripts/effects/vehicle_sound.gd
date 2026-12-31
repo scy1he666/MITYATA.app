@@ -19,6 +19,8 @@ func setup(target: Vehicle) -> void:
 
 # A fixed number of firing cycles yields a seamless loop at 3000 RPM.
 func _loop(kind: int) -> AudioStreamPlayer:
+	if kind == 0 and car.spec.engine_sound != "" and ResourceLoader.exists(car.spec.engine_sound):
+		return _file_loop(car.spec.engine_sound)
 	var sample := AudioStreamWAV.new()
 	sample.mix_rate = SAMPLE_RATE
 	sample.format = AudioStreamWAV.FORMAT_16_BITS
@@ -49,6 +51,19 @@ func _loop(kind: int) -> AudioStreamPlayer:
 	player.volume_db = -70
 	add_child(player)
 	return player
+
+# Loads a prepared loop. The file is imported without loop points, so they are set here.
+func _file_loop(path: String) -> AudioStreamPlayer:
+	var sample := (load(path) as AudioStreamWAV).duplicate() as AudioStreamWAV
+	sample.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	sample.loop_begin = 0
+	sample.loop_end = sample.data.size() / 2
+	var player := AudioStreamPlayer.new()
+	player.stream = sample
+	player.volume_db = -70
+	add_child(player)
+	return player
+
 
 func _process(dt: float) -> void:
 	if motor == null:

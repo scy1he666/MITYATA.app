@@ -25,6 +25,8 @@ extends Resource
 @export_group("Engine and transmission")
 @export var torque_nm := PackedFloat32Array([145, 205, 287, 366, 409, 420, 375, 311, 235])
 @export var idle_rpm := 900.0
+# Looped engine recording for the cabin sound. Empty uses the built-in synthesis.
+@export_file("*.wav") var engine_sound := ""
 @export var limiter_rpm := 7500.0
 @export var gears := PackedFloat32Array([3.25, 2.15, 1.55, 1.19, 0.96, 0.79])
 @export var reverse_ratio := 3.2
