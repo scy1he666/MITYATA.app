@@ -16,7 +16,7 @@ const JOY_ACTIONS := {
 
 @onready var car: Vehicle = $MityataS1
 @onready var camera = $Camera
-@onready var ground = $TestGround
+@onready var ground = $Track
 @onready var hud = $Dashboard
 @onready var forces = $Forces
 @onready var audio = $VehicleSound
