@@ -13,7 +13,8 @@ func _initialize() -> void:
 	fh.store_line("Adapted in Godot with chassis alignment, wheel animation and brake lights.")
 	fh.store_line("LADA 2106 by ivsxworx (https://sketchfab.com/ivsxworx)")
 	fh.store_line("https://sketchfab.com/3d-models/lada-2106-644ffb3c222241ca9ee1a1047deffb14")
-	fh.store_line("CC BY 4.0 https://creativecommons.org/licenses/by/4.0/\n")
+	fh.store_line("CC BY 4.0 https://creativecommons.org/licenses/by/4.0/")
+	fh.store_line("Engine sounds(2) by pauliuw (https://opengameart.org/content/engine-sounds2), CC0 1.0 public domain, used for LADA 2107 and LADA 2106 engine loops.\n")
 	fh.store_line(Engine.get_license_text())
 	for item in Engine.get_copyright_info():
 		fh.store_line("\n" + str(item.name))
