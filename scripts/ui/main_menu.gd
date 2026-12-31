@@ -15,6 +15,8 @@ const SETTINGS := [
 ]
 const Spec = preload("res://scripts/vehicle/vehicle_spec.gd")
 const GARAGE_SIZE := Vector2(452, 524)
+const LOGO_PATH := "res://assets/menu/logo.png"
+const LOGO_WIDTH := 360.0
 const LEFT := 64.0
 const BTN_W := 380.0
 const BTN_H := 54.0
@@ -31,6 +33,7 @@ var _tab_anim := 1.0
 var _setting_sel := 0
 var _hot := ""
 var _spec: Spec
+var _logo: Texture2D
 var _index := 0
 var _count := 0
 var selection_error := false
@@ -47,6 +50,11 @@ var _confirm_stream: AudioStreamWAV
 func _ready() -> void:
 	super()
 	_setup_sound()
+	var image := Image.load_from_file(LOGO_PATH)
+	if image:
+		_logo = ImageTexture.create_from_image(image)
+	else:
+		push_error("Не удалось загрузить логотип: " + LOGO_PATH)
 
 
 func show_car(spec: Spec, index: int, count: int) -> void:
@@ -315,8 +323,10 @@ func _backdrop() -> void:
 
 
 func _header() -> void:
-	logo(Vector2(LEFT, 44.0), 1.9)
-	text("ИСПЫТАТЕЛЬНЫЙ ПОЛИГОН    /    01", LEFT, 104.0, 15, AMBER, heavy)
+	if _logo:
+		var height := LOGO_WIDTH * _logo.get_height() / _logo.get_width()
+		draw_texture_rect(_logo, Rect2(LEFT, 18.0, LOGO_WIDTH, height), false)
+	text("ИСПЫТАТЕЛЬНЫЙ ПОЛИГОН    /    01", LEFT, 180.0, 15, AMBER, heavy)
 
 
 func _main() -> void:
