@@ -3,6 +3,7 @@
 Sources (CC0, OpenGameArt, mirrored in zuujis-cc0/opengameart-sound-effect-11):
   engine_sound.mp3   by pauliuw  https://opengameart.org/content/engine-sounds2
   engine_sound_1.mp3 by pauliuw  https://opengameart.org/content/engine-sounds2
+  loop_0.wav         by domasx2  https://opengameart.org/content/racing-car-engine-sound-loops
 
 Usage (from the repository root), with the two .mp3 files in the current folder:
   pip install miniaudio numpy
@@ -24,6 +25,7 @@ FADE_SECONDS = 0.15
 OUTPUTS = {
     "engine_sound.mp3": "assets/audio/lada_2107_engine.wav",
     "engine_sound_1.mp3": "assets/audio/lada_2106_engine.wav",
+    "loop_0.wav": "assets/audio/lada_2107_engine.wav",
 }
 
 
@@ -47,6 +49,16 @@ def make_loop(x):
     return out * (0.85 / peak)
 
 
+def make_clip_loop(x):
+    """Loops a short complete clip: its tail is crossfaded into its head."""
+    fade = int(FADE_SECONDS * RATE)
+    n = len(x) - fade
+    t = np.linspace(0.0, np.pi / 2, fade)
+    out = x[:n].copy()
+    out[:fade] = x[n:n + fade] * np.cos(t) ** 2 + x[:fade] * np.sin(t) ** 2
+    return out * (0.85 / np.max(np.abs(out)))
+
+
 def write_wav(path, samples):
     import struct
     import wave
@@ -66,4 +78,7 @@ if __name__ == "__main__":
         if name not in OUTPUTS:
             print("skip unknown file", name)
             continue
-        write_wav(OUTPUTS[name], make_loop(load(src)))
+        if name.endswith(".wav"):
+            write_wav(OUTPUTS[name], make_clip_loop(load(src)))
+        else:
+            write_wav(OUTPUTS[name], make_loop(load(src)))
