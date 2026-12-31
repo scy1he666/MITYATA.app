@@ -41,6 +41,7 @@ const LANTERN := Color("8e8c86")
 const ROCK := Color("67645e")
 const WOOD := Color("4a3a2c")
 const SIGN := Color("2c3e50")
+const AO_DARK := Color("17191c")
 
 var _points: Array[Vector3] = []
 var _headings := PackedFloat32Array()
@@ -49,10 +50,15 @@ var _distance := PackedFloat32Array()
 var _marks: MeshInstance3D
 var _surface := 0
 var _bumps := false
+var _grain: NoiseTexture2D
+var _bump: NoiseTexture2D
 
 
 func _ready() -> void:
 	_sample_route()
+	if DisplayServer.get_name() != "headless":
+		_grain = _noise_texture(31, 0.06, false)
+		_bump = _noise_texture(47, 0.09, true)
 	_build_road()
 	_build_ground()
 	if DisplayServer.get_name() == "headless":
@@ -61,6 +67,7 @@ func _ready() -> void:
 	_build_environment()
 	_build_scenery()
 	_build_landmarks()
+	_build_haze()
 
 
 # Shared ground interface used by main.gd.
@@ -191,6 +198,12 @@ func _build_road() -> void:
 			_wall(road, faces, false, STEEL, i, side * (ROAD_HALF + 0.5), -0.3, 0.6)
 
 		# Edge lines and centre dashes sit just above the asphalt.
+		# Contact darkening where the road meets the edges, walls and rails (baked AO stand-in).
+		_strip(marks, faces, false, AO_DARK, i, -ROAD_HALF, 0.008, -ROAD_HALF + 0.5, 0.008)
+		_strip(marks, faces, false, AO_DARK, i, ROAD_HALF - 0.5, 0.008, ROAD_HALF, 0.008)
+		if outer != 0:
+			var foot := outer * (ROAD_HALF + WALL_OFFSET)
+			_strip(marks, faces, false, AO_DARK, i, foot - 0.5 * outer, -0.34, foot + 0.5 * outer, -0.34)
 		_strip(marks, faces, false, LINE, i, -ROAD_HALF + 0.2, 0.012, -ROAD_HALF + 0.45, 0.012)
 		_strip(marks, faces, false, LINE, i, ROAD_HALF - 0.45, 0.012, ROAD_HALF - 0.2, 0.012)
 		if fmod(_distance[i], 9.0) < 4.5:
@@ -236,6 +249,7 @@ func _build_ground() -> void:
 	var floor_material := StandardMaterial3D.new()
 	floor_material.albedo_color = GROUND
 	floor_material.roughness = 1.0
+	_apply_grain(floor_material)
 	floor_mesh.material_override = floor_material
 	add_child(floor_mesh)
 
@@ -251,11 +265,8 @@ func _build_ground() -> void:
 
 
 func _build_environment() -> void:
-	var sky := ProceduralSkyMaterial.new()
-	sky.sky_top_color = Color(0.36, 0.46, 0.62)
-	sky.sky_horizon_color = Color(0.78, 0.82, 0.86)
-	sky.ground_horizon_color = Color(0.55, 0.58, 0.52)
-	sky.ground_bottom_color = Color(0.3, 0.32, 0.27)
+	var sky := PanoramaSkyMaterial.new()
+	sky.panorama = _panorama()
 	var env := Environment.new()
 	env.sky = Sky.new()
 	env.sky.sky_material = sky
@@ -279,6 +290,7 @@ func _build_environment() -> void:
 	sun.shadow_normal_bias = 0.7
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.directional_shadow_max_distance = 42.0
+	sun.shadow_blur = 2.5
 	add_child(sun)
 
 
@@ -287,7 +299,36 @@ func _material(roughness: float) -> StandardMaterial3D:
 	material.vertex_color_use_as_albedo = true
 	material.roughness = roughness
 	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_apply_grain(material)
 	return material
+
+
+# Procedural noise for colour and a normal map for surface relief, projected triplanar.
+func _apply_grain(material: StandardMaterial3D) -> void:
+	if _grain == null:
+		return
+	material.albedo_texture = _grain
+	material.uv1_triplanar = true
+	material.uv1_scale = Vector3(0.12, 0.12, 0.12)
+	material.normal_enabled = true
+	material.normal_texture = _bump
+	material.normal_scale = 0.6
+
+
+func _noise_texture(seed: int, frequency: float, as_normal: bool) -> NoiseTexture2D:
+	var noise := FastNoiseLite.new()
+	noise.seed = seed
+	noise.frequency = frequency
+	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	noise.fractal_octaves = 4
+	var texture := NoiseTexture2D.new()
+	texture.width = 512
+	texture.height = 512
+	texture.seamless = true
+	texture.noise = noise
+	texture.as_normal_map = as_normal
+	texture.bump_strength = 4.0
+	return texture
 
 
 # Distance-based height of the shoulder: the road edge is at -0.35 and the slope bottom at -SHOULDER_DROP.
@@ -339,12 +380,12 @@ func _build_scenery() -> void:
 	trunk.bottom_radius = 1.8
 	trunk.height = 7.0
 	trunk.radial_segments = 7
-	_multimesh("Spruce", trunk, _solid(SPRUCE), spruce)
+	_multimesh("Spruce", trunk, _foliage(SPRUCE), spruce)
 
 	var crown := SphereMesh.new()
 	crown.radius = 1.6
 	crown.height = 3.2
-	_multimesh("MapleTrees", crown, _solid(MAPLE), maple)
+	_multimesh("MapleTrees", crown, _foliage(MAPLE), maple)
 
 	var boulder := SphereMesh.new()
 	boulder.radius = 1.0
@@ -415,6 +456,16 @@ func _solid(color: Color) -> StandardMaterial3D:
 	return material
 
 
+# Leaves and needles glow a little when the sun shines through them.
+func _foliage(color: Color) -> StandardMaterial3D:
+	var material := _solid(color)
+	material.backlight_enabled = true
+	material.backlight = Color(0.55, 0.62, 0.2)
+	material.subsurf_scatter_enabled = true
+	material.subsurf_scatter_strength = 0.4
+	return material
+
+
 func _box(x: float, y: float, z: float) -> BoxMesh:
 	var mesh := BoxMesh.new()
 	mesh.size = Vector3(x, y, z)
@@ -427,3 +478,64 @@ func _cylinder(radius: float, height: float) -> CylinderMesh:
 	mesh.bottom_radius = radius
 	mesh.height = height
 	return mesh
+
+
+# Overcast panorama built from noise: cold sky, drifting cloud layer and a grey valley floor.
+# It stands in for an HDRI, since no licensed HDRI can be downloaded in this project.
+func _panorama() -> ImageTexture:
+	var width := 512
+	var height := 256
+	var clouds := FastNoiseLite.new()
+	clouds.seed = 77
+	clouds.frequency = 0.9
+	clouds.fractal_octaves = 5
+	var top := Color(0.36, 0.46, 0.62)
+	var horizon := Color(0.78, 0.82, 0.86)
+	var ground := Color(0.42, 0.44, 0.40)
+	var image := Image.create(width, height, false, Image.FORMAT_RGB8)
+	for y in height:
+		var v := float(y) / height
+		for x in width:
+			var lon := TAU * float(x) / width
+			var lat := (0.5 - v) * PI
+			var sky: Color
+			if v < 0.5:
+				sky = top.lerp(horizon, clampf(v / 0.5, 0.0, 1.0))
+				var direction := Vector3(cos(lat) * cos(lon), sin(lat), cos(lat) * sin(lon))
+				var cloud := clouds.get_noise_3dv(direction * 2.0)
+				sky = sky.lerp(Color(0.95, 0.96, 0.98), clampf(cloud * 0.5, 0.0, 0.5))
+			else:
+				sky = horizon.lerp(ground, clampf((v - 0.5) / 0.5, 0.0, 1.0))
+			image.set_pixel(x, y, sky)
+	return ImageTexture.create_from_image(image)
+
+
+# Cold haze lying in the valley and light scattering near the horizon: a stand-in for volumetric light,
+# which the Compatibility renderer does not provide.
+func _build_haze() -> void:
+	var gradient := Gradient.new()
+	gradient.colors = PackedColorArray([Color(1, 1, 1, 0.5), Color(1, 1, 1, 0.0)])
+	var fill := GradientTexture2D.new()
+	fill.gradient = gradient
+	fill.fill = GradientTexture2D.FILL_RADIAL
+	fill.fill_from = Vector2(0.5, 0.5)
+	fill.fill_to = Vector2(0.5, 0.0)
+	var material := StandardMaterial3D.new()
+	material.albedo_texture = fill
+	material.albedo_color = Color(1.0, 0.95, 0.85, 1.0)
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	material.no_depth_test = false
+	for k in 4:
+		var plane := PlaneMesh.new()
+		plane.size = Vector2(260.0, 120.0)
+		var haze := MeshInstance3D.new()
+		haze.name = "LightHaze" + str(k)
+		haze.mesh = plane
+		haze.material_override = material
+		haze.position = Vector3(-60.0 + 45.0 * k, 16.0 + 3.0 * k, -80.0 + 20.0 * k)
+		haze.rotation = Vector3(-PI * 0.5, 0.0, 0.0) if k % 2 == 0 else Vector3(-PI * 0.42, 0.3, 0.0)
+		haze.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(haze)
