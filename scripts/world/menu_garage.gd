@@ -10,7 +10,9 @@ const FRONT := 36.0
 const BACK := 50.6
 const CEILING := 6.0
 const WALL_THICKNESS := 0.3
+const TEXTURE_DIR := "res://assets/menu/garage/"
 
+var _textures := {}
 var _concrete: StandardMaterial3D
 var _wall: StandardMaterial3D
 var _skirting: StandardMaterial3D
@@ -18,17 +20,26 @@ var _steel: StandardMaterial3D
 var _paint_red: StandardMaterial3D
 var _paint_yellow: StandardMaterial3D
 var _cardboard: StandardMaterial3D
+var _wood: StandardMaterial3D
+var _rubber: StandardMaterial3D
+var _rim: StandardMaterial3D
+var _oil: StandardMaterial3D
 var _lamp: StandardMaterial3D
 
 
 func _ready() -> void:
-	_concrete = _material(Color("5d6168"), 0.92)
-	_wall = _material(Color("c9d3e0"), 0.85)
-	_skirting = _material(Color("222c42"), 0.7)
-	_steel = _material(Color("3a4352"), 0.6, 0.5)
+	_concrete = _pbr("concrete", Color.WHITE, 0.92, 0.0, 4.0)
+	_wall = _pbr("plaster", Color.WHITE, 0.85, 0.0, 4.0)
+	_skirting = _pbr("steel", Color(0.55, 0.66, 0.9), 0.6, 0.3, 2.0)
+	_steel = _pbr("steel", Color.WHITE, 0.55, 0.5, 2.0)
 	_paint_red = _material(Color("b3262e"), 0.45, 0.2)
 	_paint_yellow = _material(Color("f2b705"), 0.5)
 	_cardboard = _material(Color("9a7a4f"), 0.95)
+	_wood = _material(Color("8a6d3b"), 0.85)
+	_rubber = _material(Color("17181a"), 0.9)
+	_rim = _material(Color("8c939e"), 0.4, 0.6)
+	_oil = _material(Color(0.02, 0.02, 0.025, 0.55), 0.3)
+	_oil.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_lamp = _material(Color.WHITE, 0.4)
 	_lamp.emission_enabled = true
 	_lamp.emission = Color("fff4e0")
@@ -48,6 +59,38 @@ func _material(color: Color, roughness := 0.8, metallic := 0.0) -> StandardMater
 	return mat
 
 
+# Textured material. Triplanar mapping in world space keeps the tiling even
+# on boxes of any size, so no per-face UVs are needed.
+func _pbr(texture_name: String, tint: Color, roughness: float, metallic: float, tile: float) -> StandardMaterial3D:
+	var mat := _material(tint, roughness, metallic)
+	mat.uv1_triplanar = true
+	mat.uv1_world_triplanar = true
+	mat.uv1_scale = Vector3.ONE / tile
+	var albedo := _texture(texture_name + "_albedo.png")
+	if albedo:
+		mat.albedo_texture = albedo
+	var normal := _texture(texture_name + "_normal.png")
+	if normal:
+		mat.normal_enabled = true
+		mat.normal_texture = normal
+		mat.normal_scale = 1.0
+	return mat
+
+
+func _texture(file: String) -> Texture2D:
+	if _textures.has(file):
+		return _textures[file]
+	var image := Image.load_from_file(TEXTURE_DIR + file)
+	var texture: Texture2D = null
+	if image:
+		image.generate_mipmaps()
+		texture = ImageTexture.create_from_image(image)
+	else:
+		push_warning("Не удалось загрузить текстуру гаража: " + file)
+	_textures[file] = texture
+	return texture
+
+
 func _box(size: Vector3, at: Vector3, mat: Material) -> MeshInstance3D:
 	var mesh := BoxMesh.new()
 	mesh.size = size
@@ -59,15 +102,20 @@ func _box(size: Vector3, at: Vector3, mat: Material) -> MeshInstance3D:
 	return node
 
 
-func _cylinder(radius: float, height: float, at: Vector3, mat: Material) -> MeshInstance3D:
+# Vertical cylinder, or horizontal along X or Z when `axis` is given.
+func _cylinder(radius: float, height: float, at: Vector3, mat: Material, axis := "y", top := -1.0) -> MeshInstance3D:
 	var mesh := CylinderMesh.new()
-	mesh.top_radius = radius
+	mesh.top_radius = radius if top < 0.0 else top
 	mesh.bottom_radius = radius
 	mesh.height = height
 	var node := MeshInstance3D.new()
 	node.mesh = mesh
 	node.material_override = mat
 	node.position = at
+	if axis == "x":
+		node.rotation_degrees = Vector3(0.0, 0.0, 90.0)
+	elif axis == "z":
+		node.rotation_degrees = Vector3(90.0, 0.0, 0.0)
 	add_child(node)
 	return node
 
@@ -94,6 +142,12 @@ func _build_shell() -> void:
 	for z in [38.0, 43.3, 48.6]:
 		_box(Vector3(width, 0.4, 0.3), Vector3(mid_x, 5.6, z), _steel)
 
+	# Corner columns at the open front, and two pipes running under the beams.
+	for x in [LEFT + 0.3, RIGHT - 0.3]:
+		_box(Vector3(0.5, CEILING, 0.5), Vector3(x, CEILING * 0.5, FRONT + 0.3), _steel)
+	for z in [40.5, 47.0]:
+		_cylinder(0.12, width, Vector3(mid_x, 5.1, z), _rim, "x")
+
 
 func _build_floor_lines() -> void:
 	# Yellow bay guide lines, kept clear of the wheel tracks.
@@ -101,12 +155,40 @@ func _build_floor_lines() -> void:
 	var mid_z := (BACK + FRONT) * 0.5
 	for x in [-3.6, 3.6]:
 		_box(Vector3(0.12, 0.012, depth), Vector3(x, 0.026, mid_z), _paint_yellow)
+	# Oil stains that break up the concrete.
+	_box(Vector3(1.4, 0.01, 0.9), Vector3(3.0, 0.027, 39.0), _oil)
+	_box(Vector3(1.0, 0.01, 0.7), Vector3(-5.0, 0.027, 42.0), _oil)
 
 
 func _build_props() -> void:
 	# Red rolling tool chest against the left back corner.
 	_box(Vector3(1.3, 1.0, 0.65), Vector3(-7.2, 0.5, 50.1), _paint_red)
 	_box(Vector3(1.3, 0.5, 0.65), Vector3(-7.2, 1.25, 50.1), _paint_red)
+
+	# Workbench along the left wall, with a red cabinet and a steel top.
+	_box(Vector3(0.7, 0.85, 2.2), Vector3(-6.9, 0.43, 44.0), _paint_red)
+	_box(Vector3(0.8, 0.06, 2.4), Vector3(-6.9, 0.9, 44.0), _steel)
+	_box(Vector3(0.35, 0.12, 0.25), Vector3(-6.9, 1.02, 43.4), _paint_yellow)
+	_box(Vector3(0.22, 0.08, 0.45), Vector3(-6.9, 0.99, 44.7), _cardboard)
+
+	# Pegboard on the left wall, with hanging tools.
+	_box(Vector3(0.05, 1.6, 2.4), Vector3(LEFT + 0.2, 2.2, 44.0), _wood)
+	for z in [43.0, 44.0, 45.0]:
+		_box(Vector3(0.08, 0.35, 0.06), Vector3(LEFT + 0.2, 2.0, z), _steel)
+
+	# Fire extinguisher on the wall near the front.
+	_cylinder(0.14, 0.6, Vector3(-7.6, 0.3, 39.5), _paint_red)
+	_cylinder(0.05, 0.1, Vector3(-7.6, 0.65, 39.5), _steel)
+
+	# Tyre stacks at the back right, each tyre with a steel rim.
+	for i in 4:
+		var y := 0.13 + i * 0.26
+		_cylinder(0.36, 0.24, Vector3(6.6, y, 46.5), _rubber)
+		_cylinder(0.18, 0.26, Vector3(6.6, y, 46.5), _rim)
+
+	# Sign board on the right wall, with a red stripe.
+	_box(Vector3(0.05, 1.4, 3.0), Vector3(RIGHT - 0.2, 2.6, 42.5), _paint_yellow)
+	_box(Vector3(0.06, 0.16, 2.6), Vector3(RIGHT - 0.2, 2.6, 42.5), _paint_red)
 
 	# Shelving with cardboard boxes along the back wall, right side.
 	var shelf_x := 5.5
@@ -118,10 +200,9 @@ func _build_props() -> void:
 	_box(Vector3(0.4, 0.4, 0.4), Vector3(shelf_x + 0.4, 0.72, shelf_z), _cardboard)
 	_box(Vector3(0.6, 0.4, 0.4), Vector3(shelf_x, 1.42, shelf_z), _cardboard)
 
-	# Pegboard on the left wall, with a few hanging tools.
-	_box(Vector3(0.05, 1.6, 2.4), Vector3(LEFT + 0.2, 2.2, 44.0), _material(Color("8a6d3b"), 0.9))
-	for z in [43.0, 44.0, 45.0]:
-		_box(Vector3(0.08, 0.35, 0.06), Vector3(LEFT + 0.2, 2.0, z), _steel)
+	# Boxes on the floor by the tool chest.
+	_box(Vector3(0.5, 0.45, 0.5), Vector3(-5.9, 0.225, 49.4), _cardboard)
+	_box(Vector3(0.4, 0.35, 0.4), Vector3(-5.9, 0.67, 49.4), _cardboard)
 
 	# Yellow jack stands behind the car.
 	for x in [-2.6, 2.6]:

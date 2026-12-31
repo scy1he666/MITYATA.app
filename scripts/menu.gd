@@ -67,7 +67,7 @@ func _update_camera() -> void:
 		lift -= _mouse.y * 0.35
 	angle = lerpf(angle, 2.19 + _orbit, _garage)
 	lift = lerpf(lift, 1.78, _garage)
-	var radius := lerpf(8.0, 6.35, _garage)
+	var radius := lerpf(6.0, 5.4, _garage)
 	camera.position = p + Vector3(sin(angle) * radius, lift, cos(angle) * radius)
 	var right := Vector3(cos(angle), 0.0, -sin(angle))
 	camera.look_at(p - right * lerpf(1.7, 1.48, _garage) + Vector3(0.0, 0.72, 0.0), Vector3.UP)
