@@ -346,12 +346,9 @@ func _buttons() -> void:
 		var top := cy - ROW_HALF
 		var h := ROW_HALF * 2.0
 		# The selected row gets a red band that fades out to the right.
+		card(Rect2(x, top, SIDE_W, h), Color("#142336", 0.7 * e))
 		if hov > 0.01:
-			var fade := Color(SIDE_BAND, 0.95 * e * hov)
-			var clear := Color(SIDE_BAND, 0.0)
-			draw_polygon(PackedVector2Array([Vector2(x, top), Vector2(x + SIDE_W, top),
-				Vector2(x + SIDE_W, top + h), Vector2(x, top + h)]),
-				PackedColorArray([fade, clear, clear, fade]))
+			card(Rect2(x, top, SIDE_W, h), Color(SIDE_BAND, 0.95 * e * hov))
 		var tint := Color(WHITE, (0.72 + 0.28 * hov) * e)
 		_icon(ROW_ICONS[ROWS[i][0]], Vector2(x + 117.0, cy), tint, lerpf(1.6, 1.95, hov))
 		var tx := x + 170.0 + hov * 6.0
@@ -394,8 +391,8 @@ func _car_card() -> void:
 	var h := 120.0
 	var x := area.x - LEFT - w
 	var y := area.y - 64.0 - h + (1.0 - e) * 16.0
-	draw_rect(Rect2(x, y, w, h), Color(INK, 0.92 * a))
-	draw_rect(Rect2(x, y, w, 3), Color(AMBER, a))
+	card(Rect2(x, y, w, h), Color(INK, 0.92 * a), 20.0)
+	card(Rect2(x + 20, y, w - 40, 3), Color(AMBER, a), 1.5)
 	text(_spec.body_style.to_upper() + "   /   RWD", x + 20, y + 32, 13, Color(AMBER, a), heavy)
 	text(_spec.title, x + 20, y + 68, 28, Color(WHITE, a), racing)
 	var stats := "%d кг    /    %d Н·м    /    %d° выворот" % [_spec.mass_kg, _spec.peak_torque(), _spec.max_lock_deg]
@@ -415,8 +412,8 @@ func _tab_overlay() -> void:
 	_panel_size = Vector2(640, 400)
 	_panel_origin = ((area - _panel_size) * 0.5).round()
 	_panel_origin.x += (1.0 - e) * 24.0
-	draw_rect(Rect2(_panel_origin, _panel_size), Color(INK, 0.97 * e))
-	draw_rect(Rect2(_panel_origin.x, _panel_origin.y, _panel_size.x, 4), Color(AMBER, e))
+	card(Rect2(_panel_origin, _panel_size), Color(INK, 0.97 * e), 20.0)
+	card(Rect2(_panel_origin.x + 20, _panel_origin.y, _panel_size.x - 40, 4), Color(AMBER, e), 2.0)
 	_settings_panel(a)
 
 
@@ -424,8 +421,8 @@ func _garage_panel(a: float) -> void:
 	var e := _ease(a)
 	_panel_origin = Vector2(LEFT - (1.0 - e) * 28, roundf((area.y - GARAGE_SIZE.y) * 0.5) + 22)
 	origin(_panel_origin)
-	draw_rect(Rect2(Vector2.ZERO, GARAGE_SIZE), Color(INK, 0.96 * e))
-	draw_rect(Rect2(0, 0, GARAGE_SIZE.x, 4), Color(AMBER, a))
+	card(Rect2(Vector2.ZERO, GARAGE_SIZE), Color(INK, 0.96 * e), 20.0)
+	card(Rect2(20, 0, GARAGE_SIZE.x - 40, 4), Color(AMBER, a), 2.0)
 	var white := Color(WHITE, a)
 	var muted := Color(MUTED, a)
 	var accent := Color(AMBER, a)
@@ -456,7 +453,7 @@ func _garage_panel(a: float) -> void:
 		var fill := Color("#233449", a)
 		if hot or key == "play":
 			fill = white if hot and key == "play" else accent
-		draw_rect(rect, fill)
+		card(rect, fill, 12.0)
 		var c := rect.get_center()
 		if key == "previous" or key == "next":
 			var dx := 6.0 if key == "previous" else -6.0

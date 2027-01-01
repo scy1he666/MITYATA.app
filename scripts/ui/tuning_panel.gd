@@ -172,8 +172,8 @@ func _draw() -> void:
 	if not expanded:
 		_draw_toggle()
 		return
-	draw_rect(Rect2(Vector2.ZERO, SIZE), Color(INK, 0.97))
-	draw_rect(Rect2(0, 0, SIZE.x, 3), AMBER)
+	card(Rect2(Vector2.ZERO, SIZE), Color(INK, 0.97), 20.0)
+	card(Rect2(20, 0, SIZE.x - 40, 3), AMBER, 1.5)
 	text("ТЮНИНГ", 22, 45, 25, WHITE, racing)
 	text(setup.spec.title, 358, 43, 16, AMBER, heavy, HORIZONTAL_ALIGNMENT_RIGHT)
 	var c := CLOSE.get_center()
@@ -183,17 +183,17 @@ func _draw() -> void:
 	for i in Tuning.TABS.size():
 		var rect := _tab_rect(i)
 		var active := tab == i
-		draw_rect(rect, DARK if active or rect.has_point(_hover) else Color("#142336"))
+		card(rect, DARK if active or rect.has_point(_hover) else Color("#142336"), 12.0)
 		if active:
-			draw_rect(Rect2(rect.position.x, rect.end.y - 3, rect.size.x, 3), AMBER)
+			card(Rect2(rect.position.x + 14, rect.end.y - 3, rect.size.x - 28, 3), AMBER, 1.5)
 		text(Tuning.TABS[i], rect.get_center().x, 97, 16, WHITE if active else MUTED, heavy, HORIZONTAL_ALIGNMENT_CENTER)
 	for i in Tuning.PER_TAB:
 		_draw_slider(i)
 	_draw_actions()
 
 func _draw_toggle() -> void:
-	draw_rect(TOGGLE, DARK if TOGGLE.has_point(_hover) else PANEL)
-	draw_rect(Rect2(216, 0, 4, 52), AMBER)
+	card(TOGGLE, DARK if TOGGLE.has_point(_hover) else PANEL, 14.0)
+	card(Rect2(216, 8, 4, 36), AMBER, 2.0)
 	for i in 3:
 		var y := 18 + i * 8
 		draw_line(Vector2(240, y), Vector2(262, y), WHITE, 2.0, true)
@@ -213,8 +213,8 @@ func _draw_slider(local_row: int) -> void:
 	var base := 28 + RAIL * inverse_lerp(row.lo, row.hi, row.base)
 	text(row.label, 22, y + 22, 17, WHITE if hot else MUTED)
 	text(setup.formatted(index), 410, y + 22, 17, AMBER if not is_equal_approx(value, row.base) else WHITE, heavy, HORIZONTAL_ALIGNMENT_RIGHT)
-	draw_rect(Rect2(28, y + 40, RAIL, 5), Color("#44566c"))
-	draw_rect(Rect2(28, y + 40, x - 28, 5), AMBER)
+	card(Rect2(28, y + 40, RAIL, 5), Color("#44566c"), 2.5)
+	card(Rect2(28, y + 40, x - 28, 5), AMBER, 2.5)
 	draw_rect(Rect2(base - 1, y + 34, 2, 17), Color(WHITE, 0.8))
 	var c := Vector2(x, y + 42.5)
 	draw_circle(c, 10 if hot else 8, WHITE)
@@ -237,5 +237,5 @@ func _draw_actions() -> void:
 		text("Вернуть заводские настройки", 216, 562, 16, WHITE if RESET.has_point(_hover) else MUTED, heavy, HORIZONTAL_ALIGNMENT_CENTER)
 
 func _button(rect: Rect2, label: String, fill: Color, tint: Color) -> void:
-	draw_rect(rect, fill.lightened(0.18) if rect.has_point(_hover) else fill)
+	card(rect, fill.lightened(0.18) if rect.has_point(_hover) else fill, 14.0)
 	text(label, rect.get_center().x, rect.get_center().y + 6, 17, tint, heavy, HORIZONTAL_ALIGNMENT_CENTER)

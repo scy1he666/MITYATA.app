@@ -43,37 +43,18 @@ func text(value: String, x: float, y: float, px: int, color: Color = WHITE, face
 	var font := face if face != null else normal
 	if align != HORIZONTAL_ALIGNMENT_LEFT:
 		var width := font.get_string_size(value, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
-		if font == racing:
-			width += px * 0.14
 		x -= width if align == HORIZONTAL_ALIGNMENT_RIGHT else width * 0.5
-	var point := Vector2(roundf(x), roundf(y))
-	if font == racing:
-		var factor := _scale_factor * zoom
-		draw_set_transform_matrix(Transform2D(
-			factor * Vector2.RIGHT, factor * Vector2(-0.19, 1), (_origin + point * zoom) * _scale_factor
-		))
-		draw_string(font, Vector2.ZERO, value, HORIZONTAL_ALIGNMENT_LEFT, -1, px, color)
-		origin(_origin)
-	else:
-		draw_string(font, point, value, HORIZONTAL_ALIGNMENT_LEFT, -1, px, color)
+	draw_string(font, Vector2(roundf(x), roundf(y)), value, HORIZONTAL_ALIGNMENT_LEFT, -1, px, color)
 
 
-func wedge(x: float, y: float, w: float, h: float, rake: float, color: Color) -> void:
-	var corners := PackedVector2Array([
-		Vector2(x + rake, y), Vector2(x + w + rake, y), Vector2(x + w, y + h), Vector2(x, y + h)
-	])
-	draw_colored_polygon(corners, color)
-	draw_line(corners[0], corners[3], color, 0.7, true)
-	draw_line(corners[1], corners[2], color, 0.7, true)
+# Card: rounded rectangle whose radius never exceeds half of its shorter side.
+func card(rect: Rect2, color: Color, radius: float = 12.0) -> void:
+	rounded(rect, minf(radius, minf(rect.size.x, rect.size.y) * 0.5), color)
 
 
-# Rounded rectangle with continuous-looking corners, used across the interface.
-func rounded(rect: Rect2, radius: float, color: Color) -> void:
-	var box := StyleBoxFlat.new()
-	box.bg_color = color
-	box.set_corner_radius_all(roundi(radius))
-	box.anti_aliasing = true
-	draw_style_box(box, rect)
+func wedge(x: float, y: float, w: float, h: float, _rake: float, color: Color) -> void:
+	# Slanted shapes were replaced by rounded cards; rake is kept only for call compatibility.
+	card(Rect2(x, y, w, h), color, 12.0)
 
 
 func keycap(value: String, x: float, y: float, w: float) -> void:

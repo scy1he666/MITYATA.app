@@ -8,7 +8,7 @@ func _draw() -> void:
 		return
 	begin()
 	origin(Vector2(35, 136))
-	draw_rect(Rect2(0, 0, 373, 340 if data.has("step_us") else 303), PANEL)
+	card(Rect2(0, 0, 373, 340 if data.has("step_us") else 303), PANEL, 16.0)
 	text("ТЕЛЕМЕТРИЯ", 18, 30, 17, WHITE, heavy)
 	text("%d FPS   /   %d Гц" % [roundi(data.fps), Engine.physics_ticks_per_second], 355, 29, 14, AMBER, heavy, HORIZONTAL_ALIGNMENT_RIGHT)
 	draw_rect(Rect2(18, 45, 337, 1), HAIRLINE)
