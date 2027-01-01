@@ -47,6 +47,15 @@ func text(value: String, x: float, y: float, px: int, color: Color = WHITE, face
 	draw_string(font, Vector2(roundf(x), roundf(y)), value, HORIZONTAL_ALIGNMENT_LEFT, -1, px, color)
 
 
+# Rounded rectangle with continuous-looking corners, used across the interface.
+func rounded(rect: Rect2, radius: float, color: Color) -> void:
+	var box := StyleBoxFlat.new()
+	box.bg_color = color
+	box.set_corner_radius_all(roundi(radius))
+	box.anti_aliasing = true
+	draw_style_box(box, rect)
+
+
 # Card: rounded rectangle whose radius never exceeds half of its shorter side.
 func card(rect: Rect2, color: Color, radius: float = 12.0) -> void:
 	rounded(rect, minf(radius, minf(rect.size.x, rect.size.y) * 0.5), color)
