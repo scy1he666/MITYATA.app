@@ -60,6 +60,9 @@ func _ready() -> void:
 		hud.set_route(ground.centerline)
 	hud.action_requested.connect(act)
 	hud.tuning.bind(car.tuning)
+	if car.tuning:
+		car.tuning.changed.connect(_sync_score_balance)
+		_sync_score_balance()
 	camera.follow(car)
 	$TireEffects.setup(car)
 	forces.setup(car)
@@ -80,6 +83,9 @@ func _recovered() -> void:
 
 func _controller_changed(_device: int, _active: bool) -> void:
 	car.controls.find_controller()
+
+func _sync_score_balance() -> void:
+	drift_score.set_balance(car.tuning.score_balance())
 
 func _score_record(points: int) -> void:
 	hud.toast("Новый рекорд дрифта: " + DriftScore.format(points))

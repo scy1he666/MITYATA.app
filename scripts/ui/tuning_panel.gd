@@ -4,8 +4,6 @@ signal expansion_changed(open: bool)
 
 const Tuning = preload("res://scripts/vehicle/tuning.gd")
 const SIZE := Vector2(432, 632)
-# Left edges of the tabs plus the right edge of the last one (one more than TABS.size()).
-const TAB_X := [22, 112, 202, 292, 410]
 const ROW_Y := 124.0
 const ROW_H := 50.0
 const RAIL := 376.0
@@ -82,8 +80,18 @@ func _leave(save: bool) -> void:
 		setup.undo()
 	toggle()
 
+# Tab edges, from 22 to 410: each tab takes space in proportion to its label.
 func _tab_rect(i: int) -> Rect2:
-	return Rect2(TAB_X[i], 70, TAB_X[i + 1] - TAB_X[i], 42)
+	var edges: Array[float] = [22.0]
+	var widths: Array[float] = []
+	var total := 0.0
+	for caption in Tuning.TABS:
+		var w := heavy.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 28.0
+		widths.append(w)
+		total += w
+	for w in widths:
+		edges.append(edges[-1] + w * 388.0 / total)
+	return Rect2(edges[i], 70, edges[i + 1] - edges[i], 42)
 
 func _count() -> int:
 	return setup.tab_rows(tab).size()
@@ -315,7 +323,7 @@ func _draw_actions() -> void:
 		return
 	draw_rect(Rect2(22, 486, 388, 1), HAIRLINE)
 	if _confirm:
-		text("Сбросить все настройки " + setup.spec.title + "?", 216, 511, 16, WHITE, heavy, HORIZONTAL_ALIGNMENT_CENTER)
+		text("Сбросить настройки " + setup.spec.title + " и очков?", 216, 511, 16, WHITE, heavy, HORIZONTAL_ALIGNMENT_CENTER)
 	else:
 		var status := _message
 		var tint := RED if _failed else GREEN

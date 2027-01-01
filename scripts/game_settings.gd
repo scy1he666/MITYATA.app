@@ -57,6 +57,22 @@ func load_tuning() -> Dictionary:
 			values[key] = _config.get_value(section, key)
 	return values
 
+## Drift score balance is shared by all cars, so it has its own section.
+func load_score() -> Dictionary:
+	var values := {}
+	if _config.has_section("score"):
+		for key in _config.get_section_keys("score"):
+			values[key] = _config.get_value("score", key)
+	return values
+
+func save_score(overrides: Dictionary) -> bool:
+	var next := _copy_config()
+	if next.has_section("score"):
+		next.erase_section("score")
+	for key in overrides:
+		next.set_value("score", key, overrides[key])
+	return _commit(next)
+
 func save_tuning(id: String, overrides: Dictionary) -> bool:
 	if not cars.has(id):
 		return false

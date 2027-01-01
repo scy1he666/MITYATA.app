@@ -25,6 +25,12 @@ const COMBO_MAX := 5.0
 ## Points per second = speed * angle / RATE_DIVISOR * combo.
 const RATE_DIVISOR := 10.0
 
+## Live balance, defaults come from the constants above. The tuning panel
+## writes it through set_balance().
+var balance := {
+	"grace": GRACE, "min_angle": MIN_ANGLE, "min_speed": MIN_SPEED, "max_angle": MAX_ANGLE,
+	"combo_time": COMBO_TIME, "combo_max": COMBO_MAX, "rate": 1.0,
+}
 var map_index := 0
 var total := 0
 var chain := 0.0
@@ -47,6 +53,10 @@ func _init(path := PATH) -> void:
 
 ## Starts a fresh run on a map. The previous run total is discarded, the best
 ## score for this map is loaded from disk.
+func set_balance(values: Dictionary) -> void:
+	balance.merge(values, true)
+
+
 func start_run(index: int) -> void:
 	map_index = index
 	total = 0
@@ -64,16 +74,16 @@ func start_run(index: int) -> void:
 func update(dt: float, angle_deg: float, speed_kmh: float) -> void:
 	if dt <= 0.0:
 		return
-	if absf(angle_deg) >= MIN_ANGLE and speed_kmh >= MIN_SPEED:
-		grace = GRACE
+	if absf(angle_deg) >= balance.min_angle and speed_kmh >= balance.min_speed:
+		grace = balance.grace
 		if not drifting:
 			drifting = true
 			if chain_time <= 0.0:
 				combo = 1.0
 		chain_time += dt
-		combo = clampf(1.0 + chain_time / COMBO_TIME, 1.0, COMBO_MAX)
-		var angle_factor := clampf(absf(angle_deg), 0.0, MAX_ANGLE)
-		chain += speed_kmh * angle_factor / RATE_DIVISOR * combo * dt
+		combo = clampf(1.0 + chain_time / balance.combo_time, 1.0, balance.combo_max)
+		var angle_factor := clampf(absf(angle_deg), 0.0, balance.max_angle)
+		chain += speed_kmh * angle_factor / RATE_DIVISOR * combo * dt * balance.rate
 		return
 	if drifting or grace > 0.0:
 		grace -= dt

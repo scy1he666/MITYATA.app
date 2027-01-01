@@ -5,7 +5,10 @@ signal changed
 
 const Spec = preload("res://scripts/vehicle/vehicle_spec.gd")
 const Settings = preload("res://scripts/game_settings.gd")
-const TABS := ["Двигатель", "Передачи", "Подвеска", "Шины и тормоза"]
+const DriftScore = preload("res://scripts/effects/drift_score.gd")
+const TABS := ["Двигатель", "Передачи", "Подвеска", "Шины и тормоза", "Очки"]
+## Rows with this prefix belong to the shared drift score balance, not the car.
+const SCORE_PREFIX := "score_"
 
 var factory: Spec
 var spec: Spec
@@ -55,9 +58,20 @@ func _init(settings: Settings) -> void:
 	_add("handbrake", "Ручной тормоз", factory.handbrake_nm, 1000, 5500, 50, " Н·м")
 	_add("steering", "Угол выворота", factory.max_lock_deg, 25, 70, 1, "°")
 
+	_tab = 4
+	_add("score_grace", "Держать цепочку после заноса", DriftScore.GRACE, 0.5, 3.0, 0.1, " с")
+	_add("score_min_angle", "Минимальный угол заноса", DriftScore.MIN_ANGLE, 0, 20, 1, "°")
+	_add("score_min_speed", "Минимальная скорость", DriftScore.MIN_SPEED, 0, 80, 5, " км/ч")
+	_add("score_max_angle", "Угол, дающий максимум", DriftScore.MAX_ANGLE, 20, 70, 1, "°")
+	_add("score_combo_time", "Время на +1 к множителю", DriftScore.COMBO_TIME, 1, 6, 0.5, " с")
+	_add("score_combo_max", "Максимальный множитель", DriftScore.COMBO_MAX, 2, 10, 0.5, "×")
+	_add("score_rate", "Начисление очков", 100, 50, 200, 10, " %")
+
 	var overrides := settings.load_tuning()
+	var score_overrides := settings.load_score()
 	for row in rows:
-		var value = overrides.get(row.key, row.base)
+		var source: Dictionary = score_overrides if row.key.begins_with(SCORE_PREFIX) else overrides
+		var value = source.get(row.key, row.base)
 		if (value is float or value is int) and is_finite(value) and value >= row.lo and value <= row.hi:
 			values[row.key] = float(value)
 		else:
@@ -100,7 +114,7 @@ func formatted(index: int) -> String:
 	if row.key == "torque":
 		return "%d Н·м   /   %d %%" % [spec.peak_torque(), roundi(value)]
 	if row.step < 1:
-		return "%.2f" % value
+		return "%.2f%s" % [value, row.unit]
 	return str(roundi(value)) + row.unit
 
 func dirty() -> bool:
@@ -108,10 +122,13 @@ func dirty() -> bool:
 
 func save() -> bool:
 	var overrides := {}
+	var score_overrides := {}
 	for row in rows:
-		if not is_equal_approx(values[row.key], row.base):
-			overrides[row.key] = values[row.key]
-	if not _settings.save_tuning(_car_id, overrides):
+		if is_equal_approx(values[row.key], row.base):
+			continue
+		var target: Dictionary = score_overrides if row.key.begins_with(SCORE_PREFIX) else overrides
+		target[row.key] = values[row.key]
+	if not _settings.save_tuning(_car_id, overrides) or not _settings.save_score(score_overrides):
 		return false
 	saved = values.duplicate()
 	return true
@@ -121,13 +138,22 @@ func undo() -> void:
 	_apply()
 
 func reset_factory() -> bool:
-	if not _settings.save_tuning(_car_id, {}):
+	if not _settings.save_tuning(_car_id, {}) or not _settings.save_score({}):
 		return false
 	for row in rows:
 		values[row.key] = row.base
 	saved = values.duplicate()
 	_apply()
 	return true
+
+## Values for the drift score engine, in the units it reads.
+func score_balance() -> Dictionary:
+	return {
+		"grace": values.score_grace, "min_angle": values.score_min_angle,
+		"min_speed": values.score_min_speed, "max_angle": values.score_max_angle,
+		"combo_time": values.score_combo_time, "combo_max": values.score_combo_max,
+		"rate": values.score_rate / 100.0,
+	}
 
 func _apply() -> void:
 	var curve := factory.torque_nm.duplicate()

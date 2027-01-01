@@ -1,6 +1,8 @@
 extends RefCounted
 
 const DriftScore = preload("res://scripts/effects/drift_score.gd")
+const Tuning = preload("res://scripts/vehicle/tuning.gd")
+const Settings = preload("res://scripts/game_settings.gd")
 
 const DT := 1.0 / 120.0
 const TEST_PATH := "user://test_drift_score.cfg"
@@ -71,3 +73,27 @@ func run(check: Callable) -> void:
 	check.call(reloaded.best > score.best, "finish banks open chain into record")
 
 	DirAccess.remove_absolute(TEST_PATH)
+
+	# Balance set from the tuning panel changes the engine and survives a restart.
+	var capped := DriftScore.new(TEST_PATH)
+	capped.set_balance({"combo_max": 3.0})
+	capped.start_run(0)
+	for i in 120 * 10:
+		capped.update(DT, 20.0, 100.0)
+	check.call(is_equal_approx(capped.combo, 3.0), "balance caps combo")
+	DirAccess.remove_absolute(TEST_PATH)
+
+	var settings_path := "user://test_score_settings.cfg"
+	DirAccess.remove_absolute(settings_path)
+	var tuning := Tuning.new(Settings.new(settings_path))
+	check.call(is_equal_approx(tuning.score_balance().combo_max, DriftScore.COMBO_MAX), "score balance defaults")
+	check.call(is_equal_approx(tuning.score_balance().rate, 1.0), "score rate default is 1")
+	tuning.edit(tuning.index_of("score_combo_max"), 3.0)
+	tuning.edit(tuning.index_of("score_rate"), 150.0)
+	check.call(tuning.dirty(), "score edit marks panel dirty")
+	check.call(tuning.save(), "score save succeeds")
+	var reopened := Tuning.new(Settings.new(settings_path))
+	check.call(is_equal_approx(reopened.score_balance().combo_max, 3.0), "score combo persisted")
+	check.call(is_equal_approx(reopened.score_balance().rate, 1.5), "score rate persisted as multiplier")
+	check.call(Settings.new(settings_path).load_score().has("score_combo_max"), "score stored in its own section")
+	DirAccess.remove_absolute(settings_path)
