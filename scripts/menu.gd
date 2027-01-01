@@ -84,7 +84,6 @@ func _on_action(action: String) -> void:
 				ui.selection_error = true
 		"play":
 			_leaving = true
-			Engine.set_meta("selected_map", ui.selected_map_scene())
 			get_tree().change_scene_to_file(GAME_SCENE)
 		"exit":
 			_leaving = true
