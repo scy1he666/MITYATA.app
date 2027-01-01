@@ -322,8 +322,9 @@ func _distance_to_road(pos: Vector3) -> float:
         var a := centerline[i]
         var b := centerline[i + 1]
         var ab := b - a
-        var t := clamp((pos - a).dot(ab) / max(ab.length_squared(), 0.001), 0.0, 1.0)
-        best = min(best, pos.distance_to(a + ab * t))
+        var len_sq: float = maxf(ab.length_squared(), 0.001)
+        var t: float = clampf((pos - a).dot(ab) / len_sq, 0.0, 1.0)
+        best = minf(best, pos.distance_to(a + ab * t))
     return best
 
 
