@@ -1,6 +1,7 @@
 extends Node3D
 
 const Vehicle = preload("res://scripts/vehicle/vehicle_controller.gd")
+const MapCatalog = preload("res://scripts/world/map_catalog.gd")
 const KEY_ACTIONS := {
 	KEY_ESCAPE: "pause", KEY_R: "reset", KEY_C: "camera", KEY_M: "transmission",
 	KEY_F1: "profile", KEY_F2: "tuning", KEY_F3: "debug", KEY_G: "markings", KEY_B: "bumps",
@@ -35,6 +36,7 @@ func _ready() -> void:
 		get_tree().quit(1)
 		return
 	get_tree().auto_accept_quit = false
+	_swap_ground()
 	hud.action_requested.connect(act)
 	hud.tuning.bind(car.tuning)
 	camera.follow(car)
@@ -46,6 +48,18 @@ func _ready() -> void:
 	car.controls.find_controller()
 	Input.joy_connection_changed.connect(_controller_changed)
 	_refresh()
+
+func _swap_ground() -> void:
+	var path: String = MapCatalog.MAPS[MapCatalog.selected()]["scene"]
+	if ground.scene_file_path == path:
+		return
+	var slot := ground.get_index()
+	remove_child(ground)
+	ground.free()
+	ground = load(path).instantiate()
+	ground.name = "TestGround"
+	add_child(ground)
+	move_child(ground, slot)
 
 func _controller_changed(_device: int, _active: bool) -> void:
 	car.controls.find_controller()
