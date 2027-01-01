@@ -15,7 +15,7 @@ func _initialize() -> void:
 	fh.store_line("https://sketchfab.com/3d-models/lada-2106-644ffb3c222241ca9ee1a1047deffb14")
 	fh.store_line("CC BY 4.0 https://creativecommons.org/licenses/by/4.0/")
 	fh.store_line("Engine sounds(2) by pauliuw (https://opengameart.org/content/engine-sounds2), CC0 1.0 public domain, used for LADA 2106 engine loop.")
-	fh.store_line("LADA 2107 throttle engine recording, provided by the project author, used for LADA 2107 engine loop. Rights to be confirmed before distribution.\n")
+	fh.store_line("LADA 2107 engine recording, provided by the project author (assets/audio/lada_2107_source_engine.wav), used for LADA 2107 engine loop. Rights to be confirmed before distribution.\n")
 	fh.store_line(Engine.get_license_text())
 	for item in Engine.get_copyright_info():
 		fh.store_line("\n" + str(item.name))
