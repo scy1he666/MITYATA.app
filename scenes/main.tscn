@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/world/touge_track.tscn" id="2"]
@@ -9,6 +9,10 @@
 [ext_resource type="Script" path="res://scripts/effects/force_view.gd" id="6"]
 [ext_resource type="Script" path="res://scripts/effects/tire_effects.gd" id="7"]
 [ext_resource type="Script" path="res://scripts/effects/vehicle_sound.gd" id="8"]
+[ext_resource type="Shader" path="res://assets/materials/post/old_print.gdshader" id="post_shader"]
+
+[sub_resource type="ShaderMaterial" id="PostMat"]
+shader = ExtResource("post_shader")
 
 [node name="Mityata" type="Node3D"]
 process_mode = 3
@@ -38,3 +42,15 @@ script = ExtResource("7")
 [node name="VehicleSound" type="Node" parent="."]
 process_mode = 1
 script = ExtResource("8")
+
+[node name="PostFX" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="Grade" type="ColorRect" parent="PostFX"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("PostMat")
