@@ -6,13 +6,13 @@ const RED := Color("#ff5848")
 const ROWS := [
 	["play", "ИГРАТЬ", "Заезд на полигоне"],
 	["garage", "ГАРАЖ", "Выбор и тюнинг машины"],
+	["map", "КАРТА", ""],
 	["settings", "НАСТРОЙКИ", "Настройки игры"],
 	["exit", "ВЫХОД", "Выход из игры"],
 ]
 const SETTINGS := [
 	["sound", "Звук меню"],
 	["parallax", "Параллакс фона"],
-	["map", "Карта"],
 ]
 const Spec = preload("res://scripts/vehicle/vehicle_spec.gd")
 const MapCatalog = preload("res://scripts/world/map_catalog.gd")
@@ -20,12 +20,14 @@ const GARAGE_SIZE := Vector2(452, 524)
 const LEFT := 64.0
 const SIDE_X := 0.0
 const SIDE_W := 500.0
-const ROW_CENTERS := [315.0, 409.0, 492.0, 574.0]
+# Icon drawn for each row action (see _icon).
+const ROW_ICONS := {"play": 0, "garage": 1, "map": 4, "settings": 2, "exit": 3}
+const ROW_CENTERS := [300.0, 384.0, 468.0, 552.0, 636.0]
 const ROW_HALF := 42.0
 const SIDE_BAND := Color("#a10141")
 
 var _selected := 0
-var _hover: Array[float] = [0.0, 0.0, 0.0, 0.0]
+var _hover: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0]
 var _time := 0.0
 var _intro := 0.0
 var _tab := "main"
@@ -258,13 +260,10 @@ func _adjust(direction: int) -> void:
 
 
 func _toggle_setting() -> void:
-	match _setting_sel:
-		0:
-			_sound_on = not _sound_on
-		1:
-			_parallax = not _parallax
-		2:
-			_map_index = posmod(_map_index + 1, MapCatalog.MAPS.size())
+	if _setting_sel == 0:
+		_sound_on = not _sound_on
+	else:
+		_parallax = not _parallax
 	_play("move")
 
 
@@ -277,6 +276,8 @@ func _activate() -> void:
 				_set_tab("garage")
 			elif action == "settings":
 				_set_tab("settings")
+			elif action == "map":
+				_cycle_map()
 			else:
 				action_requested.emit(action)
 		"garage":
@@ -286,6 +287,11 @@ func _activate() -> void:
 				_toggle_setting()
 			else:
 				_back()
+
+
+func _cycle_map() -> void:
+	_map_index = posmod(_map_index + 1, MapCatalog.MAPS.size())
+	_play("move")
 
 
 func _back() -> void:
@@ -356,10 +362,13 @@ func _buttons() -> void:
 				Vector2(x + SIDE_W, top + h), Vector2(x, top + h)]),
 				PackedColorArray([fade, clear, clear, fade]))
 		var tint := Color(WHITE, (0.72 + 0.28 * hov) * e)
-		_icon(i, Vector2(x + 117.0, cy), tint, lerpf(1.6, 1.95, hov))
+		_icon(ROW_ICONS[ROWS[i][0]], Vector2(x + 117.0, cy), tint, lerpf(1.6, 1.95, hov))
 		var tx := x + 170.0 + hov * 6.0
+		var subtitle: String = ROWS[i][2]
+		if ROWS[i][0] == "map":
+			subtitle = MapCatalog.MAPS[_map_index]["title"]
 		text(ROWS[i][1], tx, cy - 2.0 + 7.0 * hov, roundi(lerpf(26.0, 34.0, hov)), tint, heavy)
-		text(ROWS[i][2], tx, cy + 16.0 + 9.0 * hov, roundi(lerpf(14.0, 15.0, hov)), Color(MUTED, 0.9 * e), normal)
+		text(subtitle, tx, cy + 16.0 + 9.0 * hov, roundi(lerpf(14.0, 15.0, hov)), Color(MUTED, 0.9 * e), normal)
 
 
 func _icon(index: int, c: Vector2, color: Color, k: float) -> void:
@@ -374,6 +383,11 @@ func _icon(index: int, c: Vector2, color: Color, k: float) -> void:
 			for i in 6:
 				var dir := Vector2.from_angle(i * PI / 3.0)
 				draw_line(c + dir * 7.5 * k, c + dir * 11.5 * k, color, 2.2 * k, true)
+		4:
+			draw_polyline(PackedVector2Array([c + Vector2(-11, -7) * k, c + Vector2(-4, -10) * k, c + Vector2(4, -7) * k, c + Vector2(11, -10) * k]), color, 2.0 * k, true)
+			draw_line(c + Vector2(-11, -7) * k, c + Vector2(-11, 8) * k, color, 2.0 * k, true)
+			draw_line(c + Vector2(11, -10) * k, c + Vector2(11, 5) * k, color, 2.0 * k, true)
+			draw_circle(c + Vector2(0, 2) * k, 2.6 * k, color)
 		3:
 			draw_line(c + Vector2(-10, -9) * k, c + Vector2(-10, 9) * k, color, 2.2 * k, true)
 			draw_line(c + Vector2(-10, 0) * k, c + Vector2(9, 0) * k, color, 2.2 * k, true)
@@ -474,10 +488,7 @@ func _settings_panel(a: float) -> void:
 		var tint := Color(WHITE, a).lerp(Color(INK, a), 1.0 if focus else 0.0)
 		if i < SETTINGS.size():
 			text(SETTINGS[i][1], rect.position.x + 22.0, rect.position.y + 32.0, 20, tint, heavy)
-			if i == 2:
-				text(MapCatalog.MAPS[_map_index]["short"], rect.end.x - 24.0, rect.position.y + 32.0, 18, tint, heavy, HORIZONTAL_ALIGNMENT_RIGHT)
-			else:
-				var on: bool = _sound_on if i == 0 else _parallax
-				text("ВКЛ." if on else "ВЫКЛ.", rect.end.x - 24.0, rect.position.y + 32.0, 18, tint, heavy, HORIZONTAL_ALIGNMENT_RIGHT)
+			var on: bool = _sound_on if i == 0 else _parallax
+			text("ВКЛ." if on else "ВЫКЛ.", rect.end.x - 24.0, rect.position.y + 32.0, 18, tint, heavy, HORIZONTAL_ALIGNMENT_RIGHT)
 		else:
 			text("НАЗАД", rect.position.x + 22.0, rect.position.y + 32.0, 20, tint, heavy)
