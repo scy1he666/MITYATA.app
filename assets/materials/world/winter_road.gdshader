@@ -18,7 +18,7 @@ varying vec2 road_uv;   // x: distance across the road in metres, y: distance al
 
 void vertex() {
     world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-    road_uv = VERTEX.xz;
+    road_uv = UV;
 }
 
 float band(float x, float half_width, float feather) {

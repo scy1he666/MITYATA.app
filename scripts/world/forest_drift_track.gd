@@ -151,6 +151,18 @@ func _quad(st: SurfaceTool, faces: PackedVector3Array, collide: bool, color: Col
 	_emit(st, faces, collide, color, c0, c2, c3)
 
 
+# Road quad whose UV is (across, along) in metres, so the shader can tell the
+# centre of the road from its edges on any curve.
+func _road_quad(st: SurfaceTool, faces: PackedVector3Array, i: int,
+		o0: float, d0: float, o1: float, d1: float) -> void:
+	var c := [_corner(i, o0, d0), _corner(i, o1, d1), _corner(i + 1, o1, d1), _corner(i + 1, o0, d0)]
+	var u := [Vector2(o0, _distance[i]), Vector2(o1, _distance[i]), Vector2(o1, _distance[i + 1]), Vector2(o0, _distance[i + 1])]
+	for k in [0, 1, 2, 0, 2, 3]:
+		st.set_uv(u[k])
+		st.add_vertex(c[k])
+		faces.append(c[k])
+
+
 func _strip(st: SurfaceTool, faces: PackedVector3Array, collide: bool, color: Color,
 		i: int, o0: float, d0: float, o1: float, d1: float) -> void:
 	_quad(st, faces, collide, color,
@@ -207,14 +219,14 @@ func _build_road() -> void:
 	var snow_col := Color(1, 1, 1)
 	var last := _points.size() - 1
 	for i in last:
-		_strip(road, faces, true, snow_col, i, -ROAD_HALF, 0.0, ROAD_HALF, 0.0)
+		_road_quad(road, faces, i, -ROAD_HALF, 0.0, ROAD_HALF, 0.0)
 		# Soft snow lip blending the asphalt into the banks.
-		_strip(road, faces, true, snow_col, i, -ROAD_HALF - 0.6, -0.06, -ROAD_HALF, 0.0)
-		_strip(road, faces, true, snow_col, i, ROAD_HALF, 0.0, ROAD_HALF + 0.6, -0.06)
+		_road_quad(road, faces, i, -ROAD_HALF - 0.6, -0.06, -ROAD_HALF, 0.0)
+		_road_quad(road, faces, i, ROAD_HALF, 0.0, ROAD_HALF + 0.6, -0.06)
 
 	road.generate_normals()
 	var mesh := road.commit()
-	# Every vertex gets a UV from its world X and Z, so the mesh needs no tangent generation.
+	# UV: x = metres across the road, y = metres along the centreline (see winter_road.gdshader).
 	var node := MeshInstance3D.new()
 	node.name = "Road"
 	node.mesh = mesh
