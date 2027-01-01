@@ -17,20 +17,21 @@ const START := Vector3(0.0, 0.0, 12.0)
 const GROUND_Y := -1.6
 
 # Straights are ["line", length, grade]; arcs are ["arc", radius, degrees, grade].
+# The whole stage is flat: every grade is 0.0. Only horizontal curvature is used.
 # Positive degrees turn toward the right-hand side of travel.
 const PIECES := [
 	["line", 60.0, 0.0],
 	["arc", 40.0, 90.0, 0.0],            # open right sweeper
-	["line", 60.0, 0.03],
-	["arc", 35.0, -110.0, 0.02],         # left drift corner
-	["line", 70.0, 0.03],
-	["arc", 40.0, 90.0, -0.02],          # right sweeper, downhill
-	["line", 80.0, 0.03],
+	["line", 60.0, 0.0],
+	["arc", 35.0, -110.0, 0.0],         # left drift corner
+	["line", 70.0, 0.0],
+	["arc", 40.0, 90.0, 0.0],          # right sweeper
+	["line", 80.0, 0.0],
 	["arc", 30.0, -160.0, 0.0],          # left hairpin
-	["line", 70.0, -0.03],
+	["line", 70.0, 0.0],
 	["arc", 35.0, 70.0, 0.0],            # right corner
-	["line", 90.0, 0.03],
-	["arc", 40.0, 110.0, 0.02],          # final right sweeper
+	["line", 90.0, 0.0],
+	["arc", 40.0, 110.0, 0.0],          # final right sweeper
 	["line", 60.0, 0.0],
 ]
 
@@ -293,10 +294,6 @@ func _build_ground() -> void:
 	plane.size = Vector2(2400.0, 2400.0)
 	plane.subdivide_width = 96
 	plane.subdivide_depth = 96
-	var ground_noise := FastNoiseLite.new()
-	ground_noise.seed = 913
-	ground_noise.frequency = 0.004
-	ground_noise.fractal_octaves = 3
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var src := plane.get_mesh_arrays()
@@ -307,10 +304,7 @@ func _build_ground() -> void:
 	lifted.resize(src_verts.size())
 	for k in src_verts.size():
 		var v := src_verts[k]
-		var h := ground_noise.get_noise_2d(v.x, v.z) * 1.4
-		# Keep the corridor around the track flat.
-		var d := _distance_to_track(Vector2(v.x, v.z))
-		v.y += h * smoothstep(0.0, 42.0, d)
+		# Flat terrain: no elevation changes anywhere in this version.
 		lifted[k] = v
 	for k in range(0, src_index.size(), 3):
 		for corner in 3:
@@ -430,14 +424,8 @@ func _build_forest() -> void:
 
 
 func _ground_height_at(p: Vector2) -> float:
-	# Mirrors the ground mesh displacement so trees sit on the terrain.
-	var ground_noise := FastNoiseLite.new()
-	ground_noise.seed = 913
-	ground_noise.frequency = 0.004
-	ground_noise.fractal_octaves = 3
-	var d := _distance_to_track(p)
-	var flatten := smoothstep(0.0, 42.0, d)
-	return ground_noise.get_noise_2d(p.x, p.y) * 1.4 * flatten
+	# Terrain is flat in this version, so every point has the same height.
+	return 0.0
 
 
 func _multimesh(node_name: String, mesh: Mesh, material: Material,

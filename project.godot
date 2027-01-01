@@ -53,7 +53,7 @@ common/max_physics_steps_per_frame=12
 
 [rendering]
 
-renderer/rendering_method="gl_compatibility"
+renderer/rendering_method="forward_plus"
 renderer/rendering_method.mobile="gl_compatibility"
 lights_and_shadows/directional_shadow/size=2048
 environment/defaults/default_clear_color=Color(0.5, 0.75, 0.92, 1)
