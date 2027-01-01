@@ -10,7 +10,7 @@ const ROW_PITCH := 44.0
 const HEADER_H := 30.0
 const ROW_H := 38.0
 const OPEN_TIME := 0.22
-const GROUP_TITLES := {"actions": "ДЕЙСТВИЯ", "drive": "НАСТРОЙКИ ЗАЕЗДА", "system": "СИСТЕМА"}
+const GROUP_TITLES := {"actions": "Действия", "drive": "Настройки заезда", "system": "Система"}
 # [action, label, group]. Headers are drawn where the group changes; they are not rows.
 const ROWS := [
 	["resume", "Продолжить", "actions"],
@@ -63,6 +63,8 @@ func _ready() -> void:
 	super._ready()
 	# The menu has to keep animating and taking input while the game tree is paused.
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	# Softer weight than the base heavy face, closer to a system UI look.
+	heavy.variation_embolden = 0.35
 
 
 func refresh(snapshot: Dictionary) -> void:
@@ -211,10 +213,9 @@ func _draw() -> void:
 	_panel_pos = ((area - MENU_SIZE) * 0.5).round() + Vector2(0, 24.0 * (1.0 - e))
 	draw_rect(Rect2(Vector2.ZERO, area), Color(0.01, 0.03, 0.06, 0.49 * e))
 	origin(_panel_pos)
-	draw_rect(Rect2(Vector2.ZERO, MENU_SIZE), Color(INK, 0.98))
-	draw_rect(Rect2(0, 0, MENU_SIZE.x, 4), AMBER)
+	rounded(Rect2(Vector2.ZERO, MENU_SIZE), 22.0, Color(INK, 0.98))
 	draw_rect(Rect2(517, 33, 1, MENU_SIZE.y - 66), HAIRLINE)
-	text("ПАУЗА", 37, 70, 42, WHITE, racing)
+	text("Пауза", 37, 70, 40, WHITE, heavy)
 	text(data.car, 480, 66, 14, AMBER, heavy, HORIZONTAL_ALIGNMENT_RIGHT)
 	for i in ROWS.size():
 		var rect := _row_rect(i)
@@ -222,7 +223,7 @@ func _draw() -> void:
 			text(GROUP_TITLES[ROWS[i][2]], 38, rect.position.y - 12.0, 13, MUTED, heavy)
 		var focus := i == _selected
 		var tint := INK if focus else WHITE
-		draw_rect(rect, AMBER if focus else Color(0.1, 0.16, 0.23, 0.85))
+		rounded(rect, 12.0, AMBER if focus else Color(0.1, 0.16, 0.23, 0.85))
 		var y := rect.position.y + 25.0
 		var value := _value(ROWS[i][0])
 		text(ROWS[i][1], rect.position.x + 17, y, 18, tint, heavy)
@@ -231,10 +232,10 @@ func _draw() -> void:
 		if value != "" or focus:
 			var c := rect.end - Vector2(20, 19)
 			draw_polyline(PackedVector2Array([c + Vector2(-4, -6), c + Vector2(2, 0), c + Vector2(-4, 6)]), tint, 2.0, true)
-	text("УПРАВЛЕНИЕ", 554, 66, 21, WHITE, heavy)
+	text("Управление", 554, 66, 21, WHITE, heavy)
 	for i in SHORTCUTS.size():
 		var y := 113.0 + i * 32.0
-		draw_rect(Rect2(554, y - 16, 82, 25), HAIRLINE)
+		rounded_outline(Rect2(554, y - 16, 82, 25), 8.0, HAIRLINE)
 		text(SHORTCUTS[i][0], 595, y + 2, 14, WHITE, heavy, HORIZONTAL_ALIGNMENT_CENTER)
 		text(SHORTCUTS[i][1], 652, y + 2, 17, MUTED)
 	text("Enter — выбрать   ·   Esc — продолжить", 37, 654, 14, MUTED)
@@ -244,11 +245,10 @@ func _draw() -> void:
 
 func _draw_dialog() -> void:
 	draw_rect(Rect2(Vector2.ZERO, MENU_SIZE), Color(0.01, 0.03, 0.06, 0.62))
-	draw_rect(DIALOG_RECT, Color(0.06, 0.10, 0.16, 1.0))
-	draw_rect(Rect2(DIALOG_RECT.position.x, DIALOG_RECT.position.y, DIALOG_RECT.size.x, 4), DANGER)
+	rounded(DIALOG_RECT, 20.0, Color(0.06, 0.10, 0.16, 1.0))
 	var d: Dictionary = DIALOGS[_dialog]
-	text(d.title, 220, 282, 26, WHITE, heavy)
-	text(d.body, 220, 318, 17, MUTED)
+	text(d.title, 220, 282, 24, WHITE, heavy)
+	text(d.body, 220, 318, 16, MUTED)
 	_dialog_button(CANCEL_RECT, "Отмена", _dialog_sel == 0, false)
 	_dialog_button(CONFIRM_RECT, d.confirm, _dialog_sel == 1, true)
 
@@ -257,6 +257,6 @@ func _dialog_button(rect: Rect2, label: String, focus: bool, danger: bool) -> vo
 	var fill := Color(0.1, 0.16, 0.23, 0.85)
 	if focus:
 		fill = DANGER if danger else AMBER
-	draw_rect(rect, fill)
+	rounded(rect, rect.size.y * 0.5, fill)
 	var tint := INK if focus else WHITE
 	text(label, rect.get_center().x, rect.position.y + 32, 18, tint, heavy, HORIZONTAL_ALIGNMENT_CENTER)

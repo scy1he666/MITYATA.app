@@ -67,10 +67,29 @@ func wedge(x: float, y: float, w: float, h: float, rake: float, color: Color) ->
 	draw_line(corners[1], corners[2], color, 0.7, true)
 
 
+# Rounded rectangle with continuous-looking corners, used across the interface.
+func rounded(rect: Rect2, radius: float, color: Color) -> void:
+	var box := StyleBoxFlat.new()
+	box.bg_color = color
+	box.set_corner_radius_all(roundi(radius))
+	box.anti_aliasing = true
+	draw_style_box(box, rect)
+
+
 func keycap(value: String, x: float, y: float, w: float) -> void:
-	draw_rect(Rect2(x, y, w, 24), Color(0.07, 0.11, 0.16, 0.55))
-	draw_rect(Rect2(x, y, w, 24), Color(1, 1, 1, 0.68), false, 1.25)
+	rounded(Rect2(x, y, w, 24), 7.0, Color(0.07, 0.11, 0.16, 0.55))
+	rounded_outline(Rect2(x, y, w, 24), 7.0, Color(1, 1, 1, 0.68))
 	text(value, x + w * 0.5, y + 17, 13, WHITE, heavy, HORIZONTAL_ALIGNMENT_CENTER)
+
+
+func rounded_outline(rect: Rect2, radius: float, color: Color) -> void:
+	var box := StyleBoxFlat.new()
+	box.draw_center = false
+	box.border_color = color
+	box.set_border_width_all(2)
+	box.set_corner_radius_all(roundi(radius))
+	box.anti_aliasing = true
+	draw_style_box(box, rect)
 
 
 func logo(offset: Vector2, size_scale: float = 1.0) -> void:
