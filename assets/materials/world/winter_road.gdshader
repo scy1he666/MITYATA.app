@@ -1,7 +1,7 @@
 shader_type spatial;
 render_mode specular_schlick_ggx;
 
-// Winter asphalt: dark wet-looking tarmac with baked drift lines, packed snow
+// Forest drift asphalt: dark tarmac with baked drift lines, packed snow
 // patches near the edges and icy glare in the corners. Everything is projected
 // from world XZ, so the road mesh needs no UVs.
 

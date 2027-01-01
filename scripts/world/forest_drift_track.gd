@@ -1,6 +1,7 @@
 extends Node3D
 
-# Winter drift stage inside a dense Nordic forest. The centreline is built from
+# Drift stage inside a dense forest: clean tarmac with only a light dusting of
+# snow on the road, tall snowbanks on both shoulders and pine forest around it. The centreline is built from
 # straights and constant-radius arcs; the road, snowbanks, forest and collision
 # are all laid out from the same samples. Trees are instanced with MultiMesh and
 # split into near/far groups, and the distant forest ring gets a cheap impostor
@@ -10,7 +11,7 @@ const ROAD_HALF := 4.2
 const SHOULDER := 2.2
 const BANK_INNER := ROAD_HALF + 0.55
 const BANK_OUTER := ROAD_HALF + 3.4
-const BANK_HEIGHT := 1.35
+const BANK_HEIGHT := 1.9
 const STEP := 1.0
 const START := Vector3(0.0, 0.0, 12.0)
 const GROUND_Y := -1.6
@@ -181,6 +182,9 @@ func _build_materials() -> void:
 	_road_mat = ShaderMaterial.new()
 	_road_mat.shader = road_shader
 	_road_mat.set_shader_parameter("grain", _grain)
+	# Light dusting only: the tarmac stays mostly visible.
+	_road_mat.set_shader_parameter("edge_snow", 0.2)
+	_road_mat.set_shader_parameter("ice_amount", 0.1)
 
 	var foliage_shader := load("res://assets/materials/world/foliage_snow.gdshader") as Shader
 	_foliage_mat = ShaderMaterial.new()
