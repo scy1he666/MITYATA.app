@@ -31,6 +31,7 @@ func _ready() -> void:
     _build_road()
     _build_road_details()
     _build_forest()
+    _build_snowdrifts()
     _build_rocks_and_bushes()
 
 func _build_environment() -> void:
@@ -125,7 +126,16 @@ func _build_road() -> void:
     var road := MeshInstance3D.new()
     road.mesh = mesh
     var road_mat := StandardMaterial3D.new()
-    road_mat.albedo_color = Color(0.19, 0.23, 0.26)
+    # Asphalt variation: seamless noise modulates the base colour along the road.
+    var asphalt_noise := FastNoiseLite.new()
+    asphalt_noise.frequency = 0.06
+    var asphalt_tex := NoiseTexture2D.new()
+    asphalt_tex.noise = asphalt_noise
+    asphalt_tex.width = 256
+    asphalt_tex.height = 256
+    asphalt_tex.seamless = true
+    road_mat.albedo_texture = asphalt_tex
+    road_mat.albedo_color = Color(0.38, 0.46, 0.52)
     road_mat.roughness = 0.88
     road_mat.metallic = 0.03
     road_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
@@ -168,6 +178,7 @@ func _make_edge_strip(side_sign: float, color: Color) -> void:
     sm.cull_mode = BaseMaterial3D.CULL_DISABLED
     mi.material_override = sm
     add_child(mi)
+    mi.create_trimesh_collision()
 
 func _build_road_details() -> void:
     # Paired, subtle dark tire traces following the road curvature.
@@ -203,7 +214,9 @@ func _build_road_details() -> void:
         add_child(trace)
 
 func _build_forest() -> void:
-    var tree_mesh := _make_pine_mesh()
+    var variants: Array[Mesh] = []
+    for v in 3:
+        variants.append(_make_pine_mesh(v))
     var trunk_mesh := CylinderMesh.new()
     trunk_mesh.top_radius = 0.18
     trunk_mesh.bottom_radius = 0.28
@@ -211,19 +224,9 @@ func _build_forest() -> void:
     var bark := StandardMaterial3D.new()
     bark.albedo_color = Color(0.20, 0.16, 0.13)
     bark.roughness = 1.0
-    var snow_pine := StandardMaterial3D.new()
-    snow_pine.albedo_color = Color(0.72, 0.80, 0.84)
-    snow_pine.roughness = 0.92
-    snow_pine.metallic = 0.0
-
-    var canopy_mm := MultiMesh.new()
-    canopy_mm.transform_format = MultiMesh.TRANSFORM_3D
-    canopy_mm.mesh = tree_mesh
-    var trunk_mm := MultiMesh.new()
-    trunk_mm.transform_format = MultiMesh.TRANSFORM_3D
-    trunk_mm.mesh = trunk_mesh
     var positions: Array[Vector3] = []
     var scales: Array[float] = []
+    var kinds: Array[int] = []
     var attempts := 0
     while positions.size() < TREE_COUNT and attempts < TREE_COUNT * 20:
         attempts += 1
@@ -234,49 +237,191 @@ func _build_forest() -> void:
             continue
         positions.append(pos)
         scales.append(rng.randf_range(0.78, 1.55))
+        kinds.append(rng.randi_range(0, variants.size() - 1))
+    for v in variants.size():
+        var index: Array[int] = []
+        for i in positions.size():
+            if kinds[i] == v:
+                index.append(i)
+        var canopy_mm := MultiMesh.new()
+        canopy_mm.transform_format = MultiMesh.TRANSFORM_3D
+        canopy_mm.mesh = variants[v]
+        canopy_mm.instance_count = index.size()
+        var trunk_mm := MultiMesh.new()
+        trunk_mm.transform_format = MultiMesh.TRANSFORM_3D
+        trunk_mm.mesh = trunk_mesh
+        trunk_mm.instance_count = index.size()
+        for k in index.size():
+            var i: int = index[k]
+            var sc := scales[i]
+            var basis := Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3(sc, sc, sc))
+            canopy_mm.set_instance_transform(k, Transform3D(basis, positions[i] + Vector3(0, 0.9 * sc, 0)))
+            trunk_mm.set_instance_transform(k, Transform3D(basis, positions[i] + Vector3(0, 1.6 * sc, 0)))
+        var canopy := MultiMeshInstance3D.new()
+        canopy.multimesh = canopy_mm
+        add_child(canopy)
+        var trunks := MultiMeshInstance3D.new()
+        trunks.multimesh = trunk_mm
+        trunks.material_override = bark
+        add_child(trunks)
 
-    canopy_mm.instance_count = positions.size()
-    trunk_mm.instance_count = positions.size()
-    for i in range(positions.size()):
-        var p := positions[i]
-        var s := scales[i]
-        var yaw := rng.randf_range(0.0, TAU)
-        canopy_mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(s, s, s)), p + Vector3(0, 3.3 * s, 0)))
-        trunk_mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(s, s, s)), p + Vector3(0, 1.6 * s, 0)))
-    var canopy := MultiMeshInstance3D.new()
-    canopy.multimesh = canopy_mm
-    canopy.material_override = snow_pine
-    add_child(canopy)
-    var trunks := MultiMeshInstance3D.new()
-    trunks.multimesh = trunk_mm
-    trunks.material_override = bark
-    add_child(trunks)
+func _make_pine_mesh(variant: int) -> Mesh:
+    # Ragged spruce: uneven tiers with drooping rims, a lean on each tip, and a snow layer on top of every tier.
+    var local := RandomNumberGenerator.new()
+    local.seed = 4242 + variant * 97
+    var tiers := 4 + variant
+    var segments := 9 + variant * 2
+    var total_h := 4.4 + variant * 0.9
+    var needles := SurfaceTool.new()
+    needles.begin(Mesh.PRIMITIVE_TRIANGLES)
+    var snow := SurfaceTool.new()
+    snow.begin(Mesh.PRIMITIVE_TRIANGLES)
+    for tier in tiers:
+        var t := float(tier) / float(tiers)
+        var base_y := t * total_h * 0.78
+        var radius := (2.2 - t * 1.6) * (1.0 + 0.06 * variant) * local.randf_range(0.92, 1.08)
+        var height := radius * local.randf_range(1.7, 2.1)
+        var tip := Vector3(local.randf_range(-0.06, 0.06), base_y + height, local.randf_range(-0.06, 0.06))
+        var ring: Array[Vector3] = []
+        for j in segments:
+            var a := TAU * float(j) / segments
+            var r := radius * local.randf_range(0.8, 1.1)
+            var droop := 0.08 + 0.12 * (0.5 + 0.5 * sin(a * 3.0 + tier))
+            ring.append(Vector3(cos(a) * r, base_y - droop * radius, sin(a) * r))
+        for j in segments:
+            needles.add_vertex(ring[j])
+            needles.add_vertex(ring[(j + 1) % segments])
+            needles.add_vertex(tip)
+        var cap_y := base_y + height * 0.5 + 0.02
+        var cap_r := radius * 0.56
+        var cap: Array[Vector3] = []
+        for j in segments:
+            var a := TAU * float(j) / segments
+            var r := cap_r * local.randf_range(0.85, 1.05)
+            cap.append(Vector3(cos(a) * r, cap_y, sin(a) * r))
+        var cap_tip := tip + Vector3(0, 0.03, 0)
+        for j in segments:
+            snow.add_vertex(cap[j])
+            snow.add_vertex(cap[(j + 1) % segments])
+            snow.add_vertex(cap_tip)
+    needles.generate_normals()
+    var mesh := needles.commit()
+    snow.generate_normals()
+    snow.commit(mesh)
+    var needle_mat := StandardMaterial3D.new()
+    needle_mat.albedo_color = Color(0.13, 0.25, 0.23)
+    needle_mat.roughness = 0.95
+    var snow_mat := StandardMaterial3D.new()
+    snow_mat.albedo_color = Color(0.90, 0.94, 0.97)
+    snow_mat.roughness = 0.88
+    mesh.surface_set_material(0, needle_mat)
+    mesh.surface_set_material(1, snow_mat)
+    return mesh
 
-func _make_pine_mesh() -> Mesh:
-    # Three overlapping conical bough tiers create a readable snow-laden spruce silhouette.
+# 3. Snowdrifts: lumpy mounds off the road; roadside ones have collision
+func _build_snowdrifts() -> void:
+    var variants: Array[Mesh] = []
+    var drift_mat := StandardMaterial3D.new()
+    drift_mat.albedo_color = Color(0.86, 0.91, 0.95)
+    drift_mat.roughness = 0.9
+    for v in 4:
+        var mesh := _make_drift_mesh(100 + v)
+        mesh.surface_set_material(0, drift_mat)
+        variants.append(mesh)
+    # Roadside drifts sit beyond the shoulders and get collision, so a car cannot drive through them.
+    for i in 14:
+        var sc := rng.randf_range(0.7, 1.05)
+        var side_sign := 1.0 if rng.randf() < 0.5 else -1.0
+        var index := rng.randi_range(0, centerline.size() - 1)
+        var offset := ROAD_WIDTH * 0.5 + 3.0 * sc + rng.randf_range(0.8, 2.5)
+        var pos := _beside_road(offset, side_sign, index)
+        if _distance_to_road(pos) < ROAD_WIDTH * 0.5 + 3.0 * sc + 0.6:
+            continue
+        var drift := MeshInstance3D.new()
+        drift.mesh = variants[i % variants.size()]
+        drift.transform = Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3(sc, sc, sc)), Vector3(pos.x, -0.12, pos.z))
+        drift.name = "Drift"
+        add_child(drift)
+        drift.create_trimesh_collision()
+    # Distant drifts are visual only, batched with MultiMesh.
+    var placed: Array[Array] = []
+    for v in variants.size():
+        placed.append([])
+    var attempts := 0
+    var count := 0
+    while count < 80 and attempts < 4000:
+        attempts += 1
+        var sc := rng.randf_range(0.8, 1.6)
+        var pos := Vector3(rng.randf_range(-WORLD_SIZE * 0.46, WORLD_SIZE * 0.46), -0.12, rng.randf_range(-WORLD_SIZE * 0.46, WORLD_SIZE * 0.46))
+        if _distance_to_road(pos) < ROAD_WIDTH * 0.5 + 3.0 * sc + 1.5:
+            continue
+        placed[count % variants.size()].append([pos, sc])
+        count += 1
+    for v in variants.size():
+        var mm := MultiMesh.new()
+        mm.transform_format = MultiMesh.TRANSFORM_3D
+        mm.mesh = variants[v]
+        mm.instance_count = placed[v].size()
+        for k in placed[v].size():
+            var item: Array = placed[v][k]
+            var sc: float = item[1]
+            var basis := Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3(sc, sc, sc))
+            mm.set_instance_transform(k, Transform3D(basis, item[0]))
+        var node := MultiMeshInstance3D.new()
+        node.multimesh = mm
+        add_child(node)
+
+func _beside_road(offset: float, side_sign: float, index: int) -> Vector3:
+    var p := centerline[index]
+    var tangent: Vector3 = (centerline[mini(index + 1, centerline.size() - 1)] - centerline[maxi(index - 1, 0)]).normalized()
+    var side := Vector3(-tangent.z, 0, tangent.x).normalized() * side_sign
+    return p + side * offset
+
+# Lumpy mound: apex at the top, flat footprint on the ground, noise on the surface.
+func _make_drift_mesh(seed_value: int) -> Mesh:
+    var noise := FastNoiseLite.new()
+    noise.seed = seed_value
+    noise.frequency = 0.9
+    var rings := 6
+    var segments := 16
+    var height := 1.3
+    var radius := 3.0
+    var grid: Array = [[Vector3(0, height, 0)]]
+    for r in range(1, rings + 1):
+        var rf := float(r) / rings
+        var row: Array[Vector3] = []
+        for k in segments:
+            var a := TAU * float(k) / segments
+            var dir := Vector2(cos(a), sin(a))
+            var n := noise.get_noise_2d(dir.x * rf * 3.0, dir.y * rf * 3.0)
+            var y := height * pow(1.0 - rf, 1.25) * (1.0 + 0.18 * n)
+            if r == rings:
+                y = 0.0
+            row.append(Vector3(dir.x * radius * rf, maxf(y, 0.0), dir.y * radius * rf))
+        grid.append(row)
     var st := SurfaceTool.new()
     st.begin(Mesh.PRIMITIVE_TRIANGLES)
-    var mat := StandardMaterial3D.new()
-    mat.albedo_color = Color(0.13, 0.25, 0.23)
-    mat.roughness = 0.95
-    for tier in range(3):
-        var y0 := float(tier) * 1.65
-        var h := 3.5 - float(tier) * 0.35
-        var radius := 2.05 - float(tier) * 0.42
-        var segments := 9
-        for j in range(segments):
-            var a0 := TAU * float(j) / segments
-            var a1 := TAU * float(j + 1) / segments
-            var p0 := Vector3(cos(a0) * radius, y0, sin(a0) * radius)
-            var p1 := Vector3(cos(a1) * radius, y0, sin(a1) * radius)
-            var tip := Vector3(0, y0 + h, 0)
-            st.set_color(Color(0.78, 0.85, 0.88))
-            st.add_vertex(p0)
-            st.add_vertex(p1)
-            st.add_vertex(tip)
+    # Triangle order is chosen so that normals point outward and up.
+    for k in segments:
+        var k2 := (k + 1) % segments
+        st.add_vertex(grid[0][0])
+        st.add_vertex(grid[1][k2])
+        st.add_vertex(grid[1][k])
+    for r in range(1, rings):
+        for k in segments:
+            var k2 := (k + 1) % segments
+            var a_pt: Vector3 = grid[r][k]
+            var b_pt: Vector3 = grid[r][k2]
+            var c_pt: Vector3 = grid[r + 1][k]
+            var d_pt: Vector3 = grid[r + 1][k2]
+            st.add_vertex(a_pt)
+            st.add_vertex(b_pt)
+            st.add_vertex(c_pt)
+            st.add_vertex(b_pt)
+            st.add_vertex(d_pt)
+            st.add_vertex(c_pt)
     st.generate_normals()
-    var mesh := st.commit()
-    return mesh
+    return st.commit()
 
 func _build_rocks_and_bushes() -> void:
     var rock_mat := StandardMaterial3D.new()
