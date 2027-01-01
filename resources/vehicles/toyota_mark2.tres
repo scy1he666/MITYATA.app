@@ -1,0 +1,36 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicle/vehicle_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "TOYOTA MARK II"
+body_style = "Седан"
+visual_path = "res://scenes/vehicles/toyota_mark2.tscn"
+mass_kg = 1350.0
+wheelbase = 2.79
+track = 1.46
+front_weight = 0.55
+cg_height = 0.5
+wheel_radius = 0.3
+wheel_inertia = 1.4
+drag_area = 0.75
+spring = Vector2(40000, 36000)
+compression = Vector2(2600, 2300)
+rebound = Vector2(3900, 3500)
+travel = Vector2(0.21, 0.22)
+anti_roll = Vector2(15000, 12000)
+torque_nm = PackedFloat32Array(110, 230, 330, 390, 410, 400, 370, 330, 270)
+idle_rpm = 850.0
+limiter_rpm = 7000.0
+gears = PackedFloat32Array(3.6, 2.2, 1.6, 1.25, 1.0, 0.8)
+reverse_ratio = 3.5
+final_drive = 3.7
+shift_time = 0.2
+differential_preload = 60.0
+differential_power = 0.3
+max_lock_deg = 50.0
+brake_torque = Vector2(1700, 1100)
+handbrake_nm = 2400.0
+peak_slip = 0.13
+peak_angle_deg = Vector2(7.5, 8.0)

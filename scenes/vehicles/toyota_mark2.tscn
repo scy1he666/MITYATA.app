@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/visuals/imported_model.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/toyota_mark2.glb" id="2"]
+
+[node name="ToyotaMark2" type="Node3D"]
+script = ExtResource("1")
+source = ExtResource("2")
+offset = Vector3(0, 0.021, -0.031)
+yaw_degrees = 180.0
+model_scale = 1.0
+pivot_from_bounds = true
+brake_material = "EXT_TailLights_Red_Glass"
+wheel_names = PackedStringArray("Object_316+Object_312+Object_162+Object_295", "Object_334+Object_330+Object_170+Object_303", "Object_325+Object_321+Object_166", "Object_343+Object_339+Object_174")
