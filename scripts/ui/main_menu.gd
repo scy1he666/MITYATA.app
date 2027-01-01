@@ -12,8 +12,10 @@ const ROWS := [
 const SETTINGS := [
 	["sound", "Звук меню"],
 	["parallax", "Параллакс фона"],
+	["map", "Карта"],
 ]
 const Spec = preload("res://scripts/vehicle/vehicle_spec.gd")
+const MapCatalog = preload("res://scripts/world/map_catalog.gd")
 const GARAGE_SIZE := Vector2(452, 524)
 const LEFT := 64.0
 const SIDE_X := 0.0
@@ -36,6 +38,7 @@ var _count := 0
 var selection_error := false
 var _sound_on := true
 var _parallax := true
+var _map_index := 0
 var _panel_origin := Vector2.ZERO
 var _panel_size := Vector2.ZERO
 var _click_player: AudioStreamPlayer
@@ -59,6 +62,10 @@ func show_car(spec: Spec, index: int, count: int) -> void:
 
 func in_garage() -> bool:
 	return _tab == "garage"
+
+
+func selected_map_scene() -> String:
+	return MapCatalog.MAPS[_map_index]["scene"]
 
 
 func parallax_enabled() -> bool:
@@ -251,10 +258,13 @@ func _adjust(direction: int) -> void:
 
 
 func _toggle_setting() -> void:
-	if _setting_sel == 0:
-		_sound_on = not _sound_on
-	else:
-		_parallax = not _parallax
+	match _setting_sel:
+		0:
+			_sound_on = not _sound_on
+		1:
+			_parallax = not _parallax
+		2:
+			_map_index = posmod(_map_index + 1, MapCatalog.MAPS.size())
 	_play("move")
 
 
@@ -464,7 +474,10 @@ func _settings_panel(a: float) -> void:
 		var tint := Color(WHITE, a).lerp(Color(INK, a), 1.0 if focus else 0.0)
 		if i < SETTINGS.size():
 			text(SETTINGS[i][1], rect.position.x + 22.0, rect.position.y + 32.0, 20, tint, heavy)
-			var on: bool = _sound_on if i == 0 else _parallax
-			text("ВКЛ." if on else "ВЫКЛ.", rect.end.x - 24.0, rect.position.y + 32.0, 18, tint, heavy, HORIZONTAL_ALIGNMENT_RIGHT)
+			if i == 2:
+				text(MapCatalog.MAPS[_map_index]["short"], rect.end.x - 24.0, rect.position.y + 32.0, 18, tint, heavy, HORIZONTAL_ALIGNMENT_RIGHT)
+			else:
+				var on: bool = _sound_on if i == 0 else _parallax
+				text("ВКЛ." if on else "ВЫКЛ.", rect.end.x - 24.0, rect.position.y + 32.0, 18, tint, heavy, HORIZONTAL_ALIGNMENT_RIGHT)
 		else:
 			text("НАЗАД", rect.position.x + 22.0, rect.position.y + 32.0, 20, tint, heavy)

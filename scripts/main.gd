@@ -34,6 +34,7 @@ func _ready() -> void:
 		push_error("Машина не инициализирована")
 		get_tree().quit(1)
 		return
+	_load_selected_map()
 	get_tree().auto_accept_quit = false
 	hud.action_requested.connect(act)
 	hud.tuning.bind(car.tuning)
@@ -186,3 +187,22 @@ func _close() -> void:
 	var buffer_time := AudioServer.get_time_since_last_mix() + AudioServer.get_time_to_next_mix()
 	await get_tree().create_timer(clampf(buffer_time * 4.0, 0.13, 0.4), true).timeout
 	get_tree().quit()
+
+
+# Swaps the stage for the map picked in the main menu; the default stage stays when nothing was picked.
+func _load_selected_map() -> void:
+	var scene_path := str(Engine.get_meta("selected_map", ""))
+	if scene_path.is_empty() or scene_path == ground.scene_file_path:
+		return
+	var scene := load(scene_path) as PackedScene
+	if scene == null:
+		push_error("Не удалось загрузить карту: " + scene_path)
+		return
+	var index: int = ground.get_index()
+	remove_child(ground)
+	ground.queue_free()
+	var stage := scene.instantiate()
+	stage.name = "Track"
+	add_child(stage)
+	move_child(stage, index)
+	ground = stage

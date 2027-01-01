@@ -49,3 +49,9 @@
 
 - `docs/maps/touge_map.jpg` — иллюстрированная карта горного серпантина (шпильки с номерами, тории, онсэн, рисовые террасы, горизонтали, старт и финиш). Получена из `docs/maps/touge_map_raw.png` скриптом `tools/map_postprocess.py` (тёплый грейд, bloom, зерно, лёгкая хроматическая аберрация, виньетка). Исходный PNG в Git не хранится.
 - В заезде постобработку даёт `scenes/main.tscn`, узел `PostFX` (CanvasLayer слоя 0) с полноэкранным `Grade` и шейдером `assets/materials/post/old_print.gdshader`. Слой ниже HUD, поэтому приборы не меняются.
+
+## Выбор карты
+
+- В настройках главного меню строка «Карта» переключает карты из `scripts/world/map_catalog.gd`: серпантин, лесной дрифт и заготовка Winter Drift.
+- Выбор сохраняется в `Engine.set_meta("selected_map", …)` при запуске заезда. `scripts/main.gd` в `_load_selected_map()` заменяет узел `Track` на выбранную сцену, по умолчанию остаётся серпантин.
+- Заготовка карты: `assets/maps/winter_drift/` (сюда распаковывается архив `Winter_Drift_Map_Import.zip`, когда он будет добавлен) и `scenes/world/winter_drift_map.tscn` (плоская площадка с тем же интерфейсом земли).
