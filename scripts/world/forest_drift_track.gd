@@ -19,19 +19,19 @@ const GROUND_Y := -1.6
 # Straights are ["line", length, grade]; arcs are ["arc", radius, degrees, grade].
 # Positive degrees turn toward the right-hand side of travel.
 const PIECES := [
-	["line", 80.0, 0.02],
-	["arc", 26.0, 120.0, 0.02],          # long right sweeper
-	["line", 55.0, 0.03],
-	["arc", 14.0, -185.0, 0.05],         # hairpin left
+	["line", 60.0, 0.0],
+	["arc", 40.0, 90.0, 0.0],            # open right sweeper
+	["line", 60.0, 0.03],
+	["arc", 35.0, -110.0, 0.02],         # left drift corner
+	["line", 70.0, 0.03],
+	["arc", 40.0, 90.0, -0.02],          # right sweeper, downhill
+	["line", 80.0, 0.03],
+	["arc", 30.0, -160.0, 0.0],          # left hairpin
 	["line", 70.0, -0.03],
-	["arc", 30.0, 95.0, 0.0],            # wide right drift section
-	["line", 40.0, 0.02],
-	["arc", 15.0, 175.0, -0.04],         # hairpin right
-	["line", 65.0, 0.03],
-	["arc", 22.0, -140.0, 0.02],
-	["line", 90.0, 0.01],
-	["arc", 18.0, 160.0, 0.0],           # final chicane-ish arc
-	["line", 60.0, -0.02],
+	["arc", 35.0, 70.0, 0.0],            # right corner
+	["line", 90.0, 0.03],
+	["arc", 40.0, 110.0, 0.02],          # final right sweeper
+	["line", 60.0, 0.0],
 ]
 
 const NEAR_TREE_DIST := 130.0            # trees inside this radius keep full detail
