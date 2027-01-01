@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b05sb7xe60dfh"
-path="res://.godot/imported/toyota_mark2_53.png-4ff55ac3f8121ba7585ad2d9c8e8c7eb.ctex"
+path.s3tc="res://.godot/imported/toyota_mark2_53.png-4ff55ac3f8121ba7585ad2d9c8e8c7eb.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={}
 
 [deps]
 
 source_file="res://assets/models/toyota_mark2_53.png"
-dest_files=["res://.godot/imported/toyota_mark2_53.png-4ff55ac3f8121ba7585ad2d9c8e8c7eb.ctex"]
+dest_files=["res://.godot/imported/toyota_mark2_53.png-4ff55ac3f8121ba7585ad2d9c8e8c7eb.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1
@@ -32,4 +33,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0
