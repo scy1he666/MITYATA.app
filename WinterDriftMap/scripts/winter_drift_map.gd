@@ -178,7 +178,7 @@ func _build_road_details() -> void:
             var p := centerline[i]
             var tangent := (centerline[min(i + 1, centerline.size() - 1)] - centerline[max(i - 1, 0)]).normalized()
             var side := Vector3(-tangent.z, 0, tangent.x).normalized()
-            var c := p + side * offset
+            var c: Vector3 = p + side * float(offset)
             c.y = ROAD_Y + 0.018
             var across := side * 0.12
             verts.append(c - across)
