@@ -14,13 +14,15 @@ uniform float scale : hint_range(0.01, 2.0) = 0.35;
 uniform float relief = 0.55;
 
 varying vec3 world_pos;
+varying vec3 world_normal;
 
 void vertex() {
     world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+    world_normal = normalize(mat3(MODEL_MATRIX) * NORMAL);
 }
 
-vec3 triplanar(sampler2D tex, vec3 p, float s) {
-    vec3 blend = pow(abs(normalize(vec3(NORMAL.x, 0.0, NORMAL.z))) + vec3(0.2), vec3(3.0));
+vec3 triplanar(sampler2D tex, vec3 p, vec3 n, float s) {
+    vec3 blend = pow(abs(normalize(vec3(n.x, 0.0, n.z) + vec3(0.0001))) + vec3(0.2), vec3(3.0));
     blend /= (blend.x + blend.y + blend.z);
     vec3 sx = texture(tex, p.zy * s).rgb;
     vec3 sy = texture(tex, p.xz * s).rgb;
@@ -37,8 +39,8 @@ float glints(vec3 p) {
 
 void fragment() {
     vec3 p = world_pos;
-    vec3 broad = triplanar(grain, p, scale * 0.06);
-    vec3 fine = triplanar(grain, p, scale * 0.9);
+    vec3 broad = triplanar(grain, p, world_normal, scale * 0.06);
+    vec3 fine = triplanar(grain, p, world_normal, scale * 0.9);
     float drift = broad.r * 0.62 + fine.g * 0.38;
 
     vec3 albedo = mix(deep_color, snow_color, smoothstep(0.25, 0.75, drift));
