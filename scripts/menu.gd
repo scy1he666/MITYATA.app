@@ -59,6 +59,7 @@ func _process(delta: float) -> void:
 	if not ui.in_garage() and tuning.expanded:
 		tuning.toggle()
 	tuning.visible = ui.in_garage() and tuning.expanded
+	ui.keyboard_locked = tuning.visible
 	var view := get_viewport().get_visible_rect().size
 	var mouse := get_viewport().get_mouse_position()
 	if view.x > 0.0 and view.y > 0.0:

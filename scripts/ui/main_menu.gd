@@ -27,6 +27,7 @@ const ROW_HALF := 42.0
 const SIDE_BAND := Color("#a10141")
 
 var _selected := 0
+var keyboard_locked := false
 var _hover: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0]
 var _time := 0.0
 var _intro := 0.0
@@ -128,6 +129,9 @@ func _ease(t: float) -> float:
 func _input(event: InputEvent) -> void:
 	if not visible:
 		return
+	# While the tuning panel is open it owns the keyboard (arrows, Enter, Esc).
+	if keyboard_locked and event is InputEventKey:
+		return
 	if event is InputEventMouseMotion:
 		_hover_mouse(event.position / _scale_factor)
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -150,6 +154,10 @@ func _input(event: InputEvent) -> void:
 			KEY_D, KEY_RIGHT: _adjust(1)
 			KEY_ENTER, KEY_KP_ENTER, KEY_SPACE: _activate()
 			KEY_ESCAPE: _back()
+			KEY_T:
+				if _tab == "garage":
+					_play("confirm")
+					action_requested.emit("tune")
 			_: return
 		get_viewport().set_input_as_handled()
 
