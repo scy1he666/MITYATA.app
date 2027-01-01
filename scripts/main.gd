@@ -2,6 +2,7 @@ extends Node3D
 
 const Vehicle = preload("res://scripts/vehicle/vehicle_controller.gd")
 const MapCatalog = preload("res://scripts/world/map_catalog.gd")
+const DriftScore = preload("res://scripts/effects/drift_score.gd")
 const KEY_ACTIONS := {
 	KEY_ESCAPE: "pause", KEY_R: "reset", KEY_C: "camera", KEY_M: "transmission",
 	KEY_F1: "profile", KEY_F2: "tuning", KEY_F3: "debug", KEY_G: "markings", KEY_B: "bumps",
@@ -19,6 +20,7 @@ const JOY_ACTIONS := {
 @onready var camera = $Camera
 var ground
 var winter := false
+var drift_score := DriftScore.new()
 @onready var hud = $Dashboard
 @onready var forces = $Forces
 @onready var audio = $VehicleSound
@@ -34,6 +36,7 @@ var travel := PackedFloat32Array([0, 0, 0, 0])
 
 func _enter_tree() -> void:
 	# Initialise the spawn before the rigid body captures its reset transform.
+	drift_score.start_run(MapCatalog.selected())
 	var path: String = MapCatalog.MAPS[MapCatalog.selected()]["scene"]
 	ground = load(path).instantiate()
 	ground.name = "TestGround"
@@ -63,6 +66,8 @@ func _ready() -> void:
 	audio.setup(car)
 	ground.set_vehicle_pose(car.global_transform)
 	car.recovered.connect(_recovered)
+	drift_score.new_record.connect(_score_record)
+	drift_score.chain_lost.connect(_score_lost)
 	car.controls.find_controller()
 	Input.joy_connection_changed.connect(_controller_changed)
 	_refresh()
@@ -71,9 +76,16 @@ func _recovered() -> void:
 	_pending_shift = 0
 	camera.reset()
 	hud.reset_instruments()
+	drift_score.on_reset()
 
 func _controller_changed(_device: int, _active: bool) -> void:
 	car.controls.find_controller()
+
+func _score_record(points: int) -> void:
+	hud.toast("Новый рекорд дрифта: " + DriftScore.format(points))
+
+func _score_lost(points: int) -> void:
+	hud.toast("Комбо сгорело: +" + DriftScore.format(points))
 
 func _input(event: InputEvent) -> void:
 	var action := ""
@@ -168,8 +180,9 @@ func act(action: String) -> void:
 				hud.toast(car.surfaces.current.title)
 	_refresh()
 
-func _physics_process(_dt: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not get_tree().paused and not closing:
+		drift_score.update(delta, rad_to_deg(car.drift), car.speed * 3.6)
 		if _pending_shift!=0 and car.drivetrain.shift_left<=0.0:
 			if car.drivetrain.manual and not car.reset_pending:
 				car.drivetrain.shift(car.drivetrain.gear+_pending_shift,car.longitudinal)
@@ -207,6 +220,11 @@ func _refresh() -> void:
 	snapshot.markings = markings
 	snapshot.bumps = bumps
 	snapshot.camera = camera.NAMES[camera.mode]
+	snapshot.score_total = drift_score.total
+	snapshot.score_chain = roundi(drift_score.chain)
+	snapshot.score_combo = drift_score.combo
+	snapshot.score_best = drift_score.best
+	snapshot.score_active = drift_score.drifting or drift_score.grace > 0.0
 	if debug:
 		for i in 4:
 			var wheel := car.wheels[i]
@@ -230,6 +248,7 @@ func _leave_to_menu() -> void:
 	closing = true
 	car.controls.clear()
 	_pending_shift = 0
+	drift_score.finish_run()
 	get_tree().paused = false
 	audio.shutdown()
 	var buffer_time := AudioServer.get_time_since_last_mix() + AudioServer.get_time_to_next_mix()
@@ -242,6 +261,7 @@ func _close() -> void:
 	closing = true
 	car.controls.clear()
 	_pending_shift = 0
+	drift_score.finish_run()
 	audio.shutdown()
 	# Let the audio mixer release the retired streams before engine shutdown.
 	var buffer_time := AudioServer.get_time_since_last_mix() + AudioServer.get_time_to_next_mix()

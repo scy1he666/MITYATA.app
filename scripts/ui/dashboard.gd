@@ -8,6 +8,7 @@ var _instruments := preload("res://scripts/ui/instruments.gd").new()
 var _telemetry := preload("res://scripts/ui/telemetry.gd").new()
 var _menu := preload("res://scripts/ui/pause_menu.gd").new()
 var _notice := preload("res://scripts/ui/hud_canvas.gd").new()
+var _score := preload("res://scripts/ui/drift_score_hud.gd").new()
 var _next_sample := 0
 var _message := ""
 var _toast_animation: Tween
@@ -16,7 +17,7 @@ var _toast_animation: Tween
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 10
-	for panel in [_cockpit, _instruments, _telemetry, _notice, tuning, _menu]:
+	for panel in [_cockpit, _instruments, _score, _telemetry, _notice, tuning, _menu]:
 		add_child(panel)
 	_menu.hide()
 	_telemetry.hide()
@@ -43,6 +44,7 @@ func set_paused(active: bool) -> void:
 	tuning.visible = not active
 	_cockpit.visible = not active
 	_instruments.visible = not active
+	_score.visible = not active
 	_telemetry.visible = not active and _telemetry.data.get("debug", false)
 	if active:
 		if _toast_animation:
@@ -59,6 +61,7 @@ func update_hud(data: Dictionary) -> void:
 		return
 	_cockpit.refresh(data)
 	_instruments.refresh(data)
+	_score.refresh(data)
 	_telemetry.data = data
 	if data.debug and (not _telemetry.visible or Time.get_ticks_msec() >= _next_sample):
 		_telemetry.queue_redraw()

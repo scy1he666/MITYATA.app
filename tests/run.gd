@@ -2,6 +2,7 @@ extends SceneTree
 
 const EngineSounds = preload("res://tests/unit/engine_sounds.gd")
 const Units = preload("res://tests/unit/vehicle_tests.gd")
+const DriftTests = preload("res://tests/unit/drift_score_tests.gd")
 const Track = preload("res://tests/integration/track_tests.gd")
 
 const Garage = preload("res://tests/integration/garage_tests.gd")
@@ -22,6 +23,7 @@ func check(condition: bool, label: String) -> void:
 func _start() -> void:
 	Units.new().run(check)
 	EngineSounds.new().run(check)
+	DriftTests.new().run(check)
 	print("Unit checks: ", checked)
 	var track := Track.new()
 	root.add_child(track)
