@@ -77,6 +77,9 @@ func _input(event: InputEvent) -> void:
 
 func act(action: String) -> void:
 	var trans := car.drivetrain
+	# Esc closes an open confirmation first instead of leaving the pause.
+	if action == "pause" and hud.cancel_dialog():
+		return
 	match action:
 		"pause", "resume":
 			get_tree().paused = not get_tree().paused if action == "pause" else false

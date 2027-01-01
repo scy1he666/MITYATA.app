@@ -25,6 +25,10 @@ func _ready() -> void:
 	_menu.action_requested.connect(func(action: String): action_requested.emit(action))
 
 
+func cancel_dialog() -> bool:
+	return _menu.visible and _menu.cancel_dialog()
+
+
 func set_paused(active: bool) -> void:
 	if active and tuning.expanded:
 		tuning.toggle()
