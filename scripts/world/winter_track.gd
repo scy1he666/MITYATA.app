@@ -137,6 +137,7 @@ func _emit(st: SurfaceTool, faces: PackedVector3Array, collide: bool, color: Col
 		a: Vector3, b: Vector3, c: Vector3) -> void:
 	for v in [a, b, c]:
 		st.set_color(color)
+		st.set_uv(Vector2(v.x, v.z) * 0.1)
 		st.add_vertex(v)
 	if collide:
 		faces.append_array(PackedVector3Array([a, b, c]))
@@ -207,9 +208,8 @@ func _build_road() -> void:
 		_strip(road, faces, true, snow_col, i, ROAD_HALF, 0.0, ROAD_HALF + 0.6, -0.06)
 
 	road.generate_normals()
-	road.generate_tangents()
 	var mesh := road.commit()
-	# UVs are derived from world position in the shader; guarantee a UV channel exists.
+	# Every vertex gets a UV from its world X and Z, so the mesh needs no tangent generation.
 	var node := MeshInstance3D.new()
 	node.name = "Road"
 	node.mesh = mesh
@@ -241,7 +241,6 @@ func _build_banks() -> void:
 		for side in [-1, 1]:
 			_bank_side(st, faces, col, i, side)
 	st.generate_normals()
-	st.generate_tangents()
 	var node := MeshInstance3D.new()
 	node.name = "SnowBanks"
 	node.mesh = st.commit()
@@ -312,6 +311,7 @@ func _build_ground() -> void:
 	for k in range(0, src_index.size(), 3):
 		for corner in 3:
 			st.set_color(Color(1, 1, 1))
+			st.set_uv(Vector2(lifted[src_index[k + corner]].x, lifted[src_index[k + corner]].z) * 0.1)
 			st.add_vertex(lifted[src_index[k + corner]])
 	st.generate_normals()
 	var node := MeshInstance3D.new()
@@ -385,6 +385,7 @@ func _conifer_mesh(tiers: int, snow_load: float) -> ArrayMesh:
 func _tri(color: Color, st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3) -> void:
 	for v in [a, b, c]:
 		st.set_color(color)
+		st.set_uv(Vector2(v.x, v.z) * 0.1)
 		st.add_vertex(v)
 
 
