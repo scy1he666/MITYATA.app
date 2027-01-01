@@ -2,7 +2,8 @@ extends "res://scripts/ui/hud_canvas.gd"
 ## Uses the HUD's logical coordinates for both drawing and input.
 const Tuning = preload("res://scripts/vehicle/tuning.gd")
 const SIZE := Vector2(432, 632)
-const TAB_X := [22, 135, 245, 410]
+# Left edges of the tabs plus the right edge of the last one (one more than TABS.size()).
+const TAB_X := [22, 112, 202, 292, 410]
 const ROW_Y := 124.0
 const ROW_H := 50.0
 const RAIL := 376.0
@@ -195,7 +196,7 @@ func _draw() -> void:
 		card(rect, DARK if active or rect.has_point(_hover) else Color("#142336"), 12.0)
 		if active:
 			card(Rect2(rect.position.x + 14, rect.end.y - 3, rect.size.x - 28, 3), AMBER, 1.5)
-		text(Tuning.TABS[i], rect.get_center().x, 97, 16, WHITE if active else MUTED, heavy, HORIZONTAL_ALIGNMENT_CENTER)
+		text(Tuning.TABS[i], rect.get_center().x, 97, 14, WHITE if active else MUTED, heavy, HORIZONTAL_ALIGNMENT_CENTER)
 	for i in _count():
 		_draw_slider(i)
 	_draw_actions()
