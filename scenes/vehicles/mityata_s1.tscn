@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/vehicles/base_vehicle.tscn" id="1"]
+
+[node name="MityataS1" instance=ExtResource("1")]
+use_garage = true

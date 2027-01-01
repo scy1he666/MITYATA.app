@@ -1,0 +1,131 @@
+extends Node3D
+
+const GAME_SCENE := "res://scenes/main.tscn"
+const Settings = preload("res://scripts/game_settings.gd")
+const Tuning = preload("res://scripts/vehicle/tuning.gd")
+const TuningPanel = preload("res://scripts/ui/tuning_panel.gd")
+
+@onready var ui = $UI/MainMenu
+@onready var camera: Camera3D = $Camera
+@onready var car: Node3D = $Car
+@onready var ground = $TestGround
+var tuning: TuningPanel
+
+var settings_path := Settings.PATH
+var settings: Settings
+var model: Node3D
+var _time := 0.0
+var _mouse := Vector2.ZERO
+var _leaving := false
+var _garage := 0.0
+var _orbit := 0.0
+var _dragging := false
+var _angle := PI+0.6
+var _preview_cache := {}
+
+
+func _ready() -> void:
+	get_tree().auto_accept_quit = true
+	settings = Settings.new(settings_path)
+	if settings.ids.is_empty():
+		get_tree().quit(1)
+		return
+	ui.action_requested.connect(_on_action)
+	tuning = TuningPanel.new()
+	tuning.in_garage = true
+	tuning.hide()
+	tuning.expansion_changed.connect(_tuning_visibility)
+	$UI.add_child(tuning)
+	_preview()
+	ground.set_vehicle_pose(car.global_transform)
+	_update_camera()
+
+func _preview() -> void:
+	if model:
+		car.remove_child(model)
+		model.free()
+	var setup := Tuning.new(settings)
+	# Hold the packed scene only for this menu visit. Repeated carousel input
+	# reuses its imported meshes but each car keeps its own material overrides.
+	var path := setup.spec.visual_path
+	if not _preview_cache.has(path):
+		_preview_cache[path] = load(path)
+	model = setup.spec.mount_visual(car)
+	tuning.bind(setup)
+	setup.changed.connect(_show_stats)
+	_show_stats()
+
+func _show_stats() -> void:
+	ui.show_car(tuning.setup.spec, settings.ids.find(settings.selected), settings.ids.size())
+
+func _tuning_visibility(open: bool) -> void:
+	tuning.visible = open
+	ui.keyboard_locked = open
+	ui.queue_redraw()
+	_dragging = false
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_dragging = false
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not ui.in_garage() or _leaving:
+		_dragging = false
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		_dragging = event.pressed and event.position.x > get_viewport().get_visible_rect().size.x * 0.4
+	elif event is InputEventMouseMotion and _dragging:
+		_dragging = bool(event.button_mask & MOUSE_BUTTON_MASK_LEFT)
+		if _dragging:
+			_orbit = wrapf(_orbit - event.relative.x * 0.008,-PI,PI)
+
+func _process(delta: float) -> void:
+	_time += delta
+	var view := get_viewport().get_visible_rect().size
+	var mouse := get_viewport().get_mouse_position()
+	if view.x > 0.0 and view.y > 0.0:
+		var target := (mouse / view - Vector2(0.5, 0.5)) * 2.0
+		_mouse = _mouse.lerp(target.clamp(-Vector2.ONE,Vector2.ONE),1.0-exp(-delta*11.0))
+	_garage = lerpf(_garage, float(ui.in_garage()), 1.0 - exp(-delta * 10.0))
+	if not ui.in_garage():
+		_dragging = false
+		_orbit = 0.0
+	var goal := 2.19 + _orbit if ui.in_garage() else PI + 0.6 + sin(_time*0.13)*0.16
+	if ui.parallax_enabled() and not ui.in_garage():
+		goal += _mouse.x*0.08
+	_angle = lerp_angle(_angle,goal,1.0-exp(-delta*(28.0 if _dragging else 9.0)))
+	_update_camera()
+
+func _update_camera() -> void:
+	var p := car.global_position
+	var lift := 2.42 - (_mouse.y * 0.31 if ui.parallax_enabled() else 0.0)
+	lift = lerpf(lift,1.69,_garage)
+	# Keep the lens inside the garage, including when it passes the back wall.
+	var back := Vector3(sin(_angle),0.0,cos(_angle))
+	var radius := 6.46-1.42*smoothstep(0.43,0.98,back.z)
+	var view := get_viewport().get_visible_rect().size
+	var aspect := maxf(0.5,view.x/maxf(1,view.y))
+	camera.fov = rad_to_deg(2.0*atan(5.55/(radius*aspect)))
+	camera.position = p + back*radius + Vector3.UP*lift
+	var right := Vector3(back.z,0,-back.x)
+	camera.look_at(p - right*1.72 + Vector3.UP*lerpf(0.69,0.78,_garage))
+
+func _on_action(action: String) -> void:
+	if _leaving or tuning.expanded:
+		return
+	match action:
+		"tune":
+			if ui.in_garage():
+				tuning.toggle()
+		"previous", "next":
+			var index := settings.ids.find(settings.selected) + (-1 if action == "previous" else 1)
+			if settings.select(settings.ids[posmod(index, settings.ids.size())]):
+				_preview()
+			else:
+				ui.selection_error = true
+		"play":
+			_leaving = true
+			get_tree().change_scene_to_file(GAME_SCENE)
+		"exit":
+			_leaving = true
+			get_tree().quit()

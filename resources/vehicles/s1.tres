@@ -1,0 +1,29 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicle/vehicle_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+engine_sound = "res://assets/audio/s1_engine.wav"
+engine_sound_rpm = 3000.0
+engine_sound_gain = 0.9
+engine_idle_sound = "res://assets/audio/s1_idle.wav"
+engine_load_sound = "res://assets/audio/s1_load.wav"
+title = "MITYATA S1"
+body_style = "Купе"
+visual_path = "res://scenes/vehicles/coupe.tscn"
+mass_kg = 1450.0
+wheelbase = 2.65
+track = 1.55
+front_weight = 0.52
+cg_height = 0.48
+wheel_radius = 0.33
+spring = Vector2(38000, 34000)
+compression = Vector2(2800, 2500)
+rebound = Vector2(4200, 3800)
+travel = Vector2(0.22, 0.23)
+anti_roll = Vector2(14000, 11000)
+torque_nm = PackedFloat32Array(145, 205, 287, 366, 409, 420, 375, 311, 235)
+gears = PackedFloat32Array(3.25, 2.15, 1.55, 1.19, 0.96, 0.79)
+final_drive = 3.87
+max_lock_deg = 55.0
