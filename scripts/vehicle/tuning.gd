@@ -5,8 +5,7 @@ signal changed
 
 const Spec = preload("res://scripts/vehicle/vehicle_spec.gd")
 const Settings = preload("res://scripts/game_settings.gd")
-const TABS := ["Привод", "Шасси", "Шины и тормоза"]
-const PER_TAB := 5
+const TABS := ["Двигатель", "Передачи", "Подвеска", "Шины и тормоза"]
 
 var factory: Spec
 var spec: Spec
@@ -15,29 +14,42 @@ var values := {}
 var saved := {}
 var _settings: Settings
 var _car_id: String
+var _tab := 0
 
 func _init(settings: Settings) -> void:
 	_settings = settings
 	_car_id = settings.selected
 	factory = settings.cars[_car_id]
 	spec = factory.duplicate(true)
+
+	_tab = 0
 	_add("torque", "Момент двигателя", 100, 65, 130)
 	_add("final_drive", "Главная пара", factory.final_drive, 2.5, 5.5, 0.01, "")
 	_add("shift", "Время переключения", factory.shift_time * 1000, 60, 400, 5, " мс")
 	_add("lock", "Блокировка дифференциала", factory.differential_power * 100, 0, 50)
 	_add("preload_nm", "Преднатяг дифференциала", factory.differential_preload, 0, 180, 1, " Н·м")
 
-	_add("steering", "Угол выворота", factory.max_lock_deg, 25, 70, 1, "°")
+	_tab = 1
+	for i in factory.gears.size():
+		var base: float = factory.gears[i]
+		_add("gear_%d" % i, "Передача %d" % (i + 1), base, base * 0.7, base * 1.3, 0.01, "")
+	_add("reverse", "Задняя передача", factory.reverse_ratio, factory.reverse_ratio * 0.7, factory.reverse_ratio * 1.3, 0.01, "")
+
+	_tab = 2
 	_add("spring_f", "Передние пружины", 100, _spring_min(0), 150)
 	_add("spring_r", "Задние пружины", 100, _spring_min(1), 150)
-	_add("damping", "Жёсткость амортизаторов", 100, 60, 150)
-	_add("roll", "Жёсткость стабилизаторов", 100, 0, 180)
+	_add("damp_f", "Амортизаторы передние", 100, 60, 150)
+	_add("damp_r", "Амортизаторы задние", 100, 60, 150)
+	_add("roll_f", "Стабилизатор передний", 100, 0, 180)
+	_add("roll_r", "Стабилизатор задний", 100, 0, 180)
 
+	_tab = 3
 	_add("grip_f", "Сцепление спереди", 100, 70, 130)
 	_add("grip_r", "Сцепление сзади", 100, 70, 130)
 	_add("brake_f", "Передние тормоза", 100, 60, 150)
 	_add("brake_r", "Задние тормоза", 100, 60, 150)
 	_add("handbrake", "Ручной тормоз", factory.handbrake_nm, 1000, 5500, 50, " Н·м")
+	_add("steering", "Угол выворота", factory.max_lock_deg, 25, 70, 1, "°")
 
 	var overrides := settings.load_tuning()
 	for row in rows:
@@ -54,8 +66,16 @@ func _spring_min(axis: int) -> float:
 	return clampf(ceilf(100.0 * factory.static_sag(axis) / factory.travel[axis]) + 1.0, 70, 100)
 
 func _add(key: String, label: String, base: float, lo: float, hi: float, step := 1.0, unit := " %") -> void:
-	rows.append({"key": key, "label": label, "base": base, "lo": minf(lo, base),
-		"hi": maxf(hi, base), "step": step, "unit": unit})
+	rows.append({"key": key, "label": label, "base": base, "lo": minf(lo, base), "hi": maxf(hi, base),
+		"step": step, "unit": unit, "tab": _tab})
+
+## Indices into `rows` for one tab, in display order.
+func tab_rows(tab: int) -> Array[int]:
+	var result: Array[int] = []
+	for i in rows.size():
+		if rows[i].tab == tab:
+			result.append(i)
+	return result
 
 func edit(index: int, value: float) -> void:
 	if not is_finite(value):
@@ -113,11 +133,17 @@ func _apply() -> void:
 	spec.shift_time = values.shift / 1000.0
 	spec.differential_power = values.lock / 100.0
 	spec.differential_preload = values.preload_nm
+	var gears := factory.gears.duplicate()
+	for i in gears.size():
+		gears[i] = values["gear_%d" % i]
+	spec.gears = gears
+	spec.reverse_ratio = values.reverse
 	spec.max_lock_deg = values.steering
 	spec.spring = factory.spring * (Vector2(values.spring_f, values.spring_r) / 100.0)
-	spec.compression = factory.compression * (values.damping / 100.0)
-	spec.rebound = factory.rebound * (values.damping / 100.0)
-	spec.anti_roll = factory.anti_roll * (values.roll / 100.0)
+	var damping := Vector2(values.damp_f, values.damp_r) / 100.0
+	spec.compression = factory.compression * damping
+	spec.rebound = factory.rebound * damping
+	spec.anti_roll = factory.anti_roll * (Vector2(values.roll_f, values.roll_r) / 100.0)
 	spec.tire_grip = factory.tire_grip * (Vector2(values.grip_f, values.grip_r) / 100.0)
 	spec.brake_torque = factory.brake_torque * (Vector2(values.brake_f, values.brake_r) / 100.0)
 	spec.handbrake_nm = values.handbrake

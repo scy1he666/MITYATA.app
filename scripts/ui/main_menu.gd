@@ -169,8 +169,9 @@ func _garage_buttons() -> Dictionary:
 	return {
 		"previous": Rect2(24, 77, 52, 56),
 		"next": Rect2(376, 77, 52, 56),
-		"back": Rect2(24, 442, 132, 54),
-		"play": Rect2(168, 442, 260, 54)
+		"back": Rect2(24, 442, 112, 54),
+		"tune": Rect2(148, 442, 112, 54),
+		"play": Rect2(272, 442, 156, 54)
 	}
 
 
@@ -226,6 +227,9 @@ func _click(point: Vector2) -> void:
 				"previous": _adjust(-1)
 				"next": _adjust(1)
 				"back": _back()
+				"tune":
+					_play("confirm")
+					action_requested.emit("tune")
 				"play": _activate()
 		"settings":
 			var row := _hit_setting(point)
@@ -459,7 +463,8 @@ func _garage_panel(a: float) -> void:
 			var dx := 6.0 if key == "previous" else -6.0
 			draw_polyline(PackedVector2Array([c + Vector2(dx, -10), c - Vector2(dx, 0), c + Vector2(dx, 10)]), tint, 3.0, true)
 		else:
-			text("НА ТРАССУ" if key == "play" else "НАЗАД", c.x, c.y + 7, 18, tint, heavy, HORIZONTAL_ALIGNMENT_CENTER)
+			var label := "НА ТРАССУ" if key == "play" else ("ТЮНИНГ" if key == "tune" else "НАЗАД")
+			text(label, c.x, c.y + 7, 18, tint, heavy, HORIZONTAL_ALIGNMENT_CENTER)
 	origin(Vector2.ZERO)
 
 

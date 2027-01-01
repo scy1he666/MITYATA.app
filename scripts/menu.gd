@@ -3,11 +3,13 @@ extends Node3D
 const GAME_SCENE := "res://scenes/main.tscn"
 const Settings = preload("res://scripts/game_settings.gd")
 const Tuning = preload("res://scripts/vehicle/tuning.gd")
+const TuningPanel = preload("res://scripts/ui/tuning_panel.gd")
 
 @onready var ui = $UI/MainMenu
 @onready var camera: Camera3D = $Camera
 @onready var car: Node3D = $Car
 @onready var ground = $TestGround
+var tuning: TuningPanel
 
 var settings_path := Settings.PATH
 var settings: Settings
@@ -26,6 +28,8 @@ func _ready() -> void:
 		get_tree().quit(1)
 		return
 	ui.action_requested.connect(_on_action)
+	tuning = TuningPanel.new()
+	$UI.add_child(tuning)
 	_preview()
 	ground.set_vehicle_pose(car.global_transform)
 	_update_camera()
@@ -36,6 +40,9 @@ func _preview() -> void:
 	var setup := Tuning.new(settings)
 	model = setup.spec.mount_visual(car)
 	ui.show_car(setup.spec, settings.ids.find(settings.selected), settings.ids.size())
+	# Garage stats follow the tuned spec, including right after saving in the tuning panel.
+	setup.changed.connect(func(): ui.show_car(setup.spec, settings.ids.find(settings.selected), settings.ids.size()))
+	tuning.bind(setup)
 
 func _input(event: InputEvent) -> void:
 	if not ui.in_garage():
@@ -48,6 +55,10 @@ func _input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
+	# The tuning panel only exists in the garage; close it when the player leaves.
+	if not ui.in_garage() and tuning.expanded:
+		tuning.toggle()
+	tuning.visible = ui.in_garage() and tuning.expanded
 	var view := get_viewport().get_visible_rect().size
 	var mouse := get_viewport().get_mouse_position()
 	if view.x > 0.0 and view.y > 0.0:
@@ -76,6 +87,8 @@ func _on_action(action: String) -> void:
 	if _leaving:
 		return
 	match action:
+		"tune":
+			tuning.toggle()
 		"previous", "next":
 			var index := settings.ids.find(settings.selected) + (-1 if action == "previous" else 1)
 			if settings.select(settings.ids[posmod(index, settings.ids.size())]):

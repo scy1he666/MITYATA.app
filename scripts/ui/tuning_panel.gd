@@ -1,16 +1,16 @@
 extends "res://scripts/ui/hud_canvas.gd"
 ## Uses the HUD's logical coordinates for both drawing and input.
 const Tuning = preload("res://scripts/vehicle/tuning.gd")
-const SIZE := Vector2(432, 584)
+const SIZE := Vector2(432, 632)
 const TAB_X := [22, 135, 245, 410]
 const ROW_Y := 124.0
-const ROW_H := 63.0
+const ROW_H := 50.0
 const RAIL := 376.0
 const TOGGLE := Rect2(216, 0, 216, 52)
 const CLOSE := Rect2(370, 10, 52, 50)
-const SAVE := Rect2(22, 483, 218, 48)
-const UNDO := Rect2(250, 483, 160, 48)
-const RESET := Rect2(22, 537, 388, 40)
+const SAVE := Rect2(22, 523, 218, 48)
+const UNDO := Rect2(250, 523, 160, 48)
+const RESET := Rect2(22, 577, 388, 40)
 const RED := Color("#ff806d")
 const DARK := Color("#23354a")
 const GREEN := Color("#82e9bc")
@@ -43,8 +43,17 @@ func _corner() -> Vector2:
 func _tab_rect(i: int) -> Rect2:
 	return Rect2(TAB_X[i], 70, TAB_X[i + 1] - TAB_X[i], 42)
 
+func _count() -> int:
+	return setup.tab_rows(tab).size()
+
+
+# Index in setup.rows for a row shown on the current tab.
+func _global(local: int) -> int:
+	return setup.tab_rows(tab)[local]
+
+
 func _row_at(point: Vector2) -> int:
-	if not Rect2(18, ROW_Y, 396, ROW_H * Tuning.PER_TAB).has_point(point):
+	if not Rect2(18, ROW_Y, 396, ROW_H * _count()).has_point(point):
 		return -1
 	return floori((point.y - ROW_Y) / ROW_H)
 
@@ -60,15 +69,15 @@ func _edit(row: int, value: float) -> void:
 	_failed = false
 	_message = ""
 	_focus = row
-	setup.edit(tab * Tuning.PER_TAB + row, value)
+	setup.edit(_global(row), value)
 	queue_redraw()
 
 func _slide(x: float) -> void:
-	var row := setup.rows[tab * Tuning.PER_TAB + _drag]
+	var row := setup.rows[_global(_drag)]
 	_edit(_drag, lerpf(row.lo, row.hi, clampf((x - 28.0) / RAIL, 0.0, 1.0)))
 
 func _step(row: int, direction: int) -> void:
-	var item := setup.rows[tab * Tuning.PER_TAB + row]
+	var item := setup.rows[_global(row)]
 	_edit(row, setup.values[item.key] + item.step * direction)
 
 func _commit(reset: bool) -> void:
@@ -118,9 +127,9 @@ func _keyboard(event: InputEventKey) -> bool:
 		KEY_TAB: _choose_tab(tab + (-1 if event.shift_pressed else 1))
 		KEY_DOWN, KEY_UP:
 			if _focus < 0:
-				_focus = 0 if event.physical_keycode == KEY_DOWN else Tuning.PER_TAB - 1
+				_focus = 0 if event.physical_keycode == KEY_DOWN else _count() - 1
 			else:
-				_focus = posmod(_focus + (1 if event.physical_keycode == KEY_DOWN else -1), Tuning.PER_TAB)
+				_focus = posmod(_focus + (1 if event.physical_keycode == KEY_DOWN else -1), _count())
 			queue_redraw()
 		KEY_LEFT, KEY_RIGHT:
 			_step(maxi(_focus, 0), 1 if event.physical_keycode == KEY_RIGHT else -1)
@@ -187,7 +196,7 @@ func _draw() -> void:
 		if active:
 			card(Rect2(rect.position.x + 14, rect.end.y - 3, rect.size.x - 28, 3), AMBER, 1.5)
 		text(Tuning.TABS[i], rect.get_center().x, 97, 16, WHITE if active else MUTED, heavy, HORIZONTAL_ALIGNMENT_CENTER)
-	for i in Tuning.PER_TAB:
+	for i in _count():
 		_draw_slider(i)
 	_draw_actions()
 
@@ -204,7 +213,7 @@ func _draw_toggle() -> void:
 		draw_circle(Vector2(426, 5), 5, AMBER)
 
 func _draw_slider(local_row: int) -> void:
-	var index := tab * Tuning.PER_TAB + local_row
+	var index := _global(local_row)
 	var row := setup.rows[index]
 	var value: float = setup.values[row.key]
 	var y := ROW_Y + local_row * ROW_H
@@ -221,20 +230,20 @@ func _draw_slider(local_row: int) -> void:
 	draw_circle(c, 5 if hot else 4, AMBER if hot else INK)
 
 func _draw_actions() -> void:
-	draw_rect(Rect2(22, 446, 388, 1), HAIRLINE)
+	draw_rect(Rect2(22, 486, 388, 1), HAIRLINE)
 	if _confirm:
-		text("Сбросить все настройки " + setup.spec.title + "?", 216, 471, 16, WHITE, heavy, HORIZONTAL_ALIGNMENT_CENTER)
+		text("Сбросить все настройки " + setup.spec.title + "?", 216, 511, 16, WHITE, heavy, HORIZONTAL_ALIGNMENT_CENTER)
 	else:
 		var status := _message
 		var tint := RED if _failed else GREEN
 		if status.is_empty():
 			status = "Есть несохранённые изменения" if setup.dirty() else "Изменения применяются сразу"
 			tint = AMBER if setup.dirty() else MUTED
-		text(status, 216, 471, 15, tint, heavy, HORIZONTAL_ALIGNMENT_CENTER)
+		text(status, 216, 511, 15, tint, heavy, HORIZONTAL_ALIGNMENT_CENTER)
 	_button(SAVE, "СБРОСИТЬ" if _confirm else "СОХРАНИТЬ", RED if _confirm else AMBER, INK)
 	_button(UNDO, "НАЗАД" if _confirm else "ОТМЕНИТЬ", DARK, WHITE)
 	if not _confirm:
-		text("Вернуть заводские настройки", 216, 562, 16, WHITE if RESET.has_point(_hover) else MUTED, heavy, HORIZONTAL_ALIGNMENT_CENTER)
+		text("Вернуть заводские настройки", 216, 602, 16, WHITE if RESET.has_point(_hover) else MUTED, heavy, HORIZONTAL_ALIGNMENT_CENTER)
 
 func _button(rect: Rect2, label: String, fill: Color, tint: Color) -> void:
 	card(rect, fill.lightened(0.18) if rect.has_point(_hover) else fill, 14.0)
