@@ -143,7 +143,7 @@ func _make_edge_strip(side_sign: float, color: Color) -> void:
     var inds := PackedInt32Array()
     for i in range(centerline.size()):
         var p := centerline[i]
-        var tangent := (centerline[min(i + 1, centerline.size() - 1)] - centerline[max(i - 1, 0)]).normalized()
+        var tangent: Vector3 = (centerline[mini(i + 1, centerline.size() - 1)] - centerline[maxi(i - 1, 0)]).normalized()
         var side := Vector3(-tangent.z, 0, tangent.x).normalized() * side_sign
         var edge := p + side * (ROAD_WIDTH * 0.5 + 0.1)
         edge.y = ROAD_Y + 0.012
@@ -176,7 +176,7 @@ func _build_road_details() -> void:
         var inds := PackedInt32Array()
         for i in range(centerline.size()):
             var p := centerline[i]
-            var tangent := (centerline[min(i + 1, centerline.size() - 1)] - centerline[max(i - 1, 0)]).normalized()
+            var tangent: Vector3 = (centerline[mini(i + 1, centerline.size() - 1)] - centerline[maxi(i - 1, 0)]).normalized()
             var side := Vector3(-tangent.z, 0, tangent.x).normalized()
             var c: Vector3 = p + side * float(offset)
             c.y = ROAD_Y + 0.018
@@ -302,10 +302,10 @@ func _build_rocks_and_bushes() -> void:
 func _sample_smooth_path(points: Array, subdivisions: int) -> Array[Vector3]:
     var result: Array[Vector3] = []
     for i in range(points.size() - 1):
-        var p0: Vector3 = points[max(i - 1, 0)]
+        var p0: Vector3 = points[maxi(i - 1, 0)]
         var p1: Vector3 = points[i]
         var p2: Vector3 = points[i + 1]
-        var p3: Vector3 = points[min(i + 2, points.size() - 1)]
+        var p3: Vector3 = points[mini(i + 2, points.size() - 1)]
         for j in range(subdivisions):
             var t := float(j) / float(subdivisions)
             var t2 := t * t
