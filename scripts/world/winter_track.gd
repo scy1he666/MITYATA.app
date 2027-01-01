@@ -505,17 +505,20 @@ func _build_snowfall() -> void:
 	particles.lifetime = 7.0
 	particles.preprocess = 4.0
 	particles.local_coords = false
-	# Box emission is the default shape in Godot 4.0; only the extents change.
-	particles.emission_box_extents = Vector3(45.0, 15.0, 45.0)
-	particles.direction = Vector3(0.15, -1.0, 0.05)
-	particles.spread = 12.0
-	particles.initial_velocity_min = 1.2
-	particles.initial_velocity_max = 2.4
-	particles.gravity = Vector3(0.0, -0.35, 0.0)
-	particles.damping_min = 0.2
-	particles.damping_max = 0.5
-	particles.angle_min = 0.0
-	particles.angle_max = TAU
+	# Motion and emission live on the process material in Godot 4.0, not on GPUParticles3D.
+	var pm := ParticleProcessMaterial.new()
+	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	pm.emission_box_extents = Vector3(45.0, 15.0, 45.0)
+	pm.direction = Vector3(0.15, -1.0, 0.05)
+	pm.spread = 12.0
+	pm.initial_velocity_min = 1.2
+	pm.initial_velocity_max = 2.4
+	pm.gravity = Vector3(0.0, -0.35, 0.0)
+	pm.damping_min = 0.2
+	pm.damping_max = 0.5
+	pm.angle_min = 0.0
+	pm.angle_max = 360.0
+	particles.process_material = pm
 
 	var quad := QuadMesh.new()
 	quad.size = Vector2(0.07, 0.07)
