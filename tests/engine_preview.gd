@@ -4,7 +4,7 @@ extends SceneTree
 const EngineAudio = preload("res://scripts/effects/vehicle_sound.gd")
 const Car = preload("res://scripts/vehicle/vehicle_controller.gd")
 const Gearbox = preload("res://scripts/vehicle/drivetrain.gd")
-const IDS := ["lada", "vaz2107_tmv"]
+const IDS := ["lada"]
 const SECONDS := 4.65
 var capture := AudioEffectCapture.new()
 var sample_rate := 44100

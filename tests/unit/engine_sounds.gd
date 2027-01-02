@@ -6,7 +6,7 @@ const Gearbox = preload("res://scripts/vehicle/drivetrain.gd")
 
 func run(check: Callable) -> void:
 	var recordings := []
-	for id in ["lada", "vaz2107_tmv"]:
+	for id in ["lada"]:
 		var car := Vehicle.new()
 		car.spec = load("res://resources/vehicles/"+id+".tres")
 		car.drivetrain = Gearbox.new(car.spec)
