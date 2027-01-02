@@ -34,6 +34,8 @@ const SIDE_BAND := AMBER
 
 var _selected := 0
 var keyboard_locked := false
+## True while the new ui/screens/MainMenu.gd owns the main tab. Garage and settings stay here.
+var external_main := false
 var _hover: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0]
 var _intro := 0.0
 var _tab := "main"
@@ -101,6 +103,16 @@ func show_car(spec: Spec, index: int, count: int, roster: Array = []) -> void:
 
 func in_garage() -> bool:
 	return _tab == "garage"
+
+
+func is_main_tab() -> bool:
+	return _tab == "main"
+
+
+## Opens a legacy tab ("garage", "settings") from the outside.
+func open_tab(name: String) -> void:
+	_set_tab(name)
+	queue_redraw()
 
 
 func parallax_enabled() -> bool:
@@ -182,6 +194,9 @@ func _ease(t: float) -> float:
 
 func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
+		return
+	# Main tab belongs to the new menu: let its events pass through untouched.
+	if external_main and _tab == "main":
 		return
 	# While the tuning panel is open it owns the keyboard (arrows, Enter, Esc).
 	if keyboard_locked:
@@ -441,6 +456,8 @@ func _set_tab(name: String) -> void:
 
 func _draw() -> void:
 	if not _spec:
+		return
+	if external_main and _tab == "main":
 		return
 	begin()
 	if in_garage() and not keyboard_locked:

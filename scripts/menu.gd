@@ -5,8 +5,10 @@ const Settings = preload("res://scripts/game_settings.gd")
 const Tuning = preload("res://scripts/vehicle/tuning.gd")
 const Paint = preload("res://scripts/vehicle/paint.gd")
 const TuningPanel = preload("res://scripts/ui/tuning_panel.gd")
+const MapCatalog = preload("res://scripts/world/map_catalog.gd")
 
 @onready var ui = $UI/MainMenu
+@onready var main_menu: MainMenu = $UI/NewMainMenu
 @onready var camera: Camera3D = $Camera
 @onready var car: Node3D = $Car
 @onready var ground = $TestGround
@@ -44,6 +46,12 @@ func _ready() -> void:
 		art.append(load(path) if ResourceLoader.exists(path) else null)
 	ui.roster_art = art
 	ui.action_requested.connect(_on_action)
+	ui.external_main = true
+	main_menu.on_start_track.connect(func() -> void: _on_action("play"))
+	main_menu.on_open_garage.connect(func() -> void: ui.open_tab("garage"))
+	main_menu.on_open_settings.connect(func() -> void: ui.open_tab("settings"))
+	main_menu.on_open_map.connect(_cycle_map)
+	main_menu.on_quit.connect(func() -> void: _on_action("exit"))
 	_car_base_y = car.position.y
 	tuning = TuningPanel.new()
 	tuning.in_garage = true
@@ -115,6 +123,7 @@ func _process(delta: float) -> void:
 		_mouse = _mouse.lerp(target.clamp(-Vector2.ONE,Vector2.ONE),1.0-exp(-delta*11.0))
 	_garage = lerpf(_garage, float(ui.in_garage()), 1.0 - exp(-delta * 10.0))
 	_tuning_mix = lerpf(_tuning_mix, float(tuning.expanded), 1.0 - exp(-delta * 8.0))
+	main_menu.visible = ui.is_main_tab() and not tuning.expanded
 	ui.left_inset = _tuning_mix * (64.0 + tuning.SIZE.x + 16.0)
 	if not ui.in_garage():
 		_dragging = false
@@ -147,6 +156,11 @@ func _apply_paint() -> void:
 	if model and model.has_method("set_body_color"):
 		model.set_body_color(Paint.color(index))
 	ui.show_paint(Paint.label(index), Paint.swatch(index))
+
+
+func _cycle_map() -> void:
+	MapCatalog.select(MapCatalog.selected() + 1)
+	ui.queue_redraw()
 
 
 func _on_action(action: String) -> void:

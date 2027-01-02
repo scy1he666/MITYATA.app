@@ -240,6 +240,8 @@ func _activate(i: int) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not is_visible_in_tree():
+		return
 	if event.is_action_pressed("ui_down"):
 		_set_index(_index + 1)
 	elif event.is_action_pressed("ui_up"):
