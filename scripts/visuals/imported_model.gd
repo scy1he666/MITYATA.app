@@ -15,6 +15,8 @@ var _wheels: Array[Node3D] = []
 var _rest: Array[Basis] = []
 var _brake_mats: Array[BaseMaterial3D] = []
 var _braking := false
+var _body_mats: Array[BaseMaterial3D] = []
+var _body_original := Color(0.0, 0.0, 0.0, 0.0)
 
 
 func _ready() -> void:
@@ -44,6 +46,7 @@ func _ready() -> void:
 		_wheels.append(wheel)
 		_rest.append(wheel.transform.basis)
 	_collect_brakes(inst)
+	_collect_body(inst)
 	for i in 4:
 		if _wheels[i] != null:
 			set_wheel(i, _wheels[i].position, 0.0, 0.0)
@@ -104,6 +107,29 @@ func set_wheel(index: int, local_center: Vector3, steer_angle: float, spin: floa
 		return
 	var basis := Basis(Vector3.UP, steer_angle) * Basis(Vector3.RIGHT, spin) * _rest[index]
 	_wheels[index].transform = Transform3D(basis, local_center)
+
+
+# Copies the body material of this instance so other cars and the cached GLB keep their paint.
+func _collect_body(node: Node) -> void:
+	if node is MeshInstance3D:
+		var mi: MeshInstance3D = node
+		for s in mi.mesh.get_surface_count():
+			var mat := mi.get_active_material(s)
+			if mat is BaseMaterial3D and mat.resource_name == "BaseColorCuzov":
+				var paint := mat.duplicate() as BaseMaterial3D
+				if _body_mats.is_empty():
+					_body_original = mat.albedo_color
+				mi.set_surface_override_material(s, paint)
+				_body_mats.append(paint)
+	for c in node.get_children():
+		_collect_body(c)
+
+
+## Transparent colour restores the original paint.
+func set_body_color(color: Color) -> void:
+	var c := color if color.a > 0.0 else _body_original
+	for mat in _body_mats:
+		mat.albedo_color = c
 
 
 func set_brakes(active: bool) -> void:

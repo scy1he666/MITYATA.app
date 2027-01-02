@@ -3,6 +3,7 @@ extends RefCounted
 const Spec = preload("res://scripts/vehicle/vehicle_spec.gd")
 const PATH := "user://settings.cfg"
 const CATALOG := "res://resources/vehicles/"
+const Paint = preload("res://scripts/vehicle/paint.gd")
 
 var cars := {}
 var ids: Array[String] = []
@@ -48,6 +49,18 @@ func select(id: String) -> bool:
 		return false
 	selected = id
 	return true
+
+## Body paint index per car; Paint.ORIGINAL when never changed.
+func paint_for(id: String) -> int:
+	return clampi(int(_config.get_value("paint", id, Paint.ORIGINAL)), Paint.ORIGINAL, Paint.count() - 1)
+
+func cycle_paint(id: String) -> bool:
+	if not cars.has(id):
+		return false
+	var next_index := posmod(paint_for(id) + 2, Paint.count() + 1) - 1
+	var next := _copy_config()
+	next.set_value("paint", id, next_index)
+	return _commit(next)
 
 func load_tuning() -> Dictionary:
 	var section := "tuning." + selected

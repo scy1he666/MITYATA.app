@@ -3,6 +3,7 @@ extends Node3D
 const GAME_SCENE := "res://scenes/main.tscn"
 const Settings = preload("res://scripts/game_settings.gd")
 const Tuning = preload("res://scripts/vehicle/tuning.gd")
+const Paint = preload("res://scripts/vehicle/paint.gd")
 const TuningPanel = preload("res://scripts/ui/tuning_panel.gd")
 
 @onready var ui = $UI/MainMenu
@@ -65,6 +66,7 @@ func _preview() -> void:
 	if not _preview_cache.has(path):
 		_preview_cache[path] = load(path)
 	model = setup.spec.mount_visual(car)
+	_apply_paint()
 	tuning.bind(setup)
 	setup.changed.connect(_show_stats)
 	setup.changed.connect(_refresh_pose)
@@ -140,6 +142,13 @@ func _update_camera() -> void:
 	var aim := lerpf(-1.72, lerpf(1.2, -0.5, _tuning_mix), _garage)
 	camera.look_at(p + right*aim + Vector3.UP*lerpf(0.69,0.78,_garage))
 
+func _apply_paint() -> void:
+	var index: int = settings.paint_for(settings.selected)
+	if model and model.has_method("set_body_color"):
+		model.set_body_color(Paint.color(index))
+	ui.show_paint(Paint.label(index), Paint.swatch(index))
+
+
 func _on_action(action: String) -> void:
 	if _leaving or tuning.expanded:
 		return
@@ -164,7 +173,12 @@ func _on_action(action: String) -> void:
 				_preview()
 			else:
 				ui.selection_error = true
-		"play":
+		"paint":
+		if settings.cycle_paint(settings.selected):
+			_apply_paint()
+		else:
+			ui.selection_error = true
+	"play":
 			# The garage applies tuning live, so unsaved edits must be written before the track loads them.
 			if tuning.setup.dirty() and not tuning.setup.save():
 				ui.selection_error = true

@@ -72,6 +72,14 @@ func _ready() -> void:
 
 
 var roster_art: Array = []
+var paint_label := ""
+var paint_swatch := Color(0.0, 0.0, 0.0, 0.0)
+
+
+func show_paint(label: String, swatch: Color) -> void:
+	paint_label = label
+	paint_swatch = swatch
+	queue_redraw()
 
 func show_car(spec: Spec, index: int, count: int, roster: Array = []) -> void:
 	# A new car fades in its text; the bars glide to the new values.
@@ -202,6 +210,10 @@ func _input(event: InputEvent) -> void:
 			KEY_D, KEY_RIGHT: _adjust(1)
 			KEY_ENTER, KEY_KP_ENTER, KEY_SPACE: _activate()
 			KEY_ESCAPE: _back()
+			KEY_P:
+				if _tab == "garage":
+					_play("confirm")
+					action_requested.emit("paint")
 			KEY_T:
 				if _tab == "garage":
 					_play("confirm")
@@ -235,6 +247,7 @@ const BAR_CHIPS := [
 	["← →", "Машины", ""],
 	["ENTER", "Выбрать", "play"],
 	["T", "Тюнинг", "tune"],
+	["P", "Цвет", "paint"],
 	["ESC", "Назад", "back"],
 ]
 
@@ -259,6 +272,7 @@ func _garage_buttons() -> Dictionary:
 		"tab_parts": _tab_rect("tab_parts"),
 		"previous": Rect2(24, top - 44, 34, 34),
 		"next": Rect2(64, top - 44, 34, 34),
+		"paint": Rect2(184, top - 44, 34, 34),
 	}
 	for i in _roster.size():
 		buttons["pick:%d" % i] = _card_rect(i)
@@ -341,6 +355,9 @@ func _click(point: Vector2) -> void:
 					"tab_parts", "tune":
 						_play("confirm")
 						action_requested.emit("tune")
+					"paint":
+						_play("confirm")
+						action_requested.emit("paint")
 					"play": _activate()
 		"settings":
 			var row := _hit_setting(point)
@@ -661,6 +678,14 @@ func _garage_carousel(a: float, buttons: Dictionary) -> void:
 		var dx := 5.0 if key == "previous" else -5.0
 		draw_polyline(PackedVector2Array([c + Vector2(dx, -7), c - Vector2(dx, 0), c + Vector2(dx, 7)]), Color(WHITE, a), 2.5, true)
 	text("%02d / %02d" % [_index + 1, _count], 112.0, top - 18.0, 18, Color(AMBER, a), heavy)
+	# Paint button: swatch of the current colour, with its name.
+	var paint_rect: Rect2 = buttons["paint"]
+	var paint_hot: bool = _hot == "paint"
+	card(paint_rect, Color(CARD_FILL, a).lightened(0.18 if paint_hot else 0.0), 8.0)
+	var swatch := Color(paint_swatch, a) if paint_swatch.a > 0.0 else Color(0.42, 0.46, 0.52, a)
+	rounded(paint_rect.grow(-8.0), 5.0, swatch)
+	rounded_outline(paint_rect, 8.0, Color(WHITE, 0.4 * a))
+	text("Цвет: " + paint_label, paint_rect.end.x + 10.0, top - 18.0, 14, Color(WHITE if paint_hot else MUTED, a), heavy)
 	var limit := area.x - RIGHT_W - 16.0
 	for i in _roster.size():
 		var rect: Rect2 = buttons["pick:%d" % i]

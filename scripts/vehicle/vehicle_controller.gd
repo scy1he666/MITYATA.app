@@ -14,6 +14,7 @@ const Surfaces = preload("res://scripts/world/surface_manager.gd")
 
 const Settings = preload("res://scripts/game_settings.gd")
 const Tuning = preload("res://scripts/vehicle/tuning.gd")
+const Paint = preload("res://scripts/vehicle/paint.gd")
 
 @export var use_garage := false
 var settings_path := Settings.PATH
@@ -47,6 +48,8 @@ func _ready() -> void:
 		spec = tuning.spec
 		tuning.changed.connect(_on_tuning_changed)
 		model = spec.mount_visual(self)
+		if model and model.has_method("set_body_color"):
+			model.set_body_color(Paint.color(settings.paint_for(car_id)))
 	var error := spec.validation_error() if spec else "Отсутствует конфигурация автомобиля"
 	if not error.is_empty() or not surfaces.select(0):
 		push_error(car_id + ": " + error + " Проверьте конфигурацию.")
