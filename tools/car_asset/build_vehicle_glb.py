@@ -202,6 +202,44 @@ class Dae:
         return info
 
 
+class MaterialTextures:
+    """Base colour maps from BeamNG main.materials.json. Paths are rooted at the
+    assets folder ('/vehicles/...'); the .dds file is used when it exists, and a
+    matching file from `overrides` (for example tmv2107_long) wins over the original."""
+
+    def __init__(self, json_path, vehicles_dir, overrides=()):
+        self.mats = json.load(open(json_path, encoding='utf-8'))
+        self.vehicles = vehicles_dir
+        # (original folder, replacement folder): the replacement is tried first.
+        self.overrides = list(overrides)
+
+    def texture(self, name):
+        key = name[:-len('-material')] if name.endswith('-material') else name
+        mat = self.mats.get(key)
+        if not mat:
+            return None
+        for stage in mat.get('Stages', []):
+            if stage.get('baseColorMap'):
+                return self._resolve(stage['baseColorMap'])
+        return None
+
+    def _resolve(self, ref):
+        rel = ref.lstrip('/')
+        if rel.startswith('vehicles/'):
+            rel = rel[len('vehicles/'):]
+        stem = os.path.splitext(rel)[0]
+        stems = [stem]
+        for old, new in self.overrides:
+            if stem.startswith(old + '/'):
+                stems.insert(0, new + stem[len(old):])
+        for cand_stem in stems:
+            for ext in ('.dds', '.png', '.jpg'):
+                cand = os.path.join(self.vehicles, cand_stem + ext)
+                if os.path.exists(cand):
+                    return cand
+        return None
+
+
 def parse_jbeam_flex_meshes(car_dir, part_names):
     """Returns {part: set(mesh names)} from the flexbodies blocks of the named JBeam parts."""
     found = {}
@@ -446,7 +484,8 @@ def main():
     ap.add_argument('--wheelbase', type=float, default=2.65)
     ap.add_argument('--wheel-radius', type=float, default=0.31)
     ap.add_argument('--track', type=float, default=1.55)
-    ap.add_argument('--max-texture', type=int, default=1024)
+    ap.add_argument('--max-texture', type=int, default=512)
+    ap.add_argument('--no-textures', action='store_true')
     args = ap.parse_args()
 
     root = args.car_root
@@ -475,6 +514,12 @@ def main():
     for p in need - wheel_parts:
         body_meshes |= flex.get(p, set())
     body_meshes -= all_wheel_mesh
+
+    mat_tex = None
+    if not args.no_textures:
+        # Glass and interior maps come from tmv2107_long when that folder has the same file.
+        mat_tex = MaterialTextures(os.path.join(root, 'vaz2107_by_tmv', 'main.materials.json'), root,
+                                   overrides=[('vaz2107_by_tmv/txt', 'tmv2107_long/txt')])
 
     body = Dae(os.path.join(root, args.body_dae))
     wheels = Dae(os.path.join(root, args.wheel_dae))
@@ -556,8 +601,11 @@ def main():
         col = list(info['color'])
         metallic, rough, blend = 0.0, 0.6, False
         low = name.lower()
-        if re.search(r'2_main|vaz2107tmv_main$|vaz2107tmv_main-|paint', low) and 'detals' not in low:
+        paint_part = bool(re.search(r'2_main|vaz2107tmv_main$|vaz2107tmv_main-|paint', low)) and 'detals' not in low
+        if paint_part:
             col = list(paint)[:3] + [1.0]
+            # The main body map is a dark rust/grime layer, not a paint mask: use the paint colour alone.
+            info['texture'] = None
             metallic, rough = 0.6, 0.35
         elif 'glass' in low:
             col = [0.06, 0.09, 0.12, 0.4]
@@ -565,6 +613,8 @@ def main():
         elif 'chrome' in low or 'metall' in low:
             metallic, rough = 0.85, 0.25
         tex_idx = None
+        if not info['texture'] and mat_tex is not None and not paint_part:
+            info['texture'] = mat_tex.texture(info['name'])
         if info['texture'] and os.path.exists(info['texture']):
             key = info['texture']
             if key not in tex_cache:
