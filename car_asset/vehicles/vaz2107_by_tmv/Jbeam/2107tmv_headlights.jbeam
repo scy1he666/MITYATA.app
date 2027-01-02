@@ -1,0 +1,697 @@
+{
+    //kolxoz
+"2107tmv_headlight_mb_L": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Plastic Left Headlight Cover",
+        "value":2,
+    },
+    "slotType" : "2107tmv_headlight_mb_L",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_headlight_mb_L", ["2107tmv_headlight_L"]],
+    ],
+},
+"2107tmv_headlight_mb_R": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Plastic Right Headlight Cover",
+        "value":2,
+    },
+    "slotType" : "2107tmv_headlight_mb_R",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_headlight_mb_R", ["2107tmv_headlight_R"]],
+    ],
+},
+//stok
+
+    "2107tmv_headlight_R_form": {
+        "information":{
+            "authors":"тимаев",
+            "name":"Halogen Right Headlight",
+            "value":190,
+        },
+        "slotType" : "2107tmv_headlight_R",
+        "slots": [
+            ["type",                "default",             "description"],
+            ["2107tmv_headglass_r", "2107tmv_headglass_r", "Glass"],
+            ["2107tmv_signal_r",    "2107tmv_signal_r",    "Signal",      {"coreSlot":true}],
+            ["2107tmv_chrome_r",    "2107tmv_form_r",      "Chrome Part", {"coreSlot":true}],
+            ["2107tmv_headlight_mb_R",    "",      "Right Headlight Cover"],
+        ],
+        "flexbodies": [
+             ["mesh", "[group]:", "nonFlexMaterials"],
+    
+             //["2107tmv_headlight_R_frame", ["2107tmv_radsupport"]],
+             ["2107tmv_headlightbox_R", ["2107tmv_headlight_R"]],
+
+
+             
+    
+             //{"deformGroup":"headlightglass_R_break", "deformMaterialBase":"2107tmv_lights_b", "deformMaterialDamaged":"2107tmv_lights_dmg_b"},
+             //["2107tmv_signal_R_late", ["2107tmv_headlight_R"]],
+             {"deformGroup":""},
+        ],
+        "components": {
+        "electrics": {
+            "customValues": [
+                ["electricsName", "electricsFunction"],
+                ["lowbeam_filament","electrics.lowbeam * electrics.electricalLoadCoef"],
+                ["fog_filament","electrics.fog * electrics.electricalLoadCoef"],
+                ["highbeam_filament","electrics.highbeam * electrics.electricalLoadCoef"],
+                ["lowhighbeam_filament","electrics.lowhighbeam * electrics.electricalLoadCoef"],
+                ["signal_R_filament","electrics.signal_R * electrics.electricalLoadCoef"],
+
+            ]
+            "smoothers": [
+                ["electricsName", "smootherType", "params"],
+                ["lowbeam_filament","temporalNonLinear", [10,10]],
+                ["fog_filament","temporalNonLinear", [10,10]],
+                ["highbeam_filament","temporalNonLinear", [10,10]],
+                ["lowhighbeam_filament","temporalNonLinear", [10,10]],
+                ["signal_R_filament","temporalNonLinear", [10,10]],
+
+            ]
+        }
+    }
+    "glowMap":{
+            "vaz2107tmv_lights_glass_f":      {"simpleFunction":{"lowbeam_filament":0.49,"highbeam_filament":1},  "off":"vaz2107tmv_lights_glass_f",        "on":"vaz2107tmv_lights_glass_f_on", "on_intense":"vaz2107tmv_lights_glass_f_on",        "materialEmissiveScaling":{"on_max":0.49}},
+            "vaz2107tmv_signal_R_inner":      {"simpleFunction":{"signal_R_filament":1},  "off":"vaz2107tmv_signal_R_inner",        "on":"vaz2107tmv_signal_R_inner_on", "on_intense":"vaz2107tmv_signal_R_inner_on",        "materialEmissiveScaling":{"on_max":0.49}},
+            "vaz2107tmv_lights_glass_signal_R":      {"simpleFunction":{"signal_R_filament":1},  "off":"vaz2107tmv_lights_glass_f",        "on":"vaz2107tmv_lights_glass_f_on", "on_intense":"vaz2107tmv_lights_glass_f_on",        "materialEmissiveScaling":{"on_max":0.49}},
+            "vaz2107tmv_lights":    {"simpleFunction":{"lowbeam_filament":0.49,"highbeam_filament":1}, "off":"vaz2107tmv_lights", "on":"vaz2107tmv_lights_on", "on_intense":"vaz2107tmv_lights_on_intense",      "materialEmissiveScaling":{"on_max":0.49}},
+            "vaz2107tmv_gabs":    {"simpleFunction":{"fog_filament":0.49,"lowhighbeam":1}, "off":"invis", "on":"vaz2107tmv_lights_on_gabs", "on_intense":"invis","materialEmissiveScaling":{"on_max":0.49}},
+    }
+    "props": [
+        ["func"      , "mesh"              , "idRef:", "idX:", "idY:"            , "baseRotation"        , "rotation"                 , "translation"        , "min", "max", "offset", "multiplier"],
+        {
+            "lightInnerAngle":0,
+            "lightOuterAngle":120,
+            "lightColor":{"r":255, "g":217, "b":105, "a":255},
+            "lightAttenuation":{"x":0, "y":1, "z":1},
+            "lightCastShadows":true,
+            "flareName":"vehicleHeadLightFlare",
+            "flareScale":0.0,
+            "cookieName":"art/special/BNG_light_cookie_headlight.dds"
+            "texSize":312,
+            "shadowSoftness":0.5,
+        },
+        //low beams
+        ["lowbeam_filament"    , "SPOTLIGHT"        , "he4r", "he3r", "he2r", {"x": -5, "y":0, "z":190} , {"x":0, "y":0, "z":0}    , {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":0.583, "y":0.387, "z":0.098},"lightRange":50,"lightBrightness":0.65,"lightOuterAngle":105,"flareScale":0.0, "deformGroup":"headlightglass_R_break", "lightScaling":{}}],
+        //high beams
+        ["highbeam_filament" ,         "SPOTLIGHT"        , "he4r", "he3r", "he2r", {"x": 1, "y":0, "z":190} , {"x":0, "y":0, "z":0}    , {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":0.583, "y":0.387, "z":0.098},"lightRange":90,"lightBrightness":0.9,"lightOuterAngle":110,"flareScale":0.0,"deformGroup":"headlightglass_R_break", "lightScaling":{}}],
+    ],
+        "nodes": [
+             ["id",   "posX",  "posY",  "posZ"],
+             //--HEADLIGHT--
+             //right
+             {"selfCollision":true},
+             {"collision":true},
+             {"nodeMaterial":"|NM_PLASTIC"},
+             {"frictionCoef":0.5},
+             {"nodeWeight":0.86},
+             {"group":"2107tmv_headlight_R"},
+             ["he1r",-0.35400,-1.80710, 0.73970],
+             ["he3r",-0.34920,-1.78600, 0.56830],
+             ["he2r",-0.66810,-1.77570, 0.73970],
+             ["he4r",-0.66810,-1.74600, 0.56830],
+             {"selfCollision":false},
+             {"group":""},  
+             ["he5r",-0.53450,-1.69010, 0.64220],
+        ],
+    "beams": [
+          ["id1:",  "id2:"],
+          //--HEADLIGHT--
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":669301.6,"beamDamp":77.4},
+          {"deformGroup":"headlightglass_R_break", "deformationTriggerRatio":0.005},
+          {"beamDeform":6720.9,"beamStrength":"FLT_MAX"},
+          //headlight main shape
+          //{"deformGroup":"headlightglass_R_break", "deformationTriggerRatio":0.005},
+          {"deformLimitExpansion":1.1},
+          ["he1r",  "he2r"],
+          ["he3r",  "he4r"],
+          ["he1r",  "he3r"],
+          ["he2r",  "he4r"],
+          ["he1r",  "he4r"],
+          ["he2r",  "he3r"],
+          ["he1r",  "he5r"],
+          ["he2r",  "he5r"],
+          ["he3r",  "he5r"],
+          ["he4r",  "he5r"],
+          {"breakGroup":"headlight_a_R"},
+          {"beamDeform":1560.9,"beamStrength":"FLT_MAX"},
+          ["f17rr", "he5r"],
+          {"deformGroup":"headlight_R_break", "deformationTriggerRatio":0.005},
+          //attach
+          {"deformLimitExpansion":""},
+          {"disableTriangleBreaking":true},
+          {"beamSpring":251301.6,"beamDamp":77.4},
+          {"beamDeform":101475.7,"beamStrength":11175.7},
+          //{"breakGroup":"headlight_a_R"},
+          ["he5r",  "f15rr"],
+          ["he5r",  "rd3r"],
+          ["he2r",  "f15rr"],
+          ["he4r",  "f15rr"],
+          ["he4r",  "f16rr"],
+
+
+          ["he4r",  "rd2rr"],
+          ["he1r",  "f13rr"],
+
+
+          ["he1r",  "rd3r"],
+          ["he1r",  "f15rr"],
+          ["he3r",  "rd3r"],
+          ["he3r",  "rd1r"],
+          {"breakGroup":""},
+          {"deformGroup":""},
+
+          //headlight support beams
+          {"beamType":"|SUPPORT", "beamLongBound":4},
+          {"beamSpring":84101.6,"beamDamp":77.4},
+          {"beamDeform":4295.7,"beamStrength":8643},
+          {"optional":true},
+          ["he2r",  "rd1r"],
+          //["he4r","h4"],
+          ["he1r",  "rd1r"],
+          {"optional":false},
+
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"deformLimitExpansion":1.1},
+    ],        "triangles": [
+                ["id1:", "id2:", "id3:"],
+                //right headlight
+                {"groundModel":"plastic"},
+                {"group":"2107tmv_headlight_R"},
+                {"dragCoef":3},
+                ["he3r", "he1r", "he4r"],
+                ["he4r", "he1r", "he2r"],
+                ["he4r", "he2r", "he5r"],
+                ["he1r", "he5r", "he2r"],
+                ["he3r", "he5r", "he1r"],
+                ["he4r", "he5r", "he3r"],
+                {"group":""},
+        ],
+    },
+    "2107tmv_headlight_L_form": {
+        "information":{
+            "authors":"тимаев",
+            "name":"Halogen Left Headlight",
+            "value":190,
+        },
+        "slotType" : "2107tmv_headlight_L",
+        "slots": [
+            ["type",                "default",             "description"],
+            ["2107tmv_headglass_l", "2107tmv_headglass_l", "Glass",       {"coreSlot":true}],
+            ["2107tmv_signal_l",    "2107tmv_signal_l",    "Signal",      {"coreSlot":true}],
+            ["2107tmv_chrome_l",    "2107tmv_form_l",      "Chrome Part", {"coreSlot":true}],
+            ["2107tmv_headlight_mb_L",    "",      "Left Headlight Cover"],
+        ],
+        "flexbodies": [
+             ["mesh", "[group]:", "nonFlexMaterials"], 
+    
+             //["2107tmv_headlight_L_frame", ["2107tmv_radsupport"]],
+             ["2107tmv_headlightbox_L", ["2107tmv_headlight_L"]],
+
+    
+             //{"deformGroup":"headlightglass_L_break", "deformMaterialBase":"2107tmv_lights_b", "deformMaterialDamaged":"2107tmv_lights_dmg_b"},
+             //["2107tmv_signal_L_late", ["2107tmv_headlight_L"]],
+             {"deformGroup":""},
+        ],
+        "components": {
+        "electrics": {
+            "customValues": [
+                ["electricsName", "electricsFunction"],
+                ["lowbeam_filament","electrics.lowbeam * electrics.electricalLoadCoef"],
+                ["fog_filament","electrics.fog * electrics.electricalLoadCoef"],
+                ["highbeam_filament","electrics.highbeam * electrics.electricalLoadCoef"],
+                ["lowhighbeam_filament","electrics.lowhighbeam * electrics.electricalLoadCoef"],
+                ["signal_L_filament","electrics.signal_L * electrics.electricalLoadCoef"],
+
+
+            ]
+            "smoothers": [
+                ["electricsName", "smootherType", "params"],
+                ["lowbeam_filament","temporalNonLinear", [10,10]],
+                ["fog_filament","temporalNonLinear", [10,10]],
+                ["highbeam_filament","temporalNonLinear", [10,10]],
+                ["lowhighbeam_filament","temporalNonLinear", [10,10]],
+                ["signal_L_filament","temporalNonLinear", [10,10]],
+
+
+            ]
+        }
+    }
+    "glowMap":{
+            "vaz2107tmv_lights_glass_f":      {"simpleFunction":{"lowbeam_filament":0.49,"highbeam_filament":1},  "off":"vaz2107tmv_lights_glass_f",        "on":"vaz2107tmv_lights_glass_f_on", "on_intense":"vaz2107tmv_lights_glass_f_on",        "materialEmissiveScaling":{"on_max":0.49}},
+            "vaz2107tmv_signal_L_inner":      {"simpleFunction":{"signal_L_filament":1},  "off":"vaz2107tmv_signal_L_inner",        "on":"vaz2107tmv_signal_L_inner_on", "on_intense":"vaz2107tmv_signal_L_inner_on",        "materialEmissiveScaling":{"on_max":0.49}},
+            "vaz2107tmv_lights_glass_signal_L":      {"simpleFunction":{"signal_L_filament":1},  "off":"vaz2107tmv_lights_glass_f",        "on":"vaz2107tmv_lights_glass_f_on", "on_intense":"vaz2107tmv_lights_glass_f_on",        "materialEmissiveScaling":{"on_max":0.49}},
+            "vaz2107tmv_lights":    {"simpleFunction":{"lowbeam_filament":0.49,"highbeam_filament":1}, "off":"vaz2107tmv_lights", "on":"vaz2107tmv_lights_on", "on_intense":"vaz2107tmv_lights_on_intense",      "materialEmissiveScaling":{"on_max":0.49}},
+            "vaz2107tmv_gabs":    {"simpleFunction":{"fog_filament":0.49,"lowhighbeam":1}, "off":"invis", "on":"vaz2107tmv_lights_on_gabs", "on_intense":"invis","materialEmissiveScaling":{"on_max":0.49}},
+    }	
+    "props": [
+        ["func"      , "mesh"              , "idRef:", "idX:", "idY:"            , "baseRotation"        , "rotation"                 , "translation"        , "min", "max", "offset", "multiplier"],
+        {
+            "lightInnerAngle":0,
+            "lightOuterAngle":120,
+            "lightColor":{"r":255, "g":217, "b":105, "a":255},
+            "lightAttenuation":{"x":0, "y":1, "z":1},
+            "lightCastShadows":true,
+            "flareName":"vehicleHeadLightFlare",
+            "flareScale":0.0,
+            "cookieName":"art/special/BNG_light_cookie_headlight.dds"
+            "texSize":312,
+            "shadowSoftness":0.5,
+			
+        },
+
+        //gabs
+        //low beams angled right slightly to avoid blinding oncoming traffic
+        ["lowbeam_filament"    , "SPOTLIGHT"        , "he4l", "he3l", "he2l", {"x": -5, "y":20, "z":0} , {"x":0, "y":0, "z":0}    , {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":0.599, "y":0.387, "z":-0.098},"lightRange":50,"lightBrightness":0.65,"lightOuterAngle":105,"flareScale":0.0,"deformGroup":"headlightglass_L_break", "lightScaling":{}}],
+        //high beam
+        ["highbeam_filament" ,         "SPOTLIGHT"        , "he4l", "he3l", "he2l", {"x": 1, "y":0, "z":-10} , {"x":0, "y":0, "z":0}    , {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":0.599, "y":0.387, "z":-0.098},"lightRange":90,"lightBrightness":0.9,"lightOuterAngle":110,"flareScale":0.0,"deformGroup":"headlightglass_L_break", "lightScaling":{}}],
+     ],
+        "nodes": [
+             ["id",   "posX",  "posY",  "posZ"],
+             //--HEADLIGHT--
+             //left
+             {"selfCollision":true},
+             {"collision":true},
+             {"nodeMaterial":"|NM_PLASTIC"},
+             {"frictionCoef":0.5},
+             {"nodeWeight":0.86},
+             {"group":"2107tmv_headlight_L"},
+             ["he1l", 0.35420,-1.80710, 0.73970],
+             ["he3l", 0.34940,-1.78600, 0.56830],
+             ["he2l", 0.66830,-1.77570, 0.73970],
+             ["he4l", 0.66830,-1.74600, 0.56830],
+             {"selfCollision":false},
+             {"group":""},  
+             ["he5l", 0.53450,-1.69010, 0.64220],
+
+        ],
+    "beams": [
+          ["id1:",  "id2:"],
+          //--HEADLIGHT--
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":1505301.6,"beamDamp":77.4},
+          {"deformGroup":"headlightglass_L_break", "deformationTriggerRatio":0.005},
+          {"beamDeform":6720.9,"beamStrength":"FLT_MAX"},
+          //headlight main shape
+          {"deformLimitExpansion":1.1},
+          //{"deformGroup":"headlightglass_L_break", "deformationTriggerRatio":0.01},
+          ["he1l",  "he2l"],
+          ["he3l",  "he4l"],
+          ["he1l",  "he3l"],
+          ["he2l",  "he4l"],
+          ["he1l",  "he4l"],
+          ["he2l",  "he3l"],
+          ["he1l",  "he5l"],
+          ["he2l",  "he5l"],
+          ["he3l",  "he5l"],
+          ["he4l",  "he5l"],
+          {"breakGroup":"headlight_a_L"},
+          {"beamDeform":1560.9,"beamStrength":"FLT_MAX"},
+          ["f17ll", "he5l"],
+          {"deformGroup":"headlight_L_break", "deformationTriggerRatio":0.005},
+          //attach
+          {"deformLimitExpansion":""},
+          {"disableTriangleBreaking":true},
+          {"beamSpring":251301.6,"beamDamp":77.4},
+          {"beamDeform":101475.7,"beamStrength":11175.7},
+          {"breakGroup":"headlight_a_L"},
+          ["he5l",  "f15ll"],
+          ["he5l",  "rd3l"],
+          ["he2l",  "f15ll"],
+          ["he4l",  "f15ll"],
+          ["he4l",  "f16ll"],
+
+          ["he4l",  "rd2ll"],
+          ["he1l",  "f13ll"],
+
+          ["he1l",  "f15ll"],
+          ["he1l",  "rd3l"],
+          ["he3l",  "rd3l"],
+          ["he3l",  "rd1l"],
+          {"breakGroup":""},
+          {"deformGroup":""},
+
+          //headlight support beams
+          {"beamType":"|SUPPORT", "beamLongBound":4},
+          {"beamSpring":502101.6,"beamDamp":77.4},
+          {"beamDeform":10216.8,"beamStrength":255420},
+          {"optional":true},
+          ["he2l",  "rd1l"],
+          //["he4l","h4"],
+          ["he1l",  "rd1l"],
+          {"optional":false},
+
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"deformLimitExpansion":1.1},
+    ],
+
+        "triangles": [
+                ["id1:", "id2:", "id3:"],
+                //left headlight
+                {"groundModel":"plastic"},
+                {"group":"2107tmv_headlight_L"},
+                {"dragCoef":3},
+                ["he1l", "he3l", "he4l"],
+                ["he1l", "he4l", "he2l"],
+                ["he2l", "he4l", "he5l"],
+                ["he5l", "he1l", "he2l"],
+                ["he5l", "he3l", "he1l"],
+                ["he5l", "he4l", "he3l"],
+                {"group":""},
+                {"breakGroup":""},
+        ],
+    },
+    
+
+
+
+
+
+
+
+
+
+
+///////////////glassssssses
+"2107tmv_headglass_l_form": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Kirzhach Left Headlight Glass",
+        "value":190,
+    },
+    "slotType" : "2107tmv_headglass_l",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"], 
+         {"deformGroup":"headlightglass_L_break", "deformMaterialBase":"vaz2107tmv_lights_glass_f", "deformMaterialDamaged":"vaz2107tmv_lights_glass_f_dmg"},
+         ["2107tmv_headlightglass_form_L", ["2107tmv_headlight_L"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound4", "deformVolume":0.5}],
+         {"deformGroup":""},
+    ],
+},
+"2107tmv_headglass_l_osvar": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Osvar Left Headlight Glass",
+        "value":190,
+    },
+    "slotType" : "2107tmv_headglass_l",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"], 
+         {"deformGroup":"headlightglass_L_break", "deformMaterialBase":"vaz2107tmv_lights_glass_f", "deformMaterialDamaged":"vaz2107tmv_lights_glass_f_dmg"},
+         ["2107tmv_headlightglass_osvar_L", ["2107tmv_headlight_L"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound4", "deformVolume":0.5}],
+         {"deformGroup":""},
+    ],
+},
+"2107tmv_headglass_czech_l": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Czechoslovakia Left Headlight Glass",
+        "value":190,
+    },
+    "slotType" : "2107tmv_headglass_l",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"], 
+         {"deformGroup":"headlightglass_L_break", "deformMaterialBase":"vaz2107tmv_lights_glass_f", "deformMaterialDamaged":"vaz2107tmv_lights_glass_f_dmg"},
+         ["2107tmv_headlightglass_czech_L", ["2107tmv_headlight_L"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound4", "deformVolume":0.5}],
+         {"deformGroup":""},
+    ],
+},
+
+//r
+"2107tmv_headglass_form_r": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Kirzhach Right Headlight Glass",
+        "value":190,
+    },
+    "slotType" : "2107tmv_headglass_r",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"], 
+         {"deformGroup":"headlightglass_R_break", "deformMaterialBase":"vaz2107tmv_lights_glass_f", "deformMaterialDamaged":"vaz2107tmv_lights_glass_f_dmg"},
+         ["2107tmv_headlightglass_form_R", ["2107tmv_headlight_R"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound4", "deformVolume":0.5}],
+         {"deformGroup":""},
+    ],
+},
+"2107tmv_headglass_osvar_r": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Osvar Right Headlight Glass",
+        "value":190,
+    },
+    "slotType" : "2107tmv_headglass_r",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"], 
+         {"deformGroup":"headlightglass_R_break", "deformMaterialBase":"vaz2107tmv_lights_glass_f", "deformMaterialDamaged":"vaz2107tmv_lights_glass_f_dmg"},
+         ["2107tmv_headlightglass_osvar_R", ["2107tmv_headlight_R"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound4", "deformVolume":0.5}],
+         {"deformGroup":""},
+    ],
+},
+"2107tmv_headglass_czech_r": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Czechoslovakia Right Headlight Glass",
+        "value":190,
+    },
+    "slotType" : "2107tmv_headglass_r",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"], 
+         {"deformGroup":"headlightglass_R_break", "deformMaterialBase":"vaz2107tmv_lights_glass_f", "deformMaterialDamaged":"vaz2107tmv_lights_glass_f_dmg"},
+         ["2107tmv_headlightglass_czech_R", ["2107tmv_headlight_R"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound4", "deformVolume":0.5}],
+         {"deformGroup":""},
+    ],
+},
+//   -------------------------     SIGNALS    ------------------------------------------     
+
+//l
+"2107tmv_signal_l_osvar": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Osvar Left Signal",
+        "value":190,
+    },
+    "slotType" : "2107tmv_signal_l",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"], 
+         {"deformGroup":"headlight_L_break", "deformMaterialBase":"vaz2107tmv_lights", "deformMaterialDamaged":"vaz2107tmv_lights"},
+         ["2107tmv_signal_osvar_L", ["2107tmv_headlight_L"]],
+         {"deformGroup":""},
+    ],
+},
+
+//r
+
+
+"2107tmv_signal_r_osvar": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Osvar Right Signal",
+        "value":190,
+    },
+    "slotType" : "2107tmv_signal_r",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"], 
+         {"deformGroup":"headlight_L_break", "deformMaterialBase":"vaz2107tmv_lights", "deformMaterialDamaged":"vaz2107tmv_lights"},
+         ["2107tmv_signal_osvar_R", ["2107tmv_headlight_R"]],
+         {"deformGroup":""},
+    ],
+},
+//l
+"2107tmv_signal_l_form": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Kirzhach Left Signal",
+        "value":190,
+    },
+    "slotType" : "2107tmv_signal_l",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"], 
+         {"deformGroup":"headlight_L_break", "deformMaterialBase":"vaz2107tmv_lights", "deformMaterialDamaged":"vaz2107tmv_lights"},
+         ["2107tmv_signal_form_L", ["2107tmv_headlight_L"]],
+         {"deformGroup":""},
+    ],
+},
+
+//r
+
+
+"2107tmv_signal_r_form": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Kirzhach Right Signal",
+        "value":190,
+    },
+    "slotType" : "2107tmv_signal_r",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"], 
+         {"deformGroup":"headlight_L_break", "deformMaterialBase":"vaz2107tmv_lights", "deformMaterialDamaged":"vaz2107tmv_lights"},
+         ["2107tmv_signal_form_R", ["2107tmv_headlight_R"]],
+         {"deformGroup":""},
+    ],
+},
+
+
+
+"2107tmv_signal_l_czech": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Czech Left Signal",
+        "value":190,
+    },
+    "slotType" : "2107tmv_signal_l",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"], 
+         {"deformGroup":"headlight_L_break", "deformMaterialBase":"vaz2107tmv_lights", "deformMaterialDamaged":"vaz2107tmv_lights"},
+         ["2107tmv_signal_czech_L", ["2107tmv_headlight_L"]],
+                  {"deformGroup":""},
+    ],
+},
+
+//r
+
+
+"2107tmv_signal_r_czech": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Czech Right Signal",
+        "value":190,
+    },
+    "slotType" : "2107tmv_signal_r",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"], 
+         {"deformGroup":"headlight_L_break", "deformMaterialBase":"vaz2107tmv_lights", "deformMaterialDamaged":"vaz2107tmv_lights"},
+         ["2107tmv_signal_czech_R", ["2107tmv_headlight_R"]],
+                  {"deformGroup":""},
+    ],
+},
+
+
+
+
+
+
+
+//chromicks            
+
+
+
+
+
+
+
+
+
+
+"2107tmv_form_l": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Kirzhach Left Reflector",
+        "value":190,
+    },
+    "slotType" : "2107tmv_chrome_l",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"], 
+         {"deformGroup":"headlight_L_break", "deformMaterialBase":"vaz2107tmv_lights", "deformMaterialDamaged":"vaz2107tmv_lights"},
+         ["2107tmv_headlight_form_L", ["2107tmv_headlight_L"]],
+         ["2107tmv_headlightmirrir_form_L", ["2107tmv_headlight_L"]],
+         {"deformGroup":""},
+    ],
+},
+
+//r
+
+                    ////////////////////////////////////////////////////////////////////////////////////////////////////////
+"2107tmv_form_r": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Kirzhach Right Reflector",
+        "value":190,
+    },
+    "slotType" : "2107tmv_chrome_r",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"], 
+         {"deformGroup":"headlight_R_break", "deformMaterialBase":"vaz2107tmv_lights", "deformMaterialDamaged":"vaz2107tmv_lights"},
+         ["2107tmv_headlight_form_R", ["2107tmv_headlight_R"]],
+         ["2107tmv_headlightmirrir_form_R", ["2107tmv_headlight_R"]],
+         {"deformGroup":""},
+    ],
+},
+
+
+
+"2107tmv_osvar_l": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Osvar Left Reflector",
+        "value":190,
+    },
+    "slotType" : "2107tmv_chrome_l",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"], 
+         {"deformGroup":"headlight_L_break", "deformMaterialBase":"vaz2107tmv_lights", "deformMaterialDamaged":"vaz2107tmv_lights"},
+         ["2107tmv_headlight_osvar_L", ["2107tmv_headlight_L"]],
+         ["2107tmv_headlightmirrir_form_L", ["2107tmv_headlight_L"]],
+         {"deformGroup":""},
+    ],
+},
+
+//r
+
+
+"2107tmv_osvar_r": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Osvar Right Reflector",
+        "value":190,
+    },
+    "slotType" : "2107tmv_chrome_r",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"], 
+         {"deformGroup":"headlight_R_break", "deformMaterialBase":"vaz2107tmv_lights", "deformMaterialDamaged":"vaz2107tmv_lights"},
+         ["2107tmv_headlight_osvar_R", ["2107tmv_headlight_R"]],
+         ["2107tmv_headlightmirrir_form_R", ["2107tmv_headlight_R"]],
+    ],
+},
+
+
+
+
+"2107tmv_czech_l": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Czechoslovakia Left Reflector",
+        "value":190,
+    },
+    "slotType" : "2107tmv_chrome_l",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"], 
+         {"deformGroup":"headlight_L_break", "deformMaterialBase":"vaz2107tmv_lights", "deformMaterialDamaged":"vaz2107tmv_lights"},
+         ["2107tmv_headlight_czech_L", ["2107tmv_headlight_L"]],
+         ["2107tmv_headlightmirrir_czech_L", ["2107tmv_headlight_L"]],
+         {"deformGroup":""},
+    ],
+},
+
+//r
+
+
+"2107tmv_czech_r": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Czechoslovakia Right Reflector",
+        "value":190,
+    },
+    "slotType" : "2107tmv_chrome_r",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"], 
+         {"deformGroup":"headlight_R_break", "deformMaterialBase":"vaz2107tmv_lights", "deformMaterialDamaged":"vaz2107tmv_lights"},
+         ["2107tmv_headlight_czech_R", ["2107tmv_headlight_R"]],
+         ["2107tmv_headlightmirrir_czech_R", ["2107tmv_headlight_R"]],
+         {"deformGroup":""},
+    ],
+},
+}

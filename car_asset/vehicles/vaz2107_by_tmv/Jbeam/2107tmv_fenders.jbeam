@@ -1,0 +1,1520 @@
+{
+"2107tmv_fender_R": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Front Right Fender",
+        "value":275,
+    },
+    "slotType" : "2107tmv_fender_R",
+    "slots": [
+        ["type",                   "default",               "description"],
+        //["2107tmv_mudflap_fr",     "",                      "Mudflap"],
+        ["2107tmv_underfender_R",  "2107tmv_underfender_R", "Underfender"],
+        ["2107tmv_povtoritel_R",   "",                      "Fender Signal"],
+        //["2107tmv_fenderflare_FR", "",                      "Front Right Fender Flare"],
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_fender_R", ["2107tmv_fender_R"]],
+        {"deformGroup":""},
+    ],
+    "nodes": [
+         ["id",     "posX",  "posY",  "posZ"],
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"collision":true},
+         {"selfCollision":true},
+         //--FENDER--
+         {"group":"2107tmv_fender_R"},
+         {"nodeWeight":0.645},
+         ["fe1r",  -0.76730,-0.64420, 0.27450],
+         ["fe2r",  -0.76730,-0.82520, 0.27450],
+         ["fe3r",  -0.80730,-0.67820, 0.58520],
+         ["fe4r",  -0.80870,-0.92660, 0.56780],
+         ["fe5r",  -0.80240,-1.19320, 0.64310],
+         ["fe6r",  -0.78730,-1.42890, 0.56120],
+         ["fe7r",  -0.76190,-0.65670, 0.88650],
+         ["fe8r",  -0.76220,-0.92260, 0.87070],
+         ["fe9r",  -0.75600,-1.19780, 0.85640],
+         ["fe10r", -0.73730,-1.49160, 0.82930],
+         ["fe11r", -0.70610,-1.75940, 0.78010],
+         ["fe12r", -0.72800,-1.71250, 0.53990],
+         ["fe12rr",-0.70370,-1.58480, 0.30540],
+         
+         //rigidifier
+         {"group":""},
+         {"collision":false},
+         {"selfCollision":false},
+         ["fe13r", -0.45730,-0.89420, 0.61320],
+         ["fe13fr",-0.45730,-1.45030, 0.62430],
+    ],
+    "beams": [
+          ["id1:",   "id2:"],
+          //--FENDER--
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":677661.6836,"beamDamp":61.92},
+          {"beamDeform":2623,"beamStrength":"FLT_MAX"},
+          //fender main shape
+          {"deformLimitExpansion":1.1},
+          {"deformGroup":"fendersignal_R_break","deformationTriggerRatio":0.02},
+          ["fe3r",   "fe4r"],
+          ["fe4r",   "fe5r"],
+          ["fe2r",   "fe4r"],
+          ["fe3r",   "fe7r"],
+          ["fe1r",   "fe3r"],
+          {"deformGroup":""},
+
+          ["fe1r",   "fe2r"],
+          ["fe5r",   "fe6r"],
+          ["fe6r",   "fe12r"],
+          ["fe7r",   "fe8r"],
+          ["fe8r",   "fe9r"],
+          ["fe9r",   "fe10r"],
+          ["fe4r",   "fe8r"],
+          ["fe5r",   "fe9r"],
+          ["fe6r",   "fe10r"],
+          ["fe11r",  "fe12r"],
+          ["fe11r",  "fe10r"],
+
+          ["fe12r",  "fe12rr"],
+          ["fe6r",   "fe12rr"],
+          
+          //surficial crossing
+          {"deformLimitExpansion":""},
+          {"beamDeform":1720,"beamStrength":"FLT_MAX"},
+          {"deformGroup":"fendersignal_R_break","deformationTriggerRatio":0.02},
+          ["fe3r",   "fe8r"],
+          ["fe4r",   "fe7r"],
+          ["fe4r",   "fe9r"],
+          {"deformGroup":""},
+
+          ["fe1r",   "fe4r"],
+          ["fe2r",   "fe3r"],
+          ["fe5r",   "fe8r"],
+          ["fe5r",   "fe10r"],
+          ["fe6r",   "fe9r"],
+          ["fe6r",   "fe11r"],
+          ["fe10r",  "fe12r"],
+
+          //corner rigids
+          {"beamSpring":501600,"beamDamp":43},
+          {"beamDeform":860,"beamStrength":"FLT_MAX"},
+          {"deformGroup":"fendersignal_R_break","deformationTriggerRatio":0.02},
+          ["fe3r",   "fe5r"],
+          {"deformGroup":""},
+
+          ["fe1r",   "fe7r"],
+          ["fe2r",   "fe8r"],
+          ["fe7r",   "fe9r"],
+          ["fe8r",   "fe10r"],
+          ["fe2r",   "fe5r"],
+          ["fe4r",   "fe6r"],
+          ["fe11r",  "fe9r"],
+
+          ["fe10r",  "fe12rr"],
+          ["fe11r",  "fe12rr"],
+          
+          //rigidifier
+          {"beamSpring":677661.6836,"beamDamp":86},
+          {"beamDeform":860,"beamStrength":"FLT_MAX"},
+          {"deformGroup":"fendersignal_R_break","deformationTriggerRatio":0.02},
+          ["fe3r",   "fe13r"],
+          ["fe4r",   "fe13r"],
+          {"deformGroup":""},
+
+          ["fe1r",   "fe13r"],
+          ["fe2r",   "fe13r"],
+          ["fe5r",   "fe13r"],
+          ["fe7r",   "fe13r"],
+          ["fe8r",   "fe13r"],
+          ["fe9r",   "fe13r"],
+
+          ["fe5r",   "fe13fr"],
+          ["fe6r",   "fe13fr"],
+          ["fe12r",  "fe13fr"],
+          ["fe10r",  "fe13fr"],
+          ["fe12rr", "fe13fr"],
+          ["fe11r",  "fe13fr"],
+          ["fe9r",   "fe13fr"],
+          
+          ["fe4r",   "fe13fr", {"beamDeform":516}],
+          
+          ["fe13r",  "fe13fr", {"beamDeform":17.2}],
+        
+          //attach
+          {"disableTriangleBreaking":true},
+          {"beamSpring":426861.6836,"beamDamp":103.2},
+          {"beamDeform":9283.7,"beamStrength":41495},
+          //firewall
+          {"breakGroup":"fender_a_R"},
+          {"deformGroup":"fendersignal_R_break","deformationTriggerRatio":0.02},
+          ["fe3r",   "f5rr"],
+          {"deformGroup":""},
+          ["fe2r",   "f5r"],
+          ["fe2r",   "f5rr"],
+          ["fe7r",   "f6rr"],
+          ["fe1r",   "f1rr"],
+          ["fe2r",   "f1rr"],
+          
+           ["fe7r",   "c1rr"],
+          ["fe7r",   "c2rr"],
+          ["fe7r",   "c3rr"],
+          ["fe7r",   "c3rrr"],
+          
+          //middle
+          {"beamDeform":16146.5,"beamStrength":41495},
+          {"breakGroup":"fender_b_R"},
+          {"deformGroup":"fendersignal_R_break","deformationTriggerRatio":0.02},
+          ["fe4r",   "f14rr"],
+          {"deformGroup":""},
+          ["fe8r",   "f14rr"],
+          ["fe9r",   "f14rr"],
+          ["fe9r",   "c2rr"],
+          ["fe10r",  "f15rr"],
+
+          //front
+          {"beamDeform":15217.7,"beamStrength":50095},
+          {"breakGroup":"fender_c_R"},
+          ["fe9r",   "f15rr"],
+          ["fe6r",   "f15rr"],
+          //["fe5r",   "f15rr"],
+
+          ["fe6r",   "f11rr"],
+          //["fe5r",   "f11rr"],
+          ["fe6r",   "f13rr"],
+          //["fe5r",   "f13rr"],
+
+          ["fe11r",  "f15rr"],
+          ["fe12r",  "f15rr"],
+          ["fe12r",  "f19rr"],
+          
+         
+          ["fe10r","f14rr"],
+          ["fe6r","f14rr"],
+          //["fe5r","f14rr"],
+          ["fe4r","c2rr"],
+          ["fe8r","c2rr"],
+          ["fe8r","c1rr"],
+          ["fe3r","c3rrr"],
+          ["fe12r","f16rr"],
+          ["fe11r","f16rr"],
+          
+          {"breakGroup":"fender_R_supportBeams"},
+
+          //fender support beams
+          {"beamType":"|SUPPORT", "beamLongBound":8},
+          {"beamSpring":677661.6836,"beamDamp":61.92},
+          {"beamDeform":8600,"beamStrength":255420},
+          ["fe1r",   "f2rr"],
+          ["fe1r",   "f1r"],
+          ["fe2r",   "f1r"],
+          ["fe9r",   "fs1r"],
+
+          {"beamDeform":5160,"beamStrength":255420},
+          ["fe4r",   "f5r"],
+          ["fe4r",   "f6r"],
+          ["fe3r",   "f1rr"],
+          ["fe3r",   "f6rr"],
+          ["fe8r",   "f6r"],
+          ["fe7r",   "f6r"],
+          ["fe8r",   "f6rr"],
+          ["fe5r",   "f15r"],
+          ["fe10r",  "f15r"],
+          ["fe7r",   "p1r"],
+          ["fe7r",   "p2r"],
+          ["fe7r",   "f1rr"],
+          ["fe8r",   "f5r"],
+          ["fe8r",   "fs1r"],
+          ["fe8r",   "f15r"],
+
+          //inter part triangle breaking triggers
+          {"beamType":"|SUPPORT", "beamLongBound":1.0},
+          {"beamSpring":0,"beamDamp":0},
+          {"beamDeform":860,"beamStrength":860},
+          {"optional":true},
+          {"breakGroup":"fender_body_R"},
+          ["f15r",   "fe11r"],
+          ["f5rr",   "fe4r"],
+          {"breakGroup":"fender_door_R"},
+          ["d5r",    "fe4r"],
+          {"breakGroup":""},
+          {"disableTriangleBreaking":false},
+          {"optional":false},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"deformLimitExpansion":1.1},
+    ],
+    "triangles": [
+            ["id1:",  "id2:",   "id3:"],
+            //right fender
+            {"groundModel":"metal"},
+            {"group":"2107tmv_fender_R"},
+            {"dragCoef":14.8},
+            ["fe3r",  "fe1r",   "fe2r"],
+            ["fe3r",  "fe2r",   "fe4r"],
+            ["fe7r",  "fe3r",   "fe4r"],
+            ["fe7r",  "fe4r",   "fe8r"],
+            ["fe8r",  "fe4r",   "fe5r"],
+            ["fe8r",  "fe5r",   "fe9r"],
+            ["fe9r",  "fe5r",   "fe6r"],
+            ["fe9r",  "fe6r",   "fe10r"],
+            ["fe10r", "fe6r",   "fe11r"],
+            ["fe11r", "fe6r",   "fe12r"],
+            
+            ["fe6r",  "fe12rr", "fe12r"],
+            
+            //["fe5r","fe4r","fe6r"],
+
+            //{"breakGroup":"fender_body_R"},
+            //["f15rr", "fe11r", "fe12r"],
+            //["f19rr", "f15rr", "fe12r"],
+            //["f19rr", "fe12r", "fe6r"],
+            //["fe6r", "fe5r", "fe13r"],
+            //["fe13r", "fe5r", "fe4r"],
+            //["fe13r", "fe4r", "fe2r"],
+            //["f10rr", "f19rr", "fe6r"],
+            //["f10rr", "fe6r", "fe13r"],
+            //["f19rr", "f10rr", "f18r"],
+            //
+            ////door to fender tris
+            //{"optional":true}
+            //{"breakGroup":["doorhinge_a_FR","doorhinge_b_FR","fender_door_R"]},
+            //["d7r", "fe3r", "fe7r"],
+            //["d7r", "d4r", "fe3r"],
+            //["d4r", "d1r", "fe3r"],
+            //["fe3r", "d1r", "fe1r"],
+            //{"optional":false}
+            //{"breakGroup":""},
+            {"group":""},
+    ],
+},
+"2107tmv_fender_L": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Front Left Fender",
+        "value":275,
+    },
+    "slotType" : "2107tmv_fender_L",
+    "slots": [
+        ["type",                   "default",               "description"],
+       // ["2107tmv_mudflap_fl",     "",                      "Mudflap"],
+        ["2107tmv_povtoritel_L",   "",                      "Fender Signal"],		
+        //["2107tmv_fenderflare_FL", "",                      "Front Left Fender Flare"],
+        ["2107tmv_underfender_L",  "2107tmv_underfender_L", "Underfender"],
+        //["2107tmv_antenna",        "",                      "Fender Antenna"],
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        //{"deformGroup":"fender_FL_dmg", "deformMaterialBase":"vaz2107tmv_body", "deformMaterialDamaged":"vaz2107tmv_body_dmg"},		 
+        ["2107tmv_fender_L", ["2107tmv_fender_L"]],
+        //{"deformGroup":""},		 
+
+       // ["2107tmv_underfender_L", ["2107tmv_fender_L"]],
+     ],
+    "nodes": [
+         ["id",     "posX",  "posY",  "posZ"],
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"collision":true},
+         {"selfCollision":true},
+         //--FENDER--
+         {"group":"2107tmv_fender_L"},
+         {"nodeWeight":0.645},
+         ["fe1l",   0.76730,-0.64420, 0.27450],
+         ["fe2l",   0.76730,-0.82520, 0.27450],
+         ["fe3l",   0.80730,-0.67820, 0.58520],
+         ["fe4l",   0.80870,-0.92660, 0.56780],
+         ["fe5l",   0.80240,-1.19320, 0.64310],
+         ["fe6l",   0.78730,-1.42890, 0.56120],
+         ["fe7l",   0.76190,-0.65670, 0.88650],
+         ["fe8l",   0.76220,-0.92260, 0.87070],
+         ["fe9l",   0.75600,-1.19780, 0.85640],
+         ["fe10l",  0.73730,-1.49160, 0.82930],
+         ["fe11l",  0.70610,-1.75940, 0.78010],
+         ["fe12l",  0.72800,-1.71250, 0.53990],
+         ["fe12ll", 0.70370,-1.58480, 0.30540],
+         
+         //rigidifier
+         {"group":""},
+         {"collision":false},
+         {"selfCollision":false},
+         ["fe13l",  0.45730,-0.89420, 0.61320],
+         ["fe13fl", 0.45730,-1.45030, 0.62430],
+    ],
+    "beams": [
+          ["id1:",   "id2:"],
+          //--FENDER--
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":677661.6836,"beamDamp":61.92},
+          {"beamDeform":2623,"beamStrength":"FLT_MAX"},
+          //fender main shape
+          {"deformLimitExpansion":1.1},
+          {"deformGroup":"fendersignal_L_break","deformationTriggerRatio":0.02},
+          ["fe3l",   "fe4l"],
+          ["fe4l",   "fe5l"],
+          ["fe2l",   "fe4l"],
+          ["fe3l",   "fe7l"],
+          ["fe1l",   "fe3l"],
+          {"deformGroup":""},
+
+          ["fe1l",   "fe2l"],
+          ["fe5l",   "fe6l"],
+          ["fe6l",   "fe12l"],
+          ["fe7l",   "fe8l"],
+          ["fe8l",   "fe9l"],
+          ["fe9l",   "fe10l"],
+          ["fe4l",   "fe8l"],
+          ["fe5l",   "fe9l"],
+          ["fe6l",   "fe10l"],
+          ["fe11l",  "fe12l"],
+          ["fe11l",  "fe10l"],
+
+          ["fe12l",  "fe12ll"],
+          ["fe6l",   "fe12ll"],
+          
+          //surficial crossing
+          {"deformLimitExpansion":""},
+          {"beamDeform":1720,"beamStrength":"FLT_MAX"},
+          {"deformGroup":"fendersignal_L_break","deformationTriggerRatio":0.02},
+          ["fe3l",   "fe8l"],
+          ["fe4l",   "fe7l"],
+          ["fe4l",   "fe9l"],
+          {"deformGroup":""},
+
+          ["fe1l",   "fe4l"],
+          ["fe2l",   "fe3l"],
+          ["fe5l",   "fe8l"],
+          ["fe5l",   "fe10l"],
+          ["fe6l",   "fe9l"],
+          ["fe6l",   "fe11l"],
+          ["fe10l",  "fe12l"],
+
+          //corner rigids
+          {"beamSpring":501600,"beamDamp":43},
+          {"beamDeform":860,"beamStrength":"FLT_MAX"},
+          {"deformGroup":"fendersignal_L_break","deformationTriggerRatio":0.02},
+          ["fe3l",   "fe5l"],
+          {"deformGroup":""},
+
+          ["fe1l",   "fe7l"],
+          ["fe2l",   "fe8l"],
+          ["fe7l",   "fe9l"],
+          ["fe8l",   "fe10l"],
+          ["fe2l",   "fe5l"],
+          ["fe4l",   "fe6l"],
+          ["fe11l",  "fe9l"],
+
+          ["fe10l",  "fe12ll"],
+          ["fe11l",  "fe12ll"],
+          
+          //rigidifier
+          {"beamSpring":677661.6836,"beamDamp":86},
+          {"beamDeform":860,"beamStrength":"FLT_MAX"},
+          {"deformGroup":"fendersignal_L_break","deformationTriggerRatio":0.02},
+          ["fe3l",   "fe13l"],
+          ["fe4l",   "fe13l"],
+          {"deformGroup":""},
+
+          ["fe1l",   "fe13l"],
+          ["fe2l",   "fe13l"],
+          ["fe5l",   "fe13l"],
+          ["fe7l",   "fe13l"],
+          ["fe8l",   "fe13l"],
+          ["fe9l",   "fe13l"],
+
+          ["fe5l",   "fe13fl"],
+          ["fe6l",   "fe13fl"],
+          ["fe12l",  "fe13fl"],
+          ["fe10l",  "fe13fl"],
+          ["fe12ll", "fe13fl"],
+          ["fe11l",  "fe13fl"],
+          ["fe9l",   "fe13fl"],
+          
+          ["fe4l",   "fe13fl", {"beamDeform":516}],
+          
+          ["fe13l",  "fe13fl", {"beamDeform":17.2}],
+        
+          //attach
+          {"disableTriangleBreaking":true},
+          {"beamSpring":426861.6836,"beamDamp":103.2},
+          {"beamDeform":9283.7,"beamStrength":41495},
+          //firewall
+          {"breakGroup":"fender_a_L"},
+          {"deformGroup":"fendersignalL_break","deformationTriggerRatio":0.02},
+          ["fe3l",   "f5ll"],
+          {"deformGroup":""},
+          ["fe2l",   "f5l"],
+          ["fe2l",   "f5ll"],
+          ["fe7l",   "f6ll"],
+          ["fe1l",   "f1ll"],
+          ["fe2l",   "f1ll"],
+          
+           ["fe7l",   "c1ll"],
+          ["fe7l",   "c2ll"],
+          ["fe7l",   "c3ll"],
+          ["fe7l",   "c3lll"],
+          
+          //middle
+          {"beamDeform":16146.5,"beamStrength":41495},
+          {"breakGroup":"fender_b_L"},
+          {"deformGroup":"fendersignal_L_break","deformationTriggerRatio":0.02},
+          ["fe4l",   "f14ll"],
+          {"deformGroup":""},
+          ["fe8l",   "f14ll"],
+          ["fe9l",   "f14ll"],
+          ["fe9l",   "c2ll"],
+          ["fe10l",  "f15ll"],
+
+          //front
+          {"beamDeform":15217.7,"beamStrength":50095},
+          {"breakGroup":"fender_c_L"},
+          ["fe9l",   "f15ll"],
+          ["fe6l",   "f15ll"],
+          //["fe5l",   "f15ll"],
+
+          ["fe6l",   "f11ll"],
+          //["fe5l",   "f11ll"],
+          ["fe6l",   "f13ll"],
+          //["fe5l",   "f13ll"],
+
+          ["fe11l",  "f15ll"],
+          ["fe12l",  "f15ll"],
+          ["fe12l",  "f19ll"],
+          
+         
+          ["fe10l","f14ll"],
+          ["fe6l","f14ll"],
+          //["fe5l","f14ll"],
+          ["fe4l","c2ll"],
+          ["fe8l","c2ll"],
+          ["fe8l","c1ll"],
+          ["fe3l","c3lll"],
+          ["fe12l","f16ll"],
+          ["fe11l","f16ll"],
+          
+          {"breakGroup":"fender_L_supportBeams"},
+
+          //fender support beams
+          {"beamType":"|SUPPORT", "beamLongBound":8},
+          {"beamSpring":677661.6836,"beamDamp":61.92},
+          {"beamDeform":8600,"beamStrength":255420},
+          ["fe1l",   "f2ll"],
+          ["fe1l",   "f1l"],
+          ["fe2l",   "f1l"],
+          ["fe9l",   "fs1l"],
+
+          {"beamDeform":5160,"beamStrength":255420},
+          ["fe4l",   "f5l"],
+          ["fe4l",   "f6l"],
+          ["fe3l",   "f1ll"],
+          ["fe3l",   "f6ll"],
+          ["fe8l",   "f6l"],
+          ["fe7l",   "f6l"],
+          ["fe8l",   "f6ll"],
+          ["fe5l",   "f15l"],
+          ["fe10l",  "f15l"],
+          ["fe7l",   "p1l"],
+          ["fe7l",   "p2l"],
+          ["fe7l",   "f1ll"],
+          ["fe8l",   "f5l"],
+          ["fe8l",   "fs1l"],
+          ["fe8l",   "f15l"],
+
+          //inter part triangle breaking triggers
+          {"beamType":"|SUPPORT", "beamLongBound":1.0},
+          {"beamSpring":0,"beamDamp":0},
+          {"beamDeform":860,"beamStrength":860},
+          {"optional":true},
+          {"breakGroup":"fender_body_L"},
+          ["f15l",   "fe11l"],
+          ["f5ll",   "fe4l"],
+          {"breakGroup":"fender_door_L"},
+          ["d5l",    "fe4l"],
+          {"breakGroup":""},
+          {"disableTriangleBreaking":false},
+          {"optional":false},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"deformLimitExpansion":1.1},
+    ],
+    "triangles": [
+            ["id1:",  "id2:",  "id3:"],
+            //right fender
+            {"groundModel":"metal"},
+            {"group":"2107tmv_fender_L"},
+            {"dragCoef":14.8},
+            ["fe3l",  "fe2l",  "fe1l"],
+            ["fe3l",  "fe4l",  "fe2l"],
+            ["fe7l",  "fe4l",  "fe3l"],
+            ["fe7l",  "fe8l",  "fe4l"],
+            ["fe8l",  "fe5l",  "fe4l"],
+            ["fe8l",  "fe9l",  "fe5l"],
+            ["fe9l",  "fe6l",  "fe5l"],
+            ["fe9l",  "fe10l", "fe6l"],
+            ["fe10l", "fe11l", "fe6l"],
+            ["fe11l", "fe12l", "fe6l"],
+            
+            ["fe6l",  "fe12l", "fe12ll"],
+            
+            //["fe5l","fe4l","fe6l"],
+
+            //{"breakGroup":"fender_body_R"},
+            //["f15ll", "fe11l", "fe12l"],
+            //["f19ll", "f15ll", "fe12l"],
+            //["f19ll", "fe12l", "fe6l"],
+            //["fe6l", "fe5l", "fe13l"],
+            //["fe13l", "fe5l", "fe4l"],
+            //["fe13l", "fe4l", "fe2l"],
+            //["f10ll", "f19ll", "fe6l"],
+            //["f10ll", "fe6l", "fe13l"],
+            //["f19ll", "f10ll", "f18l"],
+            //
+            ////door to fender tris
+            //{"optional":true}
+            //{"breakGroup":["doorhinge_a_FR","doorhinge_b_FR","fender_door_R"]},
+            //["d7l", "fe3l", "fe7l"],
+            //["d7l", "d4l", "fe3l"],
+            //["d4l", "d1l", "fe3l"],
+            //["fe3l", "d1l", "fe1l"],
+            //{"optional":false}
+            //{"breakGroup":""},
+            {"group":""},
+    ],
+},
+//offroad
+"2107tmv_fender_R_off": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Offroad Cut Front Right Fender",
+        "value":275,
+    },
+    "slotType" : "2107tmv_fender_R",
+    "slots": [
+        ["type",                   "default",               "description"],
+        ["2107tmv_povtoritel_R",   "",                      "Fender Signal"],
+        //["2107tmv_fenderflare_FR", "",                      "Front Right Fender Flare"],
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_fenderflare_FR_off", ["2107tmv_fender_R"]],
+        ["2107tmv_fender_R_off", ["2107tmv_fender_R"]],
+        {"deformGroup":""},
+    ],
+    "nodes": [
+         ["id",     "posX",  "posY",  "posZ"],
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"collision":true},
+         {"selfCollision":true},
+         //--FENDER--
+         {"group":"2107tmv_fender_R"},
+         {"nodeWeight":0.645},
+         ["fe1r",  -0.76730,-0.64420, 0.27450],
+         ["fe2r",  -0.76730,-0.82520, 0.27450],
+         ["fe3r",  -0.80730,-0.67820, 0.58520],
+         ["fe4r",  -0.80870,-0.92660, 0.56780],
+         ["fe5r",  -0.80240,-1.19320, 0.64310],
+         ["fe6r",  -0.78730,-1.42890, 0.56120],
+         ["fe7r",  -0.76190,-0.65670, 0.88650],
+         ["fe8r",  -0.76220,-0.92260, 0.87070],
+         ["fe9r",  -0.75600,-1.19780, 0.85640],
+         ["fe10r", -0.73730,-1.49160, 0.82930],
+         ["fe11r", -0.70610,-1.75940, 0.78010],
+         ["fe12r", -0.72800,-1.71250, 0.53990],
+         ["fe12rr",-0.70370,-1.58480, 0.30540],
+         
+         //rigidifier
+         {"group":""},
+         {"collision":false},
+         {"selfCollision":false},
+         ["fe13r", -0.45730,-0.89420, 0.61320],
+         ["fe13fr",-0.45730,-1.45030, 0.62430],
+    ],
+    "beams": [
+          ["id1:",   "id2:"],
+          //--FENDER--
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":677661.6836,"beamDamp":61.92},
+          {"beamDeform":2623,"beamStrength":"FLT_MAX"},
+          //fender main shape
+          {"deformLimitExpansion":1.1},
+          {"deformGroup":"fendersignal_R_break","deformationTriggerRatio":0.02},
+          ["fe3r",   "fe4r"],
+          ["fe4r",   "fe5r"],
+          ["fe2r",   "fe4r"],
+          ["fe3r",   "fe7r"],
+          ["fe1r",   "fe3r"],
+          {"deformGroup":""},
+
+          ["fe1r",   "fe2r"],
+          ["fe5r",   "fe6r"],
+          ["fe6r",   "fe12r"],
+          ["fe7r",   "fe8r"],
+          ["fe8r",   "fe9r"],
+          ["fe9r",   "fe10r"],
+          ["fe4r",   "fe8r"],
+          ["fe5r",   "fe9r"],
+          ["fe6r",   "fe10r"],
+          ["fe11r",  "fe12r"],
+          ["fe11r",  "fe10r"],
+
+          ["fe12r",  "fe12rr"],
+          ["fe6r",   "fe12rr"],
+          
+          //surficial crossing
+          {"deformLimitExpansion":""},
+          {"beamDeform":1720,"beamStrength":"FLT_MAX"},
+          {"deformGroup":"fendersignal_R_break","deformationTriggerRatio":0.02},
+          ["fe3r",   "fe8r"],
+          ["fe4r",   "fe7r"],
+          ["fe4r",   "fe9r"],
+          {"deformGroup":""},
+
+          ["fe1r",   "fe4r"],
+          ["fe2r",   "fe3r"],
+          ["fe5r",   "fe8r"],
+          ["fe5r",   "fe10r"],
+          ["fe6r",   "fe9r"],
+          ["fe6r",   "fe11r"],
+          ["fe10r",  "fe12r"],
+
+          //corner rigids
+          {"beamSpring":501600,"beamDamp":43},
+          {"beamDeform":860,"beamStrength":"FLT_MAX"},
+          {"deformGroup":"fendersignal_R_break","deformationTriggerRatio":0.02},
+          ["fe3r",   "fe5r"],
+          {"deformGroup":""},
+
+          ["fe1r",   "fe7r"],
+          ["fe2r",   "fe8r"],
+          ["fe7r",   "fe9r"],
+          ["fe8r",   "fe10r"],
+          ["fe2r",   "fe5r"],
+          ["fe4r",   "fe6r"],
+          ["fe11r",  "fe9r"],
+
+          ["fe10r",  "fe12rr"],
+          ["fe11r",  "fe12rr"],
+          
+          //rigidifier
+          {"beamSpring":426861.6836,"beamDamp":86},
+          {"beamDeform":860,"beamStrength":"FLT_MAX"},
+          {"deformGroup":"fendersignal_R_break","deformationTriggerRatio":0.02},
+          ["fe3r",   "fe13r"],
+          ["fe4r",   "fe13r"],
+          {"deformGroup":""},
+
+          ["fe1r",   "fe13r"],
+          ["fe2r",   "fe13r"],
+          ["fe5r",   "fe13r"],
+          ["fe7r",   "fe13r"],
+          ["fe8r",   "fe13r"],
+          ["fe9r",   "fe13r"],
+
+          ["fe5r",   "fe13fr"],
+          ["fe6r",   "fe13fr"],
+          ["fe12r",  "fe13fr"],
+          ["fe10r",  "fe13fr"],
+          ["fe12rr", "fe13fr"],
+          ["fe11r",  "fe13fr"],
+          ["fe9r",   "fe13fr"],
+          
+          ["fe4r",   "fe13fr", {"beamDeform":516}],
+          
+          ["fe13r",  "fe13fr", {"beamDeform":17.2}],
+        
+          //attach
+          {"disableTriangleBreaking":true},
+          {"beamSpring":426861.6836,"beamDamp":103.2},
+          {"beamDeform":9283.7,"beamStrength":41495},
+          //firewall
+          {"breakGroup":"fender_a_R"},
+          {"deformGroup":"fendersignal_R_break","deformationTriggerRatio":0.02},
+          ["fe3r",   "f5rr"],
+          {"deformGroup":""},
+          ["fe2r",   "f5r"],
+          ["fe2r",   "f5rr"],
+          ["fe7r",   "f6rr"],
+          ["fe1r",   "f1rr"],
+          ["fe2r",   "f1rr"],
+          
+           ["fe7r",   "c1rr"],
+          ["fe7r",   "c2rr"],
+          ["fe7r",   "c3rr"],
+          ["fe7r",   "c3rrr"],
+          
+          //middle
+          {"beamDeform":16146.5,"beamStrength":41495},
+          {"breakGroup":"fender_b_R"},
+          {"deformGroup":"fendersignal_R_break","deformationTriggerRatio":0.02},
+          ["fe4r",   "f14rr"],
+          {"deformGroup":""},
+          ["fe8r",   "f14rr"],
+          ["fe9r",   "f14rr"],
+          ["fe9r",   "c2rr"],
+          ["fe10r",  "f15rr"],
+
+          //front
+          {"beamDeform":15217.7,"beamStrength":50095},
+          {"breakGroup":"fender_c_R"},
+          ["fe9r",   "f15rr"],
+          ["fe6r",   "f15rr"],
+          //["fe5r",   "f15rr"],
+
+          ["fe6r",   "f11rr"],
+          //["fe5r",   "f11rr"],
+          ["fe6r",   "f13rr"],
+          //["fe5r",   "f13rr"],
+
+          ["fe11r",  "f15rr"],
+          ["fe12r",  "f15rr"],
+          ["fe12r",  "f19rr"],
+          
+         
+          ["fe10r","f14rr"],
+          ["fe6r","f14rr"],
+          //["fe5r","f14rr"],
+          ["fe4r","c2rr"],
+          ["fe8r","c2rr"],
+          ["fe8r","c1rr"],
+          ["fe3r","c3rrr"],
+          ["fe12r","f16rr"],
+          ["fe11r","f16rr"],
+          
+          {"breakGroup":"fender_R_supportBeams"},
+
+          //fender support beams
+          {"beamType":"|SUPPORT", "beamLongBound":8},
+          {"beamSpring":677661.6836,"beamDamp":61.92},
+          {"beamDeform":8600,"beamStrength":255420},
+          ["fe1r",   "f2rr"],
+          ["fe1r",   "f1r"],
+          ["fe2r",   "f1r"],
+          ["fe9r",   "fs1r"],
+
+          {"beamDeform":5160,"beamStrength":255420},
+          ["fe4r",   "f5r"],
+          ["fe4r",   "f6r"],
+          ["fe3r",   "f1rr"],
+          ["fe3r",   "f6rr"],
+          ["fe8r",   "f6r"],
+          ["fe7r",   "f6r"],
+          ["fe8r",   "f6rr"],
+          ["fe5r",   "f15r"],
+          ["fe10r",  "f15r"],
+          ["fe7r",   "p1r"],
+          ["fe7r",   "p2r"],
+          ["fe7r",   "f1rr"],
+          ["fe8r",   "f5r"],
+          ["fe8r",   "fs1r"],
+          ["fe8r",   "f15r"],
+
+          //inter part triangle breaking triggers
+          {"beamType":"|SUPPORT", "beamLongBound":1.0},
+          {"beamSpring":0,"beamDamp":0},
+          {"beamDeform":860,"beamStrength":860},
+          {"optional":true},
+          {"breakGroup":"fender_body_R"},
+          ["f15r",   "fe11r"],
+          ["f5rr",   "fe4r"],
+          {"breakGroup":"fender_door_R"},
+          ["d5r",    "fe4r"],
+          {"breakGroup":""},
+          {"disableTriangleBreaking":false},
+          {"optional":false},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"deformLimitExpansion":1.1},
+    ],
+    "triangles": [
+            ["id1:",  "id2:",   "id3:"],
+            //right fender
+            {"groundModel":"metal"},
+            {"group":"2107tmv_fender_R"},
+            {"dragCoef":14.8},
+            ["fe3r",  "fe1r",   "fe2r"],
+            ["fe3r",  "fe2r",   "fe4r"],
+            ["fe7r",  "fe3r",   "fe4r"],
+            ["fe7r",  "fe4r",   "fe8r"],
+            ["fe8r",  "fe4r",   "fe5r"],
+            ["fe8r",  "fe5r",   "fe9r"],
+            ["fe9r",  "fe5r",   "fe6r"],
+            ["fe9r",  "fe6r",   "fe10r"],
+            ["fe10r", "fe6r",   "fe11r"],
+            ["fe11r", "fe6r",   "fe12r"],
+            
+            ["fe6r",  "fe12rr", "fe12r"],
+            
+            //["fe5r","fe4r","fe6r"],
+
+            //{"breakGroup":"fender_body_R"},
+            //["f15rr", "fe11r", "fe12r"],
+            //["f19rr", "f15rr", "fe12r"],
+            //["f19rr", "fe12r", "fe6r"],
+            //["fe6r", "fe5r", "fe13r"],
+            //["fe13r", "fe5r", "fe4r"],
+            //["fe13r", "fe4r", "fe2r"],
+            //["f10rr", "f19rr", "fe6r"],
+            //["f10rr", "fe6r", "fe13r"],
+            //["f19rr", "f10rr", "f18r"],
+            //
+            ////door to fender tris
+            //{"optional":true}
+            //{"breakGroup":["doorhinge_a_FR","doorhinge_b_FR","fender_door_R"]},
+            //["d7r", "fe3r", "fe7r"],
+            //["d7r", "d4r", "fe3r"],
+            //["d4r", "d1r", "fe3r"],
+            //["fe3r", "d1r", "fe1r"],
+            //{"optional":false}
+            //{"breakGroup":""},
+            {"group":""},
+    ],
+},
+"2107tmv_fender_L_off": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Offroad Cut Front Left Fender",
+        "value":275,
+    },
+    "slotType" : "2107tmv_fender_L",
+    "slots": [
+        ["type",                   "default",               "description"],
+        ["2107tmv_povtoritel_L",   "",                      "Fender Signal"],		
+        //["2107tmv_fenderflare_FL", "",                      "Front Left Fender Flare"],
+        //["2107tmv_antenna",        "",                      "Fender Antenna"],
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        //{"deformGroup":"fender_FL_dmg", "deformMaterialBase":"vaz2107tmv_body", "deformMaterialDamaged":"vaz2107tmv_body_dmg"},		 
+        ["2107tmv_fender_L_off", ["2107tmv_fender_L"]],
+        ["2107tmv_fenderflare_FL_off", ["2107tmv_fender_L"]],
+        //{"deformGroup":""},		 
+
+       // ["2107tmv_underfender_L", ["2107tmv_fender_L"]],
+     ],
+    "nodes": [
+         ["id",     "posX",  "posY",  "posZ"],
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"collision":true},
+         {"selfCollision":true},
+         //--FENDER--
+         {"group":"2107tmv_fender_L"},
+         {"nodeWeight":0.645},
+         ["fe1l",   0.76730,-0.64420, 0.27450],
+         ["fe2l",   0.76730,-0.82520, 0.27450],
+         ["fe3l",   0.80730,-0.67820, 0.58520],
+         ["fe4l",   0.80870,-0.92660, 0.56780],
+         ["fe5l",   0.80240,-1.19320, 0.64310],
+         ["fe6l",   0.78730,-1.42890, 0.56120],
+         ["fe7l",   0.76190,-0.65670, 0.88650],
+         ["fe8l",   0.76220,-0.92260, 0.87070],
+         ["fe9l",   0.75600,-1.19780, 0.85640],
+         ["fe10l",  0.73730,-1.49160, 0.82930],
+         ["fe11l",  0.70610,-1.75940, 0.78010],
+         ["fe12l",  0.72800,-1.71250, 0.53990],
+         ["fe12ll", 0.70370,-1.58480, 0.30540],
+         
+         //rigidifier
+         {"group":""},
+         {"collision":false},
+         {"selfCollision":false},
+         ["fe13l",  0.45730,-0.89420, 0.61320],
+         ["fe13fl", 0.45730,-1.45030, 0.62430],
+    ],
+    "beams": [
+          ["id1:",   "id2:"],
+          //--FENDER--
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":677661.6836,"beamDamp":61.92},
+          {"beamDeform":2623,"beamStrength":"FLT_MAX"},
+          //fender main shape
+          {"deformLimitExpansion":1.1},
+          {"deformGroup":"fendersignal_L_break","deformationTriggerRatio":0.02},
+          ["fe3l",   "fe4l"],
+          ["fe4l",   "fe5l"],
+          ["fe2l",   "fe4l"],
+          ["fe3l",   "fe7l"],
+          ["fe1l",   "fe3l"],
+          {"deformGroup":""},
+
+          ["fe1l",   "fe2l"],
+          ["fe5l",   "fe6l"],
+          ["fe6l",   "fe12l"],
+          ["fe7l",   "fe8l"],
+          ["fe8l",   "fe9l"],
+          ["fe9l",   "fe10l"],
+          ["fe4l",   "fe8l"],
+          ["fe5l",   "fe9l"],
+          ["fe6l",   "fe10l"],
+          ["fe11l",  "fe12l"],
+          ["fe11l",  "fe10l"],
+
+          ["fe12l",  "fe12ll"],
+          ["fe6l",   "fe12ll"],
+          
+          //surficial crossing
+          {"deformLimitExpansion":""},
+          {"beamDeform":1720,"beamStrength":"FLT_MAX"},
+          {"deformGroup":"fendersignal_L_break","deformationTriggerRatio":0.02},
+          ["fe3l",   "fe8l"],
+          ["fe4l",   "fe7l"],
+          ["fe4l",   "fe9l"],
+          {"deformGroup":""},
+
+          ["fe1l",   "fe4l"],
+          ["fe2l",   "fe3l"],
+          ["fe5l",   "fe8l"],
+          ["fe5l",   "fe10l"],
+          ["fe6l",   "fe9l"],
+          ["fe6l",   "fe11l"],
+          ["fe10l",  "fe12l"],
+
+          //corner rigids
+          {"beamSpring":501600,"beamDamp":43},
+          {"beamDeform":860,"beamStrength":"FLT_MAX"},
+          {"deformGroup":"fendersignal_L_break","deformationTriggerRatio":0.02},
+          ["fe3l",   "fe5l"],
+          {"deformGroup":""},
+
+          ["fe1l",   "fe7l"],
+          ["fe2l",   "fe8l"],
+          ["fe7l",   "fe9l"],
+          ["fe8l",   "fe10l"],
+          ["fe2l",   "fe5l"],
+          ["fe4l",   "fe6l"],
+          ["fe11l",  "fe9l"],
+
+          ["fe10l",  "fe12ll"],
+          ["fe11l",  "fe12ll"],
+          
+          //rigidifier
+          {"beamSpring":677661.6836,"beamDamp":86},
+          {"beamDeform":860,"beamStrength":"FLT_MAX"},
+          {"deformGroup":"fendersignal_L_break","deformationTriggerRatio":0.02},
+          ["fe3l",   "fe13l"],
+          ["fe4l",   "fe13l"],
+          {"deformGroup":""},
+
+          ["fe1l",   "fe13l"],
+          ["fe2l",   "fe13l"],
+          ["fe5l",   "fe13l"],
+          ["fe7l",   "fe13l"],
+          ["fe8l",   "fe13l"],
+          ["fe9l",   "fe13l"],
+
+          ["fe5l",   "fe13fl"],
+          ["fe6l",   "fe13fl"],
+          ["fe12l",  "fe13fl"],
+          ["fe10l",  "fe13fl"],
+          ["fe12ll", "fe13fl"],
+          ["fe11l",  "fe13fl"],
+          ["fe9l",   "fe13fl"],
+          
+          ["fe4l",   "fe13fl", {"beamDeform":516}],
+          
+          ["fe13l",  "fe13fl", {"beamDeform":17.2}],
+        
+          //attach
+          {"disableTriangleBreaking":true},
+          {"beamSpring":677661.6836,"beamDamp":103.2},
+          {"beamDeform":9283.7,"beamStrength":41495},
+          //firewall
+          {"breakGroup":"fender_a_L"},
+          {"deformGroup":"fendersignalL_break","deformationTriggerRatio":0.02},
+          ["fe3l",   "f5ll"],
+          {"deformGroup":""},
+          ["fe2l",   "f5l"],
+          ["fe2l",   "f5ll"],
+          ["fe7l",   "f6ll"],
+          ["fe1l",   "f1ll"],
+          ["fe2l",   "f1ll"],
+          
+           ["fe7l",   "c1ll"],
+          ["fe7l",   "c2ll"],
+          ["fe7l",   "c3ll"],
+          ["fe7l",   "c3lll"],
+          
+          //middle
+          {"beamDeform":16146.5,"beamStrength":41495},
+          {"breakGroup":"fender_b_L"},
+          {"deformGroup":"fendersignal_L_break","deformationTriggerRatio":0.02},
+          ["fe4l",   "f14ll"],
+          {"deformGroup":""},
+          ["fe8l",   "f14ll"],
+          ["fe9l",   "f14ll"],
+          ["fe9l",   "c2ll"],
+          ["fe10l",  "f15ll"],
+
+          //front
+          {"beamDeform":15217.7,"beamStrength":50095},
+          {"breakGroup":"fender_c_L"},
+          ["fe9l",   "f15ll"],
+          ["fe6l",   "f15ll"],
+          //["fe5l",   "f15ll"],
+
+          ["fe6l",   "f11ll"],
+          //["fe5l",   "f11ll"],
+          ["fe6l",   "f13ll"],
+          //["fe5l",   "f13ll"],
+
+          ["fe11l",  "f15ll"],
+          ["fe12l",  "f15ll"],
+          ["fe12l",  "f19ll"],
+          
+         
+          ["fe10l","f14ll"],
+          ["fe6l","f14ll"],
+          //["fe5l","f14ll"],
+          ["fe4l","c2ll"],
+          ["fe8l","c2ll"],
+          ["fe8l","c1ll"],
+          ["fe3l","c3lll"],
+          ["fe12l","f16ll"],
+          ["fe11l","f16ll"],
+          
+          {"breakGroup":"fender_L_supportBeams"},
+
+          //fender support beams
+          {"beamType":"|SUPPORT", "beamLongBound":8},
+          {"beamSpring":677661.6836,"beamDamp":61.92},
+          {"beamDeform":8600,"beamStrength":255420},
+          ["fe1l",   "f2ll"],
+          ["fe1l",   "f1l"],
+          ["fe2l",   "f1l"],
+          ["fe9l",   "fs1l"],
+
+          {"beamDeform":5160,"beamStrength":255420},
+          ["fe4l",   "f5l"],
+          ["fe4l",   "f6l"],
+          ["fe3l",   "f1ll"],
+          ["fe3l",   "f6ll"],
+          ["fe8l",   "f6l"],
+          ["fe7l",   "f6l"],
+          ["fe8l",   "f6ll"],
+          ["fe5l",   "f15l"],
+          ["fe10l",  "f15l"],
+          ["fe7l",   "p1l"],
+          ["fe7l",   "p2l"],
+          ["fe7l",   "f1ll"],
+          ["fe8l",   "f5l"],
+          ["fe8l",   "fs1l"],
+          ["fe8l",   "f15l"],
+
+          //inter part triangle breaking triggers
+          {"beamType":"|SUPPORT", "beamLongBound":1.0},
+          {"beamSpring":0,"beamDamp":0},
+          {"beamDeform":860,"beamStrength":860},
+          {"optional":true},
+          {"breakGroup":"fender_body_L"},
+          ["f15l",   "fe11l"],
+          ["f5ll",   "fe4l"],
+          {"breakGroup":"fender_door_L"},
+          ["d5l",    "fe4l"],
+          {"breakGroup":""},
+          {"disableTriangleBreaking":false},
+          {"optional":false},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"deformLimitExpansion":1.1},
+    ],
+    "triangles": [
+            ["id1:",  "id2:",  "id3:"],
+            //right fender
+            {"groundModel":"metal"},
+            {"group":"2107tmv_fender_L"},
+            {"dragCoef":14.8},
+            ["fe3l",  "fe2l",  "fe1l"],
+            ["fe3l",  "fe4l",  "fe2l"],
+            ["fe7l",  "fe4l",  "fe3l"],
+            ["fe7l",  "fe8l",  "fe4l"],
+            ["fe8l",  "fe5l",  "fe4l"],
+            ["fe8l",  "fe9l",  "fe5l"],
+            ["fe9l",  "fe6l",  "fe5l"],
+            ["fe9l",  "fe10l", "fe6l"],
+            ["fe10l", "fe11l", "fe6l"],
+            ["fe11l", "fe12l", "fe6l"],
+            
+            ["fe6l",  "fe12l", "fe12ll"],
+            
+            //["fe5l","fe4l","fe6l"],
+
+            //{"breakGroup":"fender_body_R"},
+            //["f15ll", "fe11l", "fe12l"],
+            //["f19ll", "f15ll", "fe12l"],
+            //["f19ll", "fe12l", "fe6l"],
+            //["fe6l", "fe5l", "fe13l"],
+            //["fe13l", "fe5l", "fe4l"],
+            //["fe13l", "fe4l", "fe2l"],
+            //["f10ll", "f19ll", "fe6l"],
+            //["f10ll", "fe6l", "fe13l"],
+            //["f19ll", "f10ll", "f18l"],
+            //
+            ////door to fender tris
+            //{"optional":true}
+            //{"breakGroup":["doorhinge_a_FR","doorhinge_b_FR","fender_door_R"]},
+            //["d7l", "fe3l", "fe7l"],
+            //["d7l", "d4l", "fe3l"],
+            //["d4l", "d1l", "fe3l"],
+            //["fe3l", "d1l", "fe1l"],
+            //{"optional":false}
+            //{"breakGroup":""},
+            {"group":""},
+    ],
+},
+//povorotniki
+"2107tmv_povtoritel_R": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Stock Fender Signal",
+        "value":50,
+    }
+    "slotType" : "2107tmv_povtoritel_R",
+	"slots": [
+        ["type", "default", "description"]
+			],
+    "glowMap":{
+            "vaz2107tmv_signal_R_inner":      {"simpleFunction":{"signal_R_filament":1},  "off":"vaz2107tmv_signal_R_inner",        "on":"vaz2107tmv_signal_R_inner_on", "on_intense":"vaz2107tmv_signal_R_inner_on",        "materialEmissiveScaling":{"on_max":0.49}},
+    },        
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+        {"deformGroup":"fendersignal_R_break", "deformMaterialBase":"vaz2107tmv_lights_glass_f", "deformMaterialDamaged":"vaz2107tmv_lights_glass_f_dmg"},
+        ["2107tmv_fendersignalglass_R", ["2107tmv_fender_R"]],
+        ["2107tmv_fendersignal_R", ["2107tmv_fender_R"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound2", "deformVolume":0.2}],        
+        {"deformGroup":""},
+		 ],
+         "props": [
+        ["func"      , "mesh"              , "idRef:", "idX:", "idY:"            , "baseRotation"        , "rotation"                 , "translation"        , "min", "max", "offset", "multiplier"],
+        //fender signals
+        {
+        "lightInnerAngle":0,
+        "lightOuterAngle":120,
+        "lightRange":8,
+        "lightColor":{"r":255, "g":255, "b":0, "a":255},
+        "lightAttenuation":{"x":0, "y":1, "z":1},
+        "lightCastShadows":false,
+        "flareName":"vehicleBrakeLightFlare",
+        },
+        ["signal_R" ,         "SPOTLIGHT"        , "fe6r", "fe7r", "fe11r", {"x":26.308, "y":135.609, "z":12.106} , {"x":0, "y":0, "z":0}    , {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":0.021, "y":0.537, "z":0.011},"flareScale":0.0,"lightBrightness":0.0,"deformGroup":"fendersignal_R_break"}],
+     ],
+},
+"2107tmv_povtoritel_L": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Stock Fender Signal",
+        "value":50,
+    }
+    "slotType" : "2107tmv_povtoritel_L",
+	"slots": [
+        ["type", "default", "description"]
+			],
+    "glowMap":{
+            "vaz2107tmv_signal_L_inner":      {"simpleFunction":{"signal_L_filament":1},  "off":"vaz2107tmv_signal_L_inner",        "on":"vaz2107tmv_signal_L_inner_on", "on_intense":"vaz2107tmv_signal_L_inner_on",        "materialEmissiveScaling":{"on_max":0.49}},
+    },
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+        {"deformGroup":"fendersignal_L_break", "deformMaterialBase":"vaz2107tmv_lights_glass_f", "deformMaterialDamaged":"vaz2107tmv_lights_glass_f_dmg"},
+        ["2107tmv_fendersignalglass_L", ["2107tmv_fender_L"]],
+        ["2107tmv_fendersignal_L", ["2107tmv_fender_L"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound2", "deformVolume":0.2}],        
+        {"deformGroup":""},
+		 ],
+         "props": [
+        ["func"      , "mesh"              , "idRef:", "idX:", "idY:"            , "baseRotation"        , "rotation"                 , "translation"        , "min", "max", "offset", "multiplier"],
+        //fender signals
+        {
+        "lightInnerAngle":0,
+        "lightOuterAngle":120,
+        "lightRange":8,
+        "lightColor":{"r":255, "g":255, "b":0, "a":255},
+        "lightAttenuation":{"x":0, "y":1, "z":1},
+        "lightCastShadows":false,
+        "flareName":"vehicleBrakeLightFlare",
+        },
+        ["signal_L" ,         "SPOTLIGHT"        , "fe6l", "fe7l", "fe11l", {"x":-120.891, "y":-7.767, "z":-4.670} , {"x":0, "y":0, "z":0}    , {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":0.021, "y":0.537, "z":0.011},"flareScale":0.0,"lightBrightness":0.0,"deformGroup":"fendersignal_L_break"}],
+    ],
+},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//////////////////////// UNDERFENDERES 
+
+    "2107tmv_underfender_R":,
+    {
+        "information":{
+            "authors":"тимаев",
+            "name":"Right Underfender",
+            "value":190,
+        },
+    
+        "slotType" : "2107tmv_underfender_R",
+    
+        "flexbodies":[
+            ["mesh", "[group]:","nonFlexMaterials"],
+            ["2107tmv_tub_FR", ["2107tmv_innerfender_FR"]],
+        ],
+    
+        "nodes":[
+             ["id",   "posX",  "posY",  "posZ"],
+             {"selfCollision":false},
+             {"collision":true},
+             {"frictionCoef":0.5},
+             {"nodeMaterial":"|NM_METAL"},
+             {"nodeWeight":1.72},
+             //--right inner fender--
+             {"group":"2107tmv_innerfender_FR"},
+             ["if1r",-0.73990,-0.72740, 0.37000],
+             ["if2r",-0.78110,-0.96740, 0.76000],
+             ["if3r",-0.74670,-1.43740, 0.76000],
+             ["if4r",-0.70730,-1.61740, 0.40000],
+             ["if5r",-0.38380,-1.19740, 0.40190],
+             {"group":""},
+            ],
+        "beams":[
+              ["id1:", "id2:"],
+              {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+              //right inner fender
+              //main shape
+              {"deformLimitExpansion":1.2},
+              {"beamSpring":78103.3,"beamDamp":79.55},
+              {"beamDeform":9460,"beamStrength":"FLT_MAX"},
+              ["if5r", "if4r"],
+              ["if5r", "if1r"],
+              ["if5r", "if2r"],
+              ["if5r", "if3r"],
+              ["if4r", "if3r"],
+              ["if3r", "if2r"],
+              ["if2r", "if1r"],
+              //rigids
+              {"deformLimitExpansion":""},
+              {"beamSpring":36345.1,"beamDamp":79.55},
+              {"beamDeform":4300,"beamStrength":"FLT_MAX"},
+              ["if1r", "if3r"],
+              ["if4r", "if2r"],
+    
+              //attach
+              {"deformLimitExpansion":""},
+              {"beamSpring":36345.1,"beamDamp":39.775},
+              {"beamDeform":3870,"beamStrength":6020},
+              //frame
+              ["if5r", "fx3r"],
+              ["if5r", "fx4r"],
+              ["if5r", "fx1r"],
+              ["if5r", "fx2r"],
+              ["if1r", "f2rr"],
+              ["if1r", "f12rr"],
+              ["if1r", "fx2r"],
+              ["if1r", "fx4r"],
+              ["if2r", "fx4r"],
+              ["if4r", "f21rr"],
+              ["if4r", "f24rr"],
+              ["if5r", "f21rr"],
+              ["if5r", "f24rr"],
+              ["if3r", "f24rr"],
+              ["if2r", "fs1r"],
+              ["if3r", "fs1r"],
+              //fender
+              {"optional":true},
+              ["if3r", "fe4r"],
+              ["if2r", "fe4r"],
+              ["if2r", "fe2r"],
+              ["if1r", "fe2r"],
+              ["if1r", "fe4r"],
+              ["if4r", "fe5r"],
+              ["if3r", "fe5r"],
+              ["if3r", "fe8r"],
+              ["if2r", "fe8r"],
+              ["fe5r", "if5r"],
+              ["fe4r", "if5r"],
+              ["if3r", "fe9r"],
+              ["if2r", "fe7r"],
+              ["fe2r", "if5r"],
+              ["if4r", "fe12rr"],
+              {"optional":false},
+    
+              //limiters
+              {"beamType":"|SUPPORT", "beamPrecompression":1, "beamLongBound":6},
+              {"beamSpring":30932,"beamDamp":39.775},
+              {"beamDeform":8170,"beamStrength":8600},
+              //to wheel
+              {"optional":true},
+              {"beamPrecompression":0.6},
+              ["if4r", "fw1rr"],
+              ["if3r", "fw1rr"],
+              ["if2r", "fw1rr"],
+              ["if1r", "fw1rr"],
+              //to body
+              ["if2r", "b6rr"],
+              {"beamPrecompression":0.9},
+              ["if1r", "b2rr"],
+              //to radsupport
+              ["s2rr", "if4r"],
+              ["s1rr", "if3r"],
+              //to fender
+              {"beamPrecompression":1.0},
+              ["fe2r", "if5r"],
+              ["fe4r", "if5r"],
+              ["fe5r", "if5r"],
+              {"optional":false},
+              {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+        ],
+        "triangles": [
+                ["id1:", "id2:", "id3:"],
+                {"groundModel":"plastic"},
+                {"group":"2107tmv_innerfender_R"},
+                {"triangleType":"NONCOLLIDABLE"},
+                {"dragCoef":2},
+                ["if3r", "if4r", "if5r"],
+                ["if3r", "if5r", "if2r"],
+                ["if2r", "if5r", "if1r"],
+                {"triangleType":"NORMALTYPE"},
+                {"group":""},
+        ],
+    },
+    "2107tmv_underfender_L":,
+    {
+        "information":{
+            "authors":"тимаев",
+            "name":"Left Underfender",
+            "value":190,
+        },
+    
+        "slotType" : "2107tmv_underfender_L",
+    
+        "flexbodies":[
+            ["mesh", "[group]:","nonFlexMaterials"],
+            ["2107tmv_tub_FL", ["2107tmv_innerfender_FL"]],
+        ],
+    
+        "nodes":[
+             ["id",   "posX",  "posY",  "posZ"],
+             {"selfCollision":false},
+             {"collision":true},
+             {"frictionCoef":0.5},
+             {"nodeMaterial":"|NM_METAL"},
+             {"nodeWeight":1.72},
+             //--left inner fender--
+             {"group":"2107tmv_innerfender_FL"},
+             ["if1l", 0.73990,-0.72740, 0.37000],
+             ["if2l", 0.78110,-0.96740, 0.76000],
+             ["if3l", 0.74670,-1.43740, 0.76000],
+             ["if4l", 0.70730,-1.61740, 0.40000],
+             ["if5l", 0.38380,-1.19740, 0.40190],
+             {"group":""},
+            ],
+        "beams":[
+              ["id1:", "id2:"],
+              {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+              //left inner fender
+              //main shape
+              {"deformLimitExpansion":1.2},
+              {"beamSpring":78103.3,"beamDamp":79.55},
+              {"beamDeform":9460,"beamStrength":"FLT_MAX"},
+              ["if5l", "if4l"],
+              ["if5l", "if1l"],
+              ["if5l", "if2l"],
+              ["if5l", "if3l"],
+              ["if4l", "if3l"],
+              ["if3l", "if2l"],
+              ["if2l", "if1l"],
+              //rigids
+              {"deformLimitExpansion":""},
+              {"beamSpring":36345.1,"beamDamp":79.55},
+              {"beamDeform":3440,"beamStrength":"FLT_MAX"},
+              ["if1l", "if3l"],
+              ["if4l", "if2l"],
+    
+              //attach
+              {"deformLimitExpansion":""},
+              {"beamSpring":36345.1,"beamDamp":39.775},
+              {"beamDeform":3870,"beamStrength":6020},
+              //frame
+              ["if5l", "fx3l"],
+              ["if5l", "fx4l"],
+              ["if5l", "fx1l"],
+              ["if5l", "fx2l"],
+              ["if1l", "f2ll"],
+              ["if1l", "f12ll"],
+              ["if1l", "fx2l"],
+              ["if1l", "fx4l"],
+              ["if2l", "fx4l"],
+              ["if4l", "f21ll"],
+              ["if4l", "f24ll"],
+              ["if5l", "f21ll"],
+              ["if5l", "f24ll"],
+              ["if3l", "f24ll"],
+              ["if2l", "fs1l"],
+              ["if3l", "fs1l"],
+              //fender
+              {"optional":true},
+              ["if3l", "fe4l"],
+              ["if2l", "fe4l"],
+              ["if2l", "fe2l"],
+              ["if1l", "fe2l"],
+              ["if1l", "fe4l"],
+              ["if4l", "fe5l"],
+              ["if3l", "fe5l"],
+              ["if3l", "fe8l"],
+              ["if2l", "fe8l"],
+              ["fe5l", "if5l"],
+              ["fe4l", "if5l"],
+              ["if3l", "fe9l"],
+              ["if2l", "fe7l"],
+              ["fe2l", "if5l"],
+    
+              //limiters
+              {"beamType":"|SUPPORT", "beamPrecompression":1, "beamLongBound":6},
+              {"beamSpring":30932,"beamDamp":39.775},
+              {"beamDeform":8170,"beamStrength":8600},
+              //to wheel
+              {"optional":true},
+              {"beamPrecompression":0.6},
+              ["if4l", "fw1ll"],
+              ["if3l", "fw1ll"],
+              ["if2l", "fw1ll"],
+              ["if1l", "fw1ll"],
+              //to body
+              ["if2l", "b6ll"],
+              {"beamPrecompression":0.9},
+              ["if1l", "b2ll"],
+              //to radsupport
+              ["s2ll", "if4l"],
+              ["s1ll", "if3l"],
+              //to fender
+              {"beamPrecompression":1.0},
+              ["fe2l", "if5l"],
+              ["fe4l", "if5l"],
+              ["fe5l", "if5l"],
+              {"optional":false},
+              {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+        ],
+        "triangles": [
+                ["id1:", "id2:", "id3:"],
+                {"groundModel":"plastic"},
+                {"group":"2107tmv_innerfender_l"},
+                {"dragCoef":2},
+                {"triangleType":"NONCOLLIDABLE"},
+                ["if4l", "if3l", "if5l"],
+                ["if5l", "if3l", "if2l"],
+                ["if5l", "if2l", "if1l"],
+                {"triangleType":"NORMALTYPE"},
+                {"group":""},
+        ],
+    }
+}

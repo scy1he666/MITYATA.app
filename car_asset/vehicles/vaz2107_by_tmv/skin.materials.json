@@ -1,0 +1,1278 @@
+{
+  "vaz2107tmv_2_main.skin.2color": {
+    "name": "vaz2107tmv_2_main.skin.2color",
+    "mapTo": "vaz2107tmv_2_main.skin.2color",
+    "class": "Material",
+    "persistentId": "fe7a10bb-b4c8-450a-a82d-7c0caa3077e5",
+    "Stages": [
+      {
+        "ambientOcclusionMapUseUV": null,
+        "baseColorFactor": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_b.color.png",
+        "clearCoatFactor": null,
+        "detailScale": null,
+        "diffuseMapUseUV": null,
+        "instanceDiffuse": null,
+        "metallicFactor": 1,
+        "metallicMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_m.data.png",
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_n.normal.png",
+        "normalMapStrength": null,
+        "opacityFactor": 0.522000015,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_o.data.png",
+        "roughnessMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_r.data.png"
+      },
+      {
+        "ambientOcclusionMapUseUV": null,
+        "baseColorFactor": null,
+        "clearCoatFactor": 1,
+        "colorPaletteMap": "/vehicles/vaz2107_by_tmv/skin_2color/vaz2107tmv_2_main_b.color.png",
+        "detailScale": [
+          1,
+          1
+        ],
+        "diffuseMapUseUV": null,
+        "instanceDiffuse": null,
+        "metallicFactor": 1,
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_n.normal.png",
+        "normalMapStrength": null,
+        "opacityFactor": null,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/txt/paint/op/vaz2107tmv_2_main_b.color.png"
+      },
+      {
+        "ambientOcclusionMapUseUV": 1,
+        "baseColorFactor": null,
+        "clearCoatFactor": 1,
+        "colorPaletteMap": "/vehicles/vaz2107_by_tmv/pessima_main_p.color.DDS",
+        "detailMap": "/vehicles/vaz2107_by_tmv/txt/pribBETA/tmv2107_2_main_BaseColor.png",
+        "detailScale": [
+          1,
+          1
+        ],
+        "diffuseMapUseUV": 1,
+        "instanceDiffuse": true,
+        "metallicFactor": 1,
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/pribBETA/tmv2107_2_main_Normal.png",
+        "normalMapStrength": 0,
+        "opacityFactor": null,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/txt/pribBETA/tmv2107_2_main_BaseColor.png"
+      },
+      {
+        "ambientOcclusionMapUseUV": null,
+        "baseColorFactor": null,
+        "clearCoatFactor": null,
+        "detailScale": null,
+        "diffuseMapUseUV": null,
+        "instanceDiffuse": null,
+        "metallicFactor": null,
+        "normalMapStrength": null,
+        "opacityFactor": null
+      }
+    ],
+    "activeLayers": 2,
+    "alphaRef": 50,
+    "alphaTest": true,
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_2_main.skin.2color_doors": {
+    "name": "vaz2107tmv_2_main.skin.2color_doors",
+    "mapTo": "vaz2107tmv_2_main.skin.2color_doors",
+    "class": "Material",
+    "persistentId": "fe7a10bb-b4c8-450a-a82d-7c0caa3077e5",
+    "Stages": [
+      {
+        "ambientOcclusionMapUseUV": null,
+        "baseColorFactor": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_b.color.png",
+        "clearCoatFactor": null,
+        "detailScale": null,
+        "diffuseMapUseUV": null,
+        "instanceDiffuse": null,
+        "metallicFactor": 1,
+        "metallicMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_m.data.png",
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_n.normal.png",
+        "normalMapStrength": null,
+        "opacityFactor": 0.522000015,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_o.data.png",
+        "roughnessMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_r.data.png"
+      },
+      {
+        "ambientOcclusionMapUseUV": null,
+        "baseColorFactor": null,
+        "clearCoatFactor": 1,
+        "colorPaletteMap": "/vehicles/vaz2107_by_tmv/skin_2color/doors/vaz2107tmv_2_main_b.color.png",
+        "detailScale": [
+          1,
+          1
+        ],
+        "diffuseMapUseUV": null,
+        "instanceDiffuse": null,
+        "metallicFactor": 1,
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_n.normal.png",
+        "normalMapStrength": null,
+        "opacityFactor": null,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/txt/paint/op/vaz2107tmv_2_main_b.color.png"
+      },
+      {
+        "ambientOcclusionMapUseUV": 1,
+        "baseColorFactor": null,
+        "clearCoatFactor": 1,
+        "colorPaletteMap": "/vehicles/vaz2107_by_tmv/pessima_main_p.color.DDS",
+        "detailMap": "/vehicles/vaz2107_by_tmv/txt/pribBETA/tmv2107_2_main_BaseColor.png",
+        "detailScale": [
+          1,
+          1
+        ],
+        "diffuseMapUseUV": 1,
+        "instanceDiffuse": true,
+        "metallicFactor": 1,
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/pribBETA/tmv2107_2_main_Normal.png",
+        "normalMapStrength": 0,
+        "opacityFactor": null,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/txt/pribBETA/tmv2107_2_main_BaseColor.png"
+      },
+      {
+        "ambientOcclusionMapUseUV": null,
+        "baseColorFactor": null,
+        "clearCoatFactor": null,
+        "detailScale": null,
+        "diffuseMapUseUV": null,
+        "instanceDiffuse": null,
+        "metallicFactor": null,
+        "normalMapStrength": null,
+        "opacityFactor": null
+      }
+    ],
+    "activeLayers": 2,
+    "alphaRef": 50,
+    "alphaTest": true,
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_2_main.skin.2color_f": {
+    "name": "vaz2107tmv_2_main.skin.2color_f",
+    "mapTo": "vaz2107tmv_2_main.skin.2color_f",
+    "class": "Material",
+    "persistentId": "fe7a10bb-b4c8-450a-a82d-7c0caa3077e5",
+    "Stages": [
+      {
+        "ambientOcclusionMapUseUV": null,
+        "baseColorFactor": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_b.color.png",
+        "clearCoatFactor": null,
+        "detailScale": null,
+        "diffuseMapUseUV": null,
+        "instanceDiffuse": null,
+        "metallicFactor": 1,
+        "metallicMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_m.data.png",
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_n.normal.png",
+        "normalMapStrength": null,
+        "opacityFactor": 0.522000015,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_o.data.png",
+        "roughnessMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_r.data.png"
+      },
+      {
+        "ambientOcclusionMapUseUV": null,
+        "baseColorFactor": null,
+        "clearCoatFactor": 1,
+        "colorPaletteMap": "/vehicles/vaz2107_by_tmv/skin_2color/front/vaz2107tmv_2_main_b.color.png",
+        "detailScale": [
+          1,
+          1
+        ],
+        "diffuseMapUseUV": null,
+        "instanceDiffuse": null,
+        "metallicFactor": 1,
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_n.normal.png",
+        "normalMapStrength": null,
+        "opacityFactor": null,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/txt/paint/op/vaz2107tmv_2_main_b.color.png"
+      },
+      {
+        "ambientOcclusionMapUseUV": 1,
+        "baseColorFactor": null,
+        "clearCoatFactor": 1,
+        "colorPaletteMap": "/vehicles/vaz2107_by_tmv/pessima_main_p.color.DDS",
+        "detailMap": "/vehicles/vaz2107_by_tmv/txt/pribBETA/tmv2107_2_main_BaseColor.png",
+        "detailScale": [
+          1,
+          1
+        ],
+        "diffuseMapUseUV": 1,
+        "instanceDiffuse": true,
+        "metallicFactor": 1,
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/pribBETA/tmv2107_2_main_Normal.png",
+        "normalMapStrength": 0,
+        "opacityFactor": null,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/txt/pribBETA/tmv2107_2_main_BaseColor.png"
+      },
+      {
+        "ambientOcclusionMapUseUV": null,
+        "baseColorFactor": null,
+        "clearCoatFactor": null,
+        "detailScale": null,
+        "diffuseMapUseUV": null,
+        "instanceDiffuse": null,
+        "metallicFactor": null,
+        "normalMapStrength": null,
+        "opacityFactor": null
+      }
+    ],
+    "activeLayers": 2,
+    "alphaRef": 50,
+    "alphaTest": true,
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_2_main.skin.debil": {
+    "name": "vaz2107tmv_2_main.skin.debil",
+    "mapTo": "vaz2107tmv_2_main.skin.debil",
+    "class": "Material",
+    "persistentId": "fe7a10bb-b4c8-450a-a82d-7c0caa3077e5",
+    "Stages": [
+      {
+        "ambientOcclusionMapUseUV": null,
+        "baseColorFactor": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_b.color.png",
+        "clearCoatFactor": null,
+        "detailScale": null,
+        "diffuseMapUseUV": null,
+        "instanceDiffuse": null,
+        "metallicFactor": 1,
+        "metallicMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_m.data.png",
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_n.normal.png",
+        "normalMapStrength": null,
+        "opacityFactor": 0.522000015,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_o.data.png",
+        "roughnessMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_r.data.png"
+      },
+      {
+        "ambientOcclusionMapUseUV": null,
+        "baseColorFactor": null,
+        "clearCoatFactor": 1,
+        "colorPaletteMap": "/vehicles/vaz2107_by_tmv/skin_2color/debil/vaz2107tmv_2_main_BC.color.png",
+        "detailScale": [
+          1,
+          1
+        ],
+        "diffuseMapUseUV": null,
+        "instanceDiffuse": null,
+        "metallicFactor": 1,
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_n.normal.png",
+        "normalMapStrength": null,
+        "opacityFactor": null,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/txt/paint/op/vaz2107tmv_2_main_b.color.png"
+      },
+      {
+        "ambientOcclusionMapUseUV": 1,
+        "baseColorFactor": null,
+        "clearCoatFactor": 1,
+        "colorPaletteMap": "/vehicles/vaz2107_by_tmv/pessima_main_p.color.DDS",
+        "detailMap": "/vehicles/vaz2107_by_tmv/txt/pribBETA/tmv2107_2_main_BaseColor.png",
+        "detailScale": [
+          1,
+          1
+        ],
+        "diffuseMapUseUV": 1,
+        "instanceDiffuse": true,
+        "metallicFactor": 1,
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/pribBETA/tmv2107_2_main_Normal.png",
+        "normalMapStrength": 0,
+        "opacityFactor": null,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/txt/pribBETA/tmv2107_2_main_BaseColor.png"
+      },
+      {
+        "ambientOcclusionMapUseUV": null,
+        "baseColorFactor": null,
+        "clearCoatFactor": null,
+        "detailScale": null,
+        "diffuseMapUseUV": null,
+        "instanceDiffuse": null,
+        "metallicFactor": null,
+        "normalMapStrength": null,
+        "opacityFactor": null
+      }
+    ],
+    "activeLayers": 2,
+    "alphaRef": 50,
+    "alphaTest": true,
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_2_main.skin.dps": {
+    "name": "vaz2107tmv_2_main.skin.dps",
+    "mapTo": "vaz2107tmv_2_main.skin.dps",
+    "class": "Material",
+    "persistentId": "fe7a10bb-b4c8-450a-a82d-7c0caa3077e5",
+    "Stages": [
+      {
+        "ambientOcclusionMapUseUV": null,
+        "baseColorFactor": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/skin_dps/vaz2107tmv_2_main_b.color.png",
+        "clearCoatFactor": null,
+        "detailScale": null,
+        "diffuseMapUseUV": null,
+        "instanceDiffuse": null,
+        "metallicFactor": 1,
+        "metallicMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_m.data.png",
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_n.normal.png",
+        "normalMapStrength": null,
+        "opacityFactor": 0.522000015,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_o.data.png",
+        "roughnessMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_r.data.png"
+      },
+      {
+        "ambientOcclusionMapUseUV": null,
+        "baseColorFactor": null,
+        "clearCoatFactor": 1,
+        "colorPaletteMap": "/vehicles/vaz2107_by_tmv/skin_dps/vaz2107tmv_2_main_b.color.png",
+        "detailScale": [
+          1,
+          1
+        ],
+        "diffuseMapUseUV": null,
+        "instanceDiffuse": null,
+        "metallicFactor": 1,
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_n.normal.png",
+        "normalMapStrength": null,
+        "opacityFactor": null,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/txt/paint/op/vaz2107tmv_2_main_b.color.png"
+      },
+      {
+        "ambientOcclusionMapUseUV": 1,
+        "baseColorFactor": null,
+        "clearCoatFactor": 1,
+        "colorPaletteMap": "/vehicles/vaz2107_by_tmv/pessima_main_p.color.DDS",
+        "detailMap": "/vehicles/vaz2107_by_tmv/txt/pribBETA/tmv2107_2_main_BaseColor.png",
+        "detailScale": [
+          1,
+          1
+        ],
+        "diffuseMapUseUV": 1,
+        "instanceDiffuse": true,
+        "metallicFactor": 1,
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/pribBETA/tmv2107_2_main_Normal.png",
+        "normalMapStrength": 0,
+        "opacityFactor": null,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/txt/pribBETA/tmv2107_2_main_BaseColor.png"
+      },
+      {
+        "ambientOcclusionMapUseUV": null,
+        "baseColorFactor": null,
+        "clearCoatFactor": null,
+        "detailScale": null,
+        "diffuseMapUseUV": null,
+        "instanceDiffuse": null,
+        "metallicFactor": null,
+        "normalMapStrength": null,
+        "opacityFactor": null
+      }
+    ],
+    "activeLayers": 2,
+    "alphaRef": 50,
+    "alphaTest": true,
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_2_main.skin.old": {
+    "name": "vaz2107tmv_2_main.skin.old",
+    "mapTo": "vaz2107tmv_2_main.skin.old",
+    "class": "Material",
+    "persistentId": "fe7a10bb-b4c8-450a-a82d-7c0caa3077e5",
+    "Stages": [
+      {
+        "ambientOcclusionMapUseUV": null,
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/skin_old/vaz2107tmv_2_main_b.color.png",
+        "clearCoatFactor": null,
+        "detailScale": null,
+        "diffuseMapUseUV": null,
+        "instanceDiffuse": null,
+        "metallicFactor": null,
+        "normalMap": "/vehicles/vaz2107_by_tmv/skin_old/vaz2107tmv_2_main_n.normal.png",
+        "normalMapStrength": null,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/skin_old/vaz2107tmv_2_main_o.data.png",
+        "roughnessMap": "/vehicles/vaz2107_by_tmv/skin_old/vaz2107tmv_2_main_r.data.png"
+      },
+      {
+        "ambientOcclusionMapUseUV": null,
+        "clearCoatFactor": 1,
+        "colorPaletteMap": "/vehicles/vaz2107_by_tmv/pessima_main_p.color.DDS",
+        "detailScale": [
+          1,
+          1
+        ],
+        "diffuseMapUseUV": null,
+        "instanceDiffuse": null,
+        "metallicFactor": 1,
+        "normalMap": "/vehicles/vaz2107_by_tmv/skin_old/vaz2107tmv_2_main_n.normal.png",
+        "normalMapStrength": null,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/skin_old/op/vaz2107tmv_2_main_b.color.png"
+      },
+      {
+        "ambientOcclusionMapUseUV": 1,
+        "clearCoatFactor": 1,
+        "colorPaletteMap": "/vehicles/vaz2107_by_tmv/pessima_main_p.color.DDS",
+        "detailScale": [
+          1,
+          1
+        ],
+        "diffuseMapUseUV": 1,
+        "instanceDiffuse": true,
+        "metallicFactor": 1,
+        "normalMapStrength": 0
+      },
+      {
+        "ambientOcclusionMapUseUV": null,
+        "clearCoatFactor": null,
+        "detailScale": null,
+        "diffuseMapUseUV": null,
+        "instanceDiffuse": null,
+        "metallicFactor": null,
+        "normalMapStrength": null
+      }
+    ],
+    "activeLayers": 2,
+    "alphaRef": 16,
+    "alphaTest": true,
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_2_main.skin.rusty": {
+    "name": "vaz2107tmv_2_main.skin.rusty",
+    "mapTo": "vaz2107tmv_2_main.skin.rusty",
+    "class": "Material",
+    "persistentId": "fe7a10bb-b4c8-450a-a82d-7c0caa3077e5",
+    "Stages": [
+      {
+        "ambientOcclusionMapUseUV": null,
+        "baseColorFactor": [
+          0.553243995,
+          0.543738008,
+          0.543738008,
+          1
+        ],
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/skin_rusty/vaz2107tmv_2_main_b.color.png",
+        "clearCoatFactor": null,
+        "detailScale": null,
+        "diffuseMapUseUV": null,
+        "instanceDiffuse": null,
+        "metallicFactor": 1,
+        "metallicMap": "/vehicles/vaz2107_by_tmv/skin_rusty/vaz2107tmv_2_main_m.data.png",
+        "normalMap": "/vehicles/vaz2107_by_tmv/skin_rusty/vaz2107tmv_2_main_n.normal.png",
+        "normalMapStrength": null,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/skin_rusty/vaz2107tmv_2_main_o.data.png",
+        "roughnessMap": "/vehicles/vaz2107_by_tmv/skin_rusty/vaz2107tmv_2_main_r.data.png"
+      },
+      {
+        "ambientOcclusionMapUseUV": null,
+        "baseColorFactor": null,
+        "clearCoatFactor": 1,
+        "colorPaletteMap": "/vehicles/vaz2107_by_tmv/pessima_main_p.color.DDS",
+        "detailScale": [
+          1,
+          1
+        ],
+        "diffuseMapUseUV": null,
+        "instanceDiffuse": null,
+        "metallicFactor": 1,
+        "normalMapStrength": null,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/skin_rusty/op/vaz2107tmv_2_main_b.color.png"
+      },
+      {
+        "ambientOcclusionMapUseUV": 1,
+        "baseColorFactor": null,
+        "clearCoatFactor": 1,
+        "colorPaletteMap": "/vehicles/vaz2107_by_tmv/pessima_main_p.color.DDS",
+        "detailMap": "/vehicles/vaz2107_by_tmv/txt/pribBETA/tmv2107_2_main_BaseColor.png",
+        "detailScale": [
+          1,
+          1
+        ],
+        "diffuseMapUseUV": 1,
+        "instanceDiffuse": true,
+        "metallicFactor": 1,
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/pribBETA/tmv2107_2_main_Normal.png",
+        "normalMapStrength": 0,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/txt/pribBETA/tmv2107_2_main_BaseColor.png"
+      },
+      {
+        "ambientOcclusionMapUseUV": null,
+        "baseColorFactor": null,
+        "clearCoatFactor": null,
+        "detailScale": null,
+        "diffuseMapUseUV": null,
+        "instanceDiffuse": null,
+        "metallicFactor": null,
+        "normalMapStrength": null
+      }
+    ],
+    "activeLayers": 2,
+    "alphaRef": 130,
+    "alphaTest": true,
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_2_main.skin.snowy": {
+    "name": "vaz2107tmv_2_main.skin.snowy",
+    "mapTo": "vaz2107tmv_2_main.skin.snowy",
+    "class": "Material",
+    "persistentId": "fe7a10bb-b4c8-450a-a82d-7c0caa3077e5",
+    "Stages": [
+      {
+        "ambientOcclusionMapUseUV": null,
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/skin_snowy/vaz2107tmv_2_main_b.color.png",
+        "clearCoatFactor": null,
+        "detailScale": null,
+        "diffuseMapUseUV": null,
+        "instanceDiffuse": null,
+        "metallicFactor": 1,
+        "metallicMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_m.data.png",
+        "normalMap": "/vehicles/vaz2107_by_tmv/skin_snowy/vaz2107tmv_2_main_n.normal.png",
+        "normalMapStrength": null,
+        "opacityFactor": 0.522000015,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/txt/paint/vaz2107tmv_2_main_o.data.png",
+        "roughnessMap": "/vehicles/vaz2107_by_tmv/skin_snowy/vaz2107tmv_2_main_r.data.png"
+      },
+      {
+        "ambientOcclusionMapUseUV": null,
+        "clearCoatFactor": 1,
+        "colorPaletteMap": "/vehicles/vaz2107_by_tmv/skin_snowy/op/vaz2107tmv_2_main_b.color.png",
+        "detailScale": [
+          1,
+          1
+        ],
+        "diffuseMapUseUV": null,
+        "instanceDiffuse": null,
+        "metallicFactor": 1,
+        "normalMap": "/vehicles/vaz2107_by_tmv/skin_snowy/vaz2107tmv_2_main_n.normal.png",
+        "normalMapStrength": null,
+        "opacityFactor": null,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/skin_snowy/op/vaz2107tmv_2_main_b.color.png"
+      },
+      {
+        "ambientOcclusionMapUseUV": 1,
+        "clearCoatFactor": 1,
+        "colorPaletteMap": "/vehicles/vaz2107_by_tmv/pessima_main_p.color.DDS",
+        "detailMap": "/vehicles/vaz2107_by_tmv/txt/pribBETA/tmv2107_2_main_BaseColor.png",
+        "detailScale": [
+          1,
+          1
+        ],
+        "diffuseMapUseUV": 1,
+        "instanceDiffuse": true,
+        "metallicFactor": 1,
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/pribBETA/tmv2107_2_main_Normal.png",
+        "normalMapStrength": 0,
+        "opacityFactor": null,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/txt/pribBETA/tmv2107_2_main_BaseColor.png"
+      },
+      {
+        "ambientOcclusionMapUseUV": null,
+        "clearCoatFactor": null,
+        "detailScale": null,
+        "diffuseMapUseUV": null,
+        "instanceDiffuse": null,
+        "metallicFactor": null,
+        "normalMapStrength": null,
+        "opacityFactor": null
+      }
+    ],
+    "activeLayers": 2,
+    "alphaRef": 50,
+    "alphaTest": true,
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_detals.skin_carpet.carpet_blackroof": {
+    "name": "vaz2107tmv_detals.skin_carpet.carpet_blackroof",
+    "mapTo": "vaz2107tmv_detals.skin_carpet.carpet_blackroof",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.816716015,
+          0.816716015,
+          0.816716015,
+          1
+        ],
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/txt/main_detals/blackroof/Material_b.color.png",
+        "metallicFactor": 1,
+        "metallicMap": "/vehicles/vaz2107_by_tmv/txt/main_detals/Material_m.data.png",
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/main_detals/Material_n.normal.png",
+        "roughnessMap": "/vehicles/vaz2107_by_tmv/txt/main_detals/Material_r.data.png"
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null
+      }
+    ],
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_detals.skin_carpet.carpet_blue": {
+    "name": "vaz2107tmv_detals.skin_carpet.carpet_blue",
+    "mapTo": "vaz2107tmv_detals.skin_carpet.carpet_blue",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.816716015,
+          0.816716015,
+          0.816716015,
+          1
+        ],
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/txt/main_detals/blue/Material_b.color.png",
+        "metallicFactor": 1,
+        "metallicMap": "/vehicles/vaz2107_by_tmv/txt/main_detals/Material_m.data.png",
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/main_detals/Material_n.normal.png",
+        "roughnessMap": "/vehicles/vaz2107_by_tmv/txt/main_detals/Material_r.data.png"
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null
+      }
+    ],
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_detals.skin_carpet.carpet_red": {
+    "name": "vaz2107tmv_detals.skin_carpet.carpet_red",
+    "mapTo": "vaz2107tmv_detals.skin_carpet.carpet_red",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.816716015,
+          0.816716015,
+          0.816716015,
+          1
+        ],
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/txt/main_detals/red/Material_b.color.png",
+        "metallicFactor": 1,
+        "metallicMap": "/vehicles/vaz2107_by_tmv/txt/main_detals/Material_m.data.png",
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/main_detals/Material_n.normal.png",
+        "roughnessMap": "/vehicles/vaz2107_by_tmv/txt/main_detals/Material_r.data.png"
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null
+      }
+    ],
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_doorpanels_early.skin_doorpanels.doorpanels_blue": {
+    "name": "vaz2107tmv_doorpanels_early.skin_doorpanels.doorpanels_blue",
+    "mapTo": "vaz2107tmv_doorpanels_early.skin_doorpanels.doorpanels_blue",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/doorpanels/blue/vaz2107tmv_doorpanels_early_b.color.png",
+        "metallicFactor": 1,
+        "metallicMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/doorpanels/red/07/vaz2107tmv_doorpanels_early_m.data.png",
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/doorpanels/red/07/vaz2107tmv_doorpanels_early_n.normal.png",
+        "normalMapStrength": -1,
+        "roughnessMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/doorpanels/red/07/vaz2107tmv_doorpanels_early_r.data.png"
+      },
+      {
+        "metallicFactor": null,
+        "normalMapStrength": null
+      },
+      {
+        "metallicFactor": null,
+        "normalMapStrength": null
+      },
+      {
+        "metallicFactor": null,
+        "normalMapStrength": null
+      }
+    ],
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_doorpanels_early.skin_doorpanels.doorpanels_gray": {
+    "name": "vaz2107tmv_doorpanels_early.skin_doorpanels.doorpanels_gray",
+    "mapTo": "vaz2107tmv_doorpanels_early.skin_doorpanels.doorpanels_gray",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/doorpanels/gray/vaz2107tmv_doorpanels_early_b.color.png",
+        "metallicFactor": 1,
+        "metallicMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/doorpanels/red/07/vaz2107tmv_doorpanels_early_m.data.png",
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/doorpanels/red/07/vaz2107tmv_doorpanels_early_n.normal.png",
+        "normalMapStrength": -1,
+        "roughnessMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/doorpanels/red/07/vaz2107tmv_doorpanels_early_r.data.png"
+      },
+      {
+        "metallicFactor": null,
+        "normalMapStrength": null
+      },
+      {
+        "metallicFactor": null,
+        "normalMapStrength": null
+      },
+      {
+        "metallicFactor": null,
+        "normalMapStrength": null
+      }
+    ],
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_doorpanels_early.skin_doorpanels.doorpanels_late": {
+    "name": "vaz2107tmv_doorpanels_early.skin_doorpanels.doorpanels_late",
+    "mapTo": "vaz2107tmv_doorpanels_early.skin_doorpanels.doorpanels_late",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/doorpanels/late/vaz2107tmv_doorpanels_early_b.color.png",
+        "metallicFactor": 1,
+        "metallicMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/doorpanels/late/vaz2107tmv_doorpanels_early_m.data.png",
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/doorpanels/late/vaz2107tmv_doorpanels_early_n.normal.png",
+        "normalMapStrength": -1,
+        "roughnessMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/doorpanels/late/vaz2107tmv_doorpanels_early_r.data.png"
+      },
+      {
+        "metallicFactor": null,
+        "normalMapStrength": null
+      },
+      {
+        "metallicFactor": null,
+        "normalMapStrength": null
+      },
+      {
+        "metallicFactor": null,
+        "normalMapStrength": null
+      }
+    ],
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_doorpanels_early.skin_doorpanels.doorpanels_red": {
+    "name": "vaz2107tmv_doorpanels_early.skin_doorpanels.doorpanels_red",
+    "mapTo": "vaz2107tmv_doorpanels_early.skin_doorpanels.doorpanels_red",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.788076997,
+          0.788076997,
+          0.788076997,
+          1
+        ],
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/doorpanels/red/vaz2107tmv_doorpanels_early_b.color.png",
+        "metallicFactor": 1,
+        "metallicMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/doorpanels/vaz2107tmv_doorpanels_early_m.data.dds",
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/doorpanels/vaz2107tmv_doorpanels_early_n.normal.dds",
+        "normalMapStrength": -1,
+        "roughnessMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/doorpanels/vaz2107tmv_doorpanels_early_r.data.dds"
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null,
+        "normalMapStrength": null
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null,
+        "normalMapStrength": null
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null,
+        "normalMapStrength": null
+      }
+    ],
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_doorpanels_early.skin_doorpanels.doorpanels_red2": {
+    "name": "vaz2107tmv_doorpanels_early.skin_doorpanels.doorpanels_red2",
+    "mapTo": "vaz2107tmv_doorpanels_early.skin_doorpanels.doorpanels_red2",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/doorpanels/red/07/vaz2107tmv_doorpanels_early_b.color.png",
+        "metallicFactor": 1,
+        "metallicMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/doorpanels/red/07/vaz2107tmv_doorpanels_early_m.data.png",
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/doorpanels/red/07/vaz2107tmv_doorpanels_early_n.normal.png",
+        "normalMapStrength": -1,
+        "roughnessMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/doorpanels/red/07/vaz2107tmv_doorpanels_early_r.data.png"
+      },
+      {
+        "metallicFactor": null,
+        "normalMapStrength": null
+      },
+      {
+        "metallicFactor": null,
+        "normalMapStrength": null
+      },
+      {
+        "metallicFactor": null,
+        "normalMapStrength": null
+      }
+    ],
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_glass.skin_glass07.tint_30": {
+    "name": "vaz2107tmv_glass.skin_glass07.tint_30",
+    "mapTo": "vaz2107tmv_glass.skin_glass07.tint_30",
+    "class": "Material",
+    "Stages": [
+      {
+        "ambientOcclusionMap": "/vehicles/vaz2107_by_tmv/txt/glass/vaz2107tmv_glass_ao.data.png",
+        "baseColorFactor": [
+          0.810988009,
+          0.810988009,
+          0.810988009,
+          1
+        ],
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/txt/glass/tint/vaz2107tmv_glass_b.color.png",
+        "metallicFactor": 1,
+        "opacityFactor": 0.917999983,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/txt/glass/tint/vaz2107tmv_glass_o.data.png",
+        "roughnessFactor": 0
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null,
+        "opacityFactor": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null,
+        "opacityFactor": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null,
+        "opacityFactor": null,
+        "roughnessFactor": null
+      }
+    ],
+    "dynamicCubemap": true,
+    "translucent": true,
+    "translucentBlendOp": "PreMulAlpha",
+    "version": 1.5
+  },
+  "vaz2107tmv_glass.skin_glass07.tint_5": {
+    "name": "vaz2107tmv_glass.skin_glass07.tint_5",
+    "mapTo": "vaz2107tmv_glass.skin_glass07.tint_5",
+    "class": "Material",
+    "Stages": [
+      {
+        "ambientOcclusionMap": "/vehicles/vaz2107_by_tmv/txt/glass/vaz2107tmv_glass_ao.data.png",
+        "baseColorFactor": [
+          0.810988009,
+          0.810988009,
+          0.810988009,
+          1
+        ],
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/txt/glass/tint/vaz2107tmv_glass_b.color.png",
+        "metallicFactor": 1,
+        "opacityFactor": 0.917999983,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/txt/glass/tint/vaz2107tmv_glass_o.data.png",
+        "roughnessFactor": 0
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null,
+        "opacityFactor": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null,
+        "opacityFactor": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null,
+        "opacityFactor": null,
+        "roughnessFactor": null
+      }
+    ],
+    "dynamicCubemap": true,
+    "translucentBlendOp": "None",
+    "version": 1.5
+  },
+  "vaz2107tmv_glass.skin_glass07.tint_5_debil": {
+    "name": "vaz2107tmv_glass.skin_glass07.tint_5_debil",
+    "mapTo": "vaz2107tmv_glass.skin_glass07.tint_5_debil",
+    "class": "Material",
+    "Stages": [
+      {
+        "ambientOcclusionMap": "/vehicles/vaz2107_by_tmv/txt/glass/vaz2107tmv_glass_ao.data.png",
+        "baseColorFactor": [
+          0.810988009,
+          0.810988009,
+          0.810988009,
+          1
+        ],
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/txt/glass/tint/debil/vaz2107tmv_glass_b.color.png",
+        "metallicFactor": 1,
+        "metallicMap": "/vehicles/vaz2107_by_tmv/txt/glass/tint/debil/vaz2107tmv_glass_m.data.png",
+        "opacityFactor": 0.917999983,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/txt/glass/tint/vaz2107tmv_glass_o.data.png",
+        "roughnessFactor": 0
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null,
+        "opacityFactor": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null,
+        "opacityFactor": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null,
+        "opacityFactor": null,
+        "roughnessFactor": null
+      }
+    ],
+    "dynamicCubemap": true,
+    "translucentBlendOp": "None",
+    "version": 1.5
+  },
+  "vaz2107tmv_glass.skin_glass07.tint_R": {
+    "name": "vaz2107tmv_glass.skin_glass07.tint_R",
+    "mapTo": "vaz2107tmv_glass.skin_glass07.tint_R",
+    "class": "Material",
+    "Stages": [
+      {
+        "ambientOcclusionMap": "/vehicles/vaz2107_by_tmv/txt/glass/vaz2107tmv_glass_ao.data.png",
+        "baseColorFactor": [
+          0.810988009,
+          0.810988009,
+          0.810988009,
+          1
+        ],
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/txt/glass/tint/all/rear/vaz2107tmv_glass_b.color.png",
+        "metallicFactor": 1,
+        "opacityFactor": 0.947000027,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/txt/glass/tint/all/rear/vaz2107tmv_glass_o.data.png",
+        "roughnessFactor": 0
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null,
+        "opacityFactor": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null,
+        "opacityFactor": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null,
+        "opacityFactor": null,
+        "roughnessFactor": null
+      }
+    ],
+    "dynamicCubemap": true,
+    "translucent": true,
+    "translucentBlendOp": "PreMulAlpha",
+    "version": 1.5
+  },
+  "vaz2107tmv_glass_int.skin_glassint07.tint_int_30": {
+    "name": "vaz2107tmv_glass_int.skin_glassint07.tint_int_30",
+    "mapTo": "vaz2107tmv_glass_int.skin_glassint07.tint_int_30",
+    "class": "Material",
+    "Stages": [
+      {
+        "ambientOcclusionMap": "/vehicles/vaz2107_by_tmv/txt/glass/vaz2107tmv_glass_ao.data.png",
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/txt/glass/tint/vaz2107tmv_glass_b.color.png",
+        "metallicFactor": 1,
+        "opacityFactor": 0.677999973,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/txt/glass/tint/vaz2107tmv_glass_o.data.png"
+      },
+      {
+        "metallicFactor": null,
+        "opacityFactor": null
+      },
+      {
+        "metallicFactor": null,
+        "opacityFactor": null
+      },
+      {
+        "metallicFactor": null,
+        "opacityFactor": null
+      }
+    ],
+    "alphaRef": 160,
+    "dynamicCubemap": true,
+    "translucent": true,
+    "translucentBlendOp": "PreMulAlpha",
+    "version": 1.5
+  },
+  "vaz2107tmv_glass_int.skin_glassint07.tint_int_5": {
+    "name": "vaz2107tmv_glass_int.skin_glassint07.tint_int_5",
+    "mapTo": "vaz2107tmv_glass_int.skin_glassint07.tint_int_5",
+    "class": "Material",
+    "Stages": [
+      {
+        "ambientOcclusionMap": "/vehicles/vaz2107_by_tmv/txt/glass/vaz2107tmv_glass_ao.data.png",
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/txt/glass/tint/all/30%/vaz2107tmv_glass_b.color.png",
+        "metallicFactor": 1,
+        "opacityFactor": 0.888999999,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/txt/glass/tint/all/30%/vaz2107tmv_glass_o.data.png"
+      },
+      {
+        "metallicFactor": null,
+        "opacityFactor": null
+      },
+      {
+        "metallicFactor": null,
+        "opacityFactor": null
+      },
+      {
+        "metallicFactor": null,
+        "opacityFactor": null
+      }
+    ],
+    "alphaRef": 160,
+    "alphaTest": true,
+    "dynamicCubemap": true,
+    "translucent": true,
+    "translucentBlendOp": "PreMulAlpha",
+    "version": 1.5
+  },
+  "vaz2107tmv_glass_int.skin_glassint07.tint_r_int": {
+    "name": "vaz2107tmv_glass_int.skin_glassint07.tint_r_int",
+    "mapTo": "vaz2107tmv_glass_int.skin_glassint07.tint_r_int",
+    "class": "Material",
+    "Stages": [
+      {
+        "ambientOcclusionMap": "/vehicles/vaz2107_by_tmv/txt/glass/vaz2107tmv_glass_ao.data.png",
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/txt/glass/tint/vaz2107tmv_glass_b.color.png",
+        "metallicFactor": 1,
+        "opacityFactor": 0.736999989,
+        "opacityMap": "/vehicles/vaz2107_by_tmv/txt/glass/tint/int_o/vaz2107tmv_glass_o.data.png"
+      },
+      {
+        "metallicFactor": null,
+        "opacityFactor": null
+      },
+      {
+        "metallicFactor": null,
+        "opacityFactor": null
+      },
+      {
+        "metallicFactor": null,
+        "opacityFactor": null
+      }
+    ],
+    "alphaRef": 160,
+    "alphaTest": true,
+    "dynamicCubemap": true,
+    "translucent": true,
+    "translucentBlendOp": "PreMulAlpha",
+    "version": 1.5
+  },
+  "vaz2107tmv_seats_early.skin_seats.seats_black": {
+    "name": "vaz2107tmv_seats_early.skin_seats.seats_black",
+    "mapTo": "vaz2107tmv_seats_early.skin_seats.seats_black",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.936995983,
+          0.936995983,
+          0.936995983,
+          1
+        ],
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/seats/black/vaz2107tmv_seats_early_BC.color.png",
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/seats/vaz2107tmv_seats_early_n.normal.png",
+        "roughnessMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/seats/vaz2107tmv_seats_early_r.data.png"
+      },
+      {
+        "baseColorFactor": null
+      },
+      {
+        "baseColorFactor": null
+      },
+      {
+        "baseColorFactor": null
+      }
+    ],
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_seats_early.skin_seats.seats_blue": {
+    "name": "vaz2107tmv_seats_early.skin_seats.seats_blue",
+    "mapTo": "vaz2107tmv_seats_early.skin_seats.seats_blue",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.936995983,
+          0.936995983,
+          0.936995983,
+          1
+        ],
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/seats/blue/vaz2107tmv_seats_early_b.color.png",
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/seats/vaz2107tmv_seats_early_n.normal.png",
+        "roughnessMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/seats/vaz2107tmv_seats_early_r.data.png"
+      },
+      {
+        "baseColorFactor": null
+      },
+      {
+        "baseColorFactor": null
+      },
+      {
+        "baseColorFactor": null
+      }
+    ],
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_seats_early.skin_seats.seats_gray": {
+    "name": "vaz2107tmv_seats_early.skin_seats.seats_gray",
+    "mapTo": "vaz2107tmv_seats_early.skin_seats.seats_gray",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.936995983,
+          0.936995983,
+          0.936995983,
+          1
+        ],
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/seats/gray/vaz2107tmv_seats_early_b.color.png",
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/seats/vaz2107tmv_seats_early_n.normal.png",
+        "roughnessMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/seats/vaz2107tmv_seats_early_r.data.png"
+      },
+      {
+        "baseColorFactor": null
+      },
+      {
+        "baseColorFactor": null
+      },
+      {
+        "baseColorFactor": null
+      }
+    ],
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_seats_early.skin_seats.seats_late": {
+    "name": "vaz2107tmv_seats_early.skin_seats.seats_late",
+    "mapTo": "vaz2107tmv_seats_early.skin_seats.seats_late",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.896902978,
+          0.896902978,
+          0.896902978,
+          1
+        ],
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/seats/late/vaz2107tmv_seats_early_b.color.png",
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/seats/late/vaz2107tmv_seats_early_n.normal.png",
+        "roughnessMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/seats/late/vaz2107tmv_seats_early_r.data.png"
+      },
+      {
+        "baseColorFactor": null
+      },
+      {
+        "baseColorFactor": null
+      },
+      {
+        "baseColorFactor": null
+      }
+    ],
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_seats_early.skin_seats.seats_red": {
+    "name": "vaz2107tmv_seats_early.skin_seats.seats_red",
+    "mapTo": "vaz2107tmv_seats_early.skin_seats.seats_red",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.936995983,
+          0.936995983,
+          0.936995983,
+          1
+        ],
+        "baseColorMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/seats/red/vaz2107tmv_seats_early_b.color.png",
+        "normalMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/seats/vaz2107tmv_seats_early_n.normal.png",
+        "roughnessMap": "/vehicles/vaz2107_by_tmv/txt/interior_txt/seats/vaz2107tmv_seats_early_r.data.png"
+      },
+      {
+        "baseColorFactor": null
+      },
+      {
+        "baseColorFactor": null
+      },
+      {
+        "baseColorFactor": null
+      }
+    ],
+    "dynamicCubemap": true,
+    "version": 1.5
+  }
+}

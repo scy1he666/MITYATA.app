@@ -1,0 +1,25 @@
+{
+    "header" : {
+        "version" : 1
+    },
+    "eventName" : "event:>Engine>mod_engine",
+    "samples" : 
+    [
+        [
+            ["art/sound/engine/16valve2112/2112_eng_dec_2076.wav", 2076],
+            ["art/sound/engine/16valve2112/2112_eng_dec_2932.wav", 2932],
+            ["art/sound/engine/16valve2112/2112_eng_dec_3673.wav", 3673],
+            ["art/sound/engine/16valve2112/2112_eng_dec_4776.wav", 4776],
+            ["art/sound/engine/16valve2112/2112_eng_dec_5859.wav", 5859],
+            ["art/sound/engine/16valve2112/2112_eng_dec_6889.wav", 6889]
+        ]
+        ,
+        [
+            ["art/sound/engine/16valve2112/new_eng/1000.wav", 880],
+            ["art/sound/engine/16valve2112/new_eng/2500.wav", 2600],
+            ["art/sound/engine/16valve2112/new_eng/3500.wav", 4200],
+            //["art/sound/engine/16valve2112/new_eng/4500.wav", 4700],
+            ["art/sound/engine/16valve2112/new_eng/6000.wav", 7700]
+        ]
+    ]
+}

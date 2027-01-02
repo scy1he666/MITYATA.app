@@ -1,0 +1,1030 @@
+{
+"2107tmv_sideskirts_1": {
+        "information":{
+            "authors":"тимаев",
+            "name":"Sideskirts 1 (Plastic)",
+            "value":150,
+        },
+        "slotType" : "2107tmv_nakladki_p",
+        "flexbodies": [
+             ["mesh", "[group]:", "nonFlexMaterials"],
+             ["2107tmv_sideskirt_1_L", ["2107tmv_sideskirt_L"]],
+             ["2107tmv_sideskirt_1_R", ["2107tmv_sideskirt_R"]],
+        ],
+        "nodes": [
+             ["id",   "posX",  "posY",  "posZ"],
+             {"nodeWeight":1.075},
+             {"selfCollision":true},
+             {"collision":true},
+             {"frictionCoef":0.5},
+             {"nodeMaterial":"|NM_PLASTIC"},
+             //--Sideskirt Left--
+             {"group":"2107tmv_sideskirt_L"},
+             ["sk1l", 0.8018,-0.8568, 0.335],
+             ["sk2l", 0.8018, 0.1461, 0.3432],
+             ["sk3l", 0.832, 0.944, 0.365],
+    
+             ["sk4l", 0.8018,-0.8422, 0.2261],
+             ["sk5l", 0.8018, 0.1471, 0.2429],
+             ["sk6l", 0.8018, 0.9261, 0.2562],
+    
+             {"collision":true},
+             {"selfCollision":false},
+             {"group":""},
+             ["sk7l", 0.6503, 0.1465, 0.3288],
+             {"group":""},
+    
+
+             //--Sideskirt Right--
+             {"selfCollision":true},
+             {"group":"2107tmv_sideskirt_R"},
+             ["sk1r",-0.8018,-0.8568, 0.335],
+             ["sk2r",-0.8018, 0.1461, 0.3432],
+             ["sk3r",-0.832, 0.944, 0.365],
+    
+             ["sk4r",-0.8018,-0.8422, 0.2261],
+             ["sk5r",-0.8018, 0.1471, 0.2429],
+             ["sk6r",-0.8018, 0.9261, 0.2562],
+    
+             {"collision":true},
+             {"selfCollision":false},
+             {"group":""},
+             ["sk7r",-0.6503, 0.1465, 0.3288],
+             {"group":""},
+    
+        ],
+    
+        "beams": [
+              ["id1:",  "id2:"],
+              {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+              //--Sideskirts--
+              {"beamSpring":199160.28,"beamDamp":41.28},
+              {"beamDeform":43000,"beamStrength":9868.5},
+    //left
+              ["sk1l",  "sk2l"],
+              ["sk3l",  "sk2l"],
+              ["sk4l",  "sk5l"],
+              ["sk6l",  "sk5l"],
+    
+              ["sk1l",  "sk4l"],
+              ["sk2l",  "sk5l"],
+              ["sk3l",  "sk6l"],
+    
+              //cross
+              ["sk1l",  "sk5l"],
+              ["sk2l",  "sk4l"],
+              ["sk3l",  "sk5l"],
+              ["sk2l",  "sk6l"],
+    
+              //rigi
+              ["sk7l",  "sk1l"],
+              ["sk7l",  "sk2l"],
+              ["sk7l",  "sk3l"],
+              ["sk7l",  "sk4l"],
+              ["sk7l",  "sk5l"],
+              ["sk7l",  "sk6l"],
+    
+    //right
+              ["sk1r",  "sk2r"],
+              ["sk3r",  "sk2r"],
+              ["sk4r",  "sk5r"],
+              ["sk6r",  "sk5r"],
+    
+              ["sk1r",  "sk4r"],
+              ["sk2r",  "sk5r"],
+              ["sk3r",  "sk6r"],
+    
+              //cross
+              ["sk1r",  "sk5r"],
+              ["sk2r",  "sk4r"],
+              ["sk3r",  "sk5r"],
+              ["sk2r",  "sk6r"],
+    
+              //rigi
+              ["sk7r",  "sk1r"],
+              ["sk7r",  "sk2r"],
+              ["sk7r",  "sk3r"],
+              ["sk7r",  "sk4r"],
+              ["sk7r",  "sk5r"],
+              ["sk7r",  "sk6r"],
+    
+    
+    //rearrrrrrrrrrrrrrrr
+              ["sk8l",  "sk9l"],
+              ["sk10l", "sk9l"],
+              ["sk8l",  "sk10l"],
+              ["sk9l",  "sk11l"],
+              ["sk10l", "sk11l"],
+    
+              ["sk8l",  "sk12l"],
+              ["sk9l",  "sk12l"],
+              ["sk10l", "sk12l"],
+              ["sk11l", "sk12l"],
+              ["sk11l", "sk8l"],
+    
+    
+              ["sk8r",  "sk9r"],
+              ["sk10r", "sk9r"],
+              ["sk8r",  "sk10r"],
+              ["sk9r",  "sk11r"],
+              ["sk10r", "sk11r"],
+    
+              ["sk8r",  "sk12r"],
+              ["sk9r",  "sk12r"],
+              ["sk10r", "sk12r"],
+              ["sk11r", "sk12r"],
+              ["sk11r", "sk8r"],
+    
+              //attach
+              {"beamSpring":282760.28,"beamDamp":115.67},
+              {"beamDeform":4300,"beamStrength":6450},
+              {"breakGroup":"2107tmv_sideskirt_L_f"},
+              ["sk1l",  "fe1l"],
+              ["sk1l",  "fe2l"],
+              ["sk1l",  "fe4l"],
+    
+              ["sk4l",  "fe1l"],
+              ["sk4l",  "fe2l"],
+              {"breakGroup":"2107tmv_sideskirt_L_c"},
+              ["sk2l",  "f2ll"],
+              ["sk2l",  "fi2l"],
+    
+              ["sk5l",  "f2ll"],
+              ["sk5l",  "fi2l"],
+
+              ["sk2l",  "f3ll"],
+              ["sk2l",  "fi3l"],
+    
+              ["sk5l",  "f3ll"],
+              ["sk5l",  "fi3l"],
+              {"breakGroup":"2107tmv_sideskirt_L_r"},
+              ["sk3l",  "f4ll"],
+              ["sk3l",  "q5l"],
+    
+              ["sk6l",  "f4ll"],
+              
+    
+    
+              {"breakGroup":"2107tmv_sideskirt_RL"},
+              ["sk8l",  "q10l"],
+              ["sk8l",  "q11l"],
+    
+              ["sk9l",  "q7l"],
+              ["sk9l",  "q8l"],
+              ["sk9l",  "q11l"],
+              ["sk9l",  "q10l"],
+    
+              ["sk10l", "q11l"],
+              ["sk10l", "q12l"],
+    
+              ["sk11l", "q11l"],
+              ["sk11l", "q12l"],
+              ["sk11l", "q9l"],
+              ["sk11l", "q8l"],
+    
+              ["sk12l", "r3ll"],
+    
+    
+    
+              {"breakGroup":"2107tmv_sideskirt_R_f"},
+              ["sk1r",  "fe1r"],
+              ["sk1r",  "fe2r"],
+              ["sk1r",  "fe4r"],
+    
+              ["sk4r",  "fe1r"],
+              ["sk4r",  "fe2r"],
+              {"breakGroup":"2107tmv_sideskirt_R_c"},
+              ["sk2r",  "f2rr"],
+              ["sk2r",  "fi2r"],
+    
+              ["sk5r",  "f2rr"],
+              ["sk5r",  "fi2r"],
+
+              ["sk2r",  "f3rr"],
+              ["sk2r",  "fi3r"],
+    
+              ["sk5r",  "f3rr"],
+              ["sk5r",  "fi3r"],
+              {"breakGroup":"2107tmv_sideskirt_R_r"},
+              ["sk3r",  "f4rr"],
+              ["sk3r",  "q5r"],
+    
+              ["sk6r",  "f4r"],		  
+    
+              {"breakGroup":"2107tmv_sideskirt_RR"},
+              ["sk8r",  "q10r"],
+    
+              ["sk9r",  "q7r"],
+              ["sk9r",  "q8r"],
+              ["sk9r",  "q11r"],
+              ["sk9r",  "q10r"],
+    
+              ["sk10r", "q11r"],
+              ["sk10r", "q12r"],
+    
+              ["sk11r", "q11r"],
+              ["sk11r", "q12r"],
+              ["sk11r", "q9r"],
+              ["sk11r", "q8r"],
+    
+              ["sk12r", "r3rr"],
+    
+              {"breakGroup":""},
+              {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+        ],
+        "triangles": [
+                ["id1:", "id2:", "id3:"],
+                //right mirror
+                {"groundModel":"plastic"},
+                {"group":"2107tmv_sideskirt_L"},
+                {"dragCoef":1},
+                ["sk1l", "sk4l", "sk2l"],
+                ["sk4l", "sk5l", "sk2l"],
+                ["sk6l", "sk3l", "sk2l"],
+                ["sk5l", "sk6l", "sk2l"],
+                
+
+    
+                {"group":"2107tmv_sideskirt_R"},
+                {"dragCoef":1},
+                ["sk4r", "sk1r", "sk2r"],
+                ["sk5r", "sk4r", "sk2r"],
+                ["sk3r", "sk6r", "sk2r"],
+                ["sk6r", "sk5r", "sk2r"],
+    
+
+                {"group":""},
+        ],
+    },
+"2107tmv_sideskirts_1_bc": {
+        "information":{
+            "authors":"тимаев",
+            "name":"Sideskirts 1 (Body-Colored)",
+            "value":150,
+        },
+        "slotType" : "2107tmv_nakladki_p",
+        "flexbodies": [
+             ["mesh", "[group]:", "nonFlexMaterials"],
+             ["2107tmv_sideskirt_1_L", ["2107tmv_sideskirt_L"],[],{"materialOverride":[["vaz2107tmv_detals","vaz2107tmv_paint_null"]]}],
+             ["2107tmv_sideskirt_1_R", ["2107tmv_sideskirt_R"],[],{"materialOverride":[["vaz2107tmv_detals","vaz2107tmv_paint_null"]]}],
+        ],
+        "nodes": [
+             ["id",   "posX",  "posY",  "posZ"],
+             {"nodeWeight":1.075},
+             {"selfCollision":true},
+             {"collision":true},
+             {"frictionCoef":0.5},
+             {"nodeMaterial":"|NM_PLASTIC"},
+             //--Sideskirt Left--
+             {"group":"2107tmv_sideskirt_L"},
+             ["sk1l", 0.8018,-0.8568, 0.335],
+             ["sk2l", 0.8018, 0.1461, 0.3432],
+             ["sk3l", 0.832, 0.944, 0.365],
+    
+             ["sk4l", 0.8018,-0.8422, 0.2261],
+             ["sk5l", 0.8018, 0.1471, 0.2429],
+             ["sk6l", 0.8018, 0.9261, 0.2562],
+    
+             {"collision":true},
+             {"selfCollision":false},
+             {"group":""},
+             ["sk7l", 0.6503, 0.1465, 0.3288],
+             {"group":""},
+    
+
+             //--Sideskirt Right--
+             {"selfCollision":true},
+             {"group":"2107tmv_sideskirt_R"},
+             ["sk1r",-0.8018,-0.8568, 0.335],
+             ["sk2r",-0.8018, 0.1461, 0.3432],
+             ["sk3r",-0.832, 0.944, 0.365],
+    
+             ["sk4r",-0.8018,-0.8422, 0.2261],
+             ["sk5r",-0.8018, 0.1471, 0.2429],
+             ["sk6r",-0.8018, 0.9261, 0.2562],
+    
+             {"collision":true},
+             {"selfCollision":false},
+             {"group":""},
+             ["sk7r",-0.6503, 0.1465, 0.3288],
+             {"group":""},
+    
+        ],
+    
+        "beams": [
+              ["id1:",  "id2:"],
+              {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+              //--Sideskirts--
+              {"beamSpring":199160.28,"beamDamp":41.28},
+              {"beamDeform":43000,"beamStrength":9868.5},
+    //left
+              ["sk1l",  "sk2l"],
+              ["sk3l",  "sk2l"],
+              ["sk4l",  "sk5l"],
+              ["sk6l",  "sk5l"],
+    
+              ["sk1l",  "sk4l"],
+              ["sk2l",  "sk5l"],
+              ["sk3l",  "sk6l"],
+    
+              //cross
+              ["sk1l",  "sk5l"],
+              ["sk2l",  "sk4l"],
+              ["sk3l",  "sk5l"],
+              ["sk2l",  "sk6l"],
+    
+              //rigi
+              ["sk7l",  "sk1l"],
+              ["sk7l",  "sk2l"],
+              ["sk7l",  "sk3l"],
+              ["sk7l",  "sk4l"],
+              ["sk7l",  "sk5l"],
+              ["sk7l",  "sk6l"],
+    
+    //right
+              ["sk1r",  "sk2r"],
+              ["sk3r",  "sk2r"],
+              ["sk4r",  "sk5r"],
+              ["sk6r",  "sk5r"],
+    
+              ["sk1r",  "sk4r"],
+              ["sk2r",  "sk5r"],
+              ["sk3r",  "sk6r"],
+    
+              //cross
+              ["sk1r",  "sk5r"],
+              ["sk2r",  "sk4r"],
+              ["sk3r",  "sk5r"],
+              ["sk2r",  "sk6r"],
+    
+              //rigi
+              ["sk7r",  "sk1r"],
+              ["sk7r",  "sk2r"],
+              ["sk7r",  "sk3r"],
+              ["sk7r",  "sk4r"],
+              ["sk7r",  "sk5r"],
+              ["sk7r",  "sk6r"],
+    
+    
+    //rearrrrrrrrrrrrrrrr
+              ["sk8l",  "sk9l"],
+              ["sk10l", "sk9l"],
+              ["sk8l",  "sk10l"],
+              ["sk9l",  "sk11l"],
+              ["sk10l", "sk11l"],
+    
+              ["sk8l",  "sk12l"],
+              ["sk9l",  "sk12l"],
+              ["sk10l", "sk12l"],
+              ["sk11l", "sk12l"],
+              ["sk11l", "sk8l"],
+    
+    
+              ["sk8r",  "sk9r"],
+              ["sk10r", "sk9r"],
+              ["sk8r",  "sk10r"],
+              ["sk9r",  "sk11r"],
+              ["sk10r", "sk11r"],
+    
+              ["sk8r",  "sk12r"],
+              ["sk9r",  "sk12r"],
+              ["sk10r", "sk12r"],
+              ["sk11r", "sk12r"],
+              ["sk11r", "sk8r"],
+    
+              //attach
+              {"beamSpring":282760.28,"beamDamp":115.67},
+              {"beamDeform":4300,"beamStrength":6450},
+              {"breakGroup":"2107tmv_sideskirt_L_f"},
+              ["sk1l",  "fe1l"],
+              ["sk1l",  "fe2l"],
+              ["sk1l",  "fe4l"],
+    
+              ["sk4l",  "fe1l"],
+              ["sk4l",  "fe2l"],
+              {"breakGroup":"2107tmv_sideskirt_L_c"},
+              ["sk2l",  "f2ll"],
+              ["sk2l",  "fi2l"],
+    
+              ["sk5l",  "f2ll"],
+              ["sk5l",  "fi2l"],
+
+              ["sk2l",  "f3ll"],
+              ["sk2l",  "fi3l"],
+    
+              ["sk5l",  "f3ll"],
+              ["sk5l",  "fi3l"],
+              {"breakGroup":"2107tmv_sideskirt_L_r"},
+              ["sk3l",  "f4ll"],
+              ["sk3l",  "q5l"],
+    
+              ["sk6l",  "f4ll"],
+              
+    
+    
+              {"breakGroup":"2107tmv_sideskirt_RL"},
+              ["sk8l",  "q10l"],
+              ["sk8l",  "q11l"],
+    
+              ["sk9l",  "q7l"],
+              ["sk9l",  "q8l"],
+              ["sk9l",  "q11l"],
+              ["sk9l",  "q10l"],
+    
+              ["sk10l", "q11l"],
+              ["sk10l", "q12l"],
+    
+              ["sk11l", "q11l"],
+              ["sk11l", "q12l"],
+              ["sk11l", "q9l"],
+              ["sk11l", "q8l"],
+    
+              ["sk12l", "r3ll"],
+    
+    
+    
+              {"breakGroup":"2107tmv_sideskirt_R_f"},
+              ["sk1r",  "fe1r"],
+              ["sk1r",  "fe2r"],
+              ["sk1r",  "fe4r"],
+    
+              ["sk4r",  "fe1r"],
+              ["sk4r",  "fe2r"],
+              {"breakGroup":"2107tmv_sideskirt_R_c"},
+              ["sk2r",  "f2rr"],
+              ["sk2r",  "fi2r"],
+    
+              ["sk5r",  "f2rr"],
+              ["sk5r",  "fi2r"],
+
+              ["sk2r",  "f3rr"],
+              ["sk2r",  "fi3r"],
+    
+              ["sk5r",  "f3rr"],
+              ["sk5r",  "fi3r"],
+              {"breakGroup":"2107tmv_sideskirt_R_r"},
+              ["sk3r",  "f4rr"],
+              ["sk3r",  "q5r"],
+    
+              ["sk6r",  "f4r"],		  
+    
+              {"breakGroup":"2107tmv_sideskirt_RR"},
+              ["sk8r",  "q10r"],
+    
+              ["sk9r",  "q7r"],
+              ["sk9r",  "q8r"],
+              ["sk9r",  "q11r"],
+              ["sk9r",  "q10r"],
+    
+              ["sk10r", "q11r"],
+              ["sk10r", "q12r"],
+    
+              ["sk11r", "q11r"],
+              ["sk11r", "q12r"],
+              ["sk11r", "q9r"],
+              ["sk11r", "q8r"],
+    
+              ["sk12r", "r3rr"],
+    
+              {"breakGroup":""},
+              {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+        ],
+        "triangles": [
+                ["id1:", "id2:", "id3:"],
+                //right mirror
+                {"groundModel":"plastic"},
+                {"group":"2107tmv_sideskirt_L"},
+                {"dragCoef":1},
+                ["sk1l", "sk4l", "sk2l"],
+                ["sk4l", "sk5l", "sk2l"],
+                ["sk6l", "sk3l", "sk2l"],
+                ["sk5l", "sk6l", "sk2l"],
+                
+
+    
+                {"group":"2107tmv_sideskirt_R"},
+                {"dragCoef":1},
+                ["sk4r", "sk1r", "sk2r"],
+                ["sk5r", "sk4r", "sk2r"],
+                ["sk3r", "sk6r", "sk2r"],
+                ["sk6r", "sk5r", "sk2r"],
+    
+
+                {"group":""},
+        ],
+    },
+    "2107tmv_sideskirts_2": {
+        "information":{
+            "authors":"тимаев",
+            "name":"Sideskirts 2 (Plastic)",
+            "value":150,
+        },
+        "slotType" : "2107tmv_nakladki_p",
+        "flexbodies": [
+             ["mesh", "[group]:", "nonFlexMaterials"],
+             ["2107tmv_sideskirt_2_L", ["2107tmv_sideskirt_L"]],
+             ["2107tmv_sideskirt_2_R", ["2107tmv_sideskirt_R"]],
+        ],
+        "nodes": [
+             ["id",   "posX",  "posY",  "posZ"],
+             {"nodeWeight":1.075},
+             {"selfCollision":true},
+             {"collision":true},
+             {"frictionCoef":0.5},
+             {"nodeMaterial":"|NM_PLASTIC"},
+             //--Sideskirt Left--
+             {"group":"2107tmv_sideskirt_L"},
+             ["sk1l", 0.8018,-0.8568, 0.335],
+             ["sk2l", 0.8018, 0.1461, 0.3432],
+             ["sk3l", 0.832, 0.944, 0.365],
+    
+             ["sk4l", 0.8018,-0.8422, 0.2261],
+             ["sk5l", 0.8018, 0.1471, 0.2429],
+             ["sk6l", 0.8018, 0.9261, 0.2562],
+    
+             {"collision":true},
+             {"selfCollision":false},
+             {"group":""},
+             ["sk7l", 0.6503, 0.1465, 0.3288],
+             {"group":""},
+    
+
+             //--Sideskirt Right--
+             {"selfCollision":true},
+             {"group":"2107tmv_sideskirt_R"},
+             ["sk1r",-0.8018,-0.8568, 0.335],
+             ["sk2r",-0.8018, 0.1461, 0.3432],
+             ["sk3r",-0.832, 0.944, 0.365],
+    
+             ["sk4r",-0.8018,-0.8422, 0.2261],
+             ["sk5r",-0.8018, 0.1471, 0.2429],
+             ["sk6r",-0.8018, 0.9261, 0.2562],
+    
+             {"collision":true},
+             {"selfCollision":false},
+             {"group":""},
+             ["sk7r",-0.6503, 0.1465, 0.3288],
+             {"group":""},
+    
+        ],
+    
+        "beams": [
+              ["id1:",  "id2:"],
+              {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+              //--Sideskirts--
+              {"beamSpring":199160.28,"beamDamp":41.28},
+              {"beamDeform":43000,"beamStrength":9868.5},
+    //left
+              ["sk1l",  "sk2l"],
+              ["sk3l",  "sk2l"],
+              ["sk4l",  "sk5l"],
+              ["sk6l",  "sk5l"],
+    
+              ["sk1l",  "sk4l"],
+              ["sk2l",  "sk5l"],
+              ["sk3l",  "sk6l"],
+    
+              //cross
+              ["sk1l",  "sk5l"],
+              ["sk2l",  "sk4l"],
+              ["sk3l",  "sk5l"],
+              ["sk2l",  "sk6l"],
+    
+              //rigi
+              ["sk7l",  "sk1l"],
+              ["sk7l",  "sk2l"],
+              ["sk7l",  "sk3l"],
+              ["sk7l",  "sk4l"],
+              ["sk7l",  "sk5l"],
+              ["sk7l",  "sk6l"],
+    
+    //right
+              ["sk1r",  "sk2r"],
+              ["sk3r",  "sk2r"],
+              ["sk4r",  "sk5r"],
+              ["sk6r",  "sk5r"],
+    
+              ["sk1r",  "sk4r"],
+              ["sk2r",  "sk5r"],
+              ["sk3r",  "sk6r"],
+    
+              //cross
+              ["sk1r",  "sk5r"],
+              ["sk2r",  "sk4r"],
+              ["sk3r",  "sk5r"],
+              ["sk2r",  "sk6r"],
+    
+              //rigi
+              ["sk7r",  "sk1r"],
+              ["sk7r",  "sk2r"],
+              ["sk7r",  "sk3r"],
+              ["sk7r",  "sk4r"],
+              ["sk7r",  "sk5r"],
+              ["sk7r",  "sk6r"],
+    
+    
+    //rearrrrrrrrrrrrrrrr
+              ["sk8l",  "sk9l"],
+              ["sk10l", "sk9l"],
+              ["sk8l",  "sk10l"],
+              ["sk9l",  "sk11l"],
+              ["sk10l", "sk11l"],
+    
+              ["sk8l",  "sk12l"],
+              ["sk9l",  "sk12l"],
+              ["sk10l", "sk12l"],
+              ["sk11l", "sk12l"],
+              ["sk11l", "sk8l"],
+    
+    
+              ["sk8r",  "sk9r"],
+              ["sk10r", "sk9r"],
+              ["sk8r",  "sk10r"],
+              ["sk9r",  "sk11r"],
+              ["sk10r", "sk11r"],
+    
+              ["sk8r",  "sk12r"],
+              ["sk9r",  "sk12r"],
+              ["sk10r", "sk12r"],
+              ["sk11r", "sk12r"],
+              ["sk11r", "sk8r"],
+    
+              //attach
+              {"beamSpring":282760.28,"beamDamp":115.67},
+              {"beamDeform":4300,"beamStrength":6450},
+              {"breakGroup":"2107tmv_sideskirt_L_f"},
+              ["sk1l",  "fe1l"],
+              ["sk1l",  "fe2l"],
+              ["sk1l",  "fe4l"],
+    
+              ["sk4l",  "fe1l"],
+              ["sk4l",  "fe2l"],
+              {"breakGroup":"2107tmv_sideskirt_L_c"},
+              ["sk2l",  "f2ll"],
+              ["sk2l",  "fi2l"],
+    
+              ["sk5l",  "f2ll"],
+              ["sk5l",  "fi2l"],
+
+              ["sk2l",  "f3ll"],
+              ["sk2l",  "fi3l"],
+    
+              ["sk5l",  "f3ll"],
+              ["sk5l",  "fi3l"],
+              {"breakGroup":"2107tmv_sideskirt_L_r"},
+              ["sk3l",  "f4ll"],
+              ["sk3l",  "q5l"],
+    
+              ["sk6l",  "f4ll"],
+              
+    
+    
+              {"breakGroup":"2107tmv_sideskirt_RL"},
+              ["sk8l",  "q10l"],
+              ["sk8l",  "q11l"],
+    
+              ["sk9l",  "q7l"],
+              ["sk9l",  "q8l"],
+              ["sk9l",  "q11l"],
+              ["sk9l",  "q10l"],
+    
+              ["sk10l", "q11l"],
+              ["sk10l", "q12l"],
+    
+              ["sk11l", "q11l"],
+              ["sk11l", "q12l"],
+              ["sk11l", "q9l"],
+              ["sk11l", "q8l"],
+    
+              ["sk12l", "r3ll"],
+    
+    
+    
+              {"breakGroup":"2107tmv_sideskirt_R_f"},
+              ["sk1r",  "fe1r"],
+              ["sk1r",  "fe2r"],
+              ["sk1r",  "fe4r"],
+    
+              ["sk4r",  "fe1r"],
+              ["sk4r",  "fe2r"],
+              {"breakGroup":"2107tmv_sideskirt_R_c"},
+              ["sk2r",  "f2rr"],
+              ["sk2r",  "fi2r"],
+    
+              ["sk5r",  "f2rr"],
+              ["sk5r",  "fi2r"],
+
+              ["sk2r",  "f3rr"],
+              ["sk2r",  "fi3r"],
+    
+              ["sk5r",  "f3rr"],
+              ["sk5r",  "fi3r"],
+              {"breakGroup":"2107tmv_sideskirt_R_r"},
+              ["sk3r",  "f4rr"],
+              ["sk3r",  "q5r"],
+    
+              ["sk6r",  "f4r"],		  
+    
+              {"breakGroup":"2107tmv_sideskirt_RR"},
+              ["sk8r",  "q10r"],
+    
+              ["sk9r",  "q7r"],
+              ["sk9r",  "q8r"],
+              ["sk9r",  "q11r"],
+              ["sk9r",  "q10r"],
+    
+              ["sk10r", "q11r"],
+              ["sk10r", "q12r"],
+    
+              ["sk11r", "q11r"],
+              ["sk11r", "q12r"],
+              ["sk11r", "q9r"],
+              ["sk11r", "q8r"],
+    
+              ["sk12r", "r3rr"],
+    
+              {"breakGroup":""},
+              {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+        ],
+        "triangles": [
+                ["id1:", "id2:", "id3:"],
+                //right mirror
+                {"groundModel":"plastic"},
+                {"group":"2107tmv_sideskirt_L"},
+                {"dragCoef":1},
+                ["sk1l", "sk4l", "sk2l"],
+                ["sk4l", "sk5l", "sk2l"],
+                ["sk6l", "sk3l", "sk2l"],
+                ["sk5l", "sk6l", "sk2l"],
+                
+
+    
+                {"group":"2107tmv_sideskirt_R"},
+                {"dragCoef":1},
+                ["sk4r", "sk1r", "sk2r"],
+                ["sk5r", "sk4r", "sk2r"],
+                ["sk3r", "sk6r", "sk2r"],
+                ["sk6r", "sk5r", "sk2r"],
+    
+
+                {"group":""},
+        ],
+    },
+"2107tmv_sideskirts_2_bc": {
+        "information":{
+            "authors":"тимаев",
+            "name":"Sideskirts 2 (Body-Colored)",
+            "value":150,
+        },
+        "slotType" : "2107tmv_nakladki_p",
+        "flexbodies": [
+             ["mesh", "[group]:", "nonFlexMaterials"],
+             ["2107tmv_sideskirt_2_L", ["2107tmv_sideskirt_L"],[],{"materialOverride":[["vaz2107tmv_detals","vaz2107tmv_paint_null"]]}],
+             ["2107tmv_sideskirt_2_R", ["2107tmv_sideskirt_R"],[],{"materialOverride":[["vaz2107tmv_detals","vaz2107tmv_paint_null"]]}],
+        ],
+        "nodes": [
+             ["id",   "posX",  "posY",  "posZ"],
+             {"nodeWeight":1.075},
+             {"selfCollision":true},
+             {"collision":true},
+             {"frictionCoef":0.5},
+             {"nodeMaterial":"|NM_PLASTIC"},
+             //--Sideskirt Left--
+             {"group":"2107tmv_sideskirt_L"},
+             ["sk1l", 0.8018,-0.8568, 0.335],
+             ["sk2l", 0.8018, 0.1461, 0.3432],
+             ["sk3l", 0.832, 0.944, 0.365],
+    
+             ["sk4l", 0.8018,-0.8422, 0.2261],
+             ["sk5l", 0.8018, 0.1471, 0.2429],
+             ["sk6l", 0.8018, 0.9261, 0.2562],
+    
+             {"collision":true},
+             {"selfCollision":false},
+             {"group":""},
+             ["sk7l", 0.6503, 0.1465, 0.3288],
+             {"group":""},
+    
+
+             //--Sideskirt Right--
+             {"selfCollision":true},
+             {"group":"2107tmv_sideskirt_R"},
+             ["sk1r",-0.8018,-0.8568, 0.335],
+             ["sk2r",-0.8018, 0.1461, 0.3432],
+             ["sk3r",-0.832, 0.944, 0.365],
+    
+             ["sk4r",-0.8018,-0.8422, 0.2261],
+             ["sk5r",-0.8018, 0.1471, 0.2429],
+             ["sk6r",-0.8018, 0.9261, 0.2562],
+    
+             {"collision":true},
+             {"selfCollision":false},
+             {"group":""},
+             ["sk7r",-0.6503, 0.1465, 0.3288],
+             {"group":""},
+    
+        ],
+    
+        "beams": [
+              ["id1:",  "id2:"],
+              {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+              //--Sideskirts--
+              {"beamSpring":199160.28,"beamDamp":41.28},
+              {"beamDeform":43000,"beamStrength":9868.5},
+    //left
+              ["sk1l",  "sk2l"],
+              ["sk3l",  "sk2l"],
+              ["sk4l",  "sk5l"],
+              ["sk6l",  "sk5l"],
+    
+              ["sk1l",  "sk4l"],
+              ["sk2l",  "sk5l"],
+              ["sk3l",  "sk6l"],
+    
+              //cross
+              ["sk1l",  "sk5l"],
+              ["sk2l",  "sk4l"],
+              ["sk3l",  "sk5l"],
+              ["sk2l",  "sk6l"],
+    
+              //rigi
+              ["sk7l",  "sk1l"],
+              ["sk7l",  "sk2l"],
+              ["sk7l",  "sk3l"],
+              ["sk7l",  "sk4l"],
+              ["sk7l",  "sk5l"],
+              ["sk7l",  "sk6l"],
+    
+    //right
+              ["sk1r",  "sk2r"],
+              ["sk3r",  "sk2r"],
+              ["sk4r",  "sk5r"],
+              ["sk6r",  "sk5r"],
+    
+              ["sk1r",  "sk4r"],
+              ["sk2r",  "sk5r"],
+              ["sk3r",  "sk6r"],
+    
+              //cross
+              ["sk1r",  "sk5r"],
+              ["sk2r",  "sk4r"],
+              ["sk3r",  "sk5r"],
+              ["sk2r",  "sk6r"],
+    
+              //rigi
+              ["sk7r",  "sk1r"],
+              ["sk7r",  "sk2r"],
+              ["sk7r",  "sk3r"],
+              ["sk7r",  "sk4r"],
+              ["sk7r",  "sk5r"],
+              ["sk7r",  "sk6r"],
+    
+    
+    //rearrrrrrrrrrrrrrrr
+              ["sk8l",  "sk9l"],
+              ["sk10l", "sk9l"],
+              ["sk8l",  "sk10l"],
+              ["sk9l",  "sk11l"],
+              ["sk10l", "sk11l"],
+    
+              ["sk8l",  "sk12l"],
+              ["sk9l",  "sk12l"],
+              ["sk10l", "sk12l"],
+              ["sk11l", "sk12l"],
+              ["sk11l", "sk8l"],
+    
+    
+              ["sk8r",  "sk9r"],
+              ["sk10r", "sk9r"],
+              ["sk8r",  "sk10r"],
+              ["sk9r",  "sk11r"],
+              ["sk10r", "sk11r"],
+    
+              ["sk8r",  "sk12r"],
+              ["sk9r",  "sk12r"],
+              ["sk10r", "sk12r"],
+              ["sk11r", "sk12r"],
+              ["sk11r", "sk8r"],
+    
+              //attach
+              {"beamSpring":282760.28,"beamDamp":115.67},
+              {"beamDeform":4300,"beamStrength":6450},
+              {"breakGroup":"2107tmv_sideskirt_L_f"},
+              ["sk1l",  "fe1l"],
+              ["sk1l",  "fe2l"],
+              ["sk1l",  "fe4l"],
+    
+              ["sk4l",  "fe1l"],
+              ["sk4l",  "fe2l"],
+              {"breakGroup":"2107tmv_sideskirt_L_c"},
+              ["sk2l",  "f2ll"],
+              ["sk2l",  "fi2l"],
+    
+              ["sk5l",  "f2ll"],
+              ["sk5l",  "fi2l"],
+
+              ["sk2l",  "f3ll"],
+              ["sk2l",  "fi3l"],
+    
+              ["sk5l",  "f3ll"],
+              ["sk5l",  "fi3l"],
+              {"breakGroup":"2107tmv_sideskirt_L_r"},
+              ["sk3l",  "f4ll"],
+              ["sk3l",  "q5l"],
+    
+              ["sk6l",  "f4ll"],
+              
+    
+    
+              {"breakGroup":"2107tmv_sideskirt_RL"},
+              ["sk8l",  "q10l"],
+              ["sk8l",  "q11l"],
+    
+              ["sk9l",  "q7l"],
+              ["sk9l",  "q8l"],
+              ["sk9l",  "q11l"],
+              ["sk9l",  "q10l"],
+    
+              ["sk10l", "q11l"],
+              ["sk10l", "q12l"],
+    
+              ["sk11l", "q11l"],
+              ["sk11l", "q12l"],
+              ["sk11l", "q9l"],
+              ["sk11l", "q8l"],
+    
+              ["sk12l", "r3ll"],
+    
+    
+    
+              {"breakGroup":"2107tmv_sideskirt_R_f"},
+              ["sk1r",  "fe1r"],
+              ["sk1r",  "fe2r"],
+              ["sk1r",  "fe4r"],
+    
+              ["sk4r",  "fe1r"],
+              ["sk4r",  "fe2r"],
+              {"breakGroup":"2107tmv_sideskirt_R_c"},
+              ["sk2r",  "f2rr"],
+              ["sk2r",  "fi2r"],
+    
+              ["sk5r",  "f2rr"],
+              ["sk5r",  "fi2r"],
+
+              ["sk2r",  "f3rr"],
+              ["sk2r",  "fi3r"],
+    
+              ["sk5r",  "f3rr"],
+              ["sk5r",  "fi3r"],
+              {"breakGroup":"2107tmv_sideskirt_R_r"},
+              ["sk3r",  "f4rr"],
+              ["sk3r",  "q5r"],
+    
+              ["sk6r",  "f4r"],		  
+    
+              {"breakGroup":"2107tmv_sideskirt_RR"},
+              ["sk8r",  "q10r"],
+    
+              ["sk9r",  "q7r"],
+              ["sk9r",  "q8r"],
+              ["sk9r",  "q11r"],
+              ["sk9r",  "q10r"],
+    
+              ["sk10r", "q11r"],
+              ["sk10r", "q12r"],
+    
+              ["sk11r", "q11r"],
+              ["sk11r", "q12r"],
+              ["sk11r", "q9r"],
+              ["sk11r", "q8r"],
+    
+              ["sk12r", "r3rr"],
+    
+              {"breakGroup":""},
+              {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+        ],
+        "triangles": [
+                ["id1:", "id2:", "id3:"],
+                //right mirror
+                {"groundModel":"plastic"},
+                {"group":"2107tmv_sideskirt_L"},
+                {"dragCoef":1},
+                ["sk1l", "sk4l", "sk2l"],
+                ["sk4l", "sk5l", "sk2l"],
+                ["sk6l", "sk3l", "sk2l"],
+                ["sk5l", "sk6l", "sk2l"],
+                
+
+    
+                {"group":"2107tmv_sideskirt_R"},
+                {"dragCoef":1},
+                ["sk4r", "sk1r", "sk2r"],
+                ["sk5r", "sk4r", "sk2r"],
+                ["sk3r", "sk6r", "sk2r"],
+                ["sk6r", "sk5r", "sk2r"],
+    
+
+                {"group":""},
+        ],
+    }
+}

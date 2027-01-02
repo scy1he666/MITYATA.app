@@ -1,0 +1,1 @@
+{"lim7_center_glass": {"name": "lim7_center_glass", "mapTo": "lim7_center_glass", "class": "Material", "persistentId": "", "Stages": [{"baseColorFactor": [0.09, 0.12, 0.14, 0.38], "roughnessFactor": 0.08, "metallicFactor": 0}], "version": 1.5, "translucent": true, "translucentBlendOp": "Lerp", "translucentZWrite": false, "doubleSided": true}}

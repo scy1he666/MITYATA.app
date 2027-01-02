@@ -1,0 +1,36 @@
+{
+    "header" : {
+        "version" : 1
+    },
+    "eventName" : "event:>Engine>mod_exhaust",
+    "samples" : 
+    [
+        [
+            ["art/sound/engine/2jze/1000_P.wav", 1000],
+            ["art/sound/engine/2jze/1500_P.wav", 1500],
+            ["art/sound/engine/2jze/2000_P.wav", 2000],
+            ["art/sound/engine/2jze/2500_P.wav", 2500],
+            ["art/sound/engine/2jze/3000_P.wav", 3000],
+            ["art/sound/engine/2jze/3500_P.wav", 3500],
+            ["art/sound/engine/2jze/4000_P.wav", 4000],
+            ["art/sound/engine/2jze/4500_P.wav", 4500],
+            ["art/sound/engine/2jze/5000_P.wav", 5000],
+            ["art/sound/engine/2jze/5500_P.wav", 5500],
+            ["art/sound/engine/2jze/6000_P.wav", 6000]
+        ]
+        ,
+        [
+            ["art/sound/engine/2jze/1000.wav", 1000],
+            ["art/sound/engine/2jze/1500.wav", 1500],
+            ["art/sound/engine/2jze/2000.wav", 2000],
+            ["art/sound/engine/2jze/2500.wav", 2500],
+            ["art/sound/engine/2jze/3000.wav", 3000],
+            ["art/sound/engine/2jze/3500.wav", 3500],
+            ["art/sound/engine/2jze/4000.wav", 4000],
+            ["art/sound/engine/2jze/4500.wav", 4500],
+            ["art/sound/engine/2jze/5000.wav", 5000],
+            ["art/sound/engine/2jze/5500.wav", 5500],
+            ["art/sound/engine/2jze/6000.wav", 6000]
+        ]
+    ]
+}

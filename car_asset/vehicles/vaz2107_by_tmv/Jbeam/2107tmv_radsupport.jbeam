@@ -1,0 +1,206 @@
+{
+"2107tmv_radsupport": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Radiator Support",
+        "value":480,
+    },
+    "slotType" : "2107tmv_radsupport",
+    "slots": [
+        ["type",             "default",          "description"],
+        ["2107tmv_radiator", "2107tmv_radiator", "Radiator"],
+        //["2107tmv_podf","2107tmv_podf_07", "Plastik detal"],	2107tmv_body_morda_2_dmg	
+    ],
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+        // ["2107tmv_body_morda_2.001", ["2107tmv_radsupport"]],
+
+		 
+         {"deformGroup":""},
+    ],
+    "nodes": [
+         ["id",   "posX",  "posY",  "posZ"],
+         //--RAD SUPPORT--
+         {"nodeWeight":0.9632},
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         {"group":"2107tmv_body"},
+         {"collision":true},
+         {"selfCollision":true},
+         ["rd1",  0.00000,-1.76,    0.7791,  {"engineGroup":"radiator","group":["2107tmv_body","2107tmv_radtube"]}],
+         //["f15rr", -0.6123, -1.6656, 0.7596],//overwrites main
+         //["f15ll", 0.6123, -1.6656, 0.7596],//overwrites main
+         ["rd1r",-0.3603, -1.7499,  0.7793,  {"engineGroup":"radiator"}],
+         ["rd1l", 0.3603, -1.7499,  0.7793,  {"engineGroup":"radiator","group":["2107tmv_body","2107tmv_radtube"]}],
+        // ["rd2rr", -0.6572, -1.6503, 0.5386],
+        // ["rd2ll", 0.6572, -1.6503, 0.5386],
+         //["f16rr", -0.5822, -1.68000, 0.66000],//overwrites main
+         //["f16ll", 0.5822, -1.68000, 0.66000],//overwrites main
+         {"collision":false},
+         {"selfCollision":false},
+         {"group":""},
+         ["rd3r",-0.26000,-1.57854, 0.66000, {"group":["2107tmv_radtube"]}],
+         ["rd3l", 0.26000,-1.57854, 0.66000, {"group":["2107tmv_radtube"]}],
+         {"collision":false},
+         {"selfCollision":false},
+         {"group":""},
+    ],
+    "beams": [
+          ["id1:",  "id2:"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":1154064.56,"beamDamp":43},
+          {"beamDeform":3741,"beamStrength":"FLT_MAX"},
+          {"deformGroup":"radiator_damage","deformationTriggerRatio":0.01},
+          //widthwise
+          {"deformLimitExpansion":1.1},
+          {"deformGroup":"radiator_damage"},
+          ["rd1r",  "rd1"],
+          ["rd1l",  "rd1"],
+          {"deformGroup":""},
+          ["f15rr", "rd1r"],
+          ["f15ll", "rd1l"],
+          
+          ["f15rr", "rd1"],
+          ["f15ll", "rd1"],
+
+          ["rd2rr", "f13rr"],
+          ["rd2ll", "f13ll"],
+
+
+
+
+
+
+
+
+
+          //vertical
+          {"deformGroup":"radiator_damage"},
+          ["rd1",   "f13"],
+          ["rd1l",  "f13ll"],
+          ["rd1r",  "f13rr"],
+          {"deformGroup":""},
+          ["f15ll", "rd2ll"],
+          ["f15rr", "rd2rr"],
+          {"beamDeform":2021},
+          //xz crossing
+          {"deformLimitExpansion":""},
+          {"deformGroup":"radiator_damage"},
+          ["rd1l",  "f13"],
+          ["rd1r",  "f13"],
+          {"deformGroup":""},
+          ["rd1",   "f13ll"],
+          ["rd1",   "f13rr"],
+          ["f16rr", "rd2rr"],
+          ["f16rr", "rd1r"],
+          ["f16ll", "rd2ll"],
+          ["f16ll", "rd1l"],
+          {"beamDeform":1247},
+          //to rigidifier node
+          {"deformGroup":"radiator_damage"},
+          ["rd1l",  "rd3l"],
+          ["f13ll", "rd3l"],
+          ["rd1r",  "rd3r"],
+          ["f13rr", "rd3r"],
+
+          ["f13",   "rd3l"],
+
+          ["f13",   "rd3r"],
+          ["rd1l",  "rd3r"],
+          ["f13ll", "rd3r"],
+          ["f13rr", "rd3l"],
+          ["rd1r",  "rd3l"],
+          ["rd3r",  "rd3l"],
+
+            ["rd1",   "rd3r"],
+            ["rd1",   "rd3l"],
+
+          {"beamDeform":3827},
+          //to rigidifier node attach body
+            ["rd3l",  "f17ll"],
+            ["rd3r",  "f17rr"],
+            ["rd3l",  "f11ll"],
+            ["rd3r",  "f11rr"],
+            ["rd3l",  "f17rr"],
+            ["rd3r",  "f17ll"],
+            ["rd3l",  "f11rr"],
+            ["rd3r",  "f11ll"],
+
+
+
+
+          {"beamDeform":1247},
+
+
+          {"deformGroup":""},
+          ["f15ll", "rd3l"],
+          ["rd2ll", "rd3l"],
+          ["f15rr", "rd3r"],
+          ["rd2rr", "rd3r"],
+          //bottom corner rigidifier
+          ["rd2rr", "f11rr"],
+          ["rd2ll", "f11ll"],
+          ["rd1r",  "f14rr"],
+          ["rd1l",  "f14ll"],
+          {"beamDeform":7267},
+          ["rd1",   "f17rr"],
+          ["rd1",   "f17ll"],
+          //["rd1", "c2r"],
+          //["rd1", "c2l"],
+          //hood hinge
+          {"optional":true},
+          {"beamSpring":525392.56,"beamDamp":49.88},
+          {"beamDeform":16890.4,"beamStrength":27709.2},
+          {"breakGroup":"hoodhinge_R"},
+          //r
+          ["h5r",   "rd1r"],
+          ["h5r",   "f15rr"],
+          ["h5r",   "f13rr"],
+          ["h5r",   "f16rr"],
+          ["h5l",   "rd1r"],
+
+          {"breakGroup":"hoodhinge_L"},
+          //l
+          ["h5l",   "rd1l"],
+          ["h5l",   "f15ll"],
+          ["h5l",   "f13ll"],
+          ["h5l",   "f16ll"],
+          ["h5r",   "rd1l"],
+          {"breakGroup":""},
+	  
+          //to engine
+          {"beamType":"|SUPPORT", "beamLongBound":1},
+          {"beamSpring":84436,"beamDamp":86},
+          {"beamDeform":1720,"beamStrength":21500},
+          {"deformGroup":"radtube_break","deformationTriggerRatio":0.1},
+          {"beamPrecompression":0.8},
+          {"optional":true},
+
+          ["f13",   "e2r"],
+          {"optional":false},
+          {"deformGroup":""},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"deformLimitExpansion":1.1},
+    ],
+    "triangles": [
+            ["id1:",  "id2:",  "id3:"],
+            //rad support
+            {"groundModel":"metal"},
+            {"group":"2107tmv_body"},
+            {"dragCoef":5},
+            ["rd1r",  "f13rr", "f13"],
+            ["rd1r",  "f13",   "rd1"],
+            ["rd1",   "f13",   "rd1l"],
+            ["f13",   "f13ll", "rd1l"],
+            ["f15rr", "rd2rr", "f16rr"],
+            ["f15rr", "f16rr", "rd1r"],
+            ["rd2rr", "f13rr", "f16rr"],
+            ["rd1r",  "f16rr", "f13rr"],
+            ["f16ll", "rd2ll", "f15ll"],
+            ["rd1l",  "f16ll", "f15ll"],
+            ["rd1l",  "f13ll", "f16ll"],
+            ["f13ll", "rd2ll", "f16ll"],
+            {"group":""},
+    ],
+}
+}

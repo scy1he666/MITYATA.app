@@ -1,0 +1,31 @@
+{
+  "vaz2107tmv_mangels": {
+    "name": "vaz2107tmv_mangels",
+    "mapTo": "vaz2107tmv_mangels",
+    "class": "Material",
+    "Stages": [
+      {
+        "ambientOcclusionMap": "/vehicles/common/wheels/wheels_4lug/tmv_mangels_directional/vaz2107tmv_mangels_AO.data.png",
+        "baseColorMap": "/vehicles/common/wheels/wheels_4lug/tmv_mangels_directional/vaz2107tmv_mangels_BC.color.png",
+        "metallicFactor": 1,
+        "metallicMap": "/vehicles/common/wheels/wheels_4lug/tmv_mangels_directional/vaz2107tmv_mangels_M.data.png",
+        "normalMap": "/vehicles/common/wheels/wheels_4lug/tmv_mangels_directional/vaz2107tmv_mangels_N.normal.png",
+        "opacityMap": "/vehicles/common/wheels/wheels_4lug/tmv_mangels_directional/vaz2107tmv_mangels_O.data.png",
+        "roughnessMap": "/vehicles/common/wheels/wheels_4lug/tmv_mangels_directional/vaz2107tmv_mangels_R.data.png"
+      },
+      {
+        "metallicFactor": null
+      },
+      {
+        "metallicFactor": null
+      },
+      {
+        "metallicFactor": null
+      }
+    ],
+    "alphaRef": 128,
+    "alphaTest": true,
+    "dynamicCubemap": true,
+    "version": 1.5
+  }
+}

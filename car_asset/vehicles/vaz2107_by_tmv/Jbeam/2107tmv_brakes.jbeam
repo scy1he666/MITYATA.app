@@ -1,0 +1,134 @@
+{
+"2107tmv_brake_F": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Front Disc Brakes",
+        "value":200,
+    },
+    "slotType" : "2107tmv_brake_F",
+    "slots": [
+        ["type",       "default",    "description"],
+        ["brakepad_F", "brakepad_F", "Front Brake Shoes", {"coreSlot":true}],
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        //brake discs
+        ["2107tmv_brakedisk", ["wheel_FR","wheelhub_FR"], [], {"pos":{"x":-0.652, "y":-1.19757, "z":0.270789}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+        ["2107tmv_brakedisk", ["wheel_FL","wheelhub_FL"], [], {"pos":{"x":0.652, "y":-1.19757, "z":0.270789}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+        ["2107tmv_brake", ["2107tmv_hub_F"], [], {"pos":{"x":-0.652, "y":-1.21, "z":0.270789}, "rot":{"x":180, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+        ["2107tmv_brake", ["2107tmv_hub_F"], [], {"pos":{"x":0.652, "y":-1.21, "z":0.270789}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+		//prostavki
+        //["2107tmv_prostavka", ["wheel_FR","wheelhub_FR"], [], {"pos":{"x":"$=case($trackwidth_F == nil, $trackoffset_F-0.6715, $trackwidth_F)", "y":-1.19757, "z":0.270789}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+        //["2107tmv_prostavka", ["wheel_FL","wheelhub_FL"], [], {"pos":{"x":"$=case($trackwidth_F == nil, $trackoffset_F+0.6715, $trackwidth_F)", "y":-1.19757, "z":0.270789}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+
+    ],
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        //brakes
+        {"brakeTorque":"$=$brakestrength*1150"},
+        {"brakeInputSplit":1},
+        {"brakeSplitCoef":1},
+        {"parkingTorque":0},
+        {"brakeSpring":125},
+
+        //brake thermals
+        {"enableBrakeThermals":true},
+        {"brakeDiameter":0.23},
+        {"brakeMass":3.75},
+        {"brakeType":"disc"},
+        {"rotorMaterial":"steel"},
+        {"brakeVentingCoef":1.0},
+        //abs
+        {"absSlipRatioTarget":0.2},
+        //brake sounds
+        {"squealCoefNatural": 0.0, "squealCoefLowSpeed": 0.0}
+    ],
+},
+"2107tmv_brake_F_off": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Front Disc Brakes",
+        "value":200,
+    },
+    "slotType" : "2107tmv_brake_F_off",
+    "slots": [
+        ["type",       "default",    "description"],
+        ["brakepad_F", "brakepad_F", "Front Brake Shoes", {"coreSlot":true}],
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        //brake discs
+        ["2107tmv_brakedisk", ["wheel_FR","wheelhub_FR"], [], {"pos":{"x":-0.687, "y":-1.19757, "z":0.077758}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+        ["2107tmv_brakedisk", ["wheel_FL","wheelhub_FL"], [], {"pos":{"x":0.687, "y":-1.19757, "z":0.077758}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+        ["2107tmv_brake", ["2107tmv_hub_F"], [], {"pos":{"x":-0.687, "y":-1.19757, "z":0.077758}, "rot":{"x":180, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+        ["2107tmv_brake", ["2107tmv_hub_F"], [], {"pos":{"x":0.687, "y":-1.19757, "z":0.077758}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+		//prostavki
+        //["2107tmv_prostavka", ["wheel_FR","wheelhub_FR"], [], {"pos":{"x":"$=case($trackwidth_F == nil, $trackoffset_F-0.6715, $trackwidth_F)", "y":-1.19757, "z":0.270789}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+        //["2107tmv_prostavka", ["wheel_FL","wheelhub_FL"], [], {"pos":{"x":"$=case($trackwidth_F == nil, $trackoffset_F+0.6715, $trackwidth_F)", "y":-1.19757, "z":0.270789}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+
+    ],
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        //brakes
+        {"brakeTorque":"$=$brakestrength*1150"},
+        {"brakeInputSplit":1},
+        {"brakeSplitCoef":1},
+        {"parkingTorque":0},
+        {"brakeSpring":125},
+
+        //brake thermals
+        {"enableBrakeThermals":true},
+        {"brakeDiameter":0.23},
+        {"brakeMass":3.75},
+        {"brakeType":"disc"},
+        {"rotorMaterial":"steel"},
+        {"brakeVentingCoef":1.0},
+        //abs
+        {"absSlipRatioTarget":0.2},
+        //brake sounds
+        {"squealCoefNatural": 0.0, "squealCoefLowSpeed": 0.0}
+    ],
+},
+"2107tmv_brake_R": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Rear Drum Brakes",
+        "value":150,
+    },
+    "slotType" : "2107tmv_brake_R",
+    "slots": [
+        ["type",       "default",    "description"],
+        ["brakepad_R", "brakepad_R", "Rear Brake Shoes", {"coreSlot":true}],
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        //stock wheels
+        ["2107tmv_drum_brake", ["wheel_RR","wheelhub_RR"], [], {"pos":{"x":-0.485, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+        ["2107tmv_drum_brake", ["wheel_RL","wheelhub_RL"], [], {"pos":{"x": 0.485, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0},   "scale":{"x":1, "y":1, "z":1}}],
+        //["2107tmv_prostavka", ["wheel_RR","wheelhub_RR"], [], {"pos":{"x":-0.478, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+        //["2107tmv_prostavka", ["wheel_RL","wheelhub_RL"], [], {"pos":{"x":0.478, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+
+    ],
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        //brakes
+        {"brakeTorque":"$=$brakestrength*600"},
+        {"brakeInputSplit":0.6},
+        {"brakeSplitCoef":0.5},
+        {"parkingTorque":1000},
+        {"brakeSpring":125},
+
+        //brake thermals
+        {"enableBrakeThermals":true},
+        {"brakeDiameter":0.23},
+        {"brakeMass":4.0},
+        {"brakeType":"drum"},
+        {"rotorMaterial":"steel"},
+        {"brakeVentingCoef":0.8},
+        //abs
+        {"absSlipRatioTarget":0.15},
+        //brake sounds
+        {"squealCoefNatural": 0.0, "squealCoefLowSpeed": 0.0}
+    ],
+},
+}

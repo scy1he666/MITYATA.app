@@ -1,0 +1,284 @@
+{
+"2107tmv_fenderflare_FR_tfa": {
+    "information":{
+        "authors":"тимаев",
+        "name":"TFA Front Right Fender Flare",
+        "value":200,
+    },
+    "slotType" : "2107tmv_fenderflare_FR",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_fenderflare_FR_tfa", ["2107tmv_fender_R"]],
+    ],
+    "nodes": [
+         ["id",   "posX",  "posY",  "posZ"],
+         //redefine nodes to move them and add weight
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"collision":true},
+         {"selfCollision":true},
+         {"nodeWeight":1.118},
+         {"group":"2107tmv_fender_R"},
+         ["fe2r",-0.78000,-0.89000, 0.29000],
+         ["fe4r",-0.86500,-1.00000, 0.60000],
+         ["fe5r",-0.86500,-1.29000, 0.71000],
+         ["fe6r",-0.83500,-1.56000, 0.60000],
+    ],
+
+},
+"2107tmv_fenderflare_FL_tfa": {
+    "information":{
+        "authors":"тимаев",
+        "name":"TFA Front Left Fender Flare",
+        "value":200,
+    },
+    "slotType" : "2107tmv_fenderflare_FL",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_fenderflare_FL_tfa", ["2107tmv_fender_L"]],
+    ],
+    "nodes": [
+         ["id",   "posX",  "posY",  "posZ"],
+         //redefine nodes to move them and add weight
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"collision":true},
+         {"selfCollision":true},
+         {"nodeWeight":1.118},
+         {"group":"2107tmv_fender_L"},
+         ["fe2l", 0.78000,-0.89000, 0.29000],
+         ["fe4l", 0.86500,-1.00000, 0.60000],
+         ["fe5l", 0.86500,-1.29000, 0.71000],
+         ["fe6l", 0.83500,-1.56000, 0.60000],
+    ],
+},
+"2107tmv_fenderflare_R_tfa": {
+    "information":{
+        "authors":"тимаев",
+        "name":"TFA Rear Fender Flares",
+        "value":400,
+    },
+    "slotType" : "2107tmv_fenderflare_R",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_fenderflare_R_tfa", ["2107tmv_body"]],
+         ["2107tmv_fenderflare_door_RR_tfa", ["2107tmv_door_RR"]],
+         ["2107tmv_fenderflare_door_RL_tfa", ["2107tmv_door_RL"]],
+    ],
+    "nodes": [
+         ["id",  "posX",  "posY",  "posZ"],
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         {"collision":true},
+         {"selfCollision":true},
+         {"group":"2107tmv_body"},
+         //quarter panel
+         {"nodeWeight":1.462},
+         ["q6r",-0.88000, 1.26000, 0.67000],
+         ["q6l", 0.88000, 1.26000, 0.67000],
+         ["q7r",-0.86500, 1.51000, 0.60000],
+         ["q7l", 0.86500, 1.51000, 0.60000],
+    ],
+},
+
+
+
+
+"2107tmv_fenderflare_RR_VFTS": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Rear Right VFTS Fender Flare",
+        "value":200,
+    },
+    "slotType" : "2107tmv_fenderflare_RR_VFTS",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_wider_RR", ["2107tmv_body"]],
+         ["2107tmv_wider_door_RR", ["2107tmv_door_RR"]],
+    ],
+    "nodes": [
+         ["id",   "posX",  "posY",  "posZ"],
+         //redefine nodes to move them and add weight
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"collision":true},
+         {"selfCollision":true},
+         {"nodeWeight":1.118},
+         {"group":"2107tmv_fender_R"},
+         ["fe2r",-0.78000,-0.89000, 0.29000],
+         ["fe4r",-0.86500,-1.00000, 0.60000],
+         ["fe5r",-0.86500,-1.29000, 0.71000],
+         ["fe6r",-0.83500,-1.56000, 0.60000],
+    ],
+
+},
+"2107tmv_fenderflare_RL_VFTS": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Rear Left VFTS Fender Flare",
+        "value":200,
+    },
+    "slotType" : "2107tmv_fenderflare_RL_VFTS",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_wider_RL", ["2107tmv_body"]],
+         ["2107tmv_wider_door_RL", ["2107tmv_door_RL"]],
+    ],
+    "nodes": [
+         ["id",   "posX",  "posY",  "posZ"],
+         //redefine nodes to move them and add weight
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"collision":true},
+         {"selfCollision":true},
+         {"nodeWeight":1.118},
+         {"group":"2107tmv_fender_L"},
+         ["fe2l", 0.78000,-0.89000, 0.29000],
+         ["fe4l", 0.86500,-1.00000, 0.60000],
+         ["fe5l", 0.86500,-1.29000, 0.71000],
+         ["fe6l", 0.83500,-1.56000, 0.60000],
+    ],
+},
+
+
+
+
+
+"2107tmv_fenderflare_FR_VFTS": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Front Right VFTS Fender Flare",
+        "value":200,
+    },
+    "slotType" : "2107tmv_fenderflare_FR_VFTS",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_wider_FR", ["2107tmv_fender_R"]],
+    ],
+    "nodes": [
+         ["id",   "posX",  "posY",  "posZ"],
+         //redefine nodes to move them and add weight
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"collision":true},
+         {"selfCollision":true},
+         {"nodeWeight":1.118},
+         {"group":"2107tmv_fender_R"},
+         ["fe2r",-0.78000,-0.89000, 0.29000],
+         ["fe4r",-0.86500,-1.00000, 0.60000],
+         ["fe5r",-0.86500,-1.29000, 0.71000],
+         ["fe6r",-0.83500,-1.56000, 0.60000],
+    ],
+
+},
+"2107tmv_fenderflare_FL_VFTS": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Front Left VFTS Fender Flare",
+        "value":200,
+    },
+    "slotType" : "2107tmv_fenderflare_FL_VFTS",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_wider_FL", ["2107tmv_fender_L"]],
+    ],
+    "nodes": [
+         ["id",   "posX",  "posY",  "posZ"],
+         //redefine nodes to move them and add weight
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"collision":true},
+         {"selfCollision":true},
+         {"nodeWeight":1.118},
+         {"group":"2107tmv_fender_L"},
+         ["fe2l", 0.78000,-0.89000, 0.29000],
+         ["fe4l", 0.86500,-1.00000, 0.60000],
+         ["fe5l", 0.86500,-1.29000, 0.71000],
+         ["fe6l", 0.83500,-1.56000, 0.60000],
+    ],
+},
+
+
+
+
+
+"2107tmv_fenderflare_FR": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Front Right Fender Flare",
+        "value":200,
+    },
+    "slotType" : "2107tmv_fenderflare_FR",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_fenderflare_FR", ["2107tmv_fender_R"]],
+    ],
+    "nodes": [
+         ["id",   "posX",  "posY",  "posZ"],
+         //redefine nodes to move them and add weight
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"collision":true},
+         {"selfCollision":true},
+         {"nodeWeight":1.118},
+         {"group":"2107tmv_fender_R"},
+         ["fe2r",-0.78000,-0.89000, 0.29000],
+         ["fe4r",-0.86500,-1.00000, 0.60000],
+         ["fe5r",-0.86500,-1.29000, 0.71000],
+         ["fe6r",-0.83500,-1.56000, 0.60000],
+    ],
+
+},
+"2107tmv_fenderflare_FL": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Front Left Fender Flare",
+        "value":200,
+    },
+    "slotType" : "2107tmv_fenderflare_FL",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_fenderflare_FL", ["2107tmv_fender_L"]],
+    ],
+    "nodes": [
+         ["id",   "posX",  "posY",  "posZ"],
+         //redefine nodes to move them and add weight
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"collision":true},
+         {"selfCollision":true},
+         {"nodeWeight":1.118},
+         {"group":"2107tmv_fender_L"},
+         ["fe2l", 0.78000,-0.89000, 0.29000],
+         ["fe4l", 0.86500,-1.00000, 0.60000],
+         ["fe5l", 0.86500,-1.29000, 0.71000],
+         ["fe6l", 0.83500,-1.56000, 0.60000],
+    ],
+},
+"2107tmv_fenderflare_R": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Rear Fender Flares",
+        "value":400,
+    },
+    "slotType" : "2107tmv_fenderflare_R",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_fenderflare_R", ["2107tmv_body"]],
+    ],
+    "nodes": [
+         ["id",  "posX",  "posY",  "posZ"],
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         {"collision":true},
+         {"selfCollision":true},
+         {"group":"2107tmv_body"},
+         //quarter panel
+         {"nodeWeight":1.462},
+         ["q6r",-0.88000, 1.26000, 0.67000],
+         ["q6l", 0.88000, 1.26000, 0.67000],
+         ["q7r",-0.86500, 1.51000, 0.60000],
+         ["q7l", 0.86500, 1.51000, 0.60000],
+    ],
+},
+}

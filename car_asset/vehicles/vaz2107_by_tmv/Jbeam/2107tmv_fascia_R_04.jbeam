@@ -1,0 +1,519 @@
+{
+"2107tmv_fascia_R_04": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Rear Panel",
+        "value":9000,
+    },
+    "slotType" : "2107tmv_fascia_R_04",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        //body
+		["2107tmv_rear_fastica_04" ["2107tmv_fascia_R"]],
+    ],
+     "nodes": [
+         ["id",          "posX",  "posY",  "posZ"],
+         {"selfCollision":true},
+         {"collision":true},
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         //floor
+         {"group":"2107tmv_fascia_R"},
+         //rear frame
+         {"selfCollision":true},
+         {"nodeWeight":4.3},
+         {"nodeWeight":2.795},
+         {"chemEnergy":1000,"burnRate":0.52,"flashPoint":300,"specHeat":0.8,"smokePoint":150,"selfIgnitionCoef":false},
+         {"chemEnergy":false,"burnRate":false,"flashPoint":false,"specHeat":false,"smokePoint":false,"selfIgnitionCoef":false},
+         ["rp_f_4rr",   -0.36060, 2.11230, 0.33330],
+         ["rp_f_4",      0.00000, 2.11500, 0.33330],
+         ["rp_f_4ll",    0.36060, 2.11230, 0.33330],
+         {"selfCollision":false},
+         {"selfCollision":true},
+         ["rp_f_7rr",   -0.35370, 2.20630, 0.54570],
+         ["rp_f_7",      0.00000, 2.21040, 0.54570],
+         ["rp_f_7ll",    0.35370, 2.20630, 0.54570],
+         //rear fascia
+         {"nodeWeight":0.9632},
+         //quarter panel
+         {"selfCollision":true},
+         {"nodeWeight":1.634},
+         ["rp_f_9r",    -0.67740, 2.18730, 0.54640],
+         ["rp_f_9l",     0.67740, 2.18730, 0.54640],
+         ["rp_f_12r",   -0.64500, 2.09290, 0.32660],
+         ["rp_f_12l",    0.64500, 2.09290, 0.32660],
+         {"nodeWeight":0.86},
+         {"group":""},
+         {"selfCollision":false},
+         {"collision":false},
+         ["rp_f_p_rg_r",-0.28800, 2.01630, 0.48530],
+         ["rp_f_p_rg_l", 0.28800, 2.01630, 0.48530],
+         {"selfCollision":false},
+    ],
+    "beams": [
+          ["id1:",        "id2:"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+          {"optional":true},
+          {"deformLimitExpansion":""},
+
+          //--EXPANSION DEFORM LIMIT DEFAULT--
+          {"deformLimitExpansion":1.1},
+
+          //--MAIN STRUCTURE--
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+          {"beamSpring":2090836,"beamDamp":64.5},
+          {"beamDeform":1720,"beamStrength":"FLT_MAX"},
+          //transmission anti intrusion node
+          {"deformGroup":""},
+          {"beamDeform":6880},
+          {"beamSpring":2926836,"beamDamp":64.5},
+          //rear frame width
+          ["rp_f_7ll",    "rp_f_7"],
+          ["rp_f_7rr",    "rp_f_7"],
+          ["rp_f_4ll",    "rp_f_4"],
+          ["rp_f_4rr",    "rp_f_4"],
+
+          {"beamDeform":12900},
+          //rear frame vertical
+
+          ["rp_f_4ll",    "rp_f_7ll"],
+          ["rp_f_4rr",    "rp_f_7rr"],
+          ["rp_f_4",      "rp_f_7"],
+
+          //rear frame xz crossing
+          ["rp_f_7ll",    "rp_f_4"],
+          ["rp_f_4ll",    "rp_f_7"],
+          ["rp_f_7rr",    "rp_f_4"],
+          ["rp_f_4rr",    "rp_f_7"],
+
+          ////enticer
+          //{"beamDeform":6500},
+          //["c3r", "f14rr"],
+          //["f13", "f14rr"],
+          //["c3l", "f14ll"],
+          //["f13", "f14ll"],
+
+          //--REAR BODYWORK--
+          {"beamSpring":836836,"beamDamp":43},
+          {"beamDeform":7396,"beamStrength":"FLT_MAX"},
+          //qp vertical
+          {"deformLimitExpansion":1.1},
+          {"deformationTriggerRatio":0.05},
+          //{"deformGroup":"taillight_R_break"},
+          //{"deformGroup":"taillight_L_break"},
+          ["rp_f_12r",    "rp_f_9r"],
+          ["rp_f_12l",    "rp_f_9l"],
+
+          //attach to frame
+          {"beamDeform":3268},
+          //{"deformGroup":"taillight_R_break"},
+          ["rp_f_9r",     "rp_f_7rr"],
+          //{"deformGroup":"taillight_L_break"},
+          ["rp_f_9l",     "rp_f_7ll"],
+          {"deformGroup":""},
+
+          ["rp_f_12l",    "rp_f_4ll"],
+          ["rp_f_12r",    "rp_f_4rr"],
+
+          {"beamDeform":3268},
+          //attach to frame crossing
+
+          {"beamDeform":7482},
+          //rear panel vertical
+          {"deformLimitExpansion":1.1},
+          //{"deformGroup":"taillight_R_break"},
+          //{"deformGroup":"taillight_L_break"},
+          {"deformGroup":""},
+          //rear panel width
+          //{"deformGroup":"taillight_R_break"},
+          //{"deformGroup":"taillight_L_break"},
+          {"deformGroup":""},
+          {"beamDeform":4988},
+          //rear panel cross
+          {"deformLimitExpansion":""},
+         // {"deformGroup":"taillight_R_break"},
+          ["rp_f_9r",     "rp_f_4rr"],
+          ["rp_f_7rr",    "rp_f_12r"],
+          //{"deformGroup":"taillight_L_break"},
+          ["rp_f_12l",    "rp_f_7ll"],
+          ["rp_f_9l",     "rp_f_4ll"],
+          {"deformGroup":""},
+          
+          //to right
+          {"beamDeform":4128},
+        ["rp_f_p_rg_r", "rp_f_p_rg_l"],
+        ["rp_f_4ll",    "rp_f_p_rg_l"],
+        ["rp_f_4",      "rp_f_p_rg_l"],
+        ["rp_f_12l",    "rp_f_p_rg_l"],
+        ["rp_f_9l",     "rp_f_p_rg_l"],
+        ["rp_f_7ll",    "rp_f_p_rg_l"],
+        ["rp_f_7",      "rp_f_p_rg_l"],
+        ["rp_f_12r",    "rp_f_p_rg_r"],
+        ["rp_f_4rr",    "rp_f_p_rg_r"],
+        ["rp_f_4",      "rp_f_p_rg_r"],
+        ["rp_f_9r",     "rp_f_p_rg_r"],
+        ["rp_f_7",      "rp_f_p_rg_r"],
+        ["rp_f_7rr",    "rp_f_p_rg_r"],
+          
+          //main rights
+        {"beamDeform":1720},
+        
+        
+        ["rp_f_9r",     "rp_f_9l"],
+        ["rp_f_9l",     "rp_f_9r"],
+        ["rp_f_12l",    "rp_f_12r"],
+        ["rp_f_12r",    "rp_f_12l"],
+        ["rp_f_7ll",    "rp_f_7rr"],
+        ["rp_f_7rr",    "rp_f_7ll"],
+        ["rp_f_4rr",    "rp_f_4ll"],
+        ["rp_f_4ll",    "rp_f_4rr"],
+        ["rp_f_12r",    "rp_f_4"],
+        ["rp_f_4",      "rp_f_12r"],
+        ["rp_f_12l",    "rp_f_4"],
+        ["rp_f_4",      "rp_f_12l"],
+        ["rp_f_7",      "rp_f_9r"],
+        ["rp_f_9r",     "rp_f_7"],
+        ["rp_f_9l",     "rp_f_7"],
+        ["rp_f_7",      "rp_f_9l"],
+
+        //attach to body
+        {"beamDeform":"FLT_MAX","beamStrength":17200},
+        {"beamSpring":418836,"beamDamp":215},
+        ["rp_f_9l",     "r7ll"],
+        ["rp_f_12l",    "r7ll"],
+        ["rp_f_9l",     "r4ll"],
+        ["rp_f_12l",    "r4ll"],
+        ["rp_f_12l",    "r3ll"],
+        ["rp_f_9l",     "r6ll"],
+        ["rp_f_12l",    "r4"],
+        ["rp_f_9l",     "r4"],
+        ["rp_f_7ll",    "r4"],
+        ["rp_f_7ll",    "r7ll"],
+        ["rp_f_4ll",    "r4"],
+        ["rp_f_4ll",    "r7ll"],
+        ["rp_f_4ll",    "r4ll"],
+
+        ["rp_f_4",      "r5"],
+        ["rp_f_4",      "r4"],
+        ["rp_f_4",      "r7"],
+        ["rp_f_7",      "r7"],
+        ["rp_f_7",      "r4"],
+
+        ["rp_f_9r",     "r7rr"],
+        ["rp_f_12r",    "r7rr"],
+        ["rp_f_9r",     "r4rr"],
+        ["rp_f_12r",    "r4rr"],
+        ["rp_f_12r",    "r3rr"],
+        ["rp_f_9r",     "r6rr"],
+        ["rp_f_12r",    "r4"],
+        ["rp_f_9r",     "r4"],
+        ["rp_f_7rr",    "r4"],
+        ["rp_f_7rr",    "r7rr"],
+        ["rp_f_4rr",    "r4"],
+        ["rp_f_4rr",    "r7rr"],
+        ["rp_f_4rr",    "r4rr"],
+
+          //to left fender
+        {"beamDeform":"FLT_MAX","beamStrength":21500},
+          ["rp_f_9l",     "rf_9l"],
+          ["rp_f_4l",     "rf_4l"],
+          ["rp_f_12l",    "rf_12l"],
+          ["rp_f_4l",     "rf_9l"],
+          ["rp_f_9l",     "rf_4l"],
+          ["rp_f_4l",     "rf_12l"],
+
+          ["rp_f_7ll",    "rf_8l"],
+          ["rp_f_4l",     "rf_9l"],
+
+          ["rp_f_4l",     "rf_3l"],
+          //to right fender
+          ["rp_f_9r",     "rf_8r"],
+          ["rp_f_4r",     "rf_4r"],
+          ["rp_f_12r",    "rf_12r"],
+          ["rp_f_4r",     "rf_9r"],
+          ["rp_f_9r",     "rf_4r"],
+          ["rp_f_4r",     "rf_12r"],
+
+          ["rp_f_7rr",    "rf_8r"],
+          ["rp_f_4r",     "rf_9r"],
+
+          ["rp_f_4r",     "rf_3r"],
+          //--BLEED DEFORM LIMIT TO OTHER PARTS--
+          {"deformLimitExpansion":1.1},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1.0},
+    ],
+    "triangles": [
+        ["id1:",     "id2:",     "id3:"],
+        {"groundModel":"metal"},
+        {"dragCoef":7},
+        {"group":"rp_f_ear_fascia_R"},
+        ["rp_f_9l",  "rp_f_12l", "rp_f_7ll"],
+        ["rp_f_7rr", "rp_f_12r", "rp_f_9r"],
+        ["rp_f_12l", "rp_f_4ll", "rp_f_7ll"],
+        ["rp_f_7rr", "rp_f_4rr", "rp_f_12r"],
+        ["rp_f_7",   "rp_f_4",   "rp_f_7rr"],
+        ["rp_f_4",   "rp_f_4rr", "rp_f_7rr"],
+        ["rp_f_7ll", "rp_f_4ll", "rp_f_4"],
+        ["rp_f_7ll", "rp_f_4",   "rp_f_7"],
+        {"group":""},
+        {"optional":false},
+        {"triangleType":"NORMALTYPE"},
+ ],
+}
+"2107tmv_fascia_R_screenshots": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Detached Rear Panel",
+        "value":9000,
+    },
+    "slotType" : "2107tmv_fascia_R",
+    "slots": [
+        ["type",                  "default",                 "description"],
+        ["2107tmv_vstavka_kuzov", "2107tmv_r_vstavka_kuzov", "Rear Fascia", {"coreSlot":true}],
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        //body
+		["2107tmv_rear_fastica" ["2107tmv_fascia_R"]],
+        ["2107tmv_rear_fastica.001" ["2107tmv_fascia_R"]],
+    ],
+     "nodes": [
+         ["id",          "posX",  "posY",  "posZ"],
+         {"selfCollision":true},
+         {"collision":true},
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         //floor
+         {"group":"2107tmv_fascia_R"},
+         //rear frame
+         {"selfCollision":true},
+         {"nodeWeight":4.3},
+         {"nodeWeight":2.795},
+         {"chemEnergy":1000,"burnRate":0.52,"flashPoint":300,"specHeat":0.8,"smokePoint":150,"selfIgnitionCoef":false},
+         {"chemEnergy":false,"burnRate":false,"flashPoint":false,"specHeat":false,"smokePoint":false,"selfIgnitionCoef":false},
+         ["rp_f_4rr",   -0.36060, 2.12140, 0.34660],
+         ["rp_f_4",      0.00000, 2.12410, 0.34660],
+         ["rp_f_4ll",    0.36060, 2.12140, 0.34660],
+         {"selfCollision":false},
+         {"selfCollision":true},
+         ["rp_f_7rr",   -0.36060, 2.24840, 0.57440],
+         ["rp_f_7",      0.00000, 2.25250, 0.57440],
+         ["rp_f_7ll",    0.36060, 2.24840, 0.57440],
+         //rear fascia
+         {"nodeWeight":0.9632},
+         ["rp_f_8rr",   -0.36060, 2.24350, 0.81580],
+         ["rp_f_8_1",    0.00000, 2.22600, 0.81580],
+         ["rp_f_8ll",    0.36060, 2.24350, 0.81580],
+         //quarter panel
+         {"selfCollision":true},
+         {"nodeWeight":1.634},
+         ["rp_f_4r",    -0.68960, 2.24390, 0.81580],
+         ["rp_f_4l",     0.68960, 2.24390, 0.81580],
+         ["rp_f_9r",    -0.69070, 2.22940, 0.57510],
+         ["rp_f_9l",     0.69070, 2.22940, 0.57510],
+         ["rp_f_12r",   -0.64500, 2.10200, 0.33990],
+         ["rp_f_12l",    0.64500, 2.10200, 0.33990],
+         {"nodeWeight":0.86},
+         {"group":""},
+         {"selfCollision":false},
+         {"collision":false},
+         ["rp_f_p_rg_r",-0.28800, 2.10330, 0.57590],
+         ["rp_f_p_rg_l", 0.28800, 2.10330, 0.57590],
+         {"selfCollision":false},
+    ],
+    "beams": [
+          ["id1:",        "id2:"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+          {"optional":true},
+          {"deformLimitExpansion":""},
+
+          //--EXPANSION DEFORM LIMIT DEFAULT--
+          {"deformLimitExpansion":1.1},
+
+          //--MAIN STRUCTURE--
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+          {"beamSpring":2090836,"beamDamp":64.5},
+          {"beamDeform":1720,"beamStrength":"FLT_MAX"},
+          //transmission anti intrusion node
+          {"deformGroup":""},
+          {"beamDeform":6880},
+          {"beamSpring":2926836,"beamDamp":64.5},
+          //rear frame width
+          ["rp_f_7ll",    "rp_f_7"],
+          ["rp_f_7rr",    "rp_f_7"],
+          ["rp_f_4ll",    "rp_f_4"],
+          ["rp_f_4rr",    "rp_f_4"],
+
+          {"beamDeform":12900},
+          //rear frame vertical
+
+          ["rp_f_4ll",    "rp_f_7ll"],
+          ["rp_f_4rr",    "rp_f_7rr"],
+          ["rp_f_4",      "rp_f_7"],
+
+          //rear frame xz crossing
+          ["rp_f_7ll",    "rp_f_4"],
+          ["rp_f_4ll",    "rp_f_7"],
+          ["rp_f_7rr",    "rp_f_4"],
+          ["rp_f_4rr",    "rp_f_7"],
+
+          ////enticer
+          //{"beamDeform":6500},
+          //["c3r", "f14rr"],
+          //["f13", "f14rr"],
+          //["c3l", "f14ll"],
+          //["f13", "f14ll"],
+
+          //--REAR BODYWORK--
+          {"beamSpring":836836,"beamDamp":43},
+          {"beamDeform":7396,"beamStrength":"FLT_MAX"},
+          //qp vertical
+          {"deformLimitExpansion":1.1},
+          {"deformationTriggerRatio":0.05},
+          //{"deformGroup":"taillight_R_break"},
+          ["rp_f_9r",     "rp_f_4r"],
+          //{"deformGroup":"taillight_L_break"},
+          ["rp_f_9l",     "rp_f_4l"],
+          ["rp_f_12r",    "rp_f_9r"],
+          ["rp_f_12l",    "rp_f_9l"],
+
+          //attach to frame
+          {"beamDeform":3268},
+          //{"deformGroup":"taillight_R_break"},
+          ["rp_f_9r",     "rp_f_7rr"],
+          //{"deformGroup":"taillight_L_break"},
+          ["rp_f_9l",     "rp_f_7ll"],
+          {"deformGroup":""},
+
+          ["rp_f_12l",    "rp_f_4ll"],
+          ["rp_f_12r",    "rp_f_4rr"],
+
+          {"beamDeform":3268},
+          //attach to frame crossing
+
+          {"beamDeform":7482},
+          //rear panel vertical
+          {"deformLimitExpansion":1.1},
+          //{"deformGroup":"taillight_R_break"},
+          ["rp_f_7rr",    "rp_f_8rr"],
+          //{"deformGroup":"taillight_L_break"},
+          ["rp_f_7ll",    "rp_f_8ll"],
+          {"deformGroup":""},
+          ["rp_f_7",      "rp_f_8_1"],
+          //rear panel width
+          //{"deformGroup":"taillight_R_break"},
+          ["rp_f_4r",     "rp_f_8rr"],
+          //{"deformGroup":"taillight_L_break"},
+          ["rp_f_4l",     "rp_f_8ll"],
+          {"deformGroup":""},
+          ["rp_f_8ll",    "rp_f_8_1"],
+          ["rp_f_8rr",    "rp_f_8_1"],
+          {"beamDeform":4988},
+          //rear panel cross
+          {"deformLimitExpansion":""},
+         // {"deformGroup":"taillight_R_break"},
+          ["rp_f_9r",     "rp_f_8rr"],
+          ["rp_f_4r",     "rp_f_7rr"],
+          ["rp_f_9r",     "rp_f_4rr"],
+          ["rp_f_7rr",    "rp_f_12r"],
+          //{"deformGroup":"taillight_L_break"},
+          ["rp_f_8ll",    "rp_f_9l"],
+          ["rp_f_4l",     "rp_f_7ll"],
+          ["rp_f_12l",    "rp_f_7ll"],
+          ["rp_f_9l",     "rp_f_4ll"],
+          {"deformGroup":""},
+          ["rp_f_7ll",    "rp_f_8_1"],
+          ["rp_f_7rr",    "rp_f_8_1"],
+          ["rp_f_8ll",    "rp_f_7"],
+          ["rp_f_8rr",    "rp_f_7"],
+          
+          //to right
+          {"beamDeform":4128},
+        ["rp_f_p_rg_r", "rp_f_p_rg_l"],
+        ["rp_f_4ll",    "rp_f_p_rg_l"],
+        ["rp_f_4",      "rp_f_p_rg_l"],
+        ["rp_f_12l",    "rp_f_p_rg_l"],
+        ["rp_f_9l",     "rp_f_p_rg_l"],
+        ["rp_f_7ll",    "rp_f_p_rg_l"],
+        ["rp_f_7",      "rp_f_p_rg_l"],
+        ["rp_f_4l",     "rp_f_p_rg_l"],
+        ["rp_f_8ll",    "rp_f_p_rg_l"],
+        ["rp_f_8_1",    "rp_f_p_rg_l"],
+        ["rp_f_12r",    "rp_f_p_rg_r"],
+        ["rp_f_4rr",    "rp_f_p_rg_r"],
+        ["rp_f_4",      "rp_f_p_rg_r"],
+        ["rp_f_9r",     "rp_f_p_rg_r"],
+        ["rp_f_7",      "rp_f_p_rg_r"],
+        ["rp_f_7rr",    "rp_f_p_rg_r"],
+        ["rp_f_4r",     "rp_f_p_rg_r"],
+        ["rp_f_8rr",    "rp_f_p_rg_r"],
+        ["rp_f_8_1",    "rp_f_p_rg_r"],
+          
+          //main rights
+        {"beamDeform":1720},
+        ["rp_f_8_1",    "rp_f_4"],
+        ["rp_f_8ll",    "rp_f_4ll"],
+        ["rp_f_12l",    "rp_f_4l"],
+        ["rp_f_8rr",    "rp_f_4rr"],
+        ["rp_f_12r",    "rp_f_4r"],  
+        
+        
+        ["rp_f_4r",     "rp_f_4l"],
+        ["rp_f_9r",     "rp_f_9l"],
+        ["rp_f_9l",     "rp_f_9r"],
+        ["rp_f_12l",    "rp_f_12r"],
+        ["rp_f_12r",    "rp_f_12l"],
+        ["rp_f_8ll",    "rp_f_8rr"],
+        ["rp_f_8rr",    "rp_f_8ll"],
+        ["rp_f_7ll",    "rp_f_7rr"],
+        ["rp_f_7rr",    "rp_f_7ll"],
+        ["rp_f_4rr",    "rp_f_4ll"],
+        ["rp_f_4ll",    "rp_f_4rr"],
+        ["rp_f_12r",    "rp_f_4"],
+        ["rp_f_4",      "rp_f_12r"],
+        ["rp_f_12l",    "rp_f_4"],
+        ["rp_f_4",      "rp_f_12l"],
+        ["rp_f_7",      "rp_f_9r"],
+        ["rp_f_9r",     "rp_f_7"],
+        ["rp_f_9l",     "rp_f_7"],
+        ["rp_f_7",      "rp_f_9l"],
+        ["rp_f_8_1",    "rp_f_4l"],
+        ["rp_f_4l",     "rp_f_8_1"],
+        ["rp_f_8_1",    "rp_f_4r"],
+        ["rp_f_4r",     "rp_f_4r"],
+        ["rp_f_4r",     "rp_f_8_1"],
+        ["rp_f_8_1",    "rp_f_8_1"],
+
+
+         // ["rp_f_7rr","rf_8r"],
+          //--BLEED DEFORM LIMIT TO OTHER PARTS--
+          {"deformLimitExpansion":1.1},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1.0},
+    ],
+    "triangles": [
+        ["id1:",     "id2:",     "id3:"],
+        {"groundModel":"metal"},
+        {"dragCoef":7},
+        {"group":"rp_f_ear_fascia_R"},
+        ["rp_f_8rr", "rp_f_7rr", "rp_f_9r"],
+        ["rp_f_8ll", "rp_f_9l",  "rp_f_7ll"],
+        ["rp_f_8ll", "rp_f_7ll", "rp_f_7"],
+        ["rp_f_8rr", "rp_f_7",   "rp_f_7rr"],
+        ["rp_f_8_1", "rp_f_7",   "rp_f_8rr"],
+        ["rp_f_8ll", "rp_f_7",   "rp_f_8_1"],
+        ["rp_f_9l",  "rp_f_12l", "rp_f_7ll"],
+        ["rp_f_7rr", "rp_f_12r", "rp_f_9r"],
+        ["rp_f_12l", "rp_f_4ll", "rp_f_7ll"],
+        ["rp_f_7rr", "rp_f_4rr", "rp_f_12r"],
+        ["rp_f_7",   "rp_f_4",   "rp_f_7rr"],
+        ["rp_f_4",   "rp_f_4rr", "rp_f_7rr"],
+        ["rp_f_7ll", "rp_f_4ll", "rp_f_4"],
+        ["rp_f_7ll", "rp_f_4",   "rp_f_7"],
+        ["rp_f_9l",  "rp_f_8ll", "rp_f_4l"],
+        ["rp_f_8rr", "rp_f_9r",  "rp_f_4r"],
+        {"group":""},
+        {"optional":false},
+        {"triangleType":"NORMALTYPE"},
+ ],
+}
+}

@@ -1,0 +1,3175 @@
+{
+
+
+////////16 valve
+
+
+
+
+
+
+
+
+
+
+
+"2107tmv_engine_shesnar": {
+    "information":{
+        "authors":"тимаев",
+        "name":"1.6L LADA 2112 16V Engine",
+        "value":6100,
+    },
+    "slotType" : "2107tmv_engine",
+    "slots": [
+        ["type",                          "default",                       "description"],
+        ["2107tmv_intake_120",           "2107tmv_intake_120",           "Intake",               {"coreSlot":true}],
+        ["2107tmv_oilpan",                "2107tmv_oilpan",                "Oil Pan",              {"coreSlot":true}],
+        ["2107tmv_enginemounts",          "2107tmv_enginemounts",          "Engine Mounts",        {"coreSlot":true}],
+        ["2107tmv_exhaust",               "2107tmv_exhaust_race",          "Exhaust"],
+        ["2107tmv_engine_ecu",            "2107tmv_engine_ecu_race",                              "Engine Management"],
+        ["n2o_system",                    "",                              "Nitrous Oxide System"],
+        ["2107tmv_engine_internals_dohc", "2107tmv_engine_internals_dohc", "Engine Long Block",    {"coreSlot":true}],
+        ["2107tmv_transmission",          "2107tmv_transmission_4M",       "Transmission",         {"nodeMove":{"x":0,"y":-0,"z":0}}],
+    ],
+    "powertrain": [
+        ["type", "name", "inputName", "inputIndex"],
+        ["combustionEngine", "mainEngine", "dummy", 0],
+    ],
+    "mainEngine": {
+        "torque":[
+            ["rpm", "torque"],
+            [0, 0],
+            [300,  22],
+            [500,  82],
+            [1000, 90],
+            [2000, 109],
+            [3000, 159],
+            [4000, 190],
+            [5000, 160],
+            [6300, 127],
+            [7000, 106],
+            [7500, 85],
+            [8000, 75],
+            [8500, 65],
+        ],
+
+        "idleRPM":900,
+        "maxRPM":7000,
+        "hasRevLimiter":true,
+        "inertia":0.09,
+        "friction":12,
+        "dynamicFriction":0.028,
+        "engineBrakeTorque":34,
+        //"burnEfficiency":0.30
+        "burnEfficiency":[
+            [0, 0.10],
+            [0.05, 0.20],
+            [0.4, 0.29],
+            [0.7, 0.44],
+            [1, 0.33],
+        ],
+        //fuel system
+        "energyStorage": "mainTank",
+        "requiredEnergyType":"gasoline",
+
+        //exhaust
+        "instantAfterFireSound": "event:>Vehicle>Afterfire>i4_01>single",
+        "sustainedAfterFireSound": "event:>Vehicle>Afterfire>i4_01>multi",
+        "shiftAfterFireSound": "event:>Vehicle>Afterfire>i4_01>shift",
+        "particulates":0.05,
+        "instantAfterFireCoef": 0.5,
+        "sustainedAfterFireCoef": 1,
+        "instantAfterFireVolumeCoef": 0.9,
+        "sustainedAfterFireVolumeCoef": 0.5,
+        "shiftAfterFireVolumeCoef": 0.7
+
+        //cooling and oil system
+        "thermalsEnabled":true,
+        "engineBlockMaterial":"aluminum",
+        "oilVolume":3,
+        "radiatorFanType":"mechanical",
+        "engineBlockAirCoolingEfficiency":24,
+        "radiatorFanLoopEvent": "event:>Vehicle>Cooling Fan>Mechanical_02"
+        "radiatorFanVolume": 0.6,
+
+        //engine durability
+        "cylinderWallTemperatureDamageThreshold":125,
+        "headGasketDamageThreshold":1500000,
+        "pistonRingDamageThreshold":1500000,
+        "connectingRodDamageThreshold":2000000,
+        "maxTorqueRating": 225,
+        "maxOverTorqueDamage": 350,
+
+        //node beam interface
+        "torqueReactionNodes:":["e1l","e2l","e4r"],
+        "waterDamage": {"[engineGroup]:":["engine_intake"]},
+        "radiator": {"[engineGroup]:":["radiator"]},
+        "engineBlock": {"[engineGroup]:":["engine_block"]},
+        "breakTriggerBeam":"engine",
+        "uiName":"Engine",
+        "soundConfig": "soundConfig",
+        "soundConfigExhaust": "soundConfigExhaust",
+
+        //starter motor
+        "starterSample":"event:>Engine>Starter>i4_1996_eng",
+        "starterSampleExhaust":"event:>Engine>Starter>i4_1996_exh",
+        "shutOffSampleEngine":"event:>Engine>Shutoff>i4_1996_eng",
+        "shutOffSampleExhaust":"event:>Engine>Shutoff>i4_1996_exh",
+        "starterVolume":0.76,
+        "starterVolumeExhaust":0.76,
+        "shutOffVolumeEngine":0.76,
+        "shutOffVolumeExhaust":0.76,
+        "starterThrottleKillTime":0.45,
+        "idleRPMStartRate":2,
+        "idleRPMStartCoef":1,
+
+        //engine deform groups
+        "deformGroups":["mainEngine", "mainEngine_intake", "mainEngine_accessories"]
+        "deformGroups_oilPan":["oilpan_damage"]
+    },
+    "soundConfig": {
+        "sampleName": "16valve2112",
+  "eqFundamentalGain":4,
+  "eqHighFreq":10700,
+  "eqHighGain":1,
+  "eqHighWidth":1,
+  "eqLowFreq":3200,
+  "eqLowGain":-1,
+  "eqLowWidth":1,
+  "fundamentalFrequencyCylinderCount":7,
+  "highShelfFreq":20,
+  "highShelfGain":4,
+  "lowShelfFreq":20000,
+  "lowShelfGain":6,
+  "mainGain":-3,
+  "muffling":1,
+  "offLoadGain":0.5,
+  "onLoadGain":1
+      },
+    "soundConfigExhaust": {
+        "sampleName": "16valve2112_exhaust",
+
+        "mainGain": 0,
+        "onLoadGain":1,
+        "offLoadGain":0.815
+
+        "maxLoadMix": 1,
+        "minLoadMix": 0,
+
+        "lowShelfGain":-10
+        "lowShelfFreq":220,
+
+        "highShelfGain":6,
+        "highShelfFreq":2250,
+
+        "eqLowGain": 2,
+        "eqLowFreq": 250,
+        "eqLowWidth": 0.7,
+
+        "eqHighGain": -20,
+        "eqHighFreq": 1500,
+        "eqHighWidth": 0.3,
+
+        "fundamentalFrequencyCylinderCount":-4,
+        "eqFundamentalGain": 4,
+    },
+    "vehicleController": {
+        "clutchLaunchStartRPM":1900,
+        "clutchLaunchTargetRPM":2400,
+        //**highShiftDown can be overwritten by automatic transmissions**
+        "highShiftDownRPM":[0,0,0,2800,3300,3700,4000],
+        //**highShiftUp can be overwritten by intake modifications**
+        "highShiftUpRPM":6800,
+    },
+        "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_engine_120", ["2107tmv_engine"]],
+
+    ],
+    "props": [
+        ["func"      , "mesh"              , "idRef:", "idX:", "idY:"            , "baseRotation"        , "rotation"                 , "translation"        , "min", "max", "offset", "multiplier"],
+        ["rpmspin"  , "2107tmv_gears_сamshaft_F",         "e2l","e2r","e4r",  {"x":0, "y":30, "z":-90}, {"x":1, "y":0, "z":0}    , {"x":0, "y":0, "z":0}, -360, 360, 0, 1],
+        ["rpmspin"  , "2107tmv_gears_сamshaft_S",         "e2l","e2r","e4r",  {"x":0, "y":30, "z":-90}, {"x":1, "y":0, "z":0}    , {"x":0, "y":0, "z":0}, -360, 360, 0, 1],
+        ["rpmspin"  , "2107tmv_gears_dop_F",         "e2l","e2r","e4r",  {"x":0, "y":30, "z":-90}, {"x":1, "y":0, "z":0}    , {"x":0, "y":0, "z":0}, -360, 360, 0, 1],
+        ["rpmspin"  , "2107tmv_gears_dop_S",         "e2l","e2r","e4r",  {"x":0, "y":30, "z":-90}, {"x":1, "y":0, "z":0}    , {"x":0, "y":0, "z":0}, -360, 360, 0, 1],
+        ["rpmspin"  , "2107tmv_gears_dop",         "e2l","e2r","e4r",  {"x":0, "y":30, "z":-90}, {"x":1, "y":0, "z":0}    , {"x":0, "y":0, "z":0}, -360, 360, 0, 1],
+        ["rpmspin"  , "2107tmv_gears_crankshaft",         "e2l","e2r","e4r",  {"x":0, "y":30, "z":-90}, {"x":1, "y":0, "z":0}    , {"x":0, "y":0, "z":0}, -360, 360, 0, 1],
+        ["rpmspin"  , "2107tmv_gears_generator",         "e2l","e2r","e4r",  {"x":0, "y":30, "z":-90}, {"x":1, "y":0, "z":0}    , {"x":0, "y":0, "z":0}, -360, 360, 0, 1],
+    ],
+    "nodes": [
+         ["id",   "posX",  "posY",  "posZ"],
+         //1.6L I4 Engine
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         {"selfCollision":false},
+         {"collision":true},
+         {"engineGroup":"engine_block"},
+         {"group":"2107tmv_engine"},
+         {"nodeWeight":13.76},
+         ["e1r", -0.17000,-0.90000, 0.29000],
+         ["e1l",  0.17000,-0.90000, 0.29000, {"chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],
+         ["e2r", -0.17000,-1.58000, 0.38000],
+         ["e2l",  0.17000,-1.58000, 0.38000, {"chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],
+         {"engineGroup":["engine_block","engine_intake"]},
+            {"nodeWeight":7.74},
+            ["e3r", -0.13000,-0.93000, 0.88000],
+            ["e3l",  0.13000,-0.93000, 0.88000, {"chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],,
+            ["e4r", -0.13000,-1.58000, 0.88000, {"isExhaust":"mainEngine","chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],
+            ["e4l",  0.13000,-1.58000, 0.88000],
+            //engine mount nodes
+         ["em1r",-0.23000,-1.22000, 0.60000, {"nodeWeight":1.72}],
+         ["em1l", 0.23000,-1.22000, 0.60000, {"nodeWeight":1.72}],
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":12540836,"beamDamp":344},
+          {"beamDeform":150500,"beamStrength":"FLT_MAX"},
+             //engine
+             {"deformGroup":"mainEngine", "deformationTriggerRatio":0.001}
+             ["e1r",  "e1l"],
+             ["e2r",  "e2l"],
+             ["e3r",  "e3l"],
+             ["e4r",  "e4l"],
+   
+             ["e1r",  "e2r"],
+             ["e1l",  "e2l"],
+             ["e3r",  "e4r"],
+             ["e3l",  "e4l"],
+   
+             ["e1r",  "e3r"],
+             ["e1l",  "e3l"],
+             ["e2r",  "e4r"],
+             ["e2l",  "e4l"],
+   
+             ["e2r",  "e3r"],
+             ["e2l",  "e3l"],
+             ["e2r",  "e3l"],
+             ["e2l",  "e3r"],
+   
+             ["e1r",  "e4r",  {"isExhaust":"mainEngine"}],
+             ["e1l",  "e4l"],
+             ["e1r",  "e4l"],
+             ["e1l",  "e4r"],
+   
+             ["e1r",  "e2l"],
+             ["e1l",  "e2r"],
+             ["e3r",  "e4l"],
+             ["e3l",  "e4r"],
+   
+             ["e1r",  "e3l"],
+             ["e1l",  "e3r"],
+             ["e2r",  "e4l"],
+             ["e2l",  "e4r"],
+   
+             //engine mount nodes
+                       {"beamSpring":2842400,"beamDamp":129},
+          {"beamDeform":77400,"beamStrength":"FLT_MAX"},
+          ["em1r", "e3l"],
+          ["em1r", "e3r"],
+          ["em1r", "e4l"],
+          ["em1r", "e4r"],
+          ["em1r", "e1r"],
+          ["em1r", "e1l"],
+          ["em1r", "e2l"],
+          ["em1r", "e2r"],
+
+          ["em1l", "e3l"],
+          ["em1l", "e3r"],
+          ["em1l", "e4l"],
+          ["em1l", "e4r"],
+          ["em1l", "e1r"],
+          ["em1l", "e1l"],
+          ["em1l", "e2l"],
+          ["em1l", "e2r"],
+          {"deformGroup":""},
+
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+    "triangles": [
+            ["id1:", "id2:", "id3:"],
+            {"groundModel":"metal"},
+            /*
+            ["e5l", "e1l", "e3l"],
+            ["e4r", "e3r", "e2r"],
+            ["e3r", "e1r", "e2r"],
+            ["e1r", "e1l", "e2r"],
+            ["e2r", "e1l", "e2l"],
+            ["e3l", "e1l", "e3r"],
+            ["e3r", "e1l", "e1r"],
+            ["e4r", "e4l", "e3l"],
+            ["e4r", "e3l", "e3r"],
+            ["e4r", "e2r", "e4l"],
+            ["e4l", "e2r", "e2l"],
+            ["e4l", "e2l", "e6l"],
+            ["e6l", "e3l", "e4l"],
+            ["e6l", "e2l", "e5l"],
+            ["e6l", "e5l", "e3l"],
+            ["e2l", "e1l", "e5l"],
+            */
+            {"triangleType":"NONCOLLIDABLE"},
+            ["e2l",  "e2r",  "e1r"],
+            ["e1r",  "e1l",  "e2l"],
+            {"triangleType":"NORMALTYPE"},
+    ],
+},
+
+
+
+
+
+
+"2107tmv_engine_karburatorv2_dis": {
+    "information":{
+        "authors":"тимаев",
+        "name":"VAZ 2103 1.5L (disassembled)",
+        "value":6100,
+    },
+    "slotType" : "2107tmv_engine",
+    "slots": [
+        ["type",                          "default",                       "description"],
+        ["2107tmv_exhaust",               "2107tmv_exhaust_race",          "Exhaust"],
+        ["2107tmv_enginemounts",          "2107tmv_enginemounts",          "Engine Mounts",        {"coreSlot":true}],
+        ["2107tmv_transmission_dis",          "2107tmv_transmission_5M_dis",       "Transmission"],
+    ],
+
+        "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_engine", ["2107tmv_engine"]],
+        ["2107tmv_waterpump", ["2107tmv_engine"]],
+        ["2107tmv_generator", ["2107tmv_engine"]],
+        ["2107tmv_spark_plugs", ["2107tmv_engine"]],
+        ["2107tmv_ext", ["2107tmv_engine"]],
+        {"deformGroup":"enginemount_L", "deformMaterialBase":"1", "deformMaterialDamaged":"invis"},
+
+        {"deformGroup":"enginemount_L", "deformMaterialBase":"1", "deformMaterialDamaged":"invis"},
+
+    ],
+    "props": [
+        ["func"      , "mesh"              , "idRef:", "idX:", "idY:"            , "baseRotation"        , "rotation"                 , "translation"        , "min", "max", "offset", "multiplier"],
+    
+        //["radiatorFanSpin"  , "2107tmv_coolingfan_i4_mech", "e2r","e2l","e4r",  {"x":3, "y":0, "z":0}, {"x":0, "y":1, "z":0}    , {"x":0, "y":0, "z":0}, -360, 360, 0, 1],
+        ["rpmspin",             "2107tmv_roller_pump",      "e2r","e2l","e4r",     {"x":0, "y":0, "z":0}, {"x":0, "y":1, "z":0}, {"x":0, "y":0, "z":0}, -360,  360,   0,        1],
+        ["rpmspin",             "2107tmv_roller_generator",      "e2r","e2l","e4r",     {"x":0, "y":0, "z":0}, {"x":0, "y":1, "z":0}, {"x":0, "y":0, "z":0}, -360,  360,   0,        1],
+        ["rpmspin",             "2107tmv_roller_carb",      "e2r","e2l","e4r",     {"x":0, "y":0, "z":0}, {"x":0, "y":1, "z":0}, {"x":0, "y":0, "z":0}, -360,  360,   0,        1],
+
+        //["throttlelinear",             "2107tmv_engine_16v_dross_prop",      "e2r","e2l","e4r",     {"x":5.7, "y":0, "z":0}, {"x":0, "y":-95, "z":0}, {"x":0, "y":0, "z":0}, -360,  360,   0,        1],
+
+    ],
+    "nodes": [
+        ["id",   "posX",  "posY",  "posZ"],
+        //1.9L I4 Engine
+        {"frictionCoef":0.5},
+        {"nodeMaterial":"|NM_METAL"},
+        {"selfCollision":true},
+        {"collision":true},
+        {"group":"2107tmv_engine"},
+        {"engineGroup":"engine_block"},
+        {"nodeWeight":15.48},
+        ["e1r", -0.170,-1.026, 0.31],
+        ["e1l",  0.170,-1.026, 0.31, {"chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],
+        ["e2r", -0.170,-1.568, 0.2743],
+        ["e2l",  0.170,-1.568, 0.2743, {"chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],
+        {"engineGroup":["engine_block","engine_intake"]},
+        {"nodeWeight":7.74},
+        ["e3r", -0.13000,-1.01350, 0.7846],
+        ["e3l",  0.1217,-1.01350, 0.7846, {"chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],,
+        ["e4r", -0.130,-1.568, 0.781, {"isExhaust":"mainEngine","chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],
+        ["e4l",  0.136,-1.568, 0.781],
+        //engine mount nodes
+        {"group":""},
+        {"selfCollision":false},
+        {"engineGroup":""},
+        ["em1r",-0.2728,-1.229, 0.5093, {"nodeWeight":1.72}],
+        ["em1l", 0.2728,-1.229, 0.5093, {"nodeWeight":1.72}],
+   ],
+   "beams": [
+         ["id1:", "id2:"],
+         {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+         {"beamSpring":12540836,"beamDamp":344},
+         {"beamDeform":150500,"beamStrength":"FLT_MAX"},
+         //engine
+         {"deformGroup":"mainEngine", "deformationTriggerRatio":0.001}
+         ["e1r",  "e1l"],
+         ["e2r",  "e2l"],
+         ["e3r",  "e3l"],
+         ["e4r",  "e4l"],
+
+         ["e1r",  "e2r"],
+         ["e1l",  "e2l"],
+         ["e3r",  "e4r"],
+         ["e3l",  "e4l"],
+
+         ["e1r",  "e3r"],
+         ["e1l",  "e3l"],
+         ["e2r",  "e4r"],
+         ["e2l",  "e4l"],
+
+         ["e2r",  "e3r"],
+         ["e2l",  "e3l"],
+         ["e2r",  "e3l"],
+         ["e2l",  "e3r"],
+
+         ["e1r",  "e4r",  {"isExhaust":"mainEngine"}],
+         ["e1l",  "e4l"],
+         ["e1r",  "e4l"],
+         ["e1l",  "e4r"],
+
+         ["e1r",  "e2l"],
+         ["e1l",  "e2r"],
+         ["e3r",  "e4l"],
+         ["e3l",  "e4r"],
+
+         ["e1r",  "e3l"],
+         ["e1l",  "e3r"],
+         ["e2r",  "e4l"],
+         ["e2l",  "e4r"],
+
+         //engine mount nodes
+         {"beamSpring":2842400,"beamDamp":129},
+         {"beamDeform":77400,"beamStrength":"FLT_MAX"},
+         ["em1r", "e3l"],
+         ["em1r", "e3r"],
+         ["em1r", "e4l"],
+         ["em1r", "e4r"],
+         ["em1r", "e1r"],
+         ["em1r", "e1l"],
+         ["em1r", "e2l"],
+         ["em1r", "e2r"],
+
+         ["em1l", "e3l"],
+         ["em1l", "e3r"],
+         ["em1l", "e4l"],
+         ["em1l", "e4r"],
+         ["em1l", "e1r"],
+         ["em1l", "e1l"],
+         ["em1l", "e2l"],
+         ["em1l", "e2r"],
+         {"deformGroup":""},
+
+         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+   ],
+   "triangles": [
+           ["id1:", "id2:", "id3:"],
+           {"groundModel":"metal"},
+           /*
+           ["e5l", "e1l", "e3l"],
+           ["e4r", "e3r", "e2r"],
+           ["e3r", "e1r", "e2r"],
+           ["e1r", "e1l", "e2r"],
+           ["e2r", "e1l", "e2l"],
+           ["e3l", "e1l", "e3r"],
+           ["e3r", "e1l", "e1r"],
+           ["e4r", "e4l", "e3l"],
+           ["e4r", "e3l", "e3r"],
+           ["e4r", "e2r", "e4l"],
+           ["e4l", "e2r", "e2l"],
+           ["e4l", "e2l", "e6l"],
+           ["e6l", "e3l", "e4l"],
+           ["e6l", "e2l", "e5l"],
+           ["e6l", "e5l", "e3l"],
+           ["e2l", "e1l", "e5l"],
+           */
+
+           ["e2r","e2l","e4l"],
+        ["e4l","e4r","e2r"],
+        ["e4r","e3l","e4l"],
+        ["e3r","e3l","e4r"],
+        ["e4l","e3r","e4r"],
+        ["e3r","e4l","e3l"],
+        ["e2l","e3l","e1l"],
+        ["e4l","e1l","e3l"],
+        ["e2l","e1l","e4l"],
+        ["e3l","e2l","e4l"],
+        ["e1r","e3l","e1l"],
+        ["e3l","e1r","e3r"],
+        ["e2r","e3r","e1r"],
+        ["e3r","e2r","e4r"],
+           {"triangleType":"NONCOLLIDABLE"},
+           ["e2l",  "e2r",  "e1r"],
+           ["e1r",  "e1l",  "e2l"],
+           {"triangleType":"NORMALTYPE"},
+   ],
+},
+
+"2107tmv_engine_karburatorv2": {
+    "information":{
+        "authors":"тимаев",
+        "name":"VAZ 2103 1.5L",
+        "value":6100,
+    },
+    "slotType" : "2107tmv_engine",
+    "slots": [
+        ["type",                          "default",                       "description"],
+        ["2107tmv_intake_dohc",           "2107tmv_intake_dohc",           "Intake",               {"coreSlot":true}],
+        ["2107tmv_oilpan",                "2107tmv_oilpan",                "Oil Pan",              {"coreSlot":true}],
+        ["2107tmv_exhaust",               "2107tmv_exhaust_race",          "Exhaust"],
+        ["2107tmv_enginemounts",          "2107tmv_enginemounts",          "Engine Mounts",        {"coreSlot":true}],
+        ["2107tmv_engine_ecu",            "",                              "Engine Management"],
+        ["n2o_system",                    "",                              "Nitrous Oxide System"],
+        ["2107tmv_engine_internals_dohc", "2107tmv_engine_internals_dohc", "Engine Long Block",    {"coreSlot":true}],
+        ["2107tmv_transmission",          "2107tmv_transmission_4M",       "Transmission"],
+    ],
+    "powertrain": [
+        ["type", "name", "inputName", "inputIndex"],
+        ["combustionEngine", "mainEngine", "dummy", 0],
+    ],
+    "mainEngine": {
+        "torque":[
+            ["rpm", "torque"],
+            [0, 0],
+            [500, 60],
+            [1000, 70],
+            [1500, 80],
+            [2000, 99],
+            [2500, 110],
+            [3000, 121],
+            [4000, 127],
+            [5000, 125],
+            [6000, 113],
+            [7000, 81],
+            [8000, 57],
+            [9000, 38],
+        ],
+
+        "idleRPM":900,
+        "maxRPM":5800,
+        "hasRevLimiter":false,
+        "inertia":0.09,
+        "friction":12,
+        "dynamicFriction":0.023,
+        "engineBrakeTorque":34,
+        "idleRPMRoughness":200,
+        //"idleRPMRoughness":900,
+        //"burnEfficiency":0.30
+        "burnEfficiency":[
+            [0, 0.10],
+            [0.05, 0.20],
+            [0.4, 0.29],
+            [0.7, 0.34],
+            [1, 0.03],
+        ],
+        //fuel system
+        "energyStorage": "mainTank",
+        "requiredEnergyType":"gasoline",
+
+        //exhaust
+        "instantAfterFireSound": "event:>Vehicle>Afterfire>i4_01>single",
+        "sustainedAfterFireSound": "event:>Vehicle>Afterfire>i4_01>multi",
+        "shiftAfterFireSound": "event:>Vehicle>Afterfire>i4_01>shift",
+        "particulates":0.05,
+        "instantAfterFireCoef": 0.5,
+        "sustainedAfterFireCoef": 1,
+        "instantAfterFireVolumeCoef": 0.9,
+        "sustainedAfterFireVolumeCoef": 0.5,
+        "shiftAfterFireVolumeCoef": 0.7
+
+        //cooling and oil system
+        "thermalsEnabled":true,
+        "engineBlockMaterial":"iron",
+        "oilVolume":3,
+        "engineBlockAirCoolingEfficiency":24,
+
+
+
+        //engine durability
+        "cylinderWallTemperatureDamageThreshold":125,
+        "headGasketDamageThreshold":1500000,
+        "pistonRingDamageThreshold":1500000,
+        "connectingRodDamageThreshold":2000000,
+        "maxTorqueRating": 225,
+        "maxOverTorqueDamage": 350,
+
+        //node beam interface
+        "torqueReactionNodes:":["e1l","e2l","e4r"],
+        "waterDamage": {"[engineGroup]:":["engine_intake"]},
+        "radiator": {"[engineGroup]:":["radiator"]},
+        "engineBlock": {"[engineGroup]:":["engine_block"]},
+        "breakTriggerBeam":"engine",
+        "uiName":"Engine",
+        "soundConfig": "soundConfig",
+        "soundConfigExhaust": "soundConfigExhaust",
+
+        //starter motor
+        "starterSample":"event:>Engine>Starter>i4_1996_eng",
+        "starterSampleExhaust":"event:>Engine>Starter>i4_1996_exh",
+        "shutOffSampleEngine":"event:>Engine>Shutoff>i4_1996_eng",
+        "shutOffSampleExhaust":"event:>Engine>Shutoff>i4_1996_exh",
+        "starterVolume":0.76,
+        "starterVolumeExhaust":0.76,
+        "shutOffVolumeEngine":0.76,
+        "shutOffVolumeExhaust":0.76,
+        "starterThrottleKillTime":0.55,
+        "idleRPMStartRate":2,
+        "idleRPMStartCoef":1,
+
+        //engine deform groups
+        "deformGroups":["mainEngine", "mainEngine_intake", "mainEngine_accessories"]
+        "deformGroups_oilPan":["oilpan_damage"]
+    },
+    "soundConfig":{"sampleName":"tmvokb54","mainGain":-5,"onLoadGain":1,"offLoadGain":0.86,"lowShelfGain":0,"highShelfGain":0,"fundamentalFrequencyCylinderCount":4},
+    "soundConfigExhaust": {
+        "sampleName": "I4_2_exhaust",
+
+        "mainGain": 0,
+        "onLoadGain":1,
+        "offLoadGain":0.45
+
+        "maxLoadMix": 1,
+        "minLoadMix": 0,
+
+        "lowShelfGain":-10
+        "lowShelfFreq":220,
+
+        "highShelfGain":6,
+        "highShelfFreq":2250,
+
+        "eqLowGain": 2,
+        "eqLowFreq": 250,
+        "eqLowWidth": 0.7,
+
+        "eqHighGain": -20,
+        "eqHighFreq": 1500,
+        "eqHighWidth": 0.3,
+
+        "fundamentalFrequencyCylinderCount":-4,
+        "eqFundamentalGain": 4,
+    },
+    "vehicleController": {
+        "clutchLaunchStartRPM":1900,
+        "clutchLaunchTargetRPM":2400,
+        //**highShiftDown can be overwritten by automatic transmissions**
+        "highShiftDownRPM":[0,0,0,2800,3300,3700,4000],
+        //**highShiftUp can be overwritten by intake modifications**
+        "highShiftUpRPM":6800,
+    },
+        "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_engine", ["2107tmv_engine"]],
+        ["2107tmv_coolingpipe_mid", ["2107tmv_engine"]],
+        ["2107tmv_waterpump", ["2107tmv_engine"]],
+        ["2107tmv_waterpump_3", ["2107tmv_engine"]], 
+        ["2107tmv_generator", ["2107tmv_engine"]],
+        ["2107tmv_spark_plugs", ["2107tmv_engine"]],
+        ["2107tmv_ext", ["2107tmv_engine"]],
+        ["2107tmv_enginebelt", ["2107tmv_engine"]],
+        ["2107tmv_sparkwires_caps", ["2107tmv_engine"]],
+        {"deformGroup":"enginemount_L", "deformMaterialBase":"1", "deformMaterialDamaged":"invis"},
+        ["2107tmv_engine_wires", ["2107tmv_engine","2107tmv_body"]],
+        {"deformGroup":"enginemount_L", "deformMaterialBase":"1", "deformMaterialDamaged":"invis"},
+
+    ],
+    "props": [
+        ["func"      , "mesh"              , "idRef:", "idX:", "idY:"            , "baseRotation"        , "rotation"                 , "translation"        , "min", "max", "offset", "multiplier"],
+    
+        //["radiatorFanSpin"  , "2107tmv_coolingfan_i4_mech", "e2r","e2l","e4r",  {"x":3, "y":0, "z":0}, {"x":0, "y":1, "z":0}    , {"x":0, "y":0, "z":0}, -360, 360, 0, 1],
+        ["rpmspin",             "2107tmv_roller_pump",      "e2r","e2l","e4r",     {"x":0, "y":0, "z":0}, {"x":0, "y":1, "z":0}, {"x":0, "y":0, "z":0}, -360,  360,   0,        1],
+        ["rpmspin",             "2107tmv_roller_generator",      "e2r","e2l","e4r",     {"x":0, "y":0, "z":0}, {"x":0, "y":1, "z":0}, {"x":0, "y":0, "z":0}, -360,  360,   0,        1],
+        ["rpmspin",             "2107tmv_roller_carb",      "e2r","e2l","e4r",     {"x":0, "y":0, "z":0}, {"x":0, "y":1, "z":0}, {"x":0, "y":0, "z":0}, -360,  360,   0,        1],
+
+        //["throttlelinear",             "2107tmv_engine_16v_dross_prop",      "e2r","e2l","e4r",     {"x":5.7, "y":0, "z":0}, {"x":0, "y":-95, "z":0}, {"x":0, "y":0, "z":0}, -360,  360,   0,        1],
+
+    ],
+    "nodes": [
+        ["id",   "posX",  "posY",  "posZ"],
+        //1.9L I4 Engine
+        {"frictionCoef":0.5},
+        {"nodeMaterial":"|NM_METAL"},
+        {"selfCollision":true},
+        {"collision":true},
+        {"group":"2107tmv_engine"},
+        {"engineGroup":"engine_block"},
+        {"nodeWeight":15.48},
+        ["e1r", -0.170,-1.026, 0.31],
+        ["e1l",  0.170,-1.026, 0.31, {"chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],
+        ["e2r", -0.170,-1.568, 0.2743],
+        ["e2l",  0.170,-1.568, 0.2743, {"chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],
+        {"engineGroup":["engine_block","engine_intake"]},
+        {"nodeWeight":7.74},
+        ["e3r", -0.13000,-1.01350, 0.7846],
+        ["e3l",  0.1217,-1.01350, 0.7846, {"chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],,
+        ["e4r", -0.130,-1.568, 0.781, {"isExhaust":"mainEngine","chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],
+        ["e4l",  0.136,-1.568, 0.781],
+        //engine mount nodes
+        {"group":""},
+        {"selfCollision":false},
+        {"engineGroup":""},
+        ["em1r",-0.2728,-1.229, 0.5093, {"nodeWeight":1.72}],
+        ["em1l", 0.2728,-1.229, 0.5093, {"nodeWeight":1.72}],
+   ],
+   "beams": [
+         ["id1:", "id2:"],
+         {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+         {"beamSpring":12540836,"beamDamp":344},
+         {"beamDeform":150500,"beamStrength":"FLT_MAX"},
+         //engine
+         {"deformGroup":"mainEngine", "deformationTriggerRatio":0.001}
+         ["e1r",  "e1l"],
+         ["e2r",  "e2l"],
+         ["e3r",  "e3l"],
+         ["e4r",  "e4l"],
+
+         ["e1r",  "e2r"],
+         ["e1l",  "e2l"],
+         ["e3r",  "e4r"],
+         ["e3l",  "e4l"],
+
+         ["e1r",  "e3r"],
+         ["e1l",  "e3l"],
+         ["e2r",  "e4r"],
+         ["e2l",  "e4l"],
+
+         ["e2r",  "e3r"],
+         ["e2l",  "e3l"],
+         ["e2r",  "e3l"],
+         ["e2l",  "e3r"],
+
+         ["e1r",  "e4r",  {"isExhaust":"mainEngine"}],
+         ["e1l",  "e4l"],
+         ["e1r",  "e4l"],
+         ["e1l",  "e4r"],
+
+         ["e1r",  "e2l"],
+         ["e1l",  "e2r"],
+         ["e3r",  "e4l"],
+         ["e3l",  "e4r"],
+
+         ["e1r",  "e3l"],
+         ["e1l",  "e3r"],
+         ["e2r",  "e4l"],
+         ["e2l",  "e4r"],
+
+         //engine mount nodes
+         {"beamSpring":2842400,"beamDamp":129},
+         {"beamDeform":77400,"beamStrength":"FLT_MAX"},
+         ["em1r", "e3l"],
+         ["em1r", "e3r"],
+         ["em1r", "e4l"],
+         ["em1r", "e4r"],
+         ["em1r", "e1r"],
+         ["em1r", "e1l"],
+         ["em1r", "e2l"],
+         ["em1r", "e2r"],
+
+         ["em1l", "e3l"],
+         ["em1l", "e3r"],
+         ["em1l", "e4l"],
+         ["em1l", "e4r"],
+         ["em1l", "e1r"],
+         ["em1l", "e1l"],
+         ["em1l", "e2l"],
+         ["em1l", "e2r"],
+         {"deformGroup":""},
+
+         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+   ],
+   "triangles": [
+           ["id1:", "id2:", "id3:"],
+           {"groundModel":"metal"},
+           /*
+           ["e5l", "e1l", "e3l"],
+           ["e4r", "e3r", "e2r"],
+           ["e3r", "e1r", "e2r"],
+           ["e1r", "e1l", "e2r"],
+           ["e2r", "e1l", "e2l"],
+           ["e3l", "e1l", "e3r"],
+           ["e3r", "e1l", "e1r"],
+           ["e4r", "e4l", "e3l"],
+           ["e4r", "e3l", "e3r"],
+           ["e4r", "e2r", "e4l"],
+           ["e4l", "e2r", "e2l"],
+           ["e4l", "e2l", "e6l"],
+           ["e6l", "e3l", "e4l"],
+           ["e6l", "e2l", "e5l"],
+           ["e6l", "e5l", "e3l"],
+           ["e2l", "e1l", "e5l"],
+           */
+
+           ["e2r","e2l","e4l"],
+        ["e4l","e4r","e2r"],
+        ["e4r","e3l","e4l"],
+        ["e3r","e3l","e4r"],
+        ["e4l","e3r","e4r"],
+        ["e3r","e4l","e3l"],
+        ["e2l","e3l","e1l"],
+        ["e4l","e1l","e3l"],
+        ["e2l","e1l","e4l"],
+        ["e3l","e2l","e4l"],
+        ["e1r","e3l","e1l"],
+        ["e3l","e1r","e3r"],
+        ["e2r","e3r","e1r"],
+        ["e3r","e2r","e4r"],
+           {"triangleType":"NONCOLLIDABLE"},
+           ["e2l",  "e2r",  "e1r"],
+           ["e1r",  "e1l",  "e2l"],
+           {"triangleType":"NORMALTYPE"},
+   ],
+},
+"2107tmv_engine_karburatorv2c": {
+    "information":{
+        "authors":"тимаев",
+        "name":"(SOUND) VAZ 2103 1.5L",
+        "value":6100,
+    },
+    "slotType" : "2107tmv_engine1",
+    "slots": [
+        ["type",                          "default",                       "description"],
+        ["2107tmv_intake_dohc",           "2107tmv_intake_dohc",           "Intake",               {"coreSlot":true}],
+        ["2107tmv_oilpan",                "2107tmv_oilpan",                "Oil Pan",              {"coreSlot":true}],
+        ["2107tmv_exhaust",               "2107tmv_exhaust_race",          "Exhaust"],
+        ["2107tmv_enginemounts",          "2107tmv_enginemounts",          "Engine Mounts",        {"coreSlot":true}],
+        ["2107tmv_engine_ecu",            "",                              "Engine Management"],
+        ["n2o_system",                    "",                              "Nitrous Oxide System"],
+        ["2107tmv_engine_internals_dohc", "2107tmv_engine_internals_dohc", "Engine Long Block",    {"coreSlot":true}],
+        ["2107tmv_transmission",          "2107tmv_transmission_4M",       "Transmission"],
+    ],
+    "powertrain": [
+        ["type", "name", "inputName", "inputIndex"],
+        ["combustionEngine", "mainEngine", "dummy", 0],
+    ],
+    "mainEngine": {
+        "torque":[
+            ["rpm", "torque"],
+            [0, 0],
+            [500, 60],
+            [1000, 70],
+            [1500, 80],
+            [2000, 99],
+            [2500, 110],
+            [3000, 121],
+            [4000, 127],
+            [5000, 125],
+            [6000, 113],
+            [7000, 81],
+            [8000, 57],
+            [9000, 38],
+        ],
+
+        "idleRPM":900,
+        "maxRPM":5800,
+        "hasRevLimiter":false,
+        "inertia":0.09,
+        "friction":12,
+        "dynamicFriction":0.023,
+        "engineBrakeTorque":34,
+        "idleRPMRoughness":200,
+        //"idleRPMRoughness":900,
+        //"burnEfficiency":0.30
+        "burnEfficiency":[
+            [0, 0.10],
+            [0.05, 0.20],
+            [0.4, 0.29],
+            [0.7, 0.34],
+            [1, 0.03],
+        ],
+        //fuel system
+        "energyStorage": "mainTank",
+        "requiredEnergyType":"gasoline",
+
+        //exhaust
+        "instantAfterFireSound": "event:>Vehicle>Afterfire>i4_01>single",
+        "sustainedAfterFireSound": "event:>Vehicle>Afterfire>i4_01>multi",
+        "shiftAfterFireSound": "event:>Vehicle>Afterfire>i4_01>shift",
+        "particulates":0.05,
+        "instantAfterFireCoef": 0.5,
+        "sustainedAfterFireCoef": 1,
+        "instantAfterFireVolumeCoef": 0.9,
+        "sustainedAfterFireVolumeCoef": 0.5,
+        "shiftAfterFireVolumeCoef": 0.7
+
+        //cooling and oil system
+        "thermalsEnabled":true,
+        "engineBlockMaterial":"iron",
+        "oilVolume":3,
+        "engineBlockAirCoolingEfficiency":24,
+
+
+
+        //engine durability
+        "cylinderWallTemperatureDamageThreshold":125,
+        "headGasketDamageThreshold":1500000,
+        "pistonRingDamageThreshold":1500000,
+        "connectingRodDamageThreshold":2000000,
+        "maxTorqueRating": 225,
+        "maxOverTorqueDamage": 350,
+
+        //node beam interface
+        "torqueReactionNodes:":["e1l","e2l","e4r"],
+        "waterDamage": {"[engineGroup]:":["engine_intake"]},
+        "radiator": {"[engineGroup]:":["radiator"]},
+        "engineBlock": {"[engineGroup]:":["engine_block"]},
+        "breakTriggerBeam":"engine",
+        "uiName":"Engine",
+        "soundConfig": "soundConfig",
+        "soundConfigExhaust": "soundConfigExhaust",
+
+        //starter motor
+        "starterSample":"event:>Engine>Starter>i4_1996_eng",
+        "starterSampleExhaust":"event:>Engine>Starter>i4_1996_exh",
+        "shutOffSampleEngine":"event:>Engine>Shutoff>i4_1996_eng",
+        "shutOffSampleExhaust":"event:>Engine>Shutoff>i4_1996_exh",
+        "starterVolume":0.76,
+        "starterVolumeExhaust":0.76,
+        "shutOffVolumeEngine":0.76,
+        "shutOffVolumeExhaust":0.76,
+        "starterThrottleKillTime":0.55,
+        "idleRPMStartRate":2,
+        "idleRPMStartCoef":1,
+
+        //engine deform groups
+        "deformGroups":["mainEngine", "mainEngine_intake", "mainEngine_accessories"]
+        "deformGroups_oilPan":["oilpan_damage"]
+    },
+    "soundConfig":{"sampleName":"tmvokb54","mainGain":-5,"onLoadGain":1,"offLoadGain":0.86,"lowShelfGain":0,"highShelfGain":0,"fundamentalFrequencyCylinderCount":4},
+    "soundConfigExhaust": {
+        "sampleName": "2103_1_3_exhaust",
+
+        "mainGain": 0,
+        "onLoadGain":1,
+        "offLoadGain":0.45
+
+        "maxLoadMix": 1,
+        "minLoadMix": 0,
+
+        "lowShelfGain":-10
+        "lowShelfFreq":220,
+
+        "highShelfGain":6,
+        "highShelfFreq":2250,
+
+        "eqLowGain": 2,
+        "eqLowFreq": 250,
+        "eqLowWidth": 0.7,
+
+        "eqHighGain": -20,
+        "eqHighFreq": 1500,
+        "eqHighWidth": 0.3,
+
+        "fundamentalFrequencyCylinderCount":-4,
+        "eqFundamentalGain": 4,
+    },
+    "vehicleController": {
+        "clutchLaunchStartRPM":1900,
+        "clutchLaunchTargetRPM":2400,
+        //**highShiftDown can be overwritten by automatic transmissions**
+        "highShiftDownRPM":[0,0,0,2800,3300,3700,4000],
+        //**highShiftUp can be overwritten by intake modifications**
+        "highShiftUpRPM":6800,
+    },
+        "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_engine", ["2107tmv_engine"]],
+        ["2107tmv_coolingpipe_mid", ["2107tmv_engine"]],
+        ["2107tmv_waterpump", ["2107tmv_engine"]],
+        ["2107tmv_waterpump_3", ["2107tmv_engine"]], 
+        ["2107tmv_generator", ["2107tmv_engine"]],
+        ["2107tmv_spark_plugs", ["2107tmv_engine"]],
+        ["2107tmv_ext", ["2107tmv_engine"]],
+        ["2107tmv_enginebelt", ["2107tmv_engine"]],
+        ["2107tmv_sparkwires_caps", ["2107tmv_engine"]],
+        {"deformGroup":"enginemount_L", "deformMaterialBase":"1", "deformMaterialDamaged":"invis"},
+        ["2107tmv_engine_wires", ["2107tmv_engine","2107tmv_body"]],
+        {"deformGroup":"enginemount_L", "deformMaterialBase":"1", "deformMaterialDamaged":"invis"},
+
+    ],
+    "props": [
+        ["func"      , "mesh"              , "idRef:", "idX:", "idY:"            , "baseRotation"        , "rotation"                 , "translation"        , "min", "max", "offset", "multiplier"],
+    
+        //["radiatorFanSpin"  , "2107tmv_coolingfan_i4_mech", "e2r","e2l","e4r",  {"x":3, "y":0, "z":0}, {"x":0, "y":1, "z":0}    , {"x":0, "y":0, "z":0}, -360, 360, 0, 1],
+        ["rpmspin",             "2107tmv_roller_pump",      "e2r","e2l","e4r",     {"x":0, "y":0, "z":0}, {"x":0, "y":1, "z":0}, {"x":0, "y":0, "z":0}, -360,  360,   0,        1],
+        ["rpmspin",             "2107tmv_roller_generator",      "e2r","e2l","e4r",     {"x":0, "y":0, "z":0}, {"x":0, "y":1, "z":0}, {"x":0, "y":0, "z":0}, -360,  360,   0,        1],
+        ["rpmspin",             "2107tmv_roller_carb",      "e2r","e2l","e4r",     {"x":0, "y":0, "z":0}, {"x":0, "y":1, "z":0}, {"x":0, "y":0, "z":0}, -360,  360,   0,        1],
+
+        //["throttlelinear",             "2107tmv_engine_16v_dross_prop",      "e2r","e2l","e4r",     {"x":5.7, "y":0, "z":0}, {"x":0, "y":-95, "z":0}, {"x":0, "y":0, "z":0}, -360,  360,   0,        1],
+
+    ],
+    "nodes": [
+        ["id",   "posX",  "posY",  "posZ"],
+        //1.9L I4 Engine
+        {"frictionCoef":0.5},
+        {"nodeMaterial":"|NM_METAL"},
+        {"selfCollision":true},
+        {"collision":true},
+        {"group":"2107tmv_engine"},
+        {"engineGroup":"engine_block"},
+        {"nodeWeight":15.48},
+        ["e1r", -0.170,-1.026, 0.31],
+        ["e1l",  0.170,-1.026, 0.31, {"chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],
+        ["e2r", -0.170,-1.568, 0.2743],
+        ["e2l",  0.170,-1.568, 0.2743, {"chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],
+        {"engineGroup":["engine_block","engine_intake"]},
+        {"nodeWeight":7.74},
+        ["e3r", -0.13000,-1.01350, 0.7846],
+        ["e3l",  0.1217,-1.01350, 0.7846, {"chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],,
+        ["e4r", -0.130,-1.568, 0.781, {"isExhaust":"mainEngine","chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],
+        ["e4l",  0.136,-1.568, 0.781],
+        //engine mount nodes
+        {"group":""},
+        {"selfCollision":false},
+        {"engineGroup":""},
+        ["em1r",-0.2728,-1.229, 0.5093, {"nodeWeight":1.72}],
+        ["em1l", 0.2728,-1.229, 0.5093, {"nodeWeight":1.72}],
+   ],
+   "beams": [
+         ["id1:", "id2:"],
+         {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+         {"beamSpring":12540836,"beamDamp":344},
+         {"beamDeform":150500,"beamStrength":"FLT_MAX"},
+         //engine
+         {"deformGroup":"mainEngine", "deformationTriggerRatio":0.001}
+         ["e1r",  "e1l"],
+         ["e2r",  "e2l"],
+         ["e3r",  "e3l"],
+         ["e4r",  "e4l"],
+
+         ["e1r",  "e2r"],
+         ["e1l",  "e2l"],
+         ["e3r",  "e4r"],
+         ["e3l",  "e4l"],
+
+         ["e1r",  "e3r"],
+         ["e1l",  "e3l"],
+         ["e2r",  "e4r"],
+         ["e2l",  "e4l"],
+
+         ["e2r",  "e3r"],
+         ["e2l",  "e3l"],
+         ["e2r",  "e3l"],
+         ["e2l",  "e3r"],
+
+         ["e1r",  "e4r",  {"isExhaust":"mainEngine"}],
+         ["e1l",  "e4l"],
+         ["e1r",  "e4l"],
+         ["e1l",  "e4r"],
+
+         ["e1r",  "e2l"],
+         ["e1l",  "e2r"],
+         ["e3r",  "e4l"],
+         ["e3l",  "e4r"],
+
+         ["e1r",  "e3l"],
+         ["e1l",  "e3r"],
+         ["e2r",  "e4l"],
+         ["e2l",  "e4r"],
+
+         //engine mount nodes
+         {"beamSpring":2842400,"beamDamp":129},
+         {"beamDeform":77400,"beamStrength":"FLT_MAX"},
+         ["em1r", "e3l"],
+         ["em1r", "e3r"],
+         ["em1r", "e4l"],
+         ["em1r", "e4r"],
+         ["em1r", "e1r"],
+         ["em1r", "e1l"],
+         ["em1r", "e2l"],
+         ["em1r", "e2r"],
+
+         ["em1l", "e3l"],
+         ["em1l", "e3r"],
+         ["em1l", "e4l"],
+         ["em1l", "e4r"],
+         ["em1l", "e1r"],
+         ["em1l", "e1l"],
+         ["em1l", "e2l"],
+         ["em1l", "e2r"],
+         {"deformGroup":""},
+
+         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+   ],
+   "triangles": [
+           ["id1:", "id2:", "id3:"],
+           {"groundModel":"metal"},
+           /*
+           ["e5l", "e1l", "e3l"],
+           ["e4r", "e3r", "e2r"],
+           ["e3r", "e1r", "e2r"],
+           ["e1r", "e1l", "e2r"],
+           ["e2r", "e1l", "e2l"],
+           ["e3l", "e1l", "e3r"],
+           ["e3r", "e1l", "e1r"],
+           ["e4r", "e4l", "e3l"],
+           ["e4r", "e3l", "e3r"],
+           ["e4r", "e2r", "e4l"],
+           ["e4l", "e2r", "e2l"],
+           ["e4l", "e2l", "e6l"],
+           ["e6l", "e3l", "e4l"],
+           ["e6l", "e2l", "e5l"],
+           ["e6l", "e5l", "e3l"],
+           ["e2l", "e1l", "e5l"],
+           */
+
+           ["e2r","e2l","e4l"],
+        ["e4l","e4r","e2r"],
+        ["e4r","e3l","e4l"],
+        ["e3r","e3l","e4r"],
+        ["e4l","e3r","e4r"],
+        ["e3r","e4l","e3l"],
+        ["e2l","e3l","e1l"],
+        ["e4l","e1l","e3l"],
+        ["e2l","e1l","e4l"],
+        ["e3l","e2l","e4l"],
+        ["e1r","e3l","e1l"],
+        ["e3l","e1r","e3r"],
+        ["e2r","e3r","e1r"],
+        ["e3r","e2r","e4r"],
+           {"triangleType":"NONCOLLIDABLE"},
+           ["e2l",  "e2r",  "e1r"],
+           ["e1r",  "e1l",  "e2l"],
+           {"triangleType":"NORMALTYPE"},
+   ],
+},
+"2107tmv_engine_karburatorv3": {
+    "information":{
+        "authors":"тимаев",
+        "name":"VAZ 2106 1.6L",
+        "value":6100,
+    },
+    "slotType" : "2107tmv_engine",
+    "slots": [
+        ["type",                          "default",                       "description"],
+        ["2107tmv_intake_dohc",           "2107tmv_intake_dohc",           "Intake",               {"coreSlot":true}],
+        ["2107tmv_oilpan",                "2107tmv_oilpan",                "Oil Pan",              {"coreSlot":true}],
+        ["2107tmv_exhaust",               "2107tmv_exhaust_race",          "Exhaust"],
+        ["2107tmv_enginemounts",          "2107tmv_enginemounts",          "Engine Mounts",        {"coreSlot":true}],
+        ["2107tmv_engine_ecu",            "",                              "Engine Management"],
+        ["n2o_system",                    "",                              "Nitrous Oxide System"],
+        ["2107tmv_engine_internals_dohc", "2107tmv_engine_internals_dohc", "Engine Long Block",    {"coreSlot":true}],
+        ["2107tmv_transmission",          "2107tmv_transmission_4M",       "Transmission"],
+    ],
+    "powertrain": [
+        ["type", "name", "inputName", "inputIndex"],
+        ["combustionEngine", "mainEngine", "dummy", 0],
+    ],
+    "mainEngine": {
+        "torque":[
+            ["rpm", "torque"],
+            [0, 0],
+            [500, 60],
+            [1000, 70],
+            [1500, 80],
+            [2000, 99],
+            [2500, 110],
+            [3000, 121],
+            [4000, 127],
+            [5000, 125],
+            [6000, 113],
+            [7000, 81],
+            [8000, 57],
+            [9000, 38],
+        ],
+
+        "idleRPM":900,
+        "maxRPM":5800,
+        "hasRevLimiter":false,
+        "inertia":0.09,
+        "friction":12,
+        "dynamicFriction":0.019,
+        "engineBrakeTorque":34,
+        "idleRPMRoughness":200,
+        //"idleRPMRoughness":900,
+        //"burnEfficiency":0.30
+        "burnEfficiency":[
+            [0, 0.10],
+            [0.05, 0.20],
+            [0.4, 0.29],
+            [0.7, 0.34],
+            [1, 0.03],
+        ],
+        //fuel system
+        "energyStorage": "mainTank",
+        "requiredEnergyType":"gasoline",
+
+        //exhaust
+        "instantAfterFireSound": "event:>Vehicle>Afterfire>i4_01>single",
+        "sustainedAfterFireSound": "event:>Vehicle>Afterfire>i4_01>multi",
+        "shiftAfterFireSound": "event:>Vehicle>Afterfire>i4_01>shift",
+        "particulates":0.05,
+        "instantAfterFireCoef": 0.5,
+        "sustainedAfterFireCoef": 1,
+        "instantAfterFireVolumeCoef": 0.9,
+        "sustainedAfterFireVolumeCoef": 0.5,
+        "shiftAfterFireVolumeCoef": 0.7
+
+        //cooling and oil system
+        "thermalsEnabled":true,
+        "engineBlockMaterial":"iron",
+        "oilVolume":3,
+        "engineBlockAirCoolingEfficiency":24,
+
+
+
+        //engine durability
+        "cylinderWallTemperatureDamageThreshold":125,
+        "headGasketDamageThreshold":1500000,
+        "pistonRingDamageThreshold":1500000,
+        "connectingRodDamageThreshold":2000000,
+        "maxTorqueRating": 225,
+        "maxOverTorqueDamage": 350,
+
+        //node beam interface
+        "torqueReactionNodes:":["e1l","e2l","e4r"],
+        "waterDamage": {"[engineGroup]:":["engine_intake"]},
+        "radiator": {"[engineGroup]:":["radiator"]},
+        "engineBlock": {"[engineGroup]:":["engine_block"]},
+        "breakTriggerBeam":"engine",
+        "uiName":"Engine",
+        "soundConfig": "soundConfig",
+        "soundConfigExhaust": "soundConfigExhaust",
+
+        //starter motor
+        "starterSample":"event:>Engine>Starter>i4_1996_eng",
+        "starterSampleExhaust":"event:>Engine>Starter>i4_1996_exh",
+        "shutOffSampleEngine":"event:>Engine>Shutoff>i4_1996_eng",
+        "shutOffSampleExhaust":"event:>Engine>Shutoff>i4_1996_exh",
+        "starterVolume":0.76,
+        "starterVolumeExhaust":0.76,
+        "shutOffVolumeEngine":0.76,
+        "shutOffVolumeExhaust":0.76,
+        "starterThrottleKillTime":0.55,
+        "idleRPMStartRate":2,
+        "idleRPMStartCoef":1,
+
+        //engine deform groups
+        "deformGroups":["mainEngine", "mainEngine_intake", "mainEngine_accessories"]
+        "deformGroups_oilPan":["oilpan_damage"]
+    },
+    "soundConfig":{"sampleName":"tmvokb54","mainGain":-5,"onLoadGain":1,"offLoadGain":0.86,"lowShelfGain":0,"highShelfGain":0,"fundamentalFrequencyCylinderCount":4},
+    "soundConfigExhaust": {
+        "sampleName": "I4_2_exhaust",
+
+        "mainGain": 0,
+        "onLoadGain":1,
+        "offLoadGain":0.45
+
+        "maxLoadMix": 1,
+        "minLoadMix": 0,
+
+        "lowShelfGain":-10
+        "lowShelfFreq":220,
+
+        "highShelfGain":6,
+        "highShelfFreq":2250,
+
+        "eqLowGain": 2,
+        "eqLowFreq": 250,
+        "eqLowWidth": 0.7,
+
+        "eqHighGain": -20,
+        "eqHighFreq": 1500,
+        "eqHighWidth": 0.3,
+
+        "fundamentalFrequencyCylinderCount":-4,
+        "eqFundamentalGain": 4,
+    },
+    "vehicleController": {
+        "clutchLaunchStartRPM":1900,
+        "clutchLaunchTargetRPM":2400,
+        //**highShiftDown can be overwritten by automatic transmissions**
+        "highShiftDownRPM":[0,0,0,2800,3300,3700,4000],
+        //**highShiftUp can be overwritten by intake modifications**
+        "highShiftUpRPM":6800,
+    },
+        "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_engine", ["2107tmv_engine"]],
+        ["2107tmv_coolingpipe_mid", ["2107tmv_engine"]],
+        ["2107tmv_waterpump", ["2107tmv_engine"]],
+        ["2107tmv_waterpump_3", ["2107tmv_engine"]], 
+        ["2107tmv_generator", ["2107tmv_engine"]],
+        ["2107tmv_spark_plugs", ["2107tmv_engine"]],
+        ["2107tmv_ext", ["2107tmv_engine"]],
+        ["2107tmv_enginebelt", ["2107tmv_engine"]],
+        ["2107tmv_sparkwires_caps", ["2107tmv_engine"]],
+        {"deformGroup":"enginemount_L", "deformMaterialBase":"1", "deformMaterialDamaged":"invis"},
+        ["2107tmv_engine_wires", ["2107tmv_engine","2107tmv_body"]],
+        {"deformGroup":"enginemount_L", "deformMaterialBase":"1", "deformMaterialDamaged":"invis"},
+
+    ],
+    "props": [
+        ["func"      , "mesh"              , "idRef:", "idX:", "idY:"            , "baseRotation"        , "rotation"                 , "translation"        , "min", "max", "offset", "multiplier"],
+    
+        //["radiatorFanSpin"  , "2107tmv_coolingfan_i4_mech", "e2r","e2l","e4r",  {"x":3, "y":0, "z":0}, {"x":0, "y":1, "z":0}    , {"x":0, "y":0, "z":0}, -360, 360, 0, 1],
+        ["rpmspin",             "2107tmv_roller_pump",      "e2r","e2l","e4r",     {"x":0, "y":0, "z":0}, {"x":0, "y":1, "z":0}, {"x":0, "y":0, "z":0}, -360,  360,   0,        1],
+        ["rpmspin",             "2107tmv_roller_generator",      "e2r","e2l","e4r",     {"x":0, "y":0, "z":0}, {"x":0, "y":1, "z":0}, {"x":0, "y":0, "z":0}, -360,  360,   0,        1],
+        ["rpmspin",             "2107tmv_roller_carb",      "e2r","e2l","e4r",     {"x":0, "y":0, "z":0}, {"x":0, "y":1, "z":0}, {"x":0, "y":0, "z":0}, -360,  360,   0,        1],
+
+        //["throttlelinear",             "2107tmv_engine_16v_dross_prop",      "e2r","e2l","e4r",     {"x":5.7, "y":0, "z":0}, {"x":0, "y":-95, "z":0}, {"x":0, "y":0, "z":0}, -360,  360,   0,        1],
+
+    ],
+    "nodes": [
+        ["id",   "posX",  "posY",  "posZ"],
+        //1.9L I4 Engine
+        {"frictionCoef":0.5},
+        {"nodeMaterial":"|NM_METAL"},
+        {"selfCollision":true},
+        {"collision":true},
+        {"group":"2107tmv_engine"},
+        {"engineGroup":"engine_block"},
+        {"nodeWeight":15.48},
+        ["e1r", -0.170,-1.026, 0.31],
+        ["e1l",  0.170,-1.026, 0.31, {"chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],
+        ["e2r", -0.170,-1.568, 0.2743],
+        ["e2l",  0.170,-1.568, 0.2743, {"chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],
+        {"engineGroup":["engine_block","engine_intake"]},
+        {"nodeWeight":7.74},
+        ["e3r", -0.13000,-1.01350, 0.7846],
+        ["e3l",  0.1217,-1.01350, 0.7846, {"chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],,
+        ["e4r", -0.130,-1.568, 0.781, {"isExhaust":"mainEngine","chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],
+        ["e4l",  0.136,-1.568, 0.781],
+        //engine mount nodes
+        {"group":""},
+        {"selfCollision":false},
+        {"engineGroup":""},
+        ["em1r",-0.2728,-1.229, 0.5093, {"nodeWeight":1.72}],
+        ["em1l", 0.2728,-1.229, 0.5093, {"nodeWeight":1.72}],
+   ],
+   "beams": [
+         ["id1:", "id2:"],
+         {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+         {"beamSpring":12540836,"beamDamp":344},
+         {"beamDeform":150500,"beamStrength":"FLT_MAX"},
+         //engine
+         {"deformGroup":"mainEngine", "deformationTriggerRatio":0.001}
+         ["e1r",  "e1l"],
+         ["e2r",  "e2l"],
+         ["e3r",  "e3l"],
+         ["e4r",  "e4l"],
+
+         ["e1r",  "e2r"],
+         ["e1l",  "e2l"],
+         ["e3r",  "e4r"],
+         ["e3l",  "e4l"],
+
+         ["e1r",  "e3r"],
+         ["e1l",  "e3l"],
+         ["e2r",  "e4r"],
+         ["e2l",  "e4l"],
+
+         ["e2r",  "e3r"],
+         ["e2l",  "e3l"],
+         ["e2r",  "e3l"],
+         ["e2l",  "e3r"],
+
+         ["e1r",  "e4r",  {"isExhaust":"mainEngine"}],
+         ["e1l",  "e4l"],
+         ["e1r",  "e4l"],
+         ["e1l",  "e4r"],
+
+         ["e1r",  "e2l"],
+         ["e1l",  "e2r"],
+         ["e3r",  "e4l"],
+         ["e3l",  "e4r"],
+
+         ["e1r",  "e3l"],
+         ["e1l",  "e3r"],
+         ["e2r",  "e4l"],
+         ["e2l",  "e4r"],
+
+         //engine mount nodes
+         {"beamSpring":2842400,"beamDamp":129},
+         {"beamDeform":77400,"beamStrength":"FLT_MAX"},
+         ["em1r", "e3l"],
+         ["em1r", "e3r"],
+         ["em1r", "e4l"],
+         ["em1r", "e4r"],
+         ["em1r", "e1r"],
+         ["em1r", "e1l"],
+         ["em1r", "e2l"],
+         ["em1r", "e2r"],
+
+         ["em1l", "e3l"],
+         ["em1l", "e3r"],
+         ["em1l", "e4l"],
+         ["em1l", "e4r"],
+         ["em1l", "e1r"],
+         ["em1l", "e1l"],
+         ["em1l", "e2l"],
+         ["em1l", "e2r"],
+         {"deformGroup":""},
+
+         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+   ],
+   "triangles": [
+           ["id1:", "id2:", "id3:"],
+           {"groundModel":"metal"},
+           /*
+           ["e5l", "e1l", "e3l"],
+           ["e4r", "e3r", "e2r"],
+           ["e3r", "e1r", "e2r"],
+           ["e1r", "e1l", "e2r"],
+           ["e2r", "e1l", "e2l"],
+           ["e3l", "e1l", "e3r"],
+           ["e3r", "e1l", "e1r"],
+           ["e4r", "e4l", "e3l"],
+           ["e4r", "e3l", "e3r"],
+           ["e4r", "e2r", "e4l"],
+           ["e4l", "e2r", "e2l"],
+           ["e4l", "e2l", "e6l"],
+           ["e6l", "e3l", "e4l"],
+           ["e6l", "e2l", "e5l"],
+           ["e6l", "e5l", "e3l"],
+           ["e2l", "e1l", "e5l"],
+           */
+
+           ["e2r","e2l","e4l"],
+        ["e4l","e4r","e2r"],
+        ["e4r","e3l","e4l"],
+        ["e3r","e3l","e4r"],
+        ["e4l","e3r","e4r"],
+        ["e3r","e4l","e3l"],
+        ["e2l","e3l","e1l"],
+        ["e4l","e1l","e3l"],
+        ["e2l","e1l","e4l"],
+        ["e3l","e2l","e4l"],
+        ["e1r","e3l","e1l"],
+        ["e3l","e1r","e3r"],
+        ["e2r","e3r","e1r"],
+        ["e3r","e2r","e4r"],
+           {"triangleType":"NONCOLLIDABLE"},
+           ["e2l",  "e2r",  "e1r"],
+           ["e1r",  "e1l",  "e2l"],
+           {"triangleType":"NORMALTYPE"},
+   ],
+},
+"2107tmv_engine_21213": {
+    "information":{
+        "authors":"тимаев",
+        "name":"VAZ 21214 1.7L",
+        "value":6100,
+    },
+    "slotType" : "2107tmv_engine",
+    "slots": [
+        ["type",                          "default",                       "description"],
+        ["2107tmv_intake_21214",           "2107tmv_intake_21214",           "Intake",               {"coreSlot":true}],
+        ["2107tmv_oilpan",                "2107tmv_oilpan",                "Oil Pan",              {"coreSlot":true}],
+        ["2107tmv_exhaust",               "2107tmv_exhaust_race",          "Exhaust"],
+        ["2107tmv_enginemounts",          "2107tmv_enginemounts",          "Engine Mounts",        {"coreSlot":true}],
+        ["2107tmv_engine_ecu",            "",                              "Engine Management"],
+        ["n2o_system",                    "",                              "Nitrous Oxide System"],
+        ["2107tmv_engine_internals_dohc", "2107tmv_engine_internals_dohc", "Engine Long Block",    {"coreSlot":true}],
+        ["2107tmv_transmission",          "2107tmv_transmission_4M",       "Transmission"],
+    ],
+    "powertrain": [
+        ["type", "name", "inputName", "inputIndex"],
+        ["combustionEngine", "mainEngine", "dummy", 0],
+    ],
+    "mainEngine": {
+        "torque":[
+            ["rpm", "torque"],
+            [0, 0],
+            [500, 70],
+            [1000, 75],
+            [1500, 80],
+            [2000, 99],
+            [2500, 111],
+            [3000, 121],
+            [4000, 127],
+            [5000, 125],
+            [6000, 123],
+            [7000, 92],
+            [8000, 68],
+            [9000, 50],
+        ],
+
+        "idleRPM":900,
+        "maxRPM":5200,
+        "hasRevLimiter":false,
+        "inertia":0.09,
+        "friction":12,
+        "dynamicFriction":0.023,
+        "engineBrakeTorque":34,
+        "idleRPMRoughness":200,
+        //"idleRPMRoughness":900,
+        //"burnEfficiency":0.30
+        "burnEfficiency":[
+            [0, 0.10],
+            [0.05, 0.20],
+            [0.4, 0.29],
+            [0.7, 0.34],
+            [1, 0.03],
+        ],
+        //fuel system
+        "energyStorage": "mainTank",
+        "requiredEnergyType":"gasoline",
+
+        //exhaust
+        "instantAfterFireSound": "event:>Vehicle>Afterfire>i4_01>single",
+        "sustainedAfterFireSound": "event:>Vehicle>Afterfire>i4_01>multi",
+        "shiftAfterFireSound": "event:>Vehicle>Afterfire>i4_01>shift",
+        "particulates":0.05,
+        "instantAfterFireCoef": 0.5,
+        "sustainedAfterFireCoef": 1,
+        "instantAfterFireVolumeCoef": 0.9,
+        "sustainedAfterFireVolumeCoef": 0.5,
+        "shiftAfterFireVolumeCoef": 0.7
+
+        //cooling and oil system
+        "thermalsEnabled":true,
+        "engineBlockMaterial":"iron",
+        "oilVolume":3,
+        "engineBlockAirCoolingEfficiency":24,
+
+
+
+        //engine durability
+        "cylinderWallTemperatureDamageThreshold":125,
+        "headGasketDamageThreshold":1500000,
+        "pistonRingDamageThreshold":1500000,
+        "connectingRodDamageThreshold":2000000,
+        "maxTorqueRating": 225,
+        "maxOverTorqueDamage": 350,
+
+        //node beam interface
+        "torqueReactionNodes:":["e1l","e2l","e4r"],
+        "waterDamage": {"[engineGroup]:":["engine_intake"]},
+        "radiator": {"[engineGroup]:":["radiator"]},
+        "engineBlock": {"[engineGroup]:":["engine_block"]},
+        "breakTriggerBeam":"engine",
+        "uiName":"Engine",
+        "soundConfig": "soundConfig",
+        "soundConfigExhaust": "soundConfigExhaust",
+
+        //starter motor
+        "starterSample":"event:>Engine>Starter>i4_1996_eng",
+        "starterSampleExhaust":"event:>Engine>Starter>i4_1996_exh",
+        "shutOffSampleEngine":"event:>Engine>Shutoff>i4_1996_eng",
+        "shutOffSampleExhaust":"event:>Engine>Shutoff>i4_1996_exh",
+        "starterVolume":0.76,
+        "starterVolumeExhaust":0.76,
+        "shutOffVolumeEngine":0.76,
+        "shutOffVolumeExhaust":0.76,
+        "starterThrottleKillTime":0.55,
+        "idleRPMStartRate":2,
+        "idleRPMStartCoef":1,
+
+        //engine deform groups
+        "deformGroups":["mainEngine", "mainEngine_intake", "mainEngine_accessories"]
+        "deformGroups_oilPan":["oilpan_damage"]
+    },
+    "soundConfig":{"sampleName":"tmvokb54","mainGain":-5,"onLoadGain":1,"offLoadGain":0.86,"lowShelfGain":0,"highShelfGain":0,"fundamentalFrequencyCylinderCount":4},
+    "soundConfigExhaust": {
+        "sampleName": "I4_2_exhaust",
+
+        "mainGain": 0,
+        "onLoadGain":1,
+        "offLoadGain":0.45
+
+        "maxLoadMix": 1,
+        "minLoadMix": 0,
+
+        "lowShelfGain":-10
+        "lowShelfFreq":220,
+
+        "highShelfGain":6,
+        "highShelfFreq":2250,
+
+        "eqLowGain": 2,
+        "eqLowFreq": 250,
+        "eqLowWidth": 0.7,
+
+        "eqHighGain": -20,
+        "eqHighFreq": 1500,
+        "eqHighWidth": 0.3,
+
+        "fundamentalFrequencyCylinderCount":-4,
+        "eqFundamentalGain": 4,
+    },
+    "vehicleController": {
+        "clutchLaunchStartRPM":1900,
+        "clutchLaunchTargetRPM":2400,
+        //**highShiftDown can be overwritten by automatic transmissions**
+        "highShiftDownRPM":[0,0,0,2800,3300,3700,4000],
+        //**highShiftUp can be overwritten by intake modifications**
+        "highShiftUpRPM":6800,
+    },
+        "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_engine", ["2107tmv_engine"]],
+        ["2107tmv_coolingpipe_mid", ["2107tmv_engine"]],
+        ["2107tmv_waterpump", ["2107tmv_engine"]],
+        ["2107tmv_waterpump_3", ["2107tmv_engine"]], 
+        ["2107tmv_generator", ["2107tmv_engine"]],
+        ["2107tmv_spark_plugs", ["2107tmv_engine"]],
+        ["2107tmv_ext", ["2107tmv_engine"]],
+        ["2107tmv_enginebelt", ["2107tmv_engine"]],
+        ["2107tmv_sparkwires_caps", ["2107tmv_engine"]],
+        {"deformGroup":"enginemount_L", "deformMaterialBase":"1", "deformMaterialDamaged":"invis"},
+        ["2107tmv_engine_wires", ["2107tmv_engine","2107tmv_body"]],
+        {"deformGroup":"enginemount_L", "deformMaterialBase":"1", "deformMaterialDamaged":"invis"},
+
+    ],
+    "props": [
+        ["func"      , "mesh"              , "idRef:", "idX:", "idY:"            , "baseRotation"        , "rotation"                 , "translation"        , "min", "max", "offset", "multiplier"],
+    
+        //["radiatorFanSpin"  , "2107tmv_coolingfan_i4_mech", "e2r","e2l","e4r",  {"x":3, "y":0, "z":0}, {"x":0, "y":1, "z":0}    , {"x":0, "y":0, "z":0}, -360, 360, 0, 1],
+        ["rpmspin",             "2107tmv_roller_pump",      "e2r","e2l","e4r",     {"x":0, "y":0, "z":0}, {"x":0, "y":1, "z":0}, {"x":0, "y":0, "z":0}, -360,  360,   0,        1],
+        ["rpmspin",             "2107tmv_roller_generator",      "e2r","e2l","e4r",     {"x":0, "y":0, "z":0}, {"x":0, "y":1, "z":0}, {"x":0, "y":0, "z":0}, -360,  360,   0,        1],
+        ["rpmspin",             "2107tmv_roller_carb",      "e2r","e2l","e4r",     {"x":0, "y":0, "z":0}, {"x":0, "y":1, "z":0}, {"x":0, "y":0, "z":0}, -360,  360,   0,        1],
+
+        //["throttlelinear",             "2107tmv_engine_16v_dross_prop",      "e2r","e2l","e4r",     {"x":5.7, "y":0, "z":0}, {"x":0, "y":-95, "z":0}, {"x":0, "y":0, "z":0}, -360,  360,   0,        1],
+
+    ],
+    "nodes": [
+        ["id",   "posX",  "posY",  "posZ"],
+        //1.9L I4 Engine
+        {"frictionCoef":0.5},
+        {"nodeMaterial":"|NM_METAL"},
+        {"selfCollision":true},
+        {"collision":true},
+        {"group":"2107tmv_engine"},
+        {"engineGroup":"engine_block"},
+        {"nodeWeight":15.48},
+        ["e1r", -0.170,-1.026, 0.31],
+        ["e1l",  0.170,-1.026, 0.31, {"chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],
+        ["e2r", -0.170,-1.568, 0.2743],
+        ["e2l",  0.170,-1.568, 0.2743, {"chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],
+        {"engineGroup":["engine_block","engine_intake"]},
+        {"nodeWeight":7.74},
+        ["e3r", -0.13000,-1.01350, 0.7846],
+        ["e3l",  0.1217,-1.01350, 0.7846, {"chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],,
+        ["e4r", -0.130,-1.568, 0.781, {"isExhaust":"mainEngine","chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],
+        ["e4l",  0.136,-1.568, 0.781],
+        //engine mount nodes
+        {"group":""},
+        {"selfCollision":false},
+        {"engineGroup":""},
+        ["em1r",-0.2728,-1.229, 0.5093, {"nodeWeight":1.72}],
+        ["em1l", 0.2728,-1.229, 0.5093, {"nodeWeight":1.72}],
+   ],
+   "beams": [
+         ["id1:", "id2:"],
+         {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+         {"beamSpring":12540836,"beamDamp":344},
+         {"beamDeform":150500,"beamStrength":"FLT_MAX"},
+         //engine
+         {"deformGroup":"mainEngine", "deformationTriggerRatio":0.001}
+         ["e1r",  "e1l"],
+         ["e2r",  "e2l"],
+         ["e3r",  "e3l"],
+         ["e4r",  "e4l"],
+
+         ["e1r",  "e2r"],
+         ["e1l",  "e2l"],
+         ["e3r",  "e4r"],
+         ["e3l",  "e4l"],
+
+         ["e1r",  "e3r"],
+         ["e1l",  "e3l"],
+         ["e2r",  "e4r"],
+         ["e2l",  "e4l"],
+
+         ["e2r",  "e3r"],
+         ["e2l",  "e3l"],
+         ["e2r",  "e3l"],
+         ["e2l",  "e3r"],
+
+         ["e1r",  "e4r",  {"isExhaust":"mainEngine"}],
+         ["e1l",  "e4l"],
+         ["e1r",  "e4l"],
+         ["e1l",  "e4r"],
+
+         ["e1r",  "e2l"],
+         ["e1l",  "e2r"],
+         ["e3r",  "e4l"],
+         ["e3l",  "e4r"],
+
+         ["e1r",  "e3l"],
+         ["e1l",  "e3r"],
+         ["e2r",  "e4l"],
+         ["e2l",  "e4r"],
+
+         //engine mount nodes
+         {"beamSpring":2842400,"beamDamp":129},
+         {"beamDeform":77400,"beamStrength":"FLT_MAX"},
+         ["em1r", "e3l"],
+         ["em1r", "e3r"],
+         ["em1r", "e4l"],
+         ["em1r", "e4r"],
+         ["em1r", "e1r"],
+         ["em1r", "e1l"],
+         ["em1r", "e2l"],
+         ["em1r", "e2r"],
+
+         ["em1l", "e3l"],
+         ["em1l", "e3r"],
+         ["em1l", "e4l"],
+         ["em1l", "e4r"],
+         ["em1l", "e1r"],
+         ["em1l", "e1l"],
+         ["em1l", "e2l"],
+         ["em1l", "e2r"],
+         {"deformGroup":""},
+
+         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+   ],
+   "triangles": [
+           ["id1:", "id2:", "id3:"],
+           {"groundModel":"metal"},
+           /*
+           ["e5l", "e1l", "e3l"],
+           ["e4r", "e3r", "e2r"],
+           ["e3r", "e1r", "e2r"],
+           ["e1r", "e1l", "e2r"],
+           ["e2r", "e1l", "e2l"],
+           ["e3l", "e1l", "e3r"],
+           ["e3r", "e1l", "e1r"],
+           ["e4r", "e4l", "e3l"],
+           ["e4r", "e3l", "e3r"],
+           ["e4r", "e2r", "e4l"],
+           ["e4l", "e2r", "e2l"],
+           ["e4l", "e2l", "e6l"],
+           ["e6l", "e3l", "e4l"],
+           ["e6l", "e2l", "e5l"],
+           ["e6l", "e5l", "e3l"],
+           ["e2l", "e1l", "e5l"],
+           */
+
+           ["e2r","e2l","e4l"],
+        ["e4l","e4r","e2r"],
+        ["e4r","e3l","e4l"],
+        ["e3r","e3l","e4r"],
+        ["e4l","e3r","e4r"],
+        ["e3r","e4l","e3l"],
+        ["e2l","e3l","e1l"],
+        ["e4l","e1l","e3l"],
+        ["e2l","e1l","e4l"],
+        ["e3l","e2l","e4l"],
+        ["e1r","e3l","e1l"],
+        ["e3l","e1r","e3r"],
+        ["e2r","e3r","e1r"],
+        ["e3r","e2r","e4r"],
+           {"triangleType":"NONCOLLIDABLE"},
+           ["e2l",  "e2r",  "e1r"],
+           ["e1r",  "e1l",  "e2l"],
+           {"triangleType":"NORMALTYPE"},
+   ],
+},
+"2107tmv_engine_karburatorv2_dam": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Old 1.5L 2103",
+        "value":6100,
+    },
+    "slotType" : "2107tmv_engine",
+    "slots": [
+        ["type",                          "default",                       "description"],
+        ["2107tmv_intake_dohc",           "2107tmv_intake_dohc",           "Intake",               {"coreSlot":true}],
+        ["2107tmv_oilpan",                "2107tmv_oilpan",                "Oil Pan",              {"coreSlot":true}],
+        ["2107tmv_exhaust",               "2107tmv_exhaust_race",          "Exhaust"],
+        ["2107tmv_enginemounts",          "2107tmv_enginemounts",          "Engine Mounts",        {"coreSlot":true}],
+        ["2107tmv_engine_ecu",            "",                              "Engine Management"],
+        ["n2o_system",                    "",                              "Nitrous Oxide System"],
+        ["2107tmv_engine_internals_dohc", "2107tmv_engine_internals_dohc", "Engine Long Block",    {"coreSlot":true}],
+        ["2107tmv_transmission",          "2107tmv_transmission_4M",       "Transmission"],
+    ],
+    "powertrain": [
+        ["type", "name", "inputName", "inputIndex"],
+        ["combustionEngine", "mainEngine", "dummy", 0],
+    ],
+    "mainEngine": {
+        "torque":[
+            ["rpm", "torque"],
+            [0, 0],
+            [500, 60],
+            [1000, 70],
+            [1500, 80],
+            [2000, 99],
+            [2500, 110],
+            [3000, 121],
+            [4000, 127],
+            [5000, 125],
+            [6000, 113],
+            [7000, 81],
+            [8000, 57],
+            [9000, 38],
+        ],
+
+        "idleRPM":780,
+        "maxRPM":5800,
+        "hasRevLimiter":false,
+        "inertia":0.14,
+        "friction":12,
+        "dynamicFriction":0.023,
+        "engineBrakeTorque":34,
+        "idleRPMRoughness":3650,
+        //"idleRPMRoughness":900,
+        //"burnEfficiency":0.30
+        "burnEfficiency":[
+            [0, 0.10],
+            [0.05, 0.20],
+            [0.4, 0.29],
+            [0.7, 0.34],
+            [1, 0.03],
+        ],
+        //fuel system
+        "energyStorage": "mainTank",
+        "requiredEnergyType":"gasoline",
+
+        //exhaust
+        "instantAfterFireSound": "event:>Vehicle>Afterfire>i4_01>single",
+        "sustainedAfterFireSound": "event:>Vehicle>Afterfire>i4_01>multi",
+        "shiftAfterFireSound": "event:>Vehicle>Afterfire>i4_01>shift",
+        "particulates":0.05,
+        "instantAfterFireCoef": 0.5,
+        "sustainedAfterFireCoef": 1,
+        "instantAfterFireVolumeCoef": 0.9,
+        "sustainedAfterFireVolumeCoef": 0.5,
+        "shiftAfterFireVolumeCoef": 0.7
+
+        //cooling and oil system
+        "thermalsEnabled":true,
+        "engineBlockMaterial":"iron",
+        "oilVolume":3,
+        "engineBlockAirCoolingEfficiency":24,
+
+
+
+        //engine durability
+        "cylinderWallTemperatureDamageThreshold":125,
+        "headGasketDamageThreshold":1500000,
+        "pistonRingDamageThreshold":1500000,
+        "connectingRodDamageThreshold":2000000,
+        "maxTorqueRating": 225,
+        "maxOverTorqueDamage": 350,
+
+        //node beam interface
+        "torqueReactionNodes:":["e1l","e2l","e4r"],
+        "waterDamage": {"[engineGroup]:":["engine_intake"]},
+        "radiator": {"[engineGroup]:":["radiator"]},
+        "engineBlock": {"[engineGroup]:":["engine_block"]},
+        "breakTriggerBeam":"engine",
+        "uiName":"Engine",
+        "soundConfig": "soundConfig",
+        "soundConfigExhaust": "soundConfigExhaust",
+
+        //starter motor
+        "starterSample":"event:>Engine>Starter>i4_1996_eng",
+        "starterSampleExhaust":"event:>Engine>Starter>i4_1996_exh",
+        "shutOffSampleEngine":"event:>Engine>Shutoff>i4_1996_eng",
+        "shutOffSampleExhaust":"event:>Engine>Shutoff>i4_1996_exh",
+        "starterVolume":0.76,
+        "starterVolumeExhaust":0.76,
+        "shutOffVolumeEngine":0.76,
+        "shutOffVolumeExhaust":0.76,
+        "starterThrottleKillTime":0.95,
+        "idleRPMStartRate":2,
+        "idleRPMStartCoef":1,
+
+        //engine deform groups
+        "deformGroups":["mainEngine", "mainEngine_intake", "mainEngine_accessories"]
+        "deformGroups_oilPan":["oilpan_damage"]
+    },
+    "soundConfig":{"sampleName":"tmvokb54","mainGain":-5,"onLoadGain":1,"offLoadGain":0.86,"lowShelfGain":0,"highShelfGain":0,"fundamentalFrequencyCylinderCount":4},
+    "soundConfigExhaust": {
+        "sampleName": "I4_2_exhaust",
+
+        "mainGain": 0,
+        "onLoadGain":1,
+        "offLoadGain":0.45
+
+        "maxLoadMix": 1,
+        "minLoadMix": 0,
+
+        "lowShelfGain":-10
+        "lowShelfFreq":220,
+
+        "highShelfGain":6,
+        "highShelfFreq":2250,
+
+        "eqLowGain": 2,
+        "eqLowFreq": 250,
+        "eqLowWidth": 0.7,
+
+        "eqHighGain": -20,
+        "eqHighFreq": 1500,
+        "eqHighWidth": 0.3,
+
+        "fundamentalFrequencyCylinderCount":-4,
+        "eqFundamentalGain": 4,
+    },
+    "vehicleController": {
+        "clutchLaunchStartRPM":1900,
+        "clutchLaunchTargetRPM":2400,
+        //**highShiftDown can be overwritten by automatic transmissions**
+        "highShiftDownRPM":[0,0,0,2800,3300,3700,4000],
+        //**highShiftUp can be overwritten by intake modifications**
+        "highShiftUpRPM":6800,
+    },
+        "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_engine", ["2107tmv_engine"]],
+        ["2107tmv_coolingpipe_mid", ["2107tmv_engine"]],
+        ["2107tmv_waterpump", ["2107tmv_engine"]],
+        ["2107tmv_waterpump_3", ["2107tmv_engine"]], 
+        ["2107tmv_generator", ["2107tmv_engine"]],
+        ["2107tmv_spark_plugs", ["2107tmv_engine"]],
+        ["2107tmv_ext", ["2107tmv_engine"]],
+        ["2107tmv_enginebelt", ["2107tmv_engine"]],
+        ["2107tmv_sparkwires_caps", ["2107tmv_engine"]],
+        {"deformGroup":"enginemount_L", "deformMaterialBase":"1", "deformMaterialDamaged":"invis"},
+        ["2107tmv_engine_wires", ["2107tmv_engine","2107tmv_body"]],
+        {"deformGroup":"enginemount_L", "deformMaterialBase":"1", "deformMaterialDamaged":"invis"},
+
+    ],
+    "props": [
+        ["func"      , "mesh"              , "idRef:", "idX:", "idY:"            , "baseRotation"        , "rotation"                 , "translation"        , "min", "max", "offset", "multiplier"],
+    
+        //["radiatorFanSpin"  , "2107tmv_coolingfan_i4_mech", "e2r","e2l","e4r",  {"x":3, "y":0, "z":0}, {"x":0, "y":1, "z":0}    , {"x":0, "y":0, "z":0}, -360, 360, 0, 1],
+        ["rpmspin",             "2107tmv_roller_pump",      "e2r","e2l","e4r",     {"x":0, "y":0, "z":0}, {"x":0, "y":1, "z":0}, {"x":0, "y":0, "z":0}, -360,  360,   0,        1],
+        ["rpmspin",             "2107tmv_roller_generator",      "e2r","e2l","e4r",     {"x":0, "y":0, "z":0}, {"x":0, "y":1, "z":0}, {"x":0, "y":0, "z":0}, -360,  360,   0,        1],
+        ["rpmspin",             "2107tmv_roller_carb",      "e2r","e2l","e4r",     {"x":0, "y":0, "z":0}, {"x":0, "y":1, "z":0}, {"x":0, "y":0, "z":0}, -360,  360,   0,        1],
+
+        //["throttlelinear",             "2107tmv_engine_16v_dross_prop",      "e2r","e2l","e4r",     {"x":5.7, "y":0, "z":0}, {"x":0, "y":-95, "z":0}, {"x":0, "y":0, "z":0}, -360,  360,   0,        1],
+
+    ],
+    "nodes": [
+        ["id",   "posX",  "posY",  "posZ"],
+        //1.9L I4 Engine
+        {"frictionCoef":0.5},
+        {"nodeMaterial":"|NM_METAL"},
+        {"selfCollision":true},
+        {"collision":true},
+        {"group":"2107tmv_engine"},
+        {"engineGroup":"engine_block"},
+        {"nodeWeight":15.48},
+        ["e1r", -0.170,-1.026, 0.31],
+        ["e1l",  0.170,-1.026, 0.31, {"chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],
+        ["e2r", -0.170,-1.568, 0.2743],
+        ["e2l",  0.170,-1.568, 0.2743, {"chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],
+        {"engineGroup":["engine_block","engine_intake"]},
+        {"nodeWeight":7.74},
+        ["e3r", -0.13000,-1.01350, 0.7846],
+        ["e3l",  0.1217,-1.01350, 0.7846, {"chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],,
+        ["e4r", -0.130,-1.568, 0.781, {"isExhaust":"mainEngine","chemEnergy":2000,"burnRate":0.39,"flashPoint":800,"specHeat": 0.1,"selfIgnitionCoef":false,"smokePoint":650,"baseTemp":"thermals","conductionRadius":0.16}],
+        ["e4l",  0.136,-1.568, 0.781],
+        //engine mount nodes
+        {"group":""},
+        {"selfCollision":false},
+        {"engineGroup":""},
+        ["em1r",-0.2728,-1.229, 0.5093, {"nodeWeight":1.72}],
+        ["em1l", 0.2728,-1.229, 0.5093, {"nodeWeight":1.72}],
+   ],
+   "beams": [
+         ["id1:", "id2:"],
+         {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+         {"beamSpring":12540836,"beamDamp":344},
+         {"beamDeform":150500,"beamStrength":"FLT_MAX"},
+         //engine
+         {"deformGroup":"mainEngine", "deformationTriggerRatio":0.001}
+         ["e1r",  "e1l"],
+         ["e2r",  "e2l"],
+         ["e3r",  "e3l"],
+         ["e4r",  "e4l"],
+
+         ["e1r",  "e2r"],
+         ["e1l",  "e2l"],
+         ["e3r",  "e4r"],
+         ["e3l",  "e4l"],
+
+         ["e1r",  "e3r"],
+         ["e1l",  "e3l"],
+         ["e2r",  "e4r"],
+         ["e2l",  "e4l"],
+
+         ["e2r",  "e3r"],
+         ["e2l",  "e3l"],
+         ["e2r",  "e3l"],
+         ["e2l",  "e3r"],
+
+         ["e1r",  "e4r",  {"isExhaust":"mainEngine"}],
+         ["e1l",  "e4l"],
+         ["e1r",  "e4l"],
+         ["e1l",  "e4r"],
+
+         ["e1r",  "e2l"],
+         ["e1l",  "e2r"],
+         ["e3r",  "e4l"],
+         ["e3l",  "e4r"],
+
+         ["e1r",  "e3l"],
+         ["e1l",  "e3r"],
+         ["e2r",  "e4l"],
+         ["e2l",  "e4r"],
+
+         //engine mount nodes
+         {"beamSpring":2842400,"beamDamp":129},
+         {"beamDeform":77400,"beamStrength":"FLT_MAX"},
+         ["em1r", "e3l"],
+         ["em1r", "e3r"],
+         ["em1r", "e4l"],
+         ["em1r", "e4r"],
+         ["em1r", "e1r"],
+         ["em1r", "e1l"],
+         ["em1r", "e2l"],
+         ["em1r", "e2r"],
+
+         ["em1l", "e3l"],
+         ["em1l", "e3r"],
+         ["em1l", "e4l"],
+         ["em1l", "e4r"],
+         ["em1l", "e1r"],
+         ["em1l", "e1l"],
+         ["em1l", "e2l"],
+         ["em1l", "e2r"],
+         {"deformGroup":""},
+
+         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+   ],
+   "triangles": [
+           ["id1:", "id2:", "id3:"],
+           {"groundModel":"metal"},
+           /*
+           ["e5l", "e1l", "e3l"],
+           ["e4r", "e3r", "e2r"],
+           ["e3r", "e1r", "e2r"],
+           ["e1r", "e1l", "e2r"],
+           ["e2r", "e1l", "e2l"],
+           ["e3l", "e1l", "e3r"],
+           ["e3r", "e1l", "e1r"],
+           ["e4r", "e4l", "e3l"],
+           ["e4r", "e3l", "e3r"],
+           ["e4r", "e2r", "e4l"],
+           ["e4l", "e2r", "e2l"],
+           ["e4l", "e2l", "e6l"],
+           ["e6l", "e3l", "e4l"],
+           ["e6l", "e2l", "e5l"],
+           ["e6l", "e5l", "e3l"],
+           ["e2l", "e1l", "e5l"],
+           */
+
+           ["e2r","e2l","e4l"],
+        ["e4l","e4r","e2r"],
+        ["e4r","e3l","e4l"],
+        ["e3r","e3l","e4r"],
+        ["e4l","e3r","e4r"],
+        ["e3r","e4l","e3l"],
+        ["e2l","e3l","e1l"],
+        ["e4l","e1l","e3l"],
+        ["e2l","e1l","e4l"],
+        ["e3l","e2l","e4l"],
+        ["e1r","e3l","e1l"],
+        ["e3l","e1r","e3r"],
+        ["e2r","e3r","e1r"],
+        ["e3r","e2r","e4r"],
+           {"triangleType":"NONCOLLIDABLE"},
+           ["e2l",  "e2r",  "e1r"],
+           ["e1r",  "e1l",  "e2l"],
+           {"triangleType":"NORMALTYPE"},
+   ],
+},
+"2107tmv_oilpan": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Stock Oil Pan",
+        "value":90,
+    },
+    "slotType" : "2107tmv_oilpan",
+    "mainEngine": {
+        //cooling and oil system
+        "oilVolume":4.0,
+
+        //engine durability
+        "oilpanMaximumSafeG": 1.2
+
+        //node beam interface
+        "oilpanNodes:":["oilpan","oilref"],
+
+        //engine deform groups
+        "deformGroups_oilPan":["oilpan_damage"]
+    },
+    "nodes": [
+         ["id",     "posX",  "posY",  "posZ"],
+         {"selfCollision":false},
+         {"collision":true},
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+
+         //oil pan node
+         {"group":""},
+         {"nodeWeight":1.72},
+         ["oilpan", 0.00000,-1.18000, 0.28500],
+         ["oilref", 0.00000,-1.18000, 0.78500, {"nodeWeight":0.86, "collision":false}],
+    ],
+    "beams": [
+          ["id1:",   "id2:"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+
+          //oilpan node
+          {"beamSpring":1254836,"beamDamp":215},
+          {"beamDeform":6880,"beamStrength":"FLT_MAX"},
+          {"deformGroup":"oilpan_damage","deformationTriggerRatio":0.005},
+          ["oilpan", "e1r"],
+          ["oilpan", "e1l"],
+          ["oilpan", "e2r"],
+          ["oilpan", "e2l"],
+          ["oilpan", "e3r"],
+          ["oilpan", "e3l"],
+          ["oilpan", "e4r"],
+          ["oilpan", "e4l"],
+          {"deformGroup":""},
+
+          //oil ref
+          {"beamSpring":836836,"beamDamp":129},
+          {"beamDeform":21500,"beamStrength":"FLT_MAX"},
+          ["oilref", "e1r"],
+          ["oilref", "e1l"],
+          ["oilref", "e2r"],
+          ["oilref", "e2l"],
+          ["oilref", "e3r"],
+          ["oilref", "e3l"],
+          ["oilref", "e4r"],
+          ["oilref", "e4l"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"2107tmv_oilpan_race": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Race Oil Pan",
+        "value":250,
+    },
+    "slotType" : "2107tmv_oilpan",
+	"flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_oilpanrace", ["2107tmv_fascia"]],
+    ],
+    "mainEngine": {
+        //cooling and oil system
+        "oilVolume":4.5,
+
+        //engine durability
+        "oilpanMaximumSafeG": 1.5
+
+        //node beam interface
+        "oilpanNodes:":["oilpan","oilref"],
+
+        //engine deform groups
+        "deformGroups_oilPan":["oilpan_damage"]
+    },
+    "nodes": [
+         ["id",     "posX",  "posY",  "posZ"],
+         {"selfCollision":false},
+         {"collision":true},
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+
+         //oil pan node
+         {"group":""},
+         {"nodeWeight":1.72},
+         ["oilpan", 0.00000,-1.25000, 0.25000],
+         ["oilref", 0.00000,-1.25000, 0.75000, {"nodeWeight":0.86, "collision":false}],
+    ],
+    "beams": [
+          ["id1:",   "id2:"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+
+          //oilpan node
+          {"beamSpring":1254836,"beamDamp":215},
+          {"beamDeform":6880,"beamStrength":"FLT_MAX"},
+          {"deformGroup":"oilpan_damage","deformationTriggerRatio":0.005},
+          ["oilpan", "e1r"],
+          ["oilpan", "e1l"],
+          ["oilpan", "e2r"],
+          ["oilpan", "e2l"],
+          ["oilpan", "e3r"],
+          ["oilpan", "e3l"],
+          ["oilpan", "e4r"],
+          ["oilpan", "e4l"],
+          {"deformGroup":""},
+
+          //oil ref
+          {"beamSpring":836836,"beamDamp":129},
+          {"beamDeform":21500,"beamStrength":"FLT_MAX"},
+          ["oilref", "e1r"],
+          ["oilref", "e1l"],
+          ["oilref", "e2r"],
+          ["oilref", "e2l"],
+          ["oilref", "e3r"],
+          ["oilref", "e3l"],
+          ["oilref", "e4r"],
+          ["oilref", "e4l"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"2107tmv_engine_internals_dohc": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Stock Long Block",
+        "value":200,
+    },
+    "slotType" : "2107tmv_engine_internals_dohc",
+    "mainEngine":{
+    },
+},
+"2107tmv_engine_internals_dohc_heavy": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Heavy Duty Long Block",
+        "value":1200,
+    },
+    "slotType" : "2107tmv_engine_internals_dohc",
+    "mainEngine":{
+        //max rpm physically capable of
+        "$+maxRPM":250,
+        "$*friction":1.15,
+        "$*dynamicFriction":1.15,
+        "$*inertia":1.16,
+        "$*engineBrakeTorque":1.15,
+        //engine durability
+        "cylinderWallTemperatureDamageThreshold":175,
+        "headGasketDamageThreshold":1700000,
+        "pistonRingDamageThreshold":1700000,
+        "connectingRodDamageThreshold":2200000,
+        //"maxTorqueRating": 500,
+        //"maxOverTorqueDamage": 450,
+        "$*maxTorqueRating": 1.8,
+        "$*maxOverTorqueDamage": 1.75,
+        "$*instantAfterFireCoef": 1.10,
+        "$*sustainedAfterFireCoef": 1.10,
+    },
+},
+"2107tmv_engine_internals_dohc_stage1": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Stage 1 Performance Long Block",
+        "value":3400,
+    },
+    "slotType" : "2107tmv_engine_internals_dohc",
+    "mainEngine":{
+        "torqueModMult":[
+            ["rpm", "torque"],
+            [0,       1],
+            [1000, 0.95],
+            [4000, 0.93],
+            [5000, 1.06],
+            [6000, 1.14],
+            [7000, 1.2],
+            [8000, 1.5],
+            [9000, 2],
+        ],
+        //max rpm physically capable of
+        "$+maxRPM":800,
+        "$*friction":0.92,
+        "$*dynamicFriction":0.93,
+        "$*inertia":0.9,
+        "$*engineBrakeTorque":1.25,
+        //engine durability
+        "cylinderWallTemperatureDamageThreshold":160,
+        //"maxTorqueRating": 260,
+        //"maxOverTorqueDamage": 350,
+        "$*maxTorqueRating": 1.25,
+        "$*maxOverTorqueDamage": 1.25,
+        "$*instantAfterFireCoef": 1.20,
+        "$*sustainedAfterFireCoef": 1.20,
+    },
+},
+"2107tmv_engine_internals_dohc_stage2": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Stage 2 Performance Long Block",
+        "value":4600,
+    },
+    "slotType" : "2107tmv_engine_internals_dohc",
+    "mainEngine":{
+        "torqueModMult":[
+            ["rpm", "torque"],
+            [0,       1],
+            [1000, 0.92],
+            [2500, 0.80],
+            [4000, 0.87],
+            [5000, 0.99],
+            [6000, 1.16],
+            [7000, 1.34],
+            [8000, 1.90],
+            [9000, 3.0],
+        ],
+        //max rpm physically capable of
+        "$+maxRPM":9000,
+        "$*friction":0.97,
+        "$*dynamicFriction":0.97,
+        "$*inertia":0.94,
+        "$*engineBrakeTorque":1.35,
+        //engine durability
+        "cylinderWallTemperatureDamageThreshold":170,
+        //"maxTorqueRating": 340,
+        //"maxOverTorqueDamage": 350,
+        "$*maxTorqueRating": 1.54,
+        "$*maxOverTorqueDamage": 1.5,
+        "$*instantAfterFireCoef": 1.30,
+        "$*sustainedAfterFireCoef": 1.30,
+    },
+    "vehicleController": {
+        "clutchLaunchStartRPM":2000,
+        "clutchLaunchTargetRPM":2900,
+    },
+},
+"2107tmv_engine_internals_dohc_stage3": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Stage 3 Performance Long Block",
+        "value":14600,
+    },
+    "slotType" : "2107tmv_engine_internals_dohc",
+    "mainEngine":{
+        "torqueModMult":[
+            ["rpm", "torque"],
+            [0,       1],
+            [1000, 1.02],
+            [2500, 1.20],
+            [4000, 1.37],
+            [5000, 1.99],
+            [6000, 1.26],
+            [7000, 1.44],
+            [8000, 2.00],
+            [9000, 3.5],
+        ],
+        //max rpm physically capable of
+        "$+maxRPM":9000,
+        "$*friction":0.97,
+        "$*dynamicFriction":0.97,
+        "$*inertia":0.94,
+        "$*engineBrakeTorque":1.35,
+        //engine durability
+        "cylinderWallTemperatureDamageThreshold":170,
+        //"maxTorqueRating": 340,
+        //"maxOverTorqueDamage": 350,
+        "$*maxTorqueRating": 1.54,
+        "$*maxOverTorqueDamage": 1.5,
+        "$*instantAfterFireCoef": 1.30,
+        "$*sustainedAfterFireCoef": 1.30,
+    },
+    "vehicleController": {
+        "clutchLaunchStartRPM":2000,
+        "clutchLaunchTargetRPM":2900,
+    },
+},
+"2107tmv_intake_dohc": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Carburetor",
+        "value":550,
+    },
+    "slotType" : "2107tmv_intake_dohc",
+    "slots": [
+        ["type",                          "default",                       "description"],
+        ["2107tmv_air_filter",          "2107tmv_air_filter",       "Air Filter"],
+    ],
+    "controller": [
+		["fileName"],
+		["GASDRIFT", {}],
+	],
+    "triggers": [
+        ["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
+        ["throttle_input", "", "e2r","e1r","e4r", "box", {"x":0.0280, "y":0.0463, "z":0.0433}, {"x":356.093, "y":357.021, "z":358.765}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.3050, "y":0.4452, "z":0.0464}, {"deformGroup":"", "color": [0, 0, 0, 0.0]}],
+        ["highIdle", "", "dshl","dsh","f1l", "sphere", 0.0265, {"x":17, "y":-5, "z":8}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.097044, "y":0.086017, "z":-0.032224}, {"deformGroup":"", "color": [0, 0, 0, 0.0]}],
+    ],
+"triggerEventLinks":[
+        ["triggerId:triggers", "action", "targetEventId:events"],
+        ["throttle_input", "action0", "throttle"],
+        ["highIdle", "action0", "choke"],
+    ],
+        "triggerEventLinks2": [
+        ["triggerId:triggers", "triggerInput", "inputAction"],
+        ["highIdle", "action0", "toggleManualIdleRaise"],
+],
+"actionsEnabled": [
+        ["id"],
+        ["toggleManualIdleRaise"],
+    ],
+    "events":[
+        ["id", "title", "desc"],
+        ["throttle", "GAS", "", {"onDown":"controller.getController('GASDRIFT').throttleUp()" , "onUp":"controller.getController('GASDRIFT').throttleOff()"}],
+        ["choke", "", "", {"onDown":"electrics.values.choke= 1 - (electrics.values.choke or 0)"}]  
+    ],
+    "props": [
+      ["func",         "mesh",                  "idRef:", "idX:", "idY:", "baseRotation",           "rotation",                 "translation",        "min", "max", "offset", "multiplier"],
+      ["raisedIdle_fade",    "2107tmv_choke",   "dsh","dshl","f1l", {"x":-160.056 "y":0, "z":0}, {"x":0, "y":0, "z":0},     {"x":0.02, "y":-0.02, "z":-0.030},   0, 1, 0, 1],
+    ],
+    "components": {
+        "electrics": {
+            "customValues": [
+                ["electricsName", "electricsFunction"],
+                ["raisedIdle_fade","(electrics.choke or 0)"],
+            ]
+            "smoothers": [
+                ["electricsName", "smootherType", "params", "autoCenterRate"],
+                ["raisedIdle_fade","temporal", [2]],
+            ]
+        }
+    }
+    "soundConfig": {
+        "$+maxLoadMix": 0.2,
+        "$+intakeMuffling":-0.4,
+        "$+eqLowGain": 2,
+    },
+    "soundConfigExhaust": {
+        "$+maxLoadMix": 0.2,
+        "$+minLoadMix": 0.0,
+        "$+mainGain": 0,
+        "$+offLoadGain": 0.00,
+    },
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_ext1", ["2107tmv_engine"]],
+        ["2107tmv_carburetor", ["2107tmv_engine"]],
+        ["2107tmv_trambler", ["2107tmv_engine"]],
+        ["2107tmv_fuelpump", ["2107tmv_engine"]],
+        ["2107tmv_sparkwires_karb", ["2107tmv_engine"]],
+        ["2107tmv_fuelpipes", ["2107tmv_engine"]],
+        ["2107tmv_fuelfilter_carb", ["2107tmv_engine"]],
+        {"deformGroup":"enginemount_L", "deformMaterialBase":"1", "deformMaterialDamaged":"invis"},
+        ["2107tmv_sparkwire", ["2107tmv_trambler","2107tmv_body"]],
+        {"deformGroup":"enginemount_L", "deformMaterialBase":"1", "deformMaterialDamaged":"invis"},
+    ],
+    
+    "nodes": [
+         ["id",    "posX",  "posY",  "posZ"],
+         {"selfCollision":false},
+         {"collision":true},
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"group":""},
+         {"engineGroup":"engine_intake"},
+         {"nodeWeight":1.72},
+         ["airb1",-0.35000,-1.35000, 0.75000],
+         ["airb2",-0.35000,-1.00000, 0.75000],
+         {"group":"2107tmv_trambler"},
+         ["trmb1",0.137,-1.399, 0.804],
+         {"engineGroup":""},
+         {"group":""},
+         //trambler node
+         
+    ],
+    "beams": [
+          ["id1:",  "id2:"],
+          {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":418836,"beamDamp":129},
+          {"beamDeform":10320,"beamStrength":30960},
+          {"deformGroup":"mainEngine_intake", "deformationTriggerRatio":0.01}
+          ["airb1", "airb2"],
+          ["airb1", "e1r"],
+          ["airb1", "e2r"],
+          ["airb1", "e3r"],
+          ["airb1", "e4r"],
+          ["airb1", "e1l"],
+          ["airb1", "e2l"],
+          ["airb1", "e3l"],
+          ["airb1", "e4l"],
+          ["airb2", "e1r"],
+          ["airb2", "e2r"],
+          ["airb2", "e3r"],
+          ["airb2", "e4r"],
+          ["airb2", "e1l"],
+          ["airb2", "e2l"],
+          ["airb2", "e3l"],
+          ["airb2", "e4l"],["2107tmv_waterpump", ["2107tmv_engine"]],
+          //trambler anti expansion node
+          ["trmb1", "e1r"],
+          ["trmb1", "e2r"],
+          ["trmb1", "e3r"],
+          ["trmb1", "e4r"],
+          ["trmb1", "e1l"],
+          ["trmb1", "e2l"],
+          ["trmb1", "e3l"],
+          {"deformGroup":""}
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"2107tmv_air_filter": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Air Filter",
+        "value":550,
+    },
+    "slotType" : "2107tmv_air_filter",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_air_filter", ["2107tmv_engine"]],
+        ["2107tmv_air_pipe", ["2107tmv_engine"]],
+
+    ],
+},
+"2107tmv_air_filter_injector": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Air Filter",
+        "value":550,
+    },
+    "slotType" : "2107tmv_air_filter_injector",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_injector_air_filter", ["2107tmv_engine","2107tmv_body"]],
+    ],
+},
+"2107tmv_intake_stin_sport": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Stinger Sport Intake",
+        "value":610,
+    },
+    "slotType" : "2107tmv_intake_dohc_1111",
+    "mainEngine":{
+        "torqueModIntake":[
+            ["rpm", "torque"],
+            [0, 0],
+            [1000, 14],
+            [2000, 20],
+            [3000, 23],
+            [4000, 25],
+            [5000, 27],
+            [6000, 29],
+            [7000, 33],
+            [8000, 32],
+            [9000, 30],
+        ],
+        "$*instantAfterFireCoef": 1.5,
+        "$*sustainedAfterFireCoef": 1.5,
+    },
+    "soundConfig": {
+        "sampleName": "gsi2",
+        "intakeMuffling": 0.8,
+
+        "mainGain": -1,
+        "onLoadGain":0.3,
+        "offLoadGain":0.20,
+
+        "maxLoadMix": 0.5,
+        "minLoadMix": 0,
+
+        "lowShelfGain":10,
+        "lowShelfFreq":200,
+
+        "highShelfGain":0,
+        "highShelfFreq":1000,
+
+        "eqLowGain": 10,
+        "eqLowFreq": 600,
+        "eqLowWidth": 0.0,
+
+        "eqHighGain": 10,
+        "eqHighFreq": 10000,
+        "eqHighWidth": 0.0,
+
+        "fundamentalFrequencyCylinderCount":4,
+        "eqFundamentalGain": 0,
+    },
+    "soundConfigExhaust": {
+        "sampleName": "ej25e2",
+
+        "mainGain": 4,
+        "onLoadGain":0.6,
+        "offLoadGain":0.30,
+
+        "maxLoadMix": 0.5,
+        "minLoadMix": 0,
+
+        "lowShelfGain":7,
+        "lowShelfFreq":200,
+
+        "highShelfGain":5,
+        "highShelfFreq":1000,
+
+        "eqLowGain": 3,
+        "eqLowFreq": 500,
+        "eqLowWidth": 0.0,
+
+        "eqHighGain": 1,
+        "eqHighFreq": 10000,
+        "eqHighWidth": 0.0,
+
+        "fundamentalFrequencyCylinderCount":4,
+        "eqFundamentalGain": -4,
+    },
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_intake_16_NA", ["2107tmv_engine"]],
+    ],
+},
+"2107tmv_engine_ecu_race": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Adjustable Rev Limiter",
+        "value":3600,
+    },
+    "slotType" : "2107tmv_engine_ecu",
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$revLimiterRPM", "range", "rpm", "Engine", 7000, 1500, 18500, "RPM Limit", "RPM where the rev limiter prevents further revving", {"stepDis":50}],
+        ["$revLimiterCutTime", "range", "s", "Engine", 0.12, 0.01, 0.5, "RPM Limit Cut Time", "How fast the rev limiter cycles", {"stepDis":0.01}],
+    ],
+    "controller": [
+        ["fileName"],
+        ["twoStepLaunch", {"rpmLimit":4000}],
+    ],
+    "mainEngine":{
+        "hasRevLimiter":true,
+        "revLimiterRPM":"$revLimiterRPM",
+        "revLimiterType":"timeBased",
+        "revLimiterCutTime":"$revLimiterCutTime",
+        "$*instantAfterFireCoef": 2.05,
+        "$*sustainedAfterFireCoef": 1.65,
+    },
+    "vehicleController": {
+        "highShiftUpRPM":"$=$revLimiterRPM - 200",
+    },
+},
+
+"2107tmv_engine_ecu_1": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Stock ECU",
+        "value":725,
+    },
+    "slotType" : "2107tmv_engine_ecu1",
+    "mainEngine":{
+        "revLimiterRPM":6500,
+        "revLimiterType":"timeBased",
+        "revLimiterCutTime":0.19,
+    },
+},
+"2107tmv_engine_ecu_1_sport": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Sport ECU",
+        "value":1450,
+    },
+    "slotType" : "2107tmv_engine_ecu1",
+    "controller": [
+        ["fileName"],
+        ["twoStepLaunch", {"rpmLimit":3500}],
+    ],
+    "mainEngine":{
+        "$+idleRPM":100,
+        "revLimiterRPM":6900,
+        "idleRPMRoughness":140,
+        "revLimiterType":"timeBased",
+        "revLimiterCutTime":0.07,
+    },
+    "vehicleController": {
+        "highShiftUpRPM":6400,
+        "cvtHighRPM":5800,
+    },
+},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+"2107tmv_intake_injector": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Injector",
+        "value":550,
+    },
+    "slotType" : "2107tmv_intake_dohc",
+    "slots": [
+        ["type",                          "default",                       "description"],
+        ["2107tmv_air_filter_injector",          "2107tmv_air_filter_injector",       "Air Filter"],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$idle_RPM", "range", "rpm", "Engine", 930, 700, 3000, "Idle RPM", "Idle RPM", {"subCategory":"Idle RPM", "stepDis":10}],
+    ],
+    "controller": [
+		["fileName"],
+		["GASDRIFT", {}],
+	],
+    "triggers": [
+        ["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
+        ["throttle_input", "", "e2r","e1r","e4r", "box", {"x":0.0505, "y":0.0240, "z":0.0565}, {"x":356.093, "y":357.021, "z":358.765}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.1352, "y":0.4514, "z":0.0820}, {"deformGroup":"", "color": [0, 0, 0, 0.0]}],
+    ],
+"triggerEventLinks":[
+        ["triggerId:triggers", "action", "targetEventId:events"],
+        ["throttle_input", "action0", "throttle"],
+    ],
+    "events":[
+        ["id", "title", "desc"],
+        ["throttle", "GAS", "", {"onDown":"controller.getController('GASDRIFT').throttleUp()" , "onUp":"controller.getController('GASDRIFT').throttleOff()"}],
+    ],
+    "mainEngine":{
+        "torqueModIntake":[
+            ["rpm", "torque"],
+            [0, 0],
+            [200, 0],
+            [300, 1],
+            [500, 1],
+            [1000, 1],
+            [2000, 2],
+            [3000, 4],
+            [4000, 4],
+            [5000, 5],
+            [6000, 5],
+            [7000, 5],
+            [8000, 5],
+        ],
+        "idleRPM":"$idle_RPM",
+        "maxRPM":6500,
+        "hasRevLimiter":true,
+        "revLimiterType":"timeBased",
+        "revLimiterCutTime":3.0,
+        "idleRPMRoughness":100,
+        
+        "inertia":0.07,
+        "friction":10,
+        "dynamicFriction":0.023,
+    },
+    
+    "soundConfig": {
+        "$+maxLoadMix": 0.2,
+        "$+intakeMuffling":0.05,
+        "$+eqLowGain": 5,
+    },
+    "soundConfigExhaust": {
+        "$+maxLoadMix": 0.2,
+        "$+minLoadMix": 0.0,
+        "$+mainGain": 0,
+        "$+offLoadGain": 0.00,
+    },
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_injector", ["2107tmv_engine"]],
+        ["2107tmv_commutator", ["2107tmv_engine"]],
+        ["2107tmv_sparkwires_injector", ["2107tmv_engine"]],
+        ["2107tmv_fuelfilter_injector", ["2107tmv_body"]],
+        {"deformGroup":"enginemount_L", "deformMaterialBase":"1", "deformMaterialDamaged":"invis"},
+        ["2107tmv_fuelfilter_pipe", ["2107tmv_engine","2107tmv_body"]],
+        {"deformGroup":"enginemount_L", "deformMaterialBase":"1", "deformMaterialDamaged":"invis"},
+    ],
+    "nodes": [
+         ["id",    "posX",  "posY",  "posZ"],
+         {"selfCollision":false},
+         {"collision":true},
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"group":""},
+         {"engineGroup":"engine_intake"},
+         {"nodeWeight":1.72},
+         ["airb1",-0.35000,-1.35000, 0.75000],
+         ["airb2",-0.35000,-1.00000, 0.75000],
+         {"engineGroup":""},
+         {"group":""},
+    ],
+    "beams": [
+          ["id1:",  "id2:"],
+          {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":418836,"beamDamp":129},
+          {"beamDeform":10320,"beamStrength":30960},
+          {"deformGroup":"mainEngine_intake", "deformationTriggerRatio":0.01}
+          ["airb1", "airb2"],
+          ["airb1", "e1r"],
+          ["airb1", "e2r"],
+          ["airb1", "e3r"],
+          ["airb1", "e4r"],
+          ["airb1", "e1l"],
+          ["airb1", "e2l"],
+          ["airb1", "e3l"],
+          ["airb1", "e4l"],
+          ["airb2", "e1r"],
+          ["airb2", "e2r"],
+          ["airb2", "e3r"],
+          ["airb2", "e4r"],
+          ["airb2", "e1l"],
+          ["airb2", "e2l"],
+          ["airb2", "e3l"],
+          ["airb2", "e4l"],
+          {"deformGroup":""}
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"2107tmv_intake_21214": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Injector",
+        "value":550,
+    },
+    "slotType" : "2107tmv_intake_21214",
+    "slots": [
+        ["type",                          "default",                       "description"],
+        ["2107tmv_air_filter_injector",          "2107tmv_air_filter_injector",       "Air Filter"],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$idle_RPM", "range", "rpm", "Engine", 930, 700, 3000, "Idle RPM", "Idle RPM", {"subCategory":"Idle RPM", "stepDis":10}],
+    ],
+    "controller": [
+		["fileName"],
+		["GASDRIFT", {}],
+	],
+    "triggers": [
+        ["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
+        ["throttle_input", "", "e2r","e1r","e4r", "box", {"x":0.0505, "y":0.0240, "z":0.0565}, {"x":356.093, "y":357.021, "z":358.765}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.1352, "y":0.4514, "z":0.0820}, {"deformGroup":"", "color": [0, 0, 0, 0.0]}],
+    ],
+"triggerEventLinks":[
+        ["triggerId:triggers", "action", "targetEventId:events"],
+        ["throttle_input", "action0", "throttle"],
+    ],
+    "events":[
+        ["id", "title", "desc"],
+        ["throttle", "GAS", "", {"onDown":"controller.getController('GASDRIFT').throttleUp()" , "onUp":"controller.getController('GASDRIFT').throttleOff()"}],
+    ],
+    "mainEngine":{
+        "torqueModIntake":[
+            ["rpm", "torque"],
+            [0, 0],
+            [200, 0],
+            [300, 1],
+            [500, 1],
+            [1000, 1],
+            [2000, 2],
+            [3000, 5],
+            [4000, 5],
+            [5000, 4],
+            [6000, 4],
+            [7000, 4],
+            [8000, 4],
+        ],
+        "idleRPM":"$idle_RPM",
+        "maxRPM":6500,
+        "hasRevLimiter":true,
+        "revLimiterType":"timeBased",
+        "revLimiterCutTime":3.0,
+        "idleRPMRoughness":100,
+        
+        "inertia":0.07,
+        "friction":10,
+        "dynamicFriction":0.023,
+    },
+    
+    "soundConfig": {
+        "$+maxLoadMix": 0.2,
+        "$+intakeMuffling":0.05,
+        "$+eqLowGain": 5,
+    },
+    "soundConfigExhaust": {
+        "$+maxLoadMix": 0.2,
+        "$+minLoadMix": 0.0,
+        "$+mainGain": 0,
+        "$+offLoadGain": 0.00,
+    },
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_injector", ["2107tmv_engine"]],
+        ["2107tmv_commutator", ["2107tmv_engine"]],
+        ["2107tmv_sparkwires_injector", ["2107tmv_engine"]],
+        ["2107tmv_fuelfilter_injector", ["2107tmv_body"]],
+        {"deformGroup":"enginemount_L", "deformMaterialBase":"1", "deformMaterialDamaged":"invis"},
+        ["2107tmv_fuelfilter_pipe", ["2107tmv_engine","2107tmv_body"]],
+        {"deformGroup":"enginemount_L", "deformMaterialBase":"1", "deformMaterialDamaged":"invis"},
+    ],
+    "nodes": [
+         ["id",    "posX",  "posY",  "posZ"],
+         {"selfCollision":false},
+         {"collision":true},
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"group":""},
+         {"engineGroup":"engine_intake"},
+         {"nodeWeight":1.72},
+         ["airb1",-0.35000,-1.35000, 0.75000],
+         ["airb2",-0.35000,-1.00000, 0.75000],
+         {"engineGroup":""},
+         {"group":""},
+    ],
+    "beams": [
+          ["id1:",  "id2:"],
+          {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":418836,"beamDamp":129},
+          {"beamDeform":10320,"beamStrength":30960},
+          {"deformGroup":"mainEngine_intake", "deformationTriggerRatio":0.01}
+          ["airb1", "airb2"],
+          ["airb1", "e1r"],
+          ["airb1", "e2r"],
+          ["airb1", "e3r"],
+          ["airb1", "e4r"],
+          ["airb1", "e1l"],
+          ["airb1", "e2l"],
+          ["airb1", "e3l"],
+          ["airb1", "e4l"],
+          ["airb2", "e1r"],
+          ["airb2", "e2r"],
+          ["airb2", "e3r"],
+          ["airb2", "e4r"],
+          ["airb2", "e1l"],
+          ["airb2", "e2l"],
+          ["airb2", "e3l"],
+          ["airb2", "e4l"],
+          {"deformGroup":""}
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+/*
+"2107tmv_intake_itb": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Injector",
+        "value":550,
+    },
+    "slotType" : "2107tmv_intake_dohc",
+    "mainEngine":{
+        "torqueModIntake":[
+            ["rpm", "torque"],
+            [0, 0],
+            [100, 1],
+            [200, 2],
+            [300, 4],
+            [500, 5],
+            [1000, 10],
+            [2000, 20],
+            [3000, 38],
+            [4000, 45],
+            [5000, 49],
+            [6000, 52],
+            [7000, 50],
+            [7500, 45],
+        ],
+    },
+    "soundConfig": {
+        "$+maxLoadMix": 0.2,
+        "$+intakeMuffling":0.4,
+        "$+eqLowGain": 5,
+    },
+    "soundConfigExhaust": {
+        "$+maxLoadMix": 0.2,
+        "$+minLoadMix": 0.0,
+        "$+mainGain": 0,
+        "$+offLoadGain": 0.00,
+    },
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_injector", ["2107tmv_engine"]],
+        ["2107tmv_commutator", ["2107tmv_engine"]],
+    ],
+    "nodes": [
+         ["id",    "posX",  "posY",  "posZ"],
+         {"selfCollision":false},
+         {"collision":true},
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"group":""},
+         {"engineGroup":"engine_intake"},
+         {"nodeWeight":1.72},
+         ["airb1",-0.35000,-1.35000, 0.75000],
+         ["airb2",-0.35000,-1.00000, 0.75000],
+         {"engineGroup":""},
+         {"group":""},
+    ],
+    "beams": [
+          ["id1:",  "id2:"],
+          {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":418836,"beamDamp":129},
+          {"beamDeform":10320,"beamStrength":30960},
+          {"deformGroup":"mainEngine_intake", "deformationTriggerRatio":0.01}
+          ["airb1", "airb2"],
+          ["airb1", "e1r"],
+          ["airb1", "e2r"],
+          ["airb1", "e3r"],
+          ["airb1", "e4r"],
+          ["airb1", "e1l"],
+          ["airb1", "e2l"],
+          ["airb1", "e3l"],
+          ["airb1", "e4l"],
+          ["airb2", "e1r"],
+          ["airb2", "e2r"],
+          ["airb2", "e3r"],
+          ["airb2", "e4r"],
+          ["airb2", "e1l"],
+          ["airb2", "e2l"],
+          ["airb2", "e3l"],
+          ["airb2", "e4l"],
+          {"deformGroup":""}
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+*/
+
+"2107tmv_intake_mti": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Multi-throttle injection",
+        "value":550,
+    },
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$idle_RPM", "range", "rpm", "Engine", 930, 700, 3000, "Idle RPM", "Idle RPM", {"subCategory":"Idle RPM", "stepDis":10}],
+    ],
+    "slotType" : "2107tmv_intake_dohc1",
+    "mainEngine":{
+        "torqueModIntake":[
+            ["rpm", "torque"],
+            [0, 0],
+            [100, 1],
+            [200, 2],
+            [300, 4],
+            [500, 5],
+            [1000, 10],
+            [2000, 20],
+            [3000, 38],
+            [4000, 45],
+            [5000, 49],
+            [6000, 52],
+            [7000, 50],
+            [7500, 45],
+        ],
+        "idleRPM":"$idle_RPM",
+    },
+    "soundConfig": {
+                //"sampleName": "16valve2112_mti",
+        "$+maxLoadMix": 0.3,
+        "$+intakeMuffling":0.2,
+        "$+lowShelfGain": 5,
+    },
+    "soundConfigExhaust": {
+        "$+maxLoadMix": 0.2,
+        "$+minLoadMix": 0.0,
+        "$+mainGain": 2,
+        "$+offLoadGain": 0.00,
+    },
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_intake_itb", ["2107tmv_engine"]],
+    ],
+    "nodes": [
+         ["id",    "posX",  "posY",  "posZ"],
+         {"selfCollision":false},
+         {"collision":true},
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"group":""},
+         {"engineGroup":"engine_intake"},
+         {"nodeWeight":1.72},
+         ["airb1",-0.35000,-1.35000, 0.75000],
+         ["airb2",-0.35000,-1.00000, 0.75000],
+         {"engineGroup":""},
+         {"group":""},
+    ],
+    "beams": [
+          ["id1:",  "id2:"],
+          {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":418836,"beamDamp":129},
+          {"beamDeform":10320,"beamStrength":30960},
+          {"deformGroup":"mainEngine_intake", "deformationTriggerRatio":0.01}
+          ["airb1", "airb2"],
+          ["airb1", "e1r"],
+          ["airb1", "e2r"],
+          ["airb1", "e3r"],
+          ["airb1", "e4r"],
+          ["airb1", "e1l"],
+          ["airb1", "e2l"],
+          ["airb1", "e3l"],
+          ["airb1", "e4l"],
+          ["airb2", "e1r"],
+          ["airb2", "e2r"],
+          ["airb2", "e3r"],
+          ["airb2", "e4r"],
+          ["airb2", "e1l"],
+          ["airb2", "e2l"],
+          ["airb2", "e3l"],
+          ["airb2", "e4l"],
+          {"deformGroup":""}
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"2107tmv_intake_120": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Multi-throttle injection",
+        "value":550,
+    },
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$idle_RPM", "range", "rpm", "Engine", 930, 700, 3000, "Idle RPM", "Idle RPM", {"subCategory":"Idle RPM", "stepDis":10}],
+    ],
+    "slotType" : "2107tmv_intake_120",
+    "mainEngine":{
+        "torqueModIntake":[
+            ["rpm", "torque"],
+            [0, 0],
+            [100, 1],
+            [200, 2],
+            [300, 4],
+            [500, 5],
+            [1000, 10],
+            [2000, 20],
+            [3000, 38],
+            [4000, 45],
+            [5000, 49],
+            [6000, 52],
+            [7000, 50],
+            [7500, 45],
+        ],
+        "idleRPM":"$idle_RPM",
+    },
+    "soundConfig": {
+                //"sampleName": "16valve2112_mti",
+        "$+maxLoadMix": 0.3,
+        "$+intakeMuffling":0.2,
+        "$+lowShelfGain": 5,
+    },
+    "soundConfigExhaust": {
+        "$+maxLoadMix": 0.2,
+        "$+minLoadMix": 0.0,
+        "$+mainGain": 2,
+        "$+offLoadGain": 0.00,
+    },
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_intake_itb", ["2107tmv_engine"]],
+    ],
+    "nodes": [
+         ["id",    "posX",  "posY",  "posZ"],
+         {"selfCollision":false},
+         {"collision":true},
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"group":""},
+         {"engineGroup":"engine_intake"},
+         {"nodeWeight":1.72},
+         ["airb1",-0.35000,-1.35000, 0.75000],
+         ["airb2",-0.35000,-1.00000, 0.75000],
+         {"engineGroup":""},
+         {"group":""},
+    ],
+    "beams": [
+          ["id1:",  "id2:"],
+          {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":418836,"beamDamp":129},
+          {"beamDeform":10320,"beamStrength":30960},
+          {"deformGroup":"mainEngine_intake", "deformationTriggerRatio":0.01}
+          ["airb1", "airb2"],
+          ["airb1", "e1r"],
+          ["airb1", "e2r"],
+          ["airb1", "e3r"],
+          ["airb1", "e4r"],
+          ["airb1", "e1l"],
+          ["airb1", "e2l"],
+          ["airb1", "e3l"],
+          ["airb1", "e4l"],
+          ["airb2", "e1r"],
+          ["airb2", "e2r"],
+          ["airb2", "e3r"],
+          ["airb2", "e4r"],
+          ["airb2", "e1l"],
+          ["airb2", "e2l"],
+          ["airb2", "e3l"],
+          ["airb2", "e4l"],
+          {"deformGroup":""}
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+}

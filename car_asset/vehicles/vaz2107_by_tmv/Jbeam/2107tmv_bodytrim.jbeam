@@ -1,0 +1,74 @@
+{
+  "2107tmv_bodytrim": {
+      "information":{
+          "authors":"ryancookie",
+          "name":"Early Body Trim",
+          "value":0,
+      },
+      "slotType" : "2107tmv_bodytrim",
+    "slots": [
+        ["type",           "default",        "description"],
+        ["2107tmv_wipers", "2107tmv_wipers", "Windshield Wipers"],
+    ],
+      "flexbodies": [
+          ["mesh", "[group]:", "nonFlexMaterials"],
+          ["2107tmv_bodytrim",             ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],
+          ["2107tmv_sidevent",             ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],
+          {"deformGroup":""},
+      ],
+  },
+  "2107tmv_bodytrim_late": {
+      "information":{
+          "authors":"ryancookie",
+          "name":"Late Body Trim",
+          "value":0,
+      },
+      "slotType" : "2107tmv_bodytrim",
+    "slots": [
+        ["type",                "default",             "description"],
+        ["2107tmv_wipers_late", "2107tmv_wipers_late", "Windshield Wipers"],
+    ],
+      "flexbodies": [
+          ["mesh", "[group]:", "nonFlexMaterials"],
+          ["2107tmv_bodytrim_late",             ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],
+          ["2107tmv_sidevent",             ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],
+          {"deformGroup":""},
+      ],
+  },
+  "2107tmvcoupe_bodytrim": {
+      "information":{
+          "authors":"ryancookie",
+          "name":"Early Body Trim",
+          "value":0,
+      },
+      "slotType" : "2107tmvcoupe_bodytrim",
+    "slots": [
+        ["type",           "default",        "description"],
+        ["2107tmv_wipers", "2107tmv_wipers", "Windshield Wipers"],
+    ],
+      "flexbodies": [
+          ["mesh", "[group]:", "nonFlexMaterials"],
+          ["2107tmvcoupe_bodytrim",             ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],
+          ["2107tmvcoupe_sidevent",             ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],
+          {"deformGroup":""},
+      ],
+  },
+  "2107tmvcoupe_bodytrim_late": {
+      "information":{
+          "authors":"ryancookie",
+          "name":"Late Body Trim",
+          "value":0,
+      },
+      "slotType" : "2107tmvcoupe_bodytrim",
+    "slots": [
+        ["type",                "default",             "description"],
+        ["2107tmv_wipers_late", "2107tmv_wipers_late", "Windshield Wipers"],
+    ],
+      "flexbodies": [
+          ["mesh", "[group]:", "nonFlexMaterials"],
+          ["2107tmvcoupe_bodytrim_late",             ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],
+          ["2107tmvcoupe_sidevent",             ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],  
+          {"deformGroup":""},
+      ],
+  },
+}

@@ -1,0 +1,239 @@
+{
+    "2107tmv_obl_pc1": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Leather Cladding",
+        "value":50,
+    }
+    "slotType" : "2107tmv_obl_pc",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_pillar_C_cladding_leather_R", ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],
+        ],
+},
+    "2107tmv_obl_pc1L": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Leather Cladding",
+        "value":50,
+    }
+    "slotType" : "2107tmv_obl_pc_L",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_pillar_C_cladding_leather_L", ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],
+        ],
+},
+"2107tmv_obl_pc2": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Right Plastic Cladding",
+        "value":50,
+    }
+    "slotType" : "2107tmv_obl_pc",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_pillar_C_cladding_R", ["2107tmv_obl_R"]],
+    ],
+        "nodes": [
+            ["id",     "posX",  "posY",  "posZ"],
+            {"group":"2107tmv_obl_R"},
+            {"selfCollision":true},
+            {"collision":true},
+            {"frictionCoef":0.5},
+            {"nodeMaterial":"|NM_PLASTIC"},
+            //floor
+            {"nodeWeight":0.1419},
+            ["obl_r1",-0.67520, 1.14810, 0.95690],
+            ["obl_r2",-0.65770, 1.40890, 0.96240],
+            ["obl_r3",-0.57980, 1.15120, 1.30330],
+            ["obl_r4",-0.60930, 0.92140, 1.30390],
+            {"selfCollision":false},
+            {"collision":false},
+            //rigidifiers
+            {"group":""},
+            ["obl_r5",-0.45400, 1.16670, 1.10700],
+            {"selfCollision":true},
+            {"collision":true},
+    ],
+        "beams": [
+          ["id1:",   "id2:"],
+          {"breakGroup":""}
+          {"deformGroup":""}
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+          {"deformLimitExpansion":""},
+          //R main shape
+          {"beamSpring":83600,"beamDamp":0},
+          {"beamDeform":5160,"beamStrength":8600},
+          ["obl_r2", "obl_r3"],
+          ["obl_r3", "obl_r4"],
+          ["obl_r1", "obl_r4"],
+          ["obl_r1", "obl_r2"],
+
+          {"beamSpring":125400,"beamDamp":0},
+          {"beamDeform":13760,"beamStrength":86000},
+          //xy
+          ["obl_r2", "obl_r4"],
+          ["obl_r1", "obl_r3"],
+
+          {"beamSpring":376200,"beamDamp":0},
+          {"beamDeform":185760,"beamStrength":860000},
+          //rigdifier
+          ["obl_r3", "obl_r5"],
+          ["obl_r2", "obl_r5"],
+          ["obl_r1", "obl_r5"],
+          ["obl_r4", "obl_r5"],
+
+          {"beamSpring":125400,"beamDamp":8.6},
+          {"beamDeform":8600,"beamStrength":4300},
+          //attach to body
+          //R
+          {"breakGroup":"obl_R"}
+
+          ["obl_r4", "rf4r"],
+          ["obl_r4", "p10r"],
+          ["obl_r4", "p9r"],
+          ["obl_r4", "rf3r"],
+          
+          ["obl_r3", "rf4r"],
+          ["obl_r3", "p10r"],
+          ["obl_r3", "p9r"],
+          ["obl_r3", "rf3r"],
+
+          {"breakGroup":"obl_RR"}
+
+          ["q1r",    "obl_r1"],
+          ["obl_r1", "p10r"],
+          ["obl_r1", "p9r"],
+          ["obl_r1", "tb1r"],
+
+          ["q1r",    "obl_r2"],
+          ["obl_r2", "p10r"],
+          ["obl_r2", "p9r"],
+          ["obl_r2", "tb1r"],
+
+          {"breakGroup":""}
+          {"deformGroup":""}
+          //--BLEED DEFORM LIMIT TO OTHER PARTS--
+          {"deformLimitExpansion":1.1},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1.0},
+],   
+"triangles": [
+        ["id1:",   "id2:",   "id3:"],
+        {"groundModel":"plastic"},
+        {"dragCoef":2},
+        {"group":"2107tmv_obl_R"},
+        ["obl_r1", "obl_r3", "obl_r4"],
+        ["obl_r3", "obl_r1", "obl_r2"],
+        {"group":""},
+        {"triangleType":"NORMALTYPE"},
+ ], 
+},
+"2107tmv_obl_pc2_L": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Left Plastic Cladding",
+        "value":50,
+    }
+    "slotType" : "2107tmv_obl_pc_L",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_pillar_C_cladding_L", ["2107tmv_obl_L"]],
+    ],
+        "nodes": [
+            ["id",     "posX",  "posY",  "posZ"],
+            {"selfCollision":true},
+            {"collision":true},
+            {"frictionCoef":0.5},
+            {"nodeMaterial":"|NM_PLASTIC"},
+            //floor
+            {"nodeWeight":0.1419},
+            {"group":"2107tmv_obl_L"},
+            ["obl_l1", 0.67520, 1.14810, 0.95690],
+            ["obl_l2", 0.65770, 1.40890, 0.96240],
+            ["obl_l3", 0.57980, 1.15120, 1.30330],
+            ["obl_l4", 0.60930, 0.92140, 1.30390],
+            {"selfCollision":false},
+            {"collision":false},
+            //rigidifiers
+            {"group":""},
+            ["obl_l5", 0.45400, 1.16670, 1.12500],
+            {"selfCollision":true},
+            {"collision":true},
+    ],
+        "beams": [
+          ["id1:",   "id2:"],
+          {"breakGroup":""}
+          {"deformGroup":""}
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+          {"deformLimitExpansion":""},
+          //L main shape
+          {"beamSpring":83600,"beamDamp":0},
+          {"beamDeform":5160,"beamStrength":8600},
+
+          ["obl_l2", "obl_l3"],
+          ["obl_l3", "obl_l4"],
+          ["obl_l1", "obl_l4"],
+          ["obl_l1", "obl_l2"],
+          {"beamSpring":125400,"beamDamp":0},
+          {"beamDeform":13760,"beamStrength":86000},
+          //xy
+          ["obl_r2", "obl_r4"],
+          ["obl_r1", "obl_r3"],
+
+          ["obl_l2", "obl_l4"],
+          ["obl_l1", "obl_l3"],
+          {"beamSpring":376200,"beamDamp":0},
+          {"beamDeform":185760,"beamStrength":860000},
+          //rigdifier
+
+          ["obl_l3", "obl_l5"],
+          ["obl_l2", "obl_l5"],
+          ["obl_l1", "obl_l5"],
+          ["obl_l4", "obl_l5"],
+          
+          {"beamSpring":125400,"beamDamp":8.6},
+          {"beamDeform":8600,"beamStrength":4300},
+
+          //L
+          {"breakGroup":"obl_L"}
+
+          ["obl_l4", "rf4l"],
+          ["obl_l4", "p10l"],
+          ["obl_l4", "p9l"],
+          ["obl_l4", "rf3l"],
+          
+          ["obl_l3", "rf4l"],
+          ["obl_l3", "p10l"],
+          ["obl_l3", "p9l"],
+          ["obl_l3", "rf3l"],
+
+          {"breakGroup":"obl_LL"}
+
+          ["q1l",    "obl_l1"],
+          ["obl_l1", "p10l"],
+          ["obl_l1", "p9l"],
+          ["obl_l1", "tb1l"],
+
+          ["q1l",    "obl_l2"],
+          ["obl_l2", "p10l"],
+          ["obl_l2", "p9l"],
+          ["obl_l2", "tb1l"],
+
+          {"breakGroup":""}
+          {"deformGroup":""}
+          //--BLEED DEFORM LIMIT TO OTHER PARTS--
+          {"deformLimitExpansion":1.1},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1.0},
+],   
+"triangles": [
+        ["id1:",   "id2:",   "id3:"],
+        {"groundModel":"plastic"},
+        {"dragCoef":2},
+        {"group":"2107tmv_obl_L"},
+        ["obl_l4", "obl_l3", "obl_l1"],
+        ["obl_l2", "obl_l1", "obl_l3"],
+        {"group":""},
+        {"triangleType":"NORMALTYPE"},
+ ], 
+},
+}

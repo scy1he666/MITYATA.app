@@ -1,0 +1,427 @@
+
+{
+
+
+
+/////////////////////05
+    "2107tmv_bardach_2105": {
+        "information":{
+            "authors":"тимаев",
+            "name":"Glovebox 2105",
+            "value":190,
+        },
+        "slotType" : "2107tmv_bard_05",
+        "slots": [
+            ["type",                   "default",                      "description"]
+            ["2107tmv_bard_handle",    "2107tmv_bard_handle_stock",    "Handle",             {"coreSlot":true}],
+            ["2107tmv_ltrng_glovebox", "2107tmv_glovebox_ltrng_empty", "Glovebox Littering", {"coreSlot":true}],
+        ],
+        "flexbodies": [
+             ["mesh", "[group]:", "nonFlexMaterials"],
+    
+             ["2107tmv_glovebox_05", ["2107tmv_bardach_2107"]],
+             {"deformGroup":""},
+        ],
+        "controller": [
+            ["fileName"],
+            ["advancedCouplerControl", {"name":"bardCoupler"}],
+        ]
+        "bardCoupler":{
+            "couplerNodes":[
+                ["cid1",    "cid2",     "autoCouplingStrength",    "autoCouplingRadius",   "autoCouplingLockRadius",   "autoCouplingSpeed", "couplingStartRadius",  "breakGroup"]
+                ["bard1",     "bard1r",     15000,                     0.01,                   0.005,                      0.2,                 0.1,                   "bardlatch"],
+            ]
+            "groupType": "autoCoupling",
+            "attachSoundVolume":0.4,
+            "detachSoundVolume":0.4,
+            "soundNode:":["bard1r"]
+            "attachSoundEvent": "event:>Vehicle>Latches>Hood>80s_01_close",
+            "detachSoundEvent": "event:>Vehicle>Latches>Hood>80s_01_open_lever",
+            "breakSoundEvent":"event:>Destruction>Vehicle>vehicle_part_break_plastic"
+        "openForceMagnitude": 5,
+        "openForceDuration": 0.8,
+        "closeForceMagnitude": 11,
+        "closeForceDuration": 0.9
+        }
+    
+        "nodes": [
+             ["id",     "posX",  "posY",  "posZ"],
+             //--Bardachok--
+             //right
+             {"selfCollision":false},
+             {"collision":true},
+             {"nodeMaterial":"|NM_PLASTIC"},
+             {"frictionCoef":0.5},
+             {"nodeWeight":0.86},
+             {"group":"2107tmv_bardach_2107"},
+             ["bard1r",-0.34650,-0.58480, 0.91550],
+             ["bard3r",-0.16940,-0.63050, 0.77360],
+    
+             ["bard4r",-0.34650,-0.63080, 0.77360],
+            //latch on interior
+            {"group":""},
+             {"collision":false, "selfCollision":false},
+             ["bard1", -0.34650,-0.58480, 0.91550],
+             //rigidifier         
+             ["bard5r",-0.34650,-0.67930, 0.77360],
+             {"group":""},
+        ],
+        "beams": [
+              ["id1:",   "id2:"],
+              //--Bardachok--
+              {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+              {"beamSpring":836501.6,"beamDamp":129},
+              {"beamDeform":11020.9,"beamStrength":"FLT_MAX"},
+              //bard main shape
+              {"deformGroup":""},
+             {"selfCollision":false},		  
+              {"deformLimitExpansion":1.1},
+    
+    
+                ["bard1r", "bard3r"],
+                ["bard2r", "bard4r"],
+    
+                ["bard1r", "bard2r"],
+                ["bard4r", "bard3r"],
+                ["bard3r", "bard2r"],
+                ["bard4r", "bard1r"],
+    
+                ["bard2r", "bard6r"],
+                ["bard1r", "bard6r"],
+                ["bard4r", "bard7r"],
+                ["bard3r", "bard7r"],
+    
+    
+    
+                ["bard1r", "bard7r"],
+                ["bard2r", "bard7r"],
+                ["bard6r", "bard4r"],
+    
+    
+    
+              ["bard1r", "bard5r"],
+              ["bard2r", "bard5r"],
+              ["bard3r", "bard5r"],
+              ["bard4r", "bard5r"],
+    
+      
+    
+    
+              //hinge
+              {"beamType":"|NORMAL","beamLongBound":1, "beamShortBound":1},
+              {"beamSpring":1171236,"beamDamp":77.4},
+              {"beamDeform":14620,"beamStrength":13760},
+              {"breakGroup":"bardhinge_b_FL"},
+              {"breakGroup":"bardhinge_a_FL"},
+             {"selfCollision":false},
+                ["bard4r", "c3rrr"],
+                ["bard4r", "c1rr"],
+                ["bard4r", "f7r"],
+    
+    
+    
+                ["bard3r", "f7r"],
+                ["bard3r", "c2r"],
+                ["bard3r", "c4r"],
+    //to latch
+    
+                ["bard1",  "c1r"],
+                ["bard1",  "c1rr"],
+                ["bard1",  "c1l"],
+                ["bard1",  "dshr"],
+    
+              {"breakGroup":""},
+              {"beamPrecompression":1.0},
+              {"disableTriangleBreaking":false},
+              {"beamPrecompression":1, "beamType":"|NORMAL","beamLongBound":1.0, "beamShortBound":1.0},
+              {"deformLimitExpansion":1.1},
+              {"breakGroup":"bardhinge_a_FL"},
+              {"deformGroup":""},
+    
+    
+              //bard support beams
+              {"beamType":"|SUPPORT", "beamLongBound":4},
+              {"beamSpring":502101.6,"beamDamp":77.4},
+              {"beamDeform":2580,"beamStrength":2580},
+              {"optional":true},
+                ["bard1r", "c1r"],
+                ["bard2r", "c1r"],
+                ["bard2r", "c1rr"],
+                ["bard1r", "c1l"],
+    
+    
+              {"optional":false},
+    
+    
+              {"breakGroup":"bardhinge_a_FL"},
+            
+            //pop open
+            {"beamPrecompression":1.014,"beamSpring":41800,"beamDamp":1135.2,"beamDeform":34400,"beamStrength":8600,"breakGroupType":1,"breakGroup":"bardhinge_a_FL","beamType":"|SUPPORT", "beamLongBound":35},
+            ["c1r",    "bard1r"],
+            //limiter & damping
+            {"beamLongBound":0.6,"beamLimitSpring":50000,"beamLimitDamp":1500,"beamShortBound":3,"beamPrecompression":1,"beamSpring":0,"beamDamp":8.6,"beamDeform":2580,"beamStrength":8600,"boundZone":"","beamType":"|BOUNDED"},
+            ["c1r",    "bard1r"],
+            {"beamLimitSpring":0,"beamLimitDamp":0,"beamType":"|NORMAL","beamLongBound":1,"breakGroup":"","breakGroupType":0},
+    
+            {"breakGroup":""},    
+              {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+              {"deformLimitExpansion":1.1},
+        ],
+        "triangles": [
+                ["id1:", "id2:", "id3:"],
+              
+                {"groundModel":"plastic"},
+                {"group":"2107tmv_bardach_2107"},
+                {"dragCoef":3},
+                //["bard3r", "bard4r", "bard2r"],
+                //["bard2r", "bard1r", "bard3r"],
+    
+    
+    
+    
+                {"group":""},
+        ],
+    },
+    
+//////////////////////////////////////////////////////////////07/////////
+
+
+"2107tmv_bardach_2107": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Glovebox 2107",
+        "value":190,
+    },
+    "slotType" : "2107tmv_bard_07",
+    "slots": [
+        ["type",                   "default",                   "description"]
+        ["2107tmv_bard_handle",    "2107tmv_bard_handle_stock", "Handle",             {"coreSlot":true}],
+        ["2107tmv_ltrng_glovebox", "2107tmv_glovebox_ltrng_empty",       "Glovebox Littering", {"coreSlot":true}],
+    ],
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+
+         ["2107tmv_glovebox_07", ["2107tmv_bardach_2107"]],
+         {"deformGroup":""},
+    ],
+    "controller": [
+        ["fileName"],
+        ["advancedCouplerControl", {"name":"bardCoupler"}],
+    ]
+    "bardCoupler":{
+        "couplerNodes":[
+            ["cid1",    "cid2",     "autoCouplingStrength",    "autoCouplingRadius",   "autoCouplingLockRadius",   "autoCouplingSpeed", "couplingStartRadius",  "breakGroup"]
+            ["bard1",     "bard1r",     15000,                     0.01,                   0.005,                      0.2,                 0.1,                   "bardlatch"],
+        ]
+        "groupType": "autoCoupling",
+        "attachSoundVolume":0.4,
+        "detachSoundVolume":0.4,
+        "soundNode:":["bard1r"]
+        "attachSoundEvent": "event:>Vehicle>Latches>Hood>80s_01_close",
+        "detachSoundEvent": "event:>Vehicle>Latches>Hood>80s_01_open_lever",
+        "breakSoundEvent":"event:>Destruction>Vehicle>vehicle_part_break_plastic"
+        "openForceMagnitude": 5,
+        "openForceDuration": 0.8,
+        "closeForceMagnitude": 11,
+        "closeForceDuration": 0.9
+    }
+
+        "nodes": [
+             ["id",     "posX",  "posY",  "posZ"],
+             //--Bardachok--
+             //right
+             {"selfCollision":false},
+             {"collision":true},
+             {"nodeMaterial":"|NM_PLASTIC"},
+             {"frictionCoef":0.5},
+             {"nodeWeight":0.86},
+             {"group":"2107tmv_bardach_2107"},
+             ["bard1r",-0.34650,-0.58480, 0.91550],
+             ["bard3r",-0.16940,-0.63050, 0.77360],
+    
+             ["bard4r",-0.34650,-0.63080, 0.77360],
+            //latch on interior
+            {"group":""},
+             {"collision":false, "selfCollision":false},
+             ["bard1", -0.34650,-0.58480, 0.91550],
+             //rigidifier         
+             ["bard5r",-0.34650,-0.67930, 0.77360],
+             {"group":""},
+        ],
+        "beams": [
+              ["id1:",   "id2:"],
+              //--Bardachok--
+              {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+              {"beamSpring":836501.6,"beamDamp":129},
+              {"beamDeform":11020.9,"beamStrength":"FLT_MAX"},
+              //bard main shape
+              {"deformGroup":""},
+             {"selfCollision":false},		  
+              {"deformLimitExpansion":1.1},
+    
+    
+                ["bard1r", "bard3r"],
+                ["bard2r", "bard4r"],
+    
+                ["bard1r", "bard2r"],
+                ["bard4r", "bard3r"],
+                ["bard3r", "bard2r"],
+                ["bard4r", "bard1r"],
+    
+                ["bard2r", "bard6r"],
+                ["bard1r", "bard6r"],
+                ["bard4r", "bard7r"],
+                ["bard3r", "bard7r"],
+    
+    
+    
+                ["bard1r", "bard7r"],
+                ["bard2r", "bard7r"],
+                ["bard6r", "bard4r"],
+    
+    
+    
+              ["bard1r", "bard5r"],
+              ["bard2r", "bard5r"],
+              ["bard3r", "bard5r"],
+              ["bard4r", "bard5r"],
+    
+      
+    
+    
+              //hinge
+              {"beamType":"|NORMAL","beamLongBound":1, "beamShortBound":1},
+              {"beamSpring":1171236,"beamDamp":77.4},
+              {"beamDeform":14620,"beamStrength":13760},
+              {"breakGroup":"bardhinge_b_FL"},
+              {"breakGroup":"bardhinge_a_FL"},
+             {"selfCollision":false},
+                ["bard4r", "c3rrr"],
+                ["bard4r", "c1rr"],
+                ["bard4r", "f7r"],
+    
+    
+    
+                ["bard3r", "f7r"],
+                ["bard3r", "c2r"],
+                ["bard3r", "c4r"],
+    //to latch
+    
+                ["bard1",  "c1r"],
+                ["bard1",  "c1rr"],
+                ["bard1",  "c1l"],
+                ["bard1",  "dshr"],
+    
+              {"breakGroup":""},
+              {"beamPrecompression":1.0},
+              {"disableTriangleBreaking":false},
+              {"beamPrecompression":1, "beamType":"|NORMAL","beamLongBound":1.0, "beamShortBound":1.0},
+              {"deformLimitExpansion":1.1},
+              {"breakGroup":"bardhinge_a_FL"},
+              {"deformGroup":""},
+    
+    
+              //bard support beams
+              {"beamType":"|SUPPORT", "beamLongBound":4},
+              {"beamSpring":502101.6,"beamDamp":77.4},
+              {"beamDeform":2580,"beamStrength":2580},
+              {"optional":true},
+                ["bard1r", "c1r"],
+                ["bard2r", "c1r"],
+                ["bard2r", "c1rr"],
+                ["bard1r", "c1l"],
+    
+    
+              {"optional":false},
+    
+    
+              {"breakGroup":"bardhinge_a_FL"},
+            
+            //pop open
+            {"beamPrecompression":1.014,"beamSpring":41800,"beamDamp":1135.2,"beamDeform":34400,"beamStrength":8600,"breakGroupType":1,"breakGroup":"bardhinge_a_FL","beamType":"|SUPPORT", "beamLongBound":35},
+            ["c1r",    "bard1r"],
+            //limiter & damping
+            {"beamLongBound":0.6,"beamLimitSpring":50000,"beamLimitDamp":1500,"beamShortBound":3,"beamPrecompression":1,"beamSpring":0,"beamDamp":8.6,"beamDeform":2580,"beamStrength":8600,"boundZone":"","beamType":"|BOUNDED"},
+            ["c1r",    "bard1r"],
+            {"beamLimitSpring":0,"beamLimitDamp":0,"beamType":"|NORMAL","beamLongBound":1,"breakGroup":"","breakGroupType":0},
+    
+            {"breakGroup":""},    
+              {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+              {"deformLimitExpansion":1.1},
+        ],
+    "triangles": [
+            ["id1:", "id2:", "id3:"],
+          
+            {"groundModel":"plastic"},
+            {"group":"2107tmv_bardach_2107"},
+            {"dragCoef":3},
+            //["bard3r", "bard4r", "bard2r"],
+            //["bard2r", "bard1r", "bard3r"],
+
+
+
+
+            {"group":""},
+    ],
+},
+
+//////////// ручки
+
+"2107tmv_bard_handle_stock": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Handle",
+        "value":50,
+    }
+    "slotType" : "2107tmv_bard_handle",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_glovebox_handle", ["2107tmv_bardach_2107"]],
+		 ],
+         "triggers":[
+            ["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
+            ["bardach", "", "bard4r","bard3r","bard5r", "sphere", 0.02, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":-0, "y":-1.20, "z":0.125}, {"x":0, "y":0.00, "z":0.0}, {"deformGroup":"", "color": [0.0, 0.0, 0.0, 0]}],
+        ],
+        "triggerEventLinks":[
+            ["triggerId:triggers", "action", "targetEventId:events"],
+            ["bardach", "action0", "bardach_toggle"],   // default: left mouse btn
+        ],
+        "events":[
+            ["id", "title", "desc"],
+            ["bardach_toggle", "ui.inputActions.miramar.doorLatch_FL.title", "ui.inputActions.miramar.doorLatch_FL.description", {"onUp":"controller.getControllerSafe('bardCoupler').toggleGroup()"}],
+
+            // ["bardach_toggle", "Open bardach", "Open bardach", {"onDown": "electrics.values.bardach = 1-(electrics.values.bardach or 0)", "order": 1}]{"onDown":"VehiclePlaySound.playSound5()",
+        ],
+},
+"2107tmv_bard_handle_left": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Handle (left)",
+        "value":50,
+    }
+    "slotType" : "2107tmv_bard_handle",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_glovebox_handle_L", ["2107tmv_bardach_2107"]],
+		 ],
+         "triggers":[
+            ["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
+            ["bardach", "", "bard4r","bard3r","bard5r", "sphere", 0.02, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.935, "y":-1.20, "z":0.125}, {"x":0, "y":0.00, "z":0.0}, {"deformGroup":"", "color": [0.0, 0.0, 0.0, 0]}],
+        ],
+        "triggerEventLinks":[
+            ["triggerId:triggers", "action", "targetEventId:events"],
+            ["bardach", "action0", "bardach_toggle"],   // default: left mouse btn
+        ],
+        "events":[
+            ["id", "title", "desc"],
+            ["bardach_toggle", "ui.inputActions.miramar.doorLatch_FL.title", "ui.inputActions.miramar.doorLatch_FL.description", {"onUp":"controller.getControllerSafe('bardCoupler').toggleGroup()"}],
+
+            // ["bardach_toggle", "Open bardach", "Open bardach", {"onDown": "electrics.values.bardach = 1-(electrics.values.bardach or 0)", "order": 1}]{"onDown":"VehiclePlaySound.playSound5()",
+        ],
+
+}
+}
+
+
+
+

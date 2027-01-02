@@ -1,0 +1,27 @@
+{
+"2107tmv_podf_07": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Plastik detal 2107",
+        "value":250,
+    },
+    "slotType" : "no2107tmv_podf",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_body_morda_podfarniki", ["2107tmv_radsupport"]],
+    ],
+},
+"2107tmv_podf_05": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Plastik detal 2105",
+        "value":250,
+    },
+    "slotType" : "no2107tmv_podf",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_body_morda_podfarniki_05", ["2107tmv_radsupport"]],
+    ],
+},
+
+}

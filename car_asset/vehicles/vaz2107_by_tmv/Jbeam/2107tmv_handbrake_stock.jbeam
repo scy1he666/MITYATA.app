@@ -1,0 +1,46 @@
+{
+"2107tmv_handbrake": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Stock Handbrake",
+        "value":200,
+    },
+    "slotType" : "2107tmv_handbrake",
+	"slots": [
+        ["type", "default", "description"]
+			],
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_parkingbrake_base", ["2107tmv_floor"]],
+	],
+	    "soundscape": [
+        ["name", "src"],
+        //handbrake2
+        {"node:":"dsh"},
+        //["handbrakeEngaging","event:>Vehicle>Interior>Handbrake_Ratchet>Ratchet_08_Ratchet"],
+        //["handbrakeDisengaging","event:>Vehicle>Interior>Handbrake_Ratchet>Ratchet_08_Button"],
+        //["handbrakeDisengaged","event:>Vehicle>Interior>Handbrake_Ratchet>Ratchet_08_Thump"],
+        ["handbrakeDisengaged","event:>Vehicle>Interior>Handbrake_Pedal>Pedal_01_Unlock"],
+        ["handbrakeEngaging","event:>Vehicle>Interior>Handbrake_Ratchet>Ratchet_12_Ratchet"],
+    ],
+     "props": [
+        ["func",         "mesh",                  "idRef:", "idX:", "idY:", "baseRotation",           "rotation",                 "translation",        "min", "max", "offset", "multiplier"],
+        //pedals
+        ["parkingbrake", "2107tmv_parkingbrake", "f1r","f1l","c1r", {"x":-28, "y":0, "z":0},    {"x":-28, "y":0, "z":0},   {"x":0, "y":0, "z":0},  0,     1,    -1,    1],
+    ],
+        "triggers":[
+        ["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
+        ["parkingbrake_trigger", "", "fi3l","fi3r","fi2l", "box", {"x":0.035, "y":0.122, "z":0.145}, {"x":2, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.2999, "y":0.250208, "z":-0.172}, {"deformGroup":"", "color": [0, 0, 0, 0.0]}],
+    ],
+   "triggerEventLinks":[
+        ["triggerId:triggers", "action", "targetEventId:events"],
+        ["parkingbrake_trigger", "action0", "parkingbrake"],
+        ["parkingbrake_trigger", "action1", "parkingbrake_spusk"],
+    ],
+    "events":[
+        ["id", "title", "desc"],
+        ["parkingbrake", "", "", {"onDown": "input.toggleEvent('parkingbrake')"}],
+        ["parkingbrake_spusk", "", "", {"onDown": "input.toggleEvent('parkingbrake')"}],
+    ],
+},
+}

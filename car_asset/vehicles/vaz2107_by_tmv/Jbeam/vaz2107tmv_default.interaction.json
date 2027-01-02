@@ -1,0 +1,12 @@
+{
+    "fileversion": 2,
+    "actions": {
+        //"toggleTg": {"order": 1, "title": "Mod made by тимаев t.me/тимаев?_official ", "desc": ""},   
+        "toggleManualIdleRaise":        {"order":   1.1, "onDown":"controller.getControllerSafe('hydraulicsControl').toggleIdleRaise()", "title": "vehicle.interaction.hydraulics.idleRaise.toggle.title", "desc": "vehicle.interaction.hydraulics.idleRaise.toggle.desc" },
+        "enableManualIdleRaise":        {"order":   1.2, "onDown":"controller.getControllerSafe('hydraulicsControl').setIdleRaise(true)", "title": "vehicle.interaction.hydraulics.idleRaise.enable.title", "desc": "vehicle.interaction.hydraulics.idleRaise.enable.desc" },
+        "disableManualIdleRaise":       {"order":   1.3, "onDown":"controller.getControllerSafe('hydraulicsControl').setIdleRaise(false)", "title": "vehicle.interaction.hydraulics.idleRaise.disable.title", "desc": "vehicle.interaction.hydraulics.idleRaise.disable.desc" },
+        "toggletg":       {"order":   1, "onDown":"", "title": "Mod Created By тимаев", "desc": "Mod Created By тимаев" },
+        //"toggleSpeedBlinkers":        {"order":   1, "onDown":"electrics.blinkTimerThreshold('0.1').toggleIdleRaise()", "title": "vehicle.interaction.hydraulics.idleRaise.toggle.title", "desc": "vehicle.interaction.hydraulics.idleRaise.toggle.desc" },
+        "TriggerDebugAction": {"order":   0, "onDown":"print('Trigger debug action onDown executed! Value: '..VALUE)", "onUp":"print('Trigger debug action onUp executed! Value: '..VALUE)", "title": "Trigger Debug Action", "desc": "" }
+  }
+}

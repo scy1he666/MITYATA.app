@@ -1,0 +1,18 @@
+{
+    "header" : {
+        "version" : 1
+    },
+    "eventName" : "event:>Engine>mod_exhaust",
+    "samples" : 
+    [
+        [
+            ["art/sound/engine/2103_1_3/engine/vaz18n.wav", 1000],
+            ["art/sound/engine/2103_1_3/engine/vaz7p.ogg", 5200]
+        ]
+        ,
+        [
+            ["art/sound/engine/2103_1_3/engine/vaz18n.wav", 900],
+            ["art/sound/engine/2103_1_3/engine/vaz7p.ogg", 5500]
+        ]
+    ]
+}

@@ -1,0 +1,42 @@
+{
+    "header" : {
+        "version" : 1
+    },
+    "eventName" : "event:>Engine>default",
+    "samples" : 
+    [
+        [
+           ["art/sound/engine/2JZ_Engine/800.wav", 800],
+["art/sound/engine/2JZ_Engine/1300.wav", 1300],
+["art/sound/engine/2JZ_Engine/2000.wav", 2000],
+["art/sound/engine/2JZ_Engine/2500.wav", 2500],
+["art/sound/engine/2JZ_Engine/2900.wav", 2900],
+["art/sound/engine/2JZ_Engine/3450.wav", 3450],
+["art/sound/engine/2JZ_Engine/3950.wav", 3950],
+["art/sound/engine/2JZ_Engine/4500.wav", 4500],
+["art/sound/engine/2JZ_Engine/4950.wav", 4950],
+["art/sound/engine/2JZ_Engine/5600.wav", 5600],
+["art/sound/engine/2JZ_Engine/5950.wav", 5950],
+["art/sound/engine/2JZ_Engine/6400.wav", 6400],
+["art/sound/engine/2JZ_Engine/6900.wav", 6900],
+["art/sound/engine/2JZ_Engine/7300.wav", 7300],
+["art/sound/engine/2JZ_Engine/7950.wav", 7950]
+        ],
+        [
+           ["art/sound/engine/2JZ_Engine/1300o.wav", 1300],
+["art/sound/engine/2JZ_Engine/2000o.wav", 2000],
+["art/sound/engine/2JZ_Engine/2500o.wav", 2500],
+["art/sound/engine/2JZ_Engine/2900o.wav", 2900],
+["art/sound/engine/2JZ_Engine/3450o.wav", 3450],
+["art/sound/engine/2JZ_Engine/3950o.wav", 3950],
+["art/sound/engine/2JZ_Engine/4500o.wav", 4500],
+["art/sound/engine/2JZ_Engine/4950o.wav", 4950],
+["art/sound/engine/2JZ_Engine/5600o.wav", 5600],
+["art/sound/engine/2JZ_Engine/5950o.wav", 5950],
+["art/sound/engine/2JZ_Engine/6400o.wav", 6400],
+["art/sound/engine/2JZ_Engine/6900o.wav", 6900],
+["art/sound/engine/2JZ_Engine/7300o.wav", 7300],
+["art/sound/engine/2JZ_Engine/7950o.wav", 7950]
+        ]
+    ]
+}

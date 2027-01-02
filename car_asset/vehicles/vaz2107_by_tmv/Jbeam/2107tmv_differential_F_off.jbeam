@@ -1,0 +1,218 @@
+{
+"2107tmv_differential_F_off": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Open Front Differential",
+        "value":300,
+    },
+    "slotType" : "2107tmv_differential_F_off",
+    "slots": [
+        ["type",                 "default",                  "description"],
+        ["2107tmv_driveshaft_F_off", "2107tmv_driveshaft_F_off",     "Front Driveshaft"],
+        ["2107tmv_finaldrive_F", "2107tmv_finaldrive_F_390", "Front Final Drive", {"coreSlot":true}],
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_diffirential_F_off", ["2107tmv_body"]],
+    ],
+    "powertrain" : [
+        ["type", "name", "inputName", "inputIndex"],
+         ["differential", "differential_F", "driveshaft_f", 1, {"diffType":"open", "uiName":"Front Differential","defaultVirtualInertia":0.25}],
+    ],
+    "differential_F": {
+        "friction": 2.23,
+        "dynamicFriction": 0.00106,
+        "torqueLossCoef": 0.032,
+    },
+},
+"2107tmv_differential_F_locking_off": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Locking Front Differential",
+        "value":300,
+    },
+    "slotType" : "2107tmv_differential_F_off",
+    "slots": [
+        ["type",                 "default",                  "description"],
+        ["2107tmv_driveshaft_F_off", "2107tmv_driveshaft_F_off",     "Front Driveshaft"],
+        ["2107tmv_finaldrive_F", "2107tmv_finaldrive_F_390", "Front Final Drive", {"coreSlot":true}],
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_diffirential_F_off", ["2107tmv_body"]],
+    ],
+    "powertrain" : [
+        ["type", "name", "inputName", "inputIndex"],
+        ["differential", "differential_F", "driveshaft_F", 1, {"diffType":["open","locked"], "gearRatio": 1, "lockTorque":20000, "uiName":"Front Differential","defaultVirtualInertia":0.25}],
+    ],
+    "differential_F": {
+        "friction": 2.23,
+        "dynamicFriction": 0.00106,
+        "torqueLossCoef": 0.032,
+    },
+},
+"2107tmv_differential_F_GTz_off": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Limited Slip Front Differential",
+        "value":700,
+    },
+    "slotType" : "2107tmv_differential_F_off",
+    "slots": [
+        ["type",                 "default",                  "description"],
+        ["2107tmv_driveshaft_F_off", "2107tmv_driveshaft_F_off",     "Front Driveshaft"],
+        ["2107tmv_finaldrive_F", "2107tmv_finaldrive_F_411", "Front Final Drive", {"coreSlot":true}],
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_diffirential_F_off", ["2107tmv_body"]],
+    ],
+    "powertrain" : [
+        ["type", "name", "inputName", "inputIndex"],
+        ["differential", "differential_F", "driveshaft_F", 1, {"diffType":"lsd", "lsdPreload":80, "lsdLockCoef":0.1, "lsdRevLockCoef":0.05, "uiName":"Front Differential","defaultVirtualInertia":0.25}],
+    ],
+    "props": [
+        ["func"      , "mesh"           , "idRef:", "idX:", "idY:", "baseRotation"        , "rotation"            , "translation"        , "min", "max", "offset", "multiplier",],
+        ["driveshaft", "2107tmv_halfshaft_FL_drive_up", "fx3l", "fx4l", "fx2l",    {"x":0, "y":90, "z":0}, {"x":0, "y":1, "z":0} , {"x":0, "y":0, "z":0}, -360, 360, 0, 1,{"breakGroup":"driveshaft","deformGroup":"driveshaft","optional":true}],
+        ["driveshaft", "2107tmv_halfshaft_FR_drive_up", "fx3r", "fx4r", "fx2r",    {"x":0, "y":90, "z":0}, {"x":0, "y":1, "z":0} , {"x":0, "y":0, "z":0}, -360, 360, 0, 1,{"breakGroup":"driveshaft","deformGroup":"driveshaft","optional":true}],
+        ["driveshaft", "2107tmv_halfshaft_FL_drive_down", "fh1l", "fh2l", "fh5l",    {"x":142.986, "y":0.031, "z":0.047}, {"x":0, "y":1, "z":0} , {"x":0, "y":0, "z":0}, -360, 360, 0, 1,{"breakGroup":"driveshaft","deformGroup":"driveshaft","optional":true}],
+        ["driveshaft", "2107tmv_halfshaft_FR_drive_down", "fh1r", "fh2r", "fh5r",    {"x":37.165, "y":0.077, "z":0.010}, {"x":0, "y":1, "z":0} , {"x":0, "y":0, "z":0}, -360, 360, 0, -1,{"breakGroup":"driveshaft","deformGroup":"driveshaft","optional":true}],
+        ["driveshaft", "2107tmv_halfshaft_FL", "fx3l", "fh2l", "fx2l",    {"x":61.779, "y":-85.263, "z":-52.217}, {"x":0, "y":1, "z":0} , {"x":0, "y":0, "z":0}, -360, 360, 0, 1,{"breakGroup":"driveshaft","deformGroup":"driveshaft","optional":true}],
+        ["driveshaft", "2107tmv_halfshaft_FR", "fx3r", "fh2r", "fx2r",    {"x":-119.433, "y":95.895, "z":-53.440}, {"x":0, "y":1, "z":0} , {"x":0, "y":0, "z":0}, -360, 360, 0, -1,{"breakGroup":"driveshaft","deformGroup":"driveshaft","optional":true}],
+    ],
+    "differential_F": {
+        "friction": 2.23,
+        "dynamicFriction": 0.00106,
+        "torqueLossCoef": 0.032,
+    },
+ },
+ "2107tmv_differential_F_welded_off": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Welded Front Differential",
+        "value":450,
+    },
+    "slotType" : "2107tmv_differential_F_off",
+    "slots": [
+        ["type",                 "default",                  "description"],
+        ["2107tmv_driveshaft_F_off", "2107tmv_driveshaft_F_off",     "Front Driveshaft"],
+        ["2107tmv_finaldrive_F", "2107tmv_finaldrive_F_456", "Front Final Drive", {"coreSlot":true}],
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_diffirential_F_off", ["2107tmv_body"]],
+    ],
+    "powertrain" : [
+        ["type", "name", "inputName", "inputIndex"],
+        ["differential", "differential_F", "driveshaft_F", 1, {"diffType":"locked", "lockTorque":8000, "uiName":"Front Differential","defaultVirtualInertia":0.25}],
+    ],
+    "differential_F": {
+        "friction": 2.23,
+        "dynamicFriction": 0.00106,
+        "torqueLossCoef": 0.032,
+    },
+},
+"2107tmv_driveshaft_F_off": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Front Driveshaft",
+        "value":350,
+    },
+    "slotType" : "2107tmv_driveshaft_F_off",
+    "powertrain" : [
+        ["type", "name", "inputName", "inputIndex"],
+        //rear driveshaft
+        ["torsionReactor", "torsionReactorF", "transfercase_F", 1, {}],
+        ["shaft", "driveshaft_F", "torsionReactorF", 1, {"breakTriggerBeam":"driveshaft_F", "uiName":"Front Driveshaft", "electricsName":"driveshaft", "friction":0.21, "dynamicFriction": 0.00046}],
+    ],
+    "torsionReactorF": {
+        "torqueReactionNodes:":["e1l","e2l","e4r"],
+    },
+    "props": [
+        ["func"      , "mesh"           , "idRef:", "idX:", "idY:", "baseRotation"        , "rotation"            , "translation"        , "min", "max", "offset", "multiplier",],
+        ["driveshaft", "2107tmv_diff_drive_F", "fx2r", "fx2l", "fdsh1",    {"x":13.648, "y":0, "z":0}, {"x":0, "y":1, "z":0} , {"x":0, "y":0, "z":0}, -360, 360, 0, 1,{"breakGroup":"driveshaft","deformGroup":"driveshaft","optional":true}],
+        ["driveshaft", "2107tmv_driveshaft_drive_F", "fx2r", "fx2l", "fdsh1",    {"x":13.648, "y":0, "z":0}, {"x":0, "y":1, "z":0} , {"x":0, "y":0, "z":0}, -360, 360, 0, 1,{"breakGroup":"driveshaft","deformGroup":"driveshaft","optional":true}],
+        ["driveshaft", "2107tmv_driveshaft_F_off", "f2r", "f2l", "fdsh1",    {"x":-93.575, "y":0, "z":0}, {"x":0, "y":1, "z":0} , {"x":0, "y":0, "z":0}, -360, 360, 0, 1,{"breakGroup":"driveshaft","deformGroup":"driveshaft","optional":true}],
+        ["driveshaft", "2107tmv_rangebox_drive_F", "f2r", "f2l", "tra1",    {"x":-68.992, "y":0, "z":0}, {"x":0, "y":1, "z":0} , {"x":0, "y":0, "z":0}, -360, 360, 0, 1,{"breakGroup":"driveshaft","deformGroup":"driveshaft","optional":true}],
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          //driveshaft
+          {"beamPrecompression":1.0, "beamType":"|BOUNDED", "beamLongBound":0.02, "beamShortBound":0.02},
+          {"beamSpring":0,"beamDamp":0,"beamDeform":3010,"beamStrength":4730},
+          {"beamLimitSpring":1001000,"beamLimitDamp":250},
+          ["fdsh1",  "tra1", {"name":"driveshaft","optional":true,"breakGroup":"driveshaft","deformGroup":"driveshaft"}],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"2107tmv_finaldrive_F_355": {
+    "information":{
+        "authors":"тимаев",
+        "name":"3.55:1 Front Final Drive",
+        "value":150,
+    },
+
+    "slotType" : "2107tmv_finaldrive_F",
+
+    "differential_F" : {
+        "gearRatio":3.9,
+    },
+},
+"2107tmv_finaldrive_F_390": {
+    "information":{
+        "authors":"тимаев",
+        "name":"3.90:1 Front Final Drive",
+        "value":150,
+    },
+
+    "slotType" : "2107tmv_finaldrive_F",
+
+    "differential_F" : {
+        "gearRatio":3.90,
+    },
+},
+"2107tmv_finaldrive_F_411": {
+    "information":{
+        "authors":"тимаев",
+        "name":"4.11:1 Front Final Drive",
+        "value":150,
+    },
+
+    "slotType" : "2107tmv_finaldrive_F",
+
+    "differential_F" : {
+        "gearRatio":4.11,
+    },
+},
+"2107tmv_finaldrive_F_456": {
+    "information":{
+        "authors":"тимаев",
+        "name":"4.56:1 Front Final Drive",
+        "value":150,
+    },
+
+    "slotType" : "2107tmv_finaldrive_F",
+
+    "differential_F" : {
+        "gearRatio":4.56,
+    },
+},
+"2107tmv_finaldrive_F_race": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Race Adjustable Front Final Drive",
+        "value":650,
+    },
+
+    "slotType" : "2107tmv_finaldrive_F",
+
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$finaldrive_F", "range", ":1", "Differentials", 4.11, 2.0, 6.0, "Final Drive Gear Ratio", "Torque multiplication ratio", {"subCategory":"Front", "stepDis":0.01}],
+    ],
+
+    "differential_F" : {
+        "gearRatio":"$finaldrive_F",
+    },
+},
+}

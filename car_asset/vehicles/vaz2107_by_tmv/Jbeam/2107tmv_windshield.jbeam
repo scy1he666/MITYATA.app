@@ -1,0 +1,264 @@
+{
+"2107tmv_windshield": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Windshield",
+        "value":400,
+    },
+    "slotType" : "2107tmv_windshield",
+    "slots": [
+      ["type",                 "default", "description"]
+      //["2107tmv_nakla_lobash", "",        "Sticker(-s)"],
+      //["2107tmv_talon_lobash", "",        "Ticket"],
+  ],
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         //glass
+    {"deformGroup":"windshield_break", "deformMaterialBase":"vaz2107tmv_glass", "deformMaterialDamaged":"vaz2107tmv_glass_dmg"},
+    ["2107tmv_windshield", ["2107tmv_windshield"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>impact_glass_windscreen_01", "deformVolume":0.7}],
+    {"deformGroup":""},
+    ["2107tmv_windshield_locker", ["2107tmv_windshield"]],
+  ],
+    "sounds": {
+        "$+cabinFilterCoef": 0.12
+    },
+    "nodes": [
+         ["id",      "posX",  "posY",  "posZ"],
+         {"selfCollision":true},
+         {"collision":true},
+         {"frictionCoef":0.8},
+         {"nodeMaterial":"|NM_GLASS"},
+         {"nodeWeight":0.86},
+         {"group":"2107tmv_windshield"},
+         ["1wi1",    0.00000,-0.65000, 1.19600],
+         //--ADD WEIGHT--
+
+         //windshield
+         //roof
+         {"nodeWeight":2.666},
+         ["1rf1r",  -0.60864,-0.40923, 1.36997],
+         ["1rf1",    0.00000,-0.43923, 1.40997, {"nodeWeight":0.86}],
+         ["1rf1l",   0.60864,-0.40923, 1.36997],
+         //a pillar
+         {"nodeWeight":2.15},
+         ["1p1r",   -0.67000,-0.54100, 1.18600],
+         ["1p1l",    0.67000,-0.54100, 1.18600],
+         //cowl
+         {"nodeWeight":2.752},
+         ["1c1rr",  -0.74000,-0.68930, 0.96996],
+         ["1c1r",   -0.34000,-0.75930, 0.97996],
+         ["1c1l",    0.34000,-0.75930, 0.97996],
+         ["1c1ll",   0.74000,-0.68930, 0.96996],
+         //windshield 12kg, rear windshield 10kg, sedan window 3kg, coupe window 4kg
+         {"group":""},
+         ["win_rig",-0.00093,-0.34300, 1.16630, {"collision":false, "selfCollision":false}],
+    ],
+    "beams": [
+          ["id1:",  "id2:"],
+          {"beamSpring":753236,"beamDamp":43},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          //weak windshield beams
+          {"disableMeshBreaking":true,"disableTriangleBreaking":true},
+          {"beamDeform":4730,"beamStrength":"FLT_MAX"},
+          {"deformGroup":"windshield_break","deformationTriggerRatio":0.025},
+          {"deformLimitExpansion":""},
+          ["1rf1",  "1wi1"],
+          ["1rf1r", "1wi1"],
+          ["1rf1l", "1wi1"],
+          ["1wi1",  "1c1r",    {"deformationTriggerRatio":0.05}],
+          ["1wi1",  "1c1l",    {"deformationTriggerRatio":0.05}],
+          ["1wi1",  "1p1r"],
+          ["1wi1",  "1p1l"],
+          ["1wi1",  "1c1rr"],
+          ["1wi1",  "1c1ll"],
+          ["1wi1",  "1p2rr"],
+          ["1wi1",  "1p2ll"],
+          {"beamDeform":10750,"beamStrength":27950},
+          ["1rf1",  "1c1r"],
+          ["1rf1",  "1c1l"],
+          ["1p1r",  "1p1l"],
+          ["1rf1r", "1c1r"],
+          ["1rf1l", "1c1l"],
+          
+          ["1rf1l", "1p1l"],
+            ["1p1l",  "1c1ll"],
+            ["1c1ll", "1c1l"],
+            ["1c1l",  "1c1r"],
+            ["1c1r",  "1c1rr"],
+            ["1c1rr", "1p1r"],
+            ["1p1r",  "1rf1r"],
+            ["1rf1r", "1rf1"],
+            ["1rf1",  "1rf1l"],
+{"breakGroup":"lobash1"},
+          ["1c1r",  "fi2r"],
+          ["1c1l",  "fi2l"],
+
+
+          {"breakGroup":""},
+          {"disableMeshBreaking":false,"disableTriangleBreaking":false},
+          {"deformGroup":""},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"deformLimitExpansion":1.1},
+          {"disableMeshBreaking":true,"disableTriangleBreaking":true},
+          {"beamDeform":21500,"beamStrength":"FLT_MAX"},
+          {"deformGroup":"","deformationTriggerRatio":0.025},
+          {"deformLimitExpansion":""},
+
+          {"beamDeform":11610,"beamStrength":"FLT_MAX"},
+            ["1rf1r", "win_rig"],
+            ["1rf1",  "win_rig"],
+            ["1rf1l", "win_rig"],
+            ["1p1l",  "win_rig"],
+            ["1c1ll", "win_rig"],
+            ["1c1l",  "win_rig"],
+            ["1c1r",  "win_rig"],
+            ["1c1rr", "win_rig"],
+            ["1p1r",  "win_rig"],
+            ["1wi1",  "win_rig"],
+
+          {"breakGroup":""},
+          {"disableMeshBreaking":false,"disableTriangleBreaking":false},
+          {"deformGroup":""},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"deformLimitExpansion":1.1},
+
+
+
+
+{"breakGroup":"lobash1"},
+                    ////support beams windshield
+                    {"beamType":"|SUPPORT", "beamLongBound":8},
+                    {"beamSpring":502436,"beamDamp":107.5},
+                    {"beamDeform":6063,"beamStrength":4300},
+                    {"beamPrecompression":0.88},
+                    ["1c1rr", "c1rr"],
+                    ["1c1r",  "c1r"],
+                    ["1c1l",  "c1l"],
+                    ["1c1ll", "c1ll"],
+          
+                    ["1rf1l", "rf1l"],
+                    ["1rf1",  "rf1"],
+                    ["1rf1r", "rf1r"],
+          
+                    ["1c1rr", "c1r"],
+                    ["1c1l",  "c1r"],
+                    ["1c1r",  "c1l"],
+                    ["1c1ll", "c1l"],
+          
+                    ["1rf1r", "rf1"],
+                    ["1rf1l", "rf1"],
+          
+                    ["1p1l",  "c1l"],
+                    ["1p1r",  "c1r"],
+                    ["1p1l",  "rf1"],
+                    ["1p1r",  "rf1"],
+
+                                //XY
+
+            ["1rf1r", "p1r"],
+            ["1rf1l", "p1l"],
+            ["1p1l",  "p1l"],
+            ["1p1r",  "p1r"],
+            ["1p1l",  "rf1l"],
+            ["1p1r",  "rf1r"],
+            ["1p1l",  "c1ll"],
+            ["1p1r",  "c1rr"],
+
+            ["1rf1",  "rf1r"],
+            ["1rf1",  "rf1l"],
+            
+//////poly
+
+
+
+                    ["1c1r",  "f11rr"],
+                    ["1c1l",  "f11ll"],
+
+                    //["1rf1l", "f11ll"],
+                    //["1rf1r", "f11rr"],
+          
+                    ["1c1rr", "f11rr"],
+                    ["1c1l",  "f11rr"],
+                    ["1c1r",  "f11ll"],
+                    ["1c1ll", "f11ll"],
+          
+                    //["1p1l", "f11ll"],
+                    //["1p1r", "f11rr"],
+
+                    
+          {"breakGroup":""},
+          {"disableMeshBreaking":false,"disableTriangleBreaking":false},
+          {"deformGroup":""},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"deformLimitExpansion":1.1},
+          {"disableMeshBreaking":true,"disableTriangleBreaking":true},
+          {"beamDeform":21500,"beamStrength":"FLT_MAX"},
+          {"deformGroup":"","deformationTriggerRatio":0.025},
+          {"deformLimitExpansion":""},
+
+          {"beamDeform":12900,"beamStrength":6622},
+            //["1rf1r", "win_rig"],
+
+          {"breakGroup":"lobash1"},
+            ["1c1rr", "c1rr"],
+            ["1c1r",  "c1r"],
+            ["1c1l",  "c1l"],
+            ["1c1ll", "c1ll"],
+
+            ["1rf1l", "rf1l"],
+            ["1rf1",  "rf1"],
+            ["1rf1r", "rf1r"],
+
+            ["1c1rr", "c1r"],
+            ["1c1l",  "c1r"],
+            ["1c1r",  "c1l"],
+            ["1c1ll", "c1l"],
+
+            ["1rf1r", "rf1"],
+            ["1rf1l", "rf1"],
+
+            ["1p1l",  "c1l"],
+            ["1p1r",  "c1r"],
+            ["1p1l",  "rf1"],
+            ["1p1r",  "rf1"],
+
+                        //XY
+
+                        ["1rf1r", "p1r"],
+                        ["1rf1l", "p1l"],
+                        ["1p1l",  "p1l"],
+                        ["1p1r",  "p1r"],
+                        ["1p1l",  "rf1l"],
+                        ["1p1r",  "rf1r"],
+                        ["1p1l",  "c1ll"],
+                        ["1p1r",  "c1rr"],
+            
+                        ["1rf1",  "rf1r"],
+                        ["1rf1",  "rf1l"],
+                        
+          {"breakGroup":""},
+          {"disableMeshBreaking":false,"disableTriangleBreaking":false},
+          {"deformGroup":""},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"deformLimitExpansion":1.1},
+
+    ],
+    "triangles": [
+            ["id1:",  "id2:",  "id3:"],
+            {"group":"windshield"},
+            {"groundModel":"metal"},
+            {"dragCoef":3},
+            ["1c1r",  "1c1l",  "1wi1"],
+            ["1c1l",  "1c1ll", "1p1l"],
+            ["1c1r",  "1p1r",  "1c1rr"],
+            ["1p1r",  "1c1r",  "1wi1"],
+            ["1wi1",  "1c1l",  "1p1l"],
+            ["1wi1",  "1p1l",  "1rf1l"],
+            ["1rf1r", "1p1r",  "1wi1"],
+            ["1rf1r", "1wi1",  "1rf1"],
+            ["1rf1",  "1wi1",  "1rf1l"],
+            {"group":""},
+    ],
+}
+
+}

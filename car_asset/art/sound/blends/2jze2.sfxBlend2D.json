@@ -1,0 +1,31 @@
+{
+    "header" : {
+        "version" : 1
+    },
+    "eventName" : "event:>Engine>mod_exhaust",
+    "samples" : 
+    [
+        [
+            ["art/sound/engine/v6i/1000.wav", 1000],
+            ["art/sound/engine/v6i/1500.wav", 1500],
+            ["art/sound/engine/v6i/2500.wav", 2500],
+            ["art/sound/engine/v6i/3000.wav", 3000],
+            ["art/sound/engine/v6i/3500.wav", 3500],
+            ["art/sound/engine/v6i/4000.wav", 4000],
+            ["art/sound/engine/v6i/4500.wav", 4500],
+            ["art/sound/engine/v6i/5000.wav", 5000],
+            ["art/sound/engine/v6i/5500.wav", 5500],
+            ["art/sound/engine/v6i/6000.wav", 6000],
+            ["art/sound/engine/v6i/6500.wav", 6500]
+        ]
+        ,
+        [
+            ["art/sound/engine/e46/800_P.wav", 850],
+            ["art/sound/engine/e46/2000_P.wav", 1950],
+            ["art/sound/engine/e46/3200_P.wav", 3370],
+            ["art/sound/engine/e46/4200_P.wav", 4578],
+            ["art/sound/engine/e46/5800_P.wav", 5715],
+            ["art/sound/engine/e46/6500_P.wav", 6470]
+        ]
+    ]
+}

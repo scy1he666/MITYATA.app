@@ -1,0 +1,26 @@
+{
+    "header" : {
+        "version" : 1
+    },
+    "eventName" : "event:>Engine>mod_engine",
+    "samples" : 
+    [
+        [
+
+            ["art/sound/engine/2103_1_3/exhaust/exhaust/1000e.wav", 2300],
+
+           // ["art/sound/engine/2103_1_3/exhaust/4000e.wav", 4000],
+            ["art/sound/engine/2103_1_3/exhaust/exhaust/1000e.wav", 3800],
+            ["art/sound/engine/2103_1_3/exhaust/exhaust/1000e.wav", 6000]
+            //["art/sound/engine/2103_1_3/exhaust/5500e.wav", 5500],
+            //["art/sound/engine/2103_1_3/exhaust/2000e.wav", 6000]
+        ]
+        ,
+        [
+            ["art/sound/engine/2103_1_3/exhaust/exhaust/1000e.wav", 900],
+
+            ["art/sound/engine/2103_1_3/exhaust/exhaust/3000e.wav", 3000],
+            ["art/sound/engine/2103_1_3/exhaust/exhaust/5000exh.wav", 5000]
+        ]
+    ]
+}

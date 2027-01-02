@@ -1,0 +1,446 @@
+{    
+    "vaz2107tmv_tire_kama205_stance_R": {
+        "information":{
+            "authors":"тимаев",
+            "name":"(тимаев) 175/70 R13 KAMA 205 Stance Rear Tires",
+            "value":70,
+        },
+        "slotType" : "tire_R_stance",
+        "flexbodies": [
+            ["mesh", "[group]:", "nonFlexMaterials"],
+            ["2107tmv_tire_stance",    ["wheel_RR","tire_RR"], [], {"pos":{"x":-0.48, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+            ["2107tmv_tire_stance",    ["wheel_RL","tire_RL"], [], {"pos":{"x": 0.48, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0},   "scale":{"x":1, "y":1, "z":1}}],
+        ],
+        "variables": [
+            ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+            ["$tirepressure_R", "range", "psi", "Wheels", 27, 0, 50, "Tire Pressure", "Relative to atmospheric pressure", {"subCategory":"Rear"}],
+        ],
+        "pressureWheels": [
+            ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+            {"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+            {"hasTire":true},
+            {"enableTireReinfBeams":false},
+            {"enableTireLbeams":true},
+            {"enableTireSideReinfBeams":false},
+            {"enableTreadReinfBeams":true},
+            {"enableTirePeripheryReinfBeams":true},
+    
+            //general settings
+            {"radius":0.278},
+            {"tireWidth":0.135},
+    
+            //tire options
+            {"wheelSideBeamSpring":"$=$tirepressure_R*550","wheelSideBeamDamp":20},
+            {"wheelSideBeamSpringExpansion":281000,"wheelSideBeamDampExpansion":30},
+            {"wheelSideTransitionZone":0.09,"wheelSideBeamPrecompression":0.98},
+    
+            {"wheelReinfBeamSpring":15000,"wheelReinfBeamDamp":140},
+            {"wheelReinfBeamDampCutoffHz":500,"wheelReinfBeamPrecompression":0.98},
+    
+            {"wheelTreadBeamSpring":50000,"wheelTreadBeamDamp":50},
+            {"wheelTreadBeamDampCutoffHz":500,"wheelTreadBeamPrecompression":0.98},
+    
+            {"wheelTreadReinfBeamSpring":120000,"wheelTreadReinfBeamDamp":40},
+            {"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.98},
+    
+            {"wheelPeripheryBeamSpring":35000,"wheelPeripheryBeamDamp":23},
+            {"wheelPeripheryBeamDampCutoffHz":500,"wheelPeripheryBeamPrecompression":0.98},
+    
+            {"wheelPeripheryReinfBeamSpring":95000,"wheelPeripheryReinfBeamDamp":23},
+            {"wheelPeripheryReinfBeamDampCutoffHz":500,"wheelPeripheryReinfBeamPrecompression":0.98},
+    
+            //general tire values
+            {"nodeWeight":0.11},
+            {"nodeMaterial":"|NM_RUBBER"},
+            {"triangleCollision":false},
+            {"pressurePSI":"$tirepressure_R"},
+            {"dragCoef":5},
+    
+            //groundmodel friction multipliers
+            {"frictionCoef":1.0},
+            {"slidingFrictionCoef":1.0},
+            {"treadCoef":0.7},
+    
+            //advanced friction values
+            {"noLoadCoef":1.28},
+            {"loadSensitivitySlope":0.00019},
+            {"fullLoadCoef":0.4},
+            {"softnessCoef":0.7},
+    
+            //deform values
+            {"wheelSideBeamDeform":11000,"wheelSideBeamStrength":15000},
+            {"wheelTreadBeamDeform":10000,"wheelTreadBeamStrength":13000},
+            {"wheelPeripheryBeamDeform":40000,"wheelPeripheryBeamStrength":40000},
+        ],
+    },
+        "vaz2107tmv_tire_kama205_stance_R_d": {
+        "information":{
+            "authors":"тимаев",
+            "name":"(тимаев) 175/70 R13 KAMA 205 Stance Dirty Rear Tires",
+            "value":70,
+        },
+        "slotType" : "tire_R_stance",
+        "flexbodies": [
+            ["mesh", "[group]:", "nonFlexMaterials"],
+            ["2107tmv_tire_stance",    ["wheel_RR","tire_RR"], [], {"pos":{"x":-0.48, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}, "materialOverride":[["vaz2107tmv_tire_kama205","vaz2107tmv_tire_kama205_dirt"]]}],
+            ["2107tmv_tire_stance",    ["wheel_RL","tire_RL"], [], {"pos":{"x": 0.48, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0},   "scale":{"x":1, "y":1, "z":1}, "materialOverride":[["vaz2107tmv_tire_kama205","vaz2107tmv_tire_kama205_dirt"]]}],
+        ],
+        "variables": [
+            ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+            ["$tirepressure_R", "range", "psi", "Wheels", 27, 0, 50, "Tire Pressure", "Relative to atmospheric pressure", {"subCategory":"Rear"}],
+        ],
+        "pressureWheels": [
+            ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+            {"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+            {"hasTire":true},
+            {"enableTireReinfBeams":false},
+            {"enableTireLbeams":true},
+            {"enableTireSideReinfBeams":false},
+            {"enableTreadReinfBeams":true},
+            {"enableTirePeripheryReinfBeams":true},
+    
+            //general settings
+            {"radius":0.278},
+            {"tireWidth":0.135},
+    
+            //tire options
+            {"wheelSideBeamSpring":"$=$tirepressure_R*550","wheelSideBeamDamp":20},
+            {"wheelSideBeamSpringExpansion":281000,"wheelSideBeamDampExpansion":30},
+            {"wheelSideTransitionZone":0.09,"wheelSideBeamPrecompression":0.98},
+    
+            {"wheelReinfBeamSpring":15000,"wheelReinfBeamDamp":140},
+            {"wheelReinfBeamDampCutoffHz":500,"wheelReinfBeamPrecompression":0.98},
+    
+            {"wheelTreadBeamSpring":50000,"wheelTreadBeamDamp":50},
+            {"wheelTreadBeamDampCutoffHz":500,"wheelTreadBeamPrecompression":0.98},
+    
+            {"wheelTreadReinfBeamSpring":120000,"wheelTreadReinfBeamDamp":40},
+            {"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.98},
+    
+            {"wheelPeripheryBeamSpring":35000,"wheelPeripheryBeamDamp":23},
+            {"wheelPeripheryBeamDampCutoffHz":500,"wheelPeripheryBeamPrecompression":0.98},
+    
+            {"wheelPeripheryReinfBeamSpring":95000,"wheelPeripheryReinfBeamDamp":23},
+            {"wheelPeripheryReinfBeamDampCutoffHz":500,"wheelPeripheryReinfBeamPrecompression":0.98},
+    
+            //general tire values
+            {"nodeWeight":0.11},
+            {"nodeMaterial":"|NM_RUBBER"},
+            {"triangleCollision":false},
+            {"pressurePSI":"$tirepressure_R"},
+            {"dragCoef":5},
+    
+            //groundmodel friction multipliers
+            {"frictionCoef":1.0},
+            {"slidingFrictionCoef":1.0},
+            {"treadCoef":0.7},
+    
+            //advanced friction values
+            {"noLoadCoef":1.28},
+            {"loadSensitivitySlope":0.00019},
+            {"fullLoadCoef":0.4},
+            {"softnessCoef":0.7},
+    
+            //deform values
+            {"wheelSideBeamDeform":11000,"wheelSideBeamStrength":15000},
+            {"wheelTreadBeamDeform":10000,"wheelTreadBeamStrength":13000},
+            {"wheelPeripheryBeamDeform":40000,"wheelPeripheryBeamStrength":40000},
+        ],
+    },
+    "vaz2107tmv_tire_kama205_stance_R_dust": {
+        "information":{
+            "authors":"тимаев",
+            "name":"(тимаев) 175/70 R13 KAMA 205 Stance Dusty Rear Tires",
+            "value":70,
+        },
+        "slotType" : "tire_R_stance",
+        "flexbodies": [
+            ["mesh", "[group]:", "nonFlexMaterials"],
+            ["2107tmv_tire_stance",    ["wheel_RR","tire_RR"], [], {"pos":{"x":-0.48, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}, "materialOverride":[["vaz2107tmv_tire_kama205","vaz2107tmv_tire_kama205_dust"]]}],
+            ["2107tmv_tire_stance",    ["wheel_RL","tire_RL"], [], {"pos":{"x": 0.48, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0},   "scale":{"x":1, "y":1, "z":1}, "materialOverride":[["vaz2107tmv_tire_kama205","vaz2107tmv_tire_kama205_dust"]]}],
+        ],
+        "variables": [
+            ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+            ["$tirepressure_R", "range", "psi", "Wheels", 27, 0, 50, "Tire Pressure", "Relative to atmospheric pressure", {"subCategory":"Rear"}],
+        ],
+        "pressureWheels": [
+            ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+            {"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+            {"hasTire":true},
+            {"enableTireReinfBeams":false},
+            {"enableTireLbeams":true},
+            {"enableTireSideReinfBeams":false},
+            {"enableTreadReinfBeams":true},
+            {"enableTirePeripheryReinfBeams":true},
+    
+            //general settings
+            {"radius":0.278},
+            {"tireWidth":0.135},
+    
+            //tire options
+            {"wheelSideBeamSpring":"$=$tirepressure_R*550","wheelSideBeamDamp":20},
+            {"wheelSideBeamSpringExpansion":281000,"wheelSideBeamDampExpansion":30},
+            {"wheelSideTransitionZone":0.09,"wheelSideBeamPrecompression":0.98},
+    
+            {"wheelReinfBeamSpring":15000,"wheelReinfBeamDamp":140},
+            {"wheelReinfBeamDampCutoffHz":500,"wheelReinfBeamPrecompression":0.98},
+    
+            {"wheelTreadBeamSpring":50000,"wheelTreadBeamDamp":50},
+            {"wheelTreadBeamDampCutoffHz":500,"wheelTreadBeamPrecompression":0.98},
+    
+            {"wheelTreadReinfBeamSpring":120000,"wheelTreadReinfBeamDamp":40},
+            {"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.98},
+    
+            {"wheelPeripheryBeamSpring":35000,"wheelPeripheryBeamDamp":23},
+            {"wheelPeripheryBeamDampCutoffHz":500,"wheelPeripheryBeamPrecompression":0.98},
+    
+            {"wheelPeripheryReinfBeamSpring":95000,"wheelPeripheryReinfBeamDamp":23},
+            {"wheelPeripheryReinfBeamDampCutoffHz":500,"wheelPeripheryReinfBeamPrecompression":0.98},
+    
+            //general tire values
+            {"nodeWeight":0.11},
+            {"nodeMaterial":"|NM_RUBBER"},
+            {"triangleCollision":false},
+            {"pressurePSI":"$tirepressure_R"},
+            {"dragCoef":5},
+    
+            //groundmodel friction multipliers
+            {"frictionCoef":1.0},
+            {"slidingFrictionCoef":1.0},
+            {"treadCoef":0.7},
+    
+            //advanced friction values
+            {"noLoadCoef":1.28},
+            {"loadSensitivitySlope":0.00019},
+            {"fullLoadCoef":0.4},
+            {"softnessCoef":0.7},
+    
+            //deform values
+            {"wheelSideBeamDeform":11000,"wheelSideBeamStrength":15000},
+            {"wheelTreadBeamDeform":10000,"wheelTreadBeamStrength":13000},
+            {"wheelPeripheryBeamDeform":40000,"wheelPeripheryBeamStrength":40000},
+        ],
+    },
+    "vaz2107tmv_tire_kama205_stance_R_d_off": {
+        "information":{
+            "authors":"тимаев",
+            "name":"(тимаев) 175/70 R13 KAMA 205 Off-Road Dirty Rear Tires",
+            "value":70,
+        },
+        "slotType" : "tire_R_stance",
+        "flexbodies": [
+            ["mesh", "[group]:", "nonFlexMaterials"],
+            ["2107tmv_tire_off",    ["wheel_RR","tire_RR"], [], {"pos":{"x":-0.48, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}, "materialOverride":[["vaz2107tmv_tire_kama205","vaz2107tmv_tire_kama205_dirt"]]}],
+            ["2107tmv_tire_off",    ["wheel_RL","tire_RL"], [], {"pos":{"x": 0.48, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0},   "scale":{"x":1, "y":1, "z":1}, "materialOverride":[["vaz2107tmv_tire_kama205","vaz2107tmv_tire_kama205_dirt"]]}],
+        ],
+        "variables": [
+            ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+            ["$tirepressure_R", "range", "psi", "Wheels", 27, 0, 50, "Tire Pressure", "Relative to atmospheric pressure", {"subCategory":"Rear"}],
+        ],
+        "pressureWheels": [
+            ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+            {"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+            {"hasTire":true},
+            {"enableTireReinfBeams":false},
+            {"enableTireLbeams":true},
+            {"enableTireSideReinfBeams":false},
+            {"enableTreadReinfBeams":true},
+            {"enableTirePeripheryReinfBeams":true},
+    
+            //general settings
+            {"radius":0.329},
+            {"tireWidth":0.178},
+    
+            //tire options
+            {"wheelSideBeamSpring":"$=$tirepressure_R*550","wheelSideBeamDamp":20},
+            {"wheelSideBeamSpringExpansion":281000,"wheelSideBeamDampExpansion":30},
+            {"wheelSideTransitionZone":0.09,"wheelSideBeamPrecompression":0.98},
+    
+            {"wheelReinfBeamSpring":15000,"wheelReinfBeamDamp":140},
+            {"wheelReinfBeamDampCutoffHz":500,"wheelReinfBeamPrecompression":0.98},
+    
+            {"wheelTreadBeamSpring":50000,"wheelTreadBeamDamp":50},
+            {"wheelTreadBeamDampCutoffHz":500,"wheelTreadBeamPrecompression":0.98},
+    
+            {"wheelTreadReinfBeamSpring":120000,"wheelTreadReinfBeamDamp":40},
+            {"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.98},
+    
+            {"wheelPeripheryBeamSpring":35000,"wheelPeripheryBeamDamp":23},
+            {"wheelPeripheryBeamDampCutoffHz":500,"wheelPeripheryBeamPrecompression":0.98},
+    
+            {"wheelPeripheryReinfBeamSpring":95000,"wheelPeripheryReinfBeamDamp":23},
+            {"wheelPeripheryReinfBeamDampCutoffHz":500,"wheelPeripheryReinfBeamPrecompression":0.98},
+    
+            //general tire values
+            {"nodeWeight":0.11},
+            {"nodeMaterial":"|NM_RUBBER"},
+            {"triangleCollision":false},
+            {"pressurePSI":"$tirepressure_R"},
+            {"dragCoef":5},
+    
+            //groundmodel friction multipliers
+            {"frictionCoef":1.0},
+            {"slidingFrictionCoef":1.0},
+            {"treadCoef":0.7},
+    
+            //advanced friction values
+            {"noLoadCoef":1.28},
+            {"loadSensitivitySlope":0.00019},
+            {"fullLoadCoef":0.4},
+            {"softnessCoef":0.7},
+    
+            //deform values
+            {"wheelSideBeamDeform":11000,"wheelSideBeamStrength":15000},
+            {"wheelTreadBeamDeform":10000,"wheelTreadBeamStrength":13000},
+            {"wheelPeripheryBeamDeform":40000,"wheelPeripheryBeamStrength":40000},
+        ],
+    },
+    "vaz2107tmv_tire_kama205_stance_R_dust_off": {
+        "information":{
+            "authors":"тимаев",
+            "name":"(тимаев) 175/70 R13 KAMA 205 Off-Road Dusty Rear Tires",
+            "value":70,
+        },
+        "slotType" : "tire_R_stance",
+        "flexbodies": [
+            ["mesh", "[group]:", "nonFlexMaterials"],
+            ["2107tmv_tire_off",    ["wheel_RR","tire_RR"], [], {"pos":{"x":-0.48, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}, "materialOverride":[["vaz2107tmv_tire_kama205","vaz2107tmv_tire_kama205_dust"]]}],
+            ["2107tmv_tire_off",    ["wheel_RL","tire_RL"], [], {"pos":{"x": 0.48, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0},   "scale":{"x":1, "y":1, "z":1}, "materialOverride":[["vaz2107tmv_tire_kama205","vaz2107tmv_tire_kama205_dust"]]}],
+        ],
+        "variables": [
+            ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+            ["$tirepressure_R", "range", "psi", "Wheels", 27, 0, 50, "Tire Pressure", "Relative to atmospheric pressure", {"subCategory":"Rear"}],
+        ],
+        "pressureWheels": [
+            ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+            {"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+            {"hasTire":true},
+            {"enableTireReinfBeams":false},
+            {"enableTireLbeams":true},
+            {"enableTireSideReinfBeams":false},
+            {"enableTreadReinfBeams":true},
+            {"enableTirePeripheryReinfBeams":true},
+    
+            //general settings
+            {"radius":0.329},
+            {"tireWidth":0.178},
+    
+            //tire options
+            {"wheelSideBeamSpring":"$=$tirepressure_R*550","wheelSideBeamDamp":20},
+            {"wheelSideBeamSpringExpansion":281000,"wheelSideBeamDampExpansion":30},
+            {"wheelSideTransitionZone":0.09,"wheelSideBeamPrecompression":0.98},
+    
+            {"wheelReinfBeamSpring":15000,"wheelReinfBeamDamp":140},
+            {"wheelReinfBeamDampCutoffHz":500,"wheelReinfBeamPrecompression":0.98},
+    
+            {"wheelTreadBeamSpring":50000,"wheelTreadBeamDamp":50},
+            {"wheelTreadBeamDampCutoffHz":500,"wheelTreadBeamPrecompression":0.98},
+    
+            {"wheelTreadReinfBeamSpring":120000,"wheelTreadReinfBeamDamp":40},
+            {"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.98},
+    
+            {"wheelPeripheryBeamSpring":35000,"wheelPeripheryBeamDamp":23},
+            {"wheelPeripheryBeamDampCutoffHz":500,"wheelPeripheryBeamPrecompression":0.98},
+    
+            {"wheelPeripheryReinfBeamSpring":95000,"wheelPeripheryReinfBeamDamp":23},
+            {"wheelPeripheryReinfBeamDampCutoffHz":500,"wheelPeripheryReinfBeamPrecompression":0.98},
+    
+            //general tire values
+            {"nodeWeight":0.11},
+            {"nodeMaterial":"|NM_RUBBER"},
+            {"triangleCollision":false},
+            {"pressurePSI":"$tirepressure_R"},
+            {"dragCoef":5},
+    
+            //groundmodel friction multipliers
+            {"frictionCoef":1.0},
+            {"slidingFrictionCoef":1.0},
+            {"treadCoef":0.7},
+    
+            //advanced friction values
+            {"noLoadCoef":1.28},
+            {"loadSensitivitySlope":0.00019},
+            {"fullLoadCoef":0.4},
+            {"softnessCoef":0.7},
+    
+            //deform values
+            {"wheelSideBeamDeform":11000,"wheelSideBeamStrength":15000},
+            {"wheelTreadBeamDeform":10000,"wheelTreadBeamStrength":13000},
+            {"wheelPeripheryBeamDeform":40000,"wheelPeripheryBeamStrength":40000},
+        ],
+    },
+    "vaz2107tmv_tire_kama205_stance_R_snowy": {
+        "information":{
+            "authors":"тимаев",
+            "name":"(тимаев) 175/70 R13 KAMA 205 Stance Snowy Rear Tires",
+            "value":70,
+        },
+        "slotType" : "tire_R_stance",
+        "flexbodies": [
+            ["mesh", "[group]:", "nonFlexMaterials"],
+            ["2107tmv_tire_stance",    ["wheel_RR","tire_RR"], [], {"pos":{"x":-0.48, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}, "materialOverride":[["vaz2107tmv_tire_kama205","vaz2107tmv_tire_kama205_snowy"]]}],
+            ["2107tmv_tire_stance",    ["wheel_RL","tire_RL"], [], {"pos":{"x": 0.48, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0},   "scale":{"x":1, "y":1, "z":1}, "materialOverride":[["vaz2107tmv_tire_kama205","vaz2107tmv_tire_kama205_snowy"]]}],
+        ],
+        "variables": [
+            ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+            ["$tirepressure_R", "range", "psi", "Wheels", 27, 0, 50, "Tire Pressure", "Relative to atmospheric pressure", {"subCategory":"Rear"}],
+        ],
+        "pressureWheels": [
+            ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+            {"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+            {"hasTire":true},
+            {"enableTireReinfBeams":false},
+            {"enableTireLbeams":true},
+            {"enableTireSideReinfBeams":false},
+            {"enableTreadReinfBeams":true},
+            {"enableTirePeripheryReinfBeams":true},
+    
+            //general settings
+            {"radius":0.278},
+            {"tireWidth":0.135},
+    
+            //tire options
+            {"wheelSideBeamSpring":"$=$tirepressure_R*550","wheelSideBeamDamp":20},
+            {"wheelSideBeamSpringExpansion":281000,"wheelSideBeamDampExpansion":30},
+            {"wheelSideTransitionZone":0.09,"wheelSideBeamPrecompression":0.98},
+    
+            {"wheelReinfBeamSpring":15000,"wheelReinfBeamDamp":140},
+            {"wheelReinfBeamDampCutoffHz":500,"wheelReinfBeamPrecompression":0.98},
+    
+            {"wheelTreadBeamSpring":50000,"wheelTreadBeamDamp":50},
+            {"wheelTreadBeamDampCutoffHz":500,"wheelTreadBeamPrecompression":0.98},
+    
+            {"wheelTreadReinfBeamSpring":120000,"wheelTreadReinfBeamDamp":40},
+            {"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.98},
+    
+            {"wheelPeripheryBeamSpring":35000,"wheelPeripheryBeamDamp":23},
+            {"wheelPeripheryBeamDampCutoffHz":500,"wheelPeripheryBeamPrecompression":0.98},
+    
+            {"wheelPeripheryReinfBeamSpring":95000,"wheelPeripheryReinfBeamDamp":23},
+            {"wheelPeripheryReinfBeamDampCutoffHz":500,"wheelPeripheryReinfBeamPrecompression":0.98},
+    
+            //general tire values
+            {"nodeWeight":0.11},
+            {"nodeMaterial":"|NM_RUBBER"},
+            {"triangleCollision":false},
+            {"pressurePSI":"$tirepressure_R"},
+            {"dragCoef":5},
+    
+            //groundmodel friction multipliers
+            {"frictionCoef":1.0},
+            {"slidingFrictionCoef":1.0},
+            {"treadCoef":0.7},
+    
+            //advanced friction values
+            {"noLoadCoef":1.28},
+            {"loadSensitivitySlope":0.00019},
+            {"fullLoadCoef":0.4},
+            {"softnessCoef":0.7},
+    
+            //deform values
+            {"wheelSideBeamDeform":11000,"wheelSideBeamStrength":15000},
+            {"wheelTreadBeamDeform":10000,"wheelTreadBeamStrength":13000},
+            {"wheelPeripheryBeamDeform":40000,"wheelPeripheryBeamStrength":40000},
+        ],
+    }
+}

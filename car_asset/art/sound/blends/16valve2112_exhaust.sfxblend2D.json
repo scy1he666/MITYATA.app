@@ -1,0 +1,26 @@
+{
+    "header" : {
+        "version" : 1
+    },
+    "eventName" : "event:>Engine>mod_engine",
+    "samples" : 
+    [
+        [
+            ["art/sound/engine/16valve2112/exhaust/2112_exh_dec_2052.wav", 2052],
+            ["art/sound/engine/16valve2112/exhaust/2112_exh_dec_2978.wav", 2978],
+            ["art/sound/engine/16valve2112/exhaust/2112_exh_dec_4042.wav", 4042],
+            ["art/sound/engine/16valve2112/exhaust/2112_exh_dec_4991.wav", 4991],
+            ["art/sound/engine/16valve2112/exhaust/2112_exh_dec_6000.wav", 6000],
+            ["art/sound/engine/16valve2112/exhaust/2112_exh_dec_6923.wav", 6923]
+        ]
+        ,
+        [
+            ["art/sound/engine/16valve2112/exhaust/2112_exh_acc_1850.wav", 1850],
+            ["art/sound/engine/16valve2112/exhaust/2112_exh_acc_2981.wav", 2981],
+            ["art/sound/engine/16valve2112/exhaust/2112_exh_acc_4039.wav", 4039],
+            ["art/sound/engine/16valve2112/exhaust/2112_exh_acc_5383.wav", 5383],
+            ["art/sound/engine/16valve2112/exhaust/2112_exh_acc_6206.wav", 6206],
+            ["art/sound/engine/16valve2112/exhaust/2112_exh_acc_7218.wav", 7218]
+        ]
+    ]
+}
