@@ -415,13 +415,13 @@ func _buttons() -> void:
 		var top := cy - ROW_HALF
 		var h := ROW_HALF * 2.0
 		var focus := _ease(hov)
-		var fill := Color(INK,0.84).lerp(SIDE_BAND,focus)
-		fill.a *= e
-		card(Rect2(x,top,SIDE_W,h),fill,16)
+		_glass_row(Rect2(x,top,SIDE_W,h), focus, e)
 		var tint := WHITE.lerp(INK,focus)
 		var detail := MUTED.lerp(INK,focus)
+		# Icon sits on a soft square chip, like the badges in the garage reference.
+		rounded(Rect2(x+26.0,cy-18.0,40.0,36.0),10.0,Color(INK,0.25*e).lerp(Color(INK,0.08*e),focus))
 		_icon(ROW_ICONS[ROWS[i][0]],Vector2(x+46,cy),Color(tint,e),1.38+focus*0.15)
-		var tx := x+92+focus*5.0
+		var tx := x+100+focus*5.0
 		var subtitle: String = ROWS[i][2]
 		var chosen: String = MapCatalog.MAPS[MapCatalog.selected()]["title"]
 		if ROWS[i][0]=="map":
@@ -435,6 +435,22 @@ func _buttons() -> void:
 		text(subtitle,tx,cy+21,16,Color(detail,e),normal)
 		if focus>0.1 and ROWS[i][0]!="map":
 			text("Enter",x+SIDE_W-24,cy+6,15,Color(tint,focus*e),heavy,HORIZONTAL_ALIGNMENT_RIGHT)
+
+## Main menu row: dark glass with a soft shadow and a light top edge; the focused row turns to the accent.
+func _glass_row(rect: Rect2, focus: float, a: float) -> void:
+	var box := StyleBoxFlat.new()
+	box.bg_color = Color(UiTokens.GLASS_PRIMARY, 0.88 * a).lerp(Color(SIDE_BAND, a), focus)
+	box.set_corner_radius_all(16)
+	box.set_border_width_all(1)
+	box.border_color = Color(1.0, 1.0, 1.0, 0.14 * a).lerp(Color(1.0, 1.0, 1.0, 0.0), focus)
+	box.shadow_color = Color(0.0, 0.0, 0.0, 0.35 * a)
+	box.shadow_size = 10
+	box.shadow_offset = Vector2(0.0, 4.0)
+	box.anti_aliasing = true
+	draw_style_box(box, rect)
+	# Soft highlight along the top edge, gone once the row takes the accent.
+	rounded(Rect2(rect.position.x + 16.0, rect.position.y + 1.0, rect.size.x - 32.0, 2.0), 1.0, Color(1.0, 1.0, 1.0, 0.10 * a * (1.0 - focus)))
+
 
 func _icon(index: int, c: Vector2, color: Color, k: float) -> void:
 	match index:
