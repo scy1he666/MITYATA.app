@@ -16,6 +16,7 @@ horsepower = 75
 top_speed_kmh = 148
 description = "Седан ВАЗ-2106 с двигателем 1,6 л. Выпускался с 1976 по 2006 год."
 visual_path = "res://scenes/vehicles/lada_2106.tscn"
+card_image = "res://assets/menu/cars/lada_2106.png"
 mass_kg = 1050.0
 wheelbase = 2.72
 track = 1.52

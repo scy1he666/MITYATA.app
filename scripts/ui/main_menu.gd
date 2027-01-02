@@ -61,6 +61,8 @@ func _ready() -> void:
 	_setup_sound()
 
 
+var roster_art: Array = []
+
 func show_car(spec: Spec, index: int, count: int, roster: Array = []) -> void:
 	# A new car fades in its text; the bars glide to the new values.
 	if not _spec or spec.title != _spec.title:
@@ -378,7 +380,6 @@ func _draw() -> void:
 	if not _spec:
 		return
 	begin()
-	_backdrop()
 	_header()
 	if _tab == "main":
 		_main()
@@ -388,17 +389,6 @@ func _draw() -> void:
 	else:
 		_tab_overlay()
 	_footer()
-
-
-func _backdrop() -> void:
-	var dark := Color(INK, 0.94)
-	var clear := Color(INK, 0.0)
-	var edge := area.x * 0.59
-	draw_polygon(PackedVector2Array([Vector2(0, 0), Vector2(edge, 0), Vector2(edge, area.y), Vector2(0, area.y)]),
-		PackedColorArray([dark, clear, clear, dark]))
-	var foot := area.y - 190.0
-	draw_polygon(PackedVector2Array([Vector2(0, foot), Vector2(area.x, foot), Vector2(area.x, area.y), Vector2(0, area.y)]),
-		PackedColorArray([clear, clear, dark, dark]))
 
 
 func _header() -> void:
@@ -595,10 +585,25 @@ func _garage_carousel(a: float, buttons: Dictionary) -> void:
 		if hot:
 			fill = fill.lightened(0.1)
 		card(rect, fill, 14.0)
+		if i < roster_art.size() and roster_art[i] is Texture2D:
+			_card_art(rect.grow(-1.0), roster_art[i], a)
 		if selected:
 			rounded_outline(rect, 14.0, Color(AMBER, a))
 		text("%02d" % (i + 1), rect.position.x + 14.0, rect.position.y + 24.0, 13, Color(AMBER if selected else MUTED, a), heavy)
 		text(_roster[i], rect.position.x + 14.0, rect.end.y - 22.0, 16, Color(WHITE, a), heavy)
+
+
+## Fills the card with the car picture, cropped to cover, with a dark band under the name.
+func _card_art(rect: Rect2, tex: Texture2D, a: float) -> void:
+	var size := tex.get_size()
+	var scale_factor := maxf(rect.size.x / size.x, rect.size.y / size.y)
+	var src_size := rect.size / scale_factor
+	draw_texture_rect_region(tex, rect, Rect2((size - src_size) * 0.5, src_size), Color(1, 1, 1, a))
+	var clear := Color(CARD_FILL, 0.0)
+	var dark := Color(CARD_FILL, 0.95 * a)
+	var top := rect.end.y - 50.0
+	draw_polygon(PackedVector2Array([Vector2(rect.position.x, top), Vector2(rect.end.x, top), rect.end, Vector2(rect.position.x, rect.end.y)]),
+		PackedColorArray([clear, clear, dark, dark]))
 
 
 func _garage_actions(a: float, buttons: Dictionary) -> void:

@@ -11,6 +11,8 @@ extends Resource
 @export var drivetrain := "Задний"
 @export var description := ""
 @export_file("*.tscn") var visual_path := ""
+## Picture shown on the garage carousel card.
+@export_file("*.png") var card_image := ""
 
 @export_group("Chassis")
 @export var mass_kg := 1450.0

@@ -13,6 +13,7 @@ title = "MITYATA S1"
 body_style = "Купе"
 description = "Купе MITYATA S1 с задним приводом. Собственная модель проекта."
 visual_path = "res://scenes/vehicles/coupe.tscn"
+card_image = "res://assets/menu/cars/mityata_s1.png"
 mass_kg = 1450.0
 wheelbase = 2.65
 track = 1.55

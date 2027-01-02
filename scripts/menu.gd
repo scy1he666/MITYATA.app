@@ -34,8 +34,12 @@ func _ready() -> void:
 	if settings.ids.is_empty():
 		get_tree().quit(1)
 		return
+	var art: Array = []
 	for id in settings.ids:
 		_roster.append(settings.cars[id].title)
+		var path: String = settings.cars[id].card_image
+		art.append(load(path) if ResourceLoader.exists(path) else null)
+	ui.roster_art = art
 	ui.action_requested.connect(_on_action)
 	_car_base_y = car.position.y
 	tuning = TuningPanel.new()

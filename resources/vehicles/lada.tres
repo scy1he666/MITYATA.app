@@ -16,6 +16,7 @@ horsepower = 71
 top_speed_kmh = 150
 description = "Малолитражный седан Волжского автозавода, выпускается с 1982 года. Двигатель 1,5 л."
 visual_path = "res://scenes/vehicles/lada.tscn"
+card_image = "res://assets/menu/cars/lada_2107.png"
 mass_kg = 1050.0
 wheelbase = 2.65
 track = 1.55
