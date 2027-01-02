@@ -13,6 +13,7 @@ func _initialize() -> void:
 	fh.store_line("Adapted in Godot with chassis alignment, wheel animation and brake lights.")
 	fh.store_line("Engine sounds(2) by pauliuw (https://opengameart.org/content/engine-sounds2), CC0 1.0 public domain, used for LADA 2106 engine loop.")
 	fh.store_line("LADA 2107 engine recording, provided by the project author (assets/audio/lada_2107_source_engine.wav), used for LADA 2107 engine loop. Rights to be confirmed before distribution.\n")
+	fh.store_line("VAZ 2107 TMV model (assets/models/vaz2107_tmv.glb) from car_asset/2107 (meta: source vaz2107.kn5). Source and licence to be confirmed before distribution.")
 	fh.store_line("Winter Drift textures and panorama from Poly Haven, CC0 1.0 (https://polyhaven.com/license)")
 	fh.store_line("Snow Field 2: https://polyhaven.com/a/snow_field_2")
 	fh.store_line("Snow 01: https://polyhaven.com/a/snow_01")

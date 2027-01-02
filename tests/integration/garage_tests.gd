@@ -14,7 +14,7 @@ var verify: Callable
 func run(check: Callable) -> void:
 	verify = check
 	var settings := Settings.new(path)
-	verify.call(settings.ids == ["lada"], "Only the LADA 2107 is bundled")
+	verify.call(settings.ids == ["lada", "vaz2107_tmv"], "LADA 2107 and VAZ 2107 TMV are bundled")
 	verify.call(settings.selected == "lada" and not settings.select("unknown"), "Default and unknown car")
 	_test_specs(settings)
 	_test_storage(settings)
