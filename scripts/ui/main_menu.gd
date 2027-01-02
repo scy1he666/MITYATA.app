@@ -447,7 +447,10 @@ func _draw() -> void:
 		_garage_panel(_tab_anim)
 	else:
 		_header()
-		if _tab == "main":
+		# In the garage the tuning panel is open: only the header stays, no settings card.
+		if in_garage():
+			pass
+		elif _tab == "main":
 			_main()
 		else:
 			_tab_overlay()
