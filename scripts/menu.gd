@@ -109,7 +109,7 @@ func _process(delta: float) -> void:
 	if not ui.in_garage():
 		_dragging = false
 		_orbit = 0.0
-	var goal := 2.19 + _orbit + _turn if ui.in_garage() else PI + 0.6 + sin(_time*0.13)*0.16
+	var goal := -2.19 + _orbit + _turn if ui.in_garage() else PI + 0.6 + sin(_time*0.13)*0.16
 	if ui.parallax_enabled() and not ui.in_garage():
 		goal += _mouse.x*0.08
 	_turn = lerpf(_turn, 0.0, 1.0 - exp(-delta * 4.0))
@@ -128,7 +128,9 @@ func _update_camera() -> void:
 	camera.fov = rad_to_deg(2.0*atan(5.55/(radius*aspect)))
 	camera.position = p + back*radius + Vector3.UP*lift
 	var right := Vector3(back.z,0,-back.x)
-	camera.look_at(p - right*1.72 + Vector3.UP*lerpf(0.69,0.78,_garage))
+	# In the garage the car faces the lens and sits left of centre, clear of the right-hand panel.
+	var aim := lerpf(-1.72, 1.2, _garage)
+	camera.look_at(p + right*aim + Vector3.UP*lerpf(0.69,0.78,_garage))
 
 func _on_action(action: String) -> void:
 	if _leaving or tuning.expanded:
