@@ -16,7 +16,7 @@ extends Resource
 @export var drag_area := 0.74
 ## Driver's eye relative to the body origin (x: + right, y: up, z: - forward).
 ## Cars with the wheel on the right override it.
-@export var eye_offset := Vector3(-0.3, 1.0, 0.2)
+@export var eye_offset := Vector3(-0.3, 1.2, 0.2)
 
 @export_group("Suspension (front, rear)")
 @export var spring := Vector2(38000.0, 34000.0)
