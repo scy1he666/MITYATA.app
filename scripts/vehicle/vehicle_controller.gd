@@ -61,13 +61,16 @@ func _ready() -> void:
 	drivetrain = Drivetrain.new(spec)
 	for i in 4:
 		var axle := i >> 1
-		var mount := Vector3((i % 2 - 0.5) * spec.track, 0.68, (axle - 0.5) * spec.wheelbase)
-		wheels.append(Wheel.new(mount, spec.static_sag(axle), axle))
+		var mount := Vector3((i % 2 - 0.5) * spec.axle_track(axle), 0.68, (axle - 0.5) * spec.wheelbase)
+		wheels.append(Wheel.new(mount, spec.rest_sag(axle), axle))
 	initialized = true
 
 func _on_tuning_changed() -> void:
 	for w in wheels:
-		w.sag = spec.static_sag(w.axis)
+		w.sag = spec.rest_sag(w.axis)
+		var mount: Vector3 = w.mount
+		mount.x = signf(mount.x) * spec.axle_track(w.axis) * 0.5
+		w.mount = mount
 
 func request_reset() -> void:
 	reset_pending = true

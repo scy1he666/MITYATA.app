@@ -39,9 +39,20 @@ func _test_specs(settings: Settings) -> void:
 				model.set_brakes(false)
 		model.free()
 		var original := t.factory.torque_nm.duplicate()
-		var expected := [5,t.factory.gears.size()+1,6,6]
+		var expected := [5,t.factory.gears.size()+1,9,6,7]
 		for tab in Tuning.TABS.size():
 			verify.call(t.tab_rows(tab).size()==expected[tab], id + " slider count " + Tuning.TABS[tab])
+		var wf := t.index_of("wheel_f")
+		t.edit(wf, 20)
+		verify.call(is_equal_approx(t.spec.axle_track(0), t.factory.track + 0.04), id + " front wheel offset")
+		t.edit(wf, 0)
+		var ride := t.index_of("ride")
+		t.edit(ride, 30)
+		verify.call(is_equal_approx(t.spec.rest_sag(0), t.factory.static_sag(0) + 0.03), id + " ride height raises body")
+		t.edit(ride, -1.0e6)
+		verify.call(t.spec.rest_sag(0) >= 0.02 and t.spec.rest_sag(1) >= 0.02, id + " lowest ride keeps sag positive")
+		t.edit(ride, 0)
+		verify.call(t.spec.validation_error().is_empty() and is_equal_approx(t.spec.rest_sag(1), t.factory.static_sag(1)), id + " chassis restored")
 		for i in t.rows.size():
 			t.edit(i, -1.0e6)
 			verify.call(is_equal_approx(t.values[t.rows[i].key], t.rows[i].lo), "Lower clamp " + t.rows[i].key)

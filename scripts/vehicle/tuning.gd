@@ -49,6 +49,12 @@ func _init(settings: Settings) -> void:
 	_add("damp_r", "Амортизаторы задние", 100, 60, 150)
 	_add("roll_f", "Стабилизатор передний", 100, 0, 180)
 	_add("roll_r", "Стабилизатор задний", 100, 0, 180)
+	# Wheel offset per axle, in mm outside the body centre line.
+	_add("wheel_f", "Вылет передних колёс", 0, -30, 60, 1, " мм")
+	_add("wheel_r", "Вылет задних колёс", 0, -30, 60, 1, " мм")
+	# Body height in mm: negative lowers the car. Never lower than the spring allows.
+	var drop := minf(factory.static_sag(0), factory.static_sag(1)) - 0.02
+	_add("ride", "Высота кузова", 0, maxf(-drop * 1000.0, -120.0), 80, 1, " мм")
 
 	_tab = 3
 	_add("grip_f", "Сцепление спереди", 100, 70, 130)
@@ -178,4 +184,6 @@ func _apply() -> void:
 	spec.tire_grip = factory.tire_grip * (Vector2(values.grip_f, values.grip_r) / 100.0)
 	spec.brake_torque = factory.brake_torque * (Vector2(values.brake_f, values.brake_r) / 100.0)
 	spec.handbrake_nm = values.handbrake
+	spec.wheel_offset = Vector2(values.wheel_f, values.wheel_r) / 1000.0
+	spec.ride_height = values.ride / 1000.0
 	changed.emit()

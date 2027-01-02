@@ -32,6 +32,12 @@ extends Resource
 @export var travel := Vector2(0.22, 0.23)
 @export var anti_roll := Vector2(14000.0, 11000.0)
 
+## Set from the tuning panel (not stored in the car file). Metres.
+## wheel_offset: how far each wheel of an axle sits outside the body centre line.
+## ride_height: body lift (+) or drop (-) at rest.
+var wheel_offset := Vector2.ZERO
+var ride_height := 0.0
+
 @export_group("Engine and transmission")
 @export var torque_nm := PackedFloat32Array([145, 205, 287, 366, 409, 420, 375, 311, 235])
 @export var idle_rpm := 900.0
@@ -90,6 +96,21 @@ func static_sag(axle: int) -> float:
 	var fraction := front_weight if axle == 0 else 1.0 - front_weight
 	return mass_kg * 9.81 * 0.5 * fraction / spring[axle]
 
+func axle_track(axle: int) -> float:
+	return track + 2.0 * wheel_offset[axle]
+
+## Spring sag the suspension starts from. Raising the body increases it, so the
+## body rises by the same amount while the static load compression stays the same.
+func rest_sag(axle: int) -> float:
+	return maxf(static_sag(axle) + ride_height, 0.02)
+
+func place_wheels(model: Node3D) -> void:
+	for i in 4:
+		var axle := i >> 1
+		# Wheel centres are relative to the car root, which sits at ride_height.
+		var center := Vector3((i % 2 - 0.5) * axle_track(axle), wheel_radius - ride_height, ((i >> 1) - 0.5) * wheelbase)
+		model.set_wheel(i, center, 0.0, 0.0)
+
 func peak_torque() -> int:
 	var peak := 0.0
 	for torque in torque_nm:
@@ -107,7 +128,5 @@ func mount_visual(parent: Node3D) -> Node3D:
 		model.free()
 		return null
 	parent.add_child(model)
-	for i in 4:
-		var center := Vector3((i % 2 - 0.5) * track, wheel_radius, ((i >> 1) - 0.5) * wheelbase)
-		model.set_wheel(i, center, 0.0, 0.0)
+	place_wheels(model)
 	return model

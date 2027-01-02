@@ -25,6 +25,7 @@ var _preview_cache := {}
 var _roster: Array = []
 ## Extra orbit while switching cars, so the turntable swings into the next model.
 var _turn := 0.0
+var _car_base_y := 0.0
 
 
 func _ready() -> void:
@@ -36,6 +37,7 @@ func _ready() -> void:
 	for id in settings.ids:
 		_roster.append(settings.cars[id].title)
 	ui.action_requested.connect(_on_action)
+	_car_base_y = car.position.y
 	tuning = TuningPanel.new()
 	tuning.in_garage = true
 	tuning.available = true
@@ -59,7 +61,18 @@ func _preview() -> void:
 	model = setup.spec.mount_visual(car)
 	tuning.bind(setup)
 	setup.changed.connect(_show_stats)
+	setup.changed.connect(_refresh_pose)
 	_show_stats()
+	_refresh_pose()
+
+## Wheel offset and body height from the tuning panel, applied to the garage model at once.
+func _refresh_pose() -> void:
+	if model == null or tuning.setup == null:
+		return
+	var spec = tuning.setup.spec
+	car.position.y = _car_base_y + spec.ride_height
+	spec.place_wheels(model)
+	ground.set_vehicle_pose(car.global_transform)
 
 func _show_stats() -> void:
 	ui.show_car(tuning.setup.spec, settings.ids.find(settings.selected), settings.ids.size(), _roster)

@@ -3,15 +3,15 @@ extends "res://scripts/ui/hud_canvas.gd"
 signal expansion_changed(open: bool)
 
 const Tuning = preload("res://scripts/vehicle/tuning.gd")
-const SIZE := Vector2(432, 632)
+const SIZE := Vector2(432, 700)
 const ROW_Y := 124.0
 const ROW_H := 50.0
 const RAIL := 376.0
 const TOGGLE := Rect2(216, 0, 216, 52)
 const CLOSE := Rect2(370, 10, 52, 50)
-const SAVE := Rect2(22, 523, 218, 48)
-const UNDO := Rect2(250, 523, 160, 48)
-const RESET := Rect2(22, 577, 388, 40)
+const SAVE := Rect2(22, 596, 218, 48)
+const UNDO := Rect2(250, 596, 160, 48)
+const RESET := Rect2(22, 650, 388, 40)
 const RED := Color("#ff806d")
 const DARK := Color("#23354a")
 const GREEN := Color("#82e9bc")
@@ -338,7 +338,7 @@ func _draw_actions() -> void:
 	_button(SAVE, "СБРОСИТЬ" if _confirm else "СОХРАНИТЬ", RED if _confirm else AMBER, INK)
 	_button(UNDO, "НАЗАД" if _confirm else "ОТМЕНИТЬ", DARK, WHITE)
 	if not _confirm:
-		text("Вернуть заводские настройки", 216, 602, 16, WHITE if RESET.has_point(_hover) else MUTED, heavy, HORIZONTAL_ALIGNMENT_CENTER)
+		text("Вернуть заводские настройки", 216, 675, 16, WHITE if RESET.has_point(_hover) else MUTED, heavy, HORIZONTAL_ALIGNMENT_CENTER)
 
 func _button(rect: Rect2, label: String, fill: Color, tint: Color) -> void:
 	card(rect, fill.lightened(0.18) if rect.has_point(_hover) else fill, 14.0)
