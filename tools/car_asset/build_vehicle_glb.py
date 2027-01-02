@@ -319,13 +319,23 @@ class Glb:
         """prims: list of (material_index, positions(N,3), normals(N,3), uvs(N,2) or None) with N corners."""
         out = []
         for mat, P, N, U in prims:
-            a_pos = self._accessor(P.astype(np.float32), 5126, 'VEC3', 34962, minmax=True)
-            a_nrm = self._accessor(N.astype(np.float32), 5126, 'VEC3', 34962)
+            # Deduplicate vertices: triangles share corners, which shrinks the buffers a lot.
+            cols = [P.astype(np.float32), N.astype(np.float32)]
+            if U is not None:
+                cols.append(U.astype(np.float32))
+            rows = np.ascontiguousarray(np.hstack(cols))
+            uniq, inv = np.unique(rows, axis=0, return_inverse=True)
+            inv = inv.reshape(-1)
+            uniq = uniq.astype(np.float32)
+            a_pos = self._accessor(np.ascontiguousarray(uniq[:, 0:3]), 5126, 'VEC3', 34962, minmax=True)
+            a_nrm = self._accessor(np.ascontiguousarray(uniq[:, 3:6]), 5126, 'VEC3', 34962)
             attrs = {'POSITION': a_pos, 'NORMAL': a_nrm}
             if U is not None:
-                attrs['TEXCOORD_0'] = self._accessor(U.astype(np.float32), 5126, 'VEC2', 34962)
-            idx = np.arange(len(P), dtype=np.uint32)
-            a_idx = self._accessor(idx, 5125, 'SCALAR', 34963)
+                attrs['TEXCOORD_0'] = self._accessor(np.ascontiguousarray(uniq[:, 6:8]), 5126, 'VEC2', 34962)
+            if len(uniq) < 65535:
+                a_idx = self._accessor(inv.astype(np.uint16), 5123, 'SCALAR', 34963)
+            else:
+                a_idx = self._accessor(inv.astype(np.uint32), 5125, 'SCALAR', 34963)
             out.append({'attributes': attrs, 'indices': a_idx, 'material': mat})
         self.meshes.append({'name': name, 'primitives': out})
         return len(self.meshes) - 1
@@ -402,8 +412,32 @@ def transform_prims(dae, world, prims):
     return out
 
 
+def simplify_group(P, N, ratio):
+    """Reduces a merged, untextured triangle group to about `ratio` of its triangles."""
+    import pyfqmr
+    if ratio >= 1.0 or len(P) < 600:
+        return P, N
+    verts, inv = np.unique(P, axis=0, return_inverse=True)
+    faces = inv.reshape(-1, 3)
+    mesh = pyfqmr.Simplify()
+    mesh.setMesh(verts.astype(np.float64), faces.astype(np.int32))
+    mesh.simplify_mesh(target_count=max(64, int(len(faces) * ratio)), aggressiveness=7,
+                       preserve_border=True, verbose=False)
+    v, f, _ = mesh.getMesh()
+    v = np.asarray(v, dtype=np.float64); f = np.asarray(f, dtype=np.int64)
+    # Area-weighted vertex normals for the simplified surface.
+    tri = v[f]
+    fn = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+    vn = np.zeros_like(v)
+    for k in range(3):
+        np.add.at(vn, f[:, k], fn)
+    vn /= np.maximum(np.linalg.norm(vn, axis=1, keepdims=True), 1e-12)
+    return tri.reshape(-1, 3), vn[f].reshape(-1, 3)
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument('--ratio', type=float, default=0.35, help='triangle share kept for the body (0..1)')
     ap.add_argument('--car-root', default='car_asset/vehicles')
     ap.add_argument('--config', default='vaz2107_by_tmv/07_early_1983.pc')
     ap.add_argument('--body-dae', default='vaz2107_by_tmv/Jbeam/2107tmv.dae')
@@ -562,6 +596,9 @@ def main():
     body_groups = build_groups(body_prims, lambda P: s * P + t)
     body_prim_list = []
     for key, Ps, Ns, Us in body_groups:
+        if key[2] is None:  # untextured: UVs are unused, so the group can be simplified
+            Ps, Ns = simplify_group(Ps, Ns, args.ratio)
+            Us = None
         body_prim_list.append((material_index(key), Ps, Ns, Us))
     body_mesh = glb.add_mesh('Body', body_prim_list)
     body_node = glb.add_node('Body', mesh=body_mesh)
