@@ -117,8 +117,9 @@ func _collect_body(node: Node) -> void:
 			var mat := mi.get_active_material(s)
 			if mat is BaseMaterial3D and mat.resource_name == "BaseColorCuzov":
 				var paint := mat.duplicate() as BaseMaterial3D
+				var base := mat as BaseMaterial3D
 				if _body_mats.is_empty():
-					_body_original = mat.albedo_color
+					_body_original = base.albedo_color
 				mi.set_surface_override_material(s, paint)
 				_body_mats.append(paint)
 	for c in node.get_children():

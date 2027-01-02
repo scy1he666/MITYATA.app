@@ -174,11 +174,11 @@ func _on_action(action: String) -> void:
 			else:
 				ui.selection_error = true
 		"paint":
-		if settings.cycle_paint(settings.selected):
-			_apply_paint()
-		else:
-			ui.selection_error = true
-	"play":
+			if settings.cycle_paint(settings.selected):
+				_apply_paint()
+			else:
+				ui.selection_error = true
+		"play":
 			# The garage applies tuning live, so unsaved edits must be written before the track loads them.
 			if tuning.setup.dirty() and not tuning.setup.save():
 				ui.selection_error = true
