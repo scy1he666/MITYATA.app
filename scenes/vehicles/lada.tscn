@@ -1,11 +1,11 @@
 [gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/visuals/imported_model.gd" id="1"]
-[ext_resource type="PackedScene" path="res://assets/models/lada_2107.glb" id="2"]
+[ext_resource type="PackedScene" path="res://assets/models/lada_2107_1983.glb" id="2"]
 
 [node name="Lada" type="Node3D"]
 script = ExtResource("1")
 source = ExtResource("2")
-offset = Vector3(0, 0.85, 0.254)
-wheel_names = PackedStringArray("Wheel L P", "Wheel P P", "Wheel L Z", "Wheel P Z")
-brake_material = "stopari"
+offset = Vector3(0, 0, 0)
+wheel_names = PackedStringArray("Wheel_FL", "Wheel_FR", "Wheel_RL", "Wheel_RR")
+brake_material = "vaz2107tmv_taillightglass_brake-material"
