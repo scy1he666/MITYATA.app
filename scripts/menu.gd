@@ -22,6 +22,9 @@ var _orbit := 0.0
 var _dragging := false
 var _angle := PI+0.6
 var _preview_cache := {}
+var _roster: Array = []
+## Extra orbit while switching cars, so the turntable swings into the next model.
+var _turn := 0.0
 
 
 func _ready() -> void:
@@ -30,6 +33,8 @@ func _ready() -> void:
 	if settings.ids.is_empty():
 		get_tree().quit(1)
 		return
+	for id in settings.ids:
+		_roster.append(settings.cars[id].title)
 	ui.action_requested.connect(_on_action)
 	tuning = TuningPanel.new()
 	tuning.in_garage = true
@@ -57,7 +62,7 @@ func _preview() -> void:
 	_show_stats()
 
 func _show_stats() -> void:
-	ui.show_car(tuning.setup.spec, settings.ids.find(settings.selected), settings.ids.size())
+	ui.show_car(tuning.setup.spec, settings.ids.find(settings.selected), settings.ids.size(), _roster)
 
 func _tuning_visibility(open: bool) -> void:
 	tuning.visible = open
@@ -91,9 +96,10 @@ func _process(delta: float) -> void:
 	if not ui.in_garage():
 		_dragging = false
 		_orbit = 0.0
-	var goal := 2.19 + _orbit if ui.in_garage() else PI + 0.6 + sin(_time*0.13)*0.16
+	var goal := 2.19 + _orbit + _turn if ui.in_garage() else PI + 0.6 + sin(_time*0.13)*0.16
 	if ui.parallax_enabled() and not ui.in_garage():
 		goal += _mouse.x*0.08
+	_turn = lerpf(_turn, 0.0, 1.0 - exp(-delta * 4.0))
 	_angle = lerp_angle(_angle,goal,1.0-exp(-delta*(28.0 if _dragging else 9.0)))
 	_update_camera()
 
@@ -114,6 +120,16 @@ func _update_camera() -> void:
 func _on_action(action: String) -> void:
 	if _leaving or tuning.expanded:
 		return
+	if action.begins_with("pick:"):
+		var current := settings.ids.find(settings.selected)
+		var target := int(action.trim_prefix("pick:"))
+		if target >= 0 and target < settings.ids.size() and target != current:
+			if settings.select(settings.ids[target]):
+				_turn = 0.6 if target > current else -0.6
+				_preview()
+			else:
+				ui.selection_error = true
+		return
 	match action:
 		"tune":
 			if ui.in_garage():
@@ -121,6 +137,7 @@ func _on_action(action: String) -> void:
 		"previous", "next":
 			var index := settings.ids.find(settings.selected) + (-1 if action == "previous" else 1)
 			if settings.select(settings.ids[posmod(index, settings.ids.size())]):
+				_turn = 0.6 if action == "next" else -0.6
 				_preview()
 			else:
 				ui.selection_error = true

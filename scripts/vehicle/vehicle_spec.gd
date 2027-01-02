@@ -3,6 +3,13 @@ extends Resource
 @export_group("Garage")
 @export var title := ""
 @export var body_style := ""
+## Showroom data. Empty or zero means unknown, and the garage hides those fields.
+@export var brand := "MITYATA"
+@export var model_year := ""
+@export var horsepower := 0
+@export var top_speed_kmh := 0
+@export var drivetrain := "Задний"
+@export var description := ""
 @export_file("*.tscn") var visual_path := ""
 
 @export_group("Chassis")

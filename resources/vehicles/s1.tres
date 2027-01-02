@@ -11,6 +11,7 @@ engine_idle_sound = "res://assets/audio/s1_idle.wav"
 engine_load_sound = "res://assets/audio/s1_load.wav"
 title = "MITYATA S1"
 body_style = "Купе"
+description = "Купе MITYATA S1 с задним приводом. Собственная модель проекта."
 visual_path = "res://scenes/vehicles/coupe.tscn"
 mass_kg = 1450.0
 wheelbase = 2.65

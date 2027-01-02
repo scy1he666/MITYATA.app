@@ -3,6 +3,8 @@ extends "res://scripts/ui/hud_canvas.gd"
 signal action_requested(action: String)
 
 const RED := Color("#ff5848")
+const RIGHT_W := 400.0
+const CARD_FILL := Color("#142336")
 const ROWS := [
 	["play", "На трассу", ""],
 	["garage", "Гараж", "Выбор машины и тюнинг"],
@@ -35,6 +37,10 @@ var _tab_anim := 1.0
 var _setting_sel := 0
 var _hot := ""
 var _spec: Spec
+var _roster: Array = []
+var _bars := {}
+var _bar_goal := {}
+var _swap := 1.0
 var _index := 0
 var _count := 0
 var selection_error := false
@@ -55,8 +61,18 @@ func _ready() -> void:
 	_setup_sound()
 
 
-func show_car(spec: Spec, index: int, count: int) -> void:
+func show_car(spec: Spec, index: int, count: int, roster: Array = []) -> void:
+	# A new car fades in its text; the bars glide to the new values.
+	if not _spec or spec.title != _spec.title:
+		_swap = 0.0
 	_spec = spec
+	_roster = roster
+	_bar_goal = {
+		"torque": clampf(float(spec.peak_torque()) / 450.0, 0.0, 1.0),
+		"mass": clampf(spec.mass_kg / 2000.0, 0.0, 1.0),
+	}
+	if spec.horsepower > 0:
+		_bar_goal["power"] = clampf(float(spec.horsepower) / 300.0, 0.0, 1.0)
 	_index = index
 	_count = count
 	selection_error = false
@@ -111,6 +127,18 @@ func _play(kind: String) -> void:
 
 func _process(delta: float) -> void:
 	var animate := _intro < 1.0 or _tab_anim < 1.0
+	_swap = minf(1.0, _swap + delta / 0.3)
+	if _swap < 1.0:
+		animate = true
+	for key in _bar_goal:
+		var current: float = _bars.get(key, 0.0)
+		var goal: float = _bar_goal[key]
+		var next := lerpf(current, goal, 1.0 - exp(-delta * 9.0))
+		if absf(next - goal) < 0.002:
+			next = goal
+		if next != current:
+			animate = true
+		_bars[key] = next
 	_intro = minf(1.0, _intro + delta / 0.8)
 	_tab_anim = minf(1.0, _tab_anim + delta / 0.28)
 	for i in ROWS.size():
@@ -181,20 +209,29 @@ func _hit_button(point: Vector2) -> int:
 	return -1
 
 
+func _carousel_y() -> float:
+	return area.y - 190.0
+
+
 func _garage_buttons() -> Dictionary:
-	return {
-		"previous": Rect2(24, 77, 52, 56),
-		"next": Rect2(376, 77, 52, 56),
-		"back": Rect2(24, 442, 112, 54),
-		"tune": Rect2(148, 442, 112, 54),
-		"play": Rect2(272, 442, 156, 54)
+	var cy := _carousel_y()
+	var x0 := area.x - RIGHT_W
+	var buttons := {
+		"previous": Rect2(64, cy - 64, 40, 40),
+		"next": Rect2(112, cy - 64, 40, 40),
+		"back": Rect2(x0 + 32, area.y - 86, 100, 50),
+		"tune": Rect2(x0 + 140, area.y - 86, 100, 50),
+		"play": Rect2(x0 + 248, area.y - 86, 120, 50),
 	}
+	for i in _roster.size():
+		buttons["pick:%d" % i] = Rect2(64 + i * 196, cy, 180, 112)
+	return buttons
 
 
 func _garage_hit(point: Vector2) -> String:
 	var buttons := _garage_buttons()
 	for action in buttons:
-		if buttons[action].has_point(point - _panel_origin):
+		if buttons[action].has_point(point):
 			return action
 	return ""
 
@@ -244,14 +281,19 @@ func _click(point: Vector2) -> void:
 				else:
 					_activate()
 		"garage":
-			match _garage_hit(point):
-				"previous": _adjust(-1)
-				"next": _adjust(1)
-				"back": _back()
-				"tune":
-					_play("confirm")
-					action_requested.emit("tune")
-				"play": _activate()
+			var action := _garage_hit(point)
+			if action.begins_with("pick:"):
+				_play("move")
+				action_requested.emit(action)
+			else:
+				match action:
+					"previous": _adjust(-1)
+					"next": _adjust(1)
+					"back": _back()
+					"tune":
+						_play("confirm")
+						action_requested.emit("tune")
+					"play": _activate()
 		"settings":
 			var row := _hit_setting(point)
 			if row >= 0:
@@ -448,7 +490,7 @@ func _footer() -> void:
 	if _tab=="main":
 		text("↑   ↓    Выбор      ·      ←   →    Сменить карту",LEFT,area.y-64,16,MUTED,heavy)
 	if in_garage():
-		text("ЛКМ   /   Вращать машину", area.x * 0.68, area.y - 74, 16, WHITE, heavy, HORIZONTAL_ALIGNMENT_CENTER)
+		text("ЛКМ   /   Вращать машину", (area.x - RIGHT_W) * 0.5, area.y - 40.0, 16, WHITE, heavy, HORIZONTAL_ALIGNMENT_CENTER)
 	text("MITYATA  ·  v0.2", area.x - LEFT, area.y - 34.0, 12, Color(MUTED, 0.85), heavy, HORIZONTAL_ALIGNMENT_RIGHT)
 
 
@@ -465,50 +507,111 @@ func _tab_overlay() -> void:
 
 
 func _garage_panel(a: float) -> void:
-	var e := _ease(a)
-	_panel_origin = Vector2(LEFT - (1.0 - e) * 28, roundf((area.y - GARAGE_SIZE.y) * 0.5) + 22)
-	origin(_panel_origin)
-	card(Rect2(Vector2.ZERO, GARAGE_SIZE), Color(INK, 0.96 * e), 20.0)
-	card(Rect2(20, 0, GARAGE_SIZE.x - 40, 4), Color(AMBER, a), 2.0)
-	var white := Color(WHITE, a)
-	var muted := Color(MUTED, a)
-	var accent := Color(AMBER, a)
-	text("ГАРАЖ", 24, 51, 29, white, racing)
-	text("%02d   /   %02d" % [_index + 1, _count], 428, 49, 18, accent, heavy, HORIZONTAL_ALIGNMENT_RIGHT)
-	text(_spec.title, 226, 115, 28, white, heavy, HORIZONTAL_ALIGNMENT_CENTER)
-	text(_spec.body_style.to_upper() + "    /    ЗАДНИЙ ПРИВОД", 226, 164, 14, accent, heavy, HORIZONTAL_ALIGNMENT_CENTER)
-	var stats := [
-		["Масса", "%d кг" % _spec.mass_kg],
-		["Пиковый момент", "%d Н·м" % _spec.peak_torque()],
-		["Передачи", "%d   /   АТ + МТ" % _spec.gears.size()],
-		["Главная пара", "%.2f" % _spec.final_drive],
-		["Угол выворота", "%d°" % _spec.max_lock_deg]
-	]
-	for i in stats.size():
-		var y := 189 + i * 41
-		draw_rect(Rect2(24, y, 404, 1), Color(HAIRLINE, HAIRLINE.a * a))
-		text(stats[i][0], 24, y + 27, 17, muted)
-		text(stats[i][1], 428, y + 27, 18, white, heavy, HORIZONTAL_ALIGNMENT_RIGHT)
-	var hint := "A / D   Машина      ·      T   Тюнинг      ·      Enter   Старт"
-	text("Не удалось сохранить выбор" if selection_error else hint, 226, 419, 14,
-		RED if selection_error else muted, heavy, HORIZONTAL_ALIGNMENT_CENTER)
 	var buttons := _garage_buttons()
-	for key in buttons:
+	_garage_info(a)
+	_garage_carousel(_ease(a), buttons)
+	_garage_actions(a, buttons)
+
+
+func _garage_info(a: float) -> void:
+	var k := a * _swap
+	var x0 := area.x - RIGHT_W
+	var lx := x0 + 32.0
+	var w := RIGHT_W - 64.0
+	draw_rect(Rect2(x0, 0.0, RIGHT_W, area.y), Color(INK, 0.9 * a))
+	draw_rect(Rect2(x0, 0.0, 1.0, area.y), Color(HAIRLINE, HAIRLINE.a * a))
+	logo(Vector2(lx, 38.0), 1.0)
+	text(_spec.brand.to_upper(), lx, 112.0, 14, Color(MUTED, k), heavy)
+	text(_spec.title, lx, 164.0, 34, Color(WHITE, k), racing)
+	text(_spec.body_style.to_upper(), lx, 194.0, 14, Color(AMBER, k), heavy)
+	card(Rect2(lx, 212.0, w, 38.0), Color(AMBER, k), 10.0)
+	text("ВЫБРАННАЯ МАШИНА", lx + w * 0.5, 237.0, 15, Color(INK, k), heavy, HORIZONTAL_ALIGNMENT_CENTER)
+	var fields: Array = []
+	if _spec.horsepower > 0:
+		fields.append(["power", "МОЩНОСТЬ", "%d Л.С." % _spec.horsepower])
+	fields.append(["torque", "ПИКОВЫЙ МОМЕНТ", "%d Н·М" % _spec.peak_torque()])
+	fields.append(["mass", "МАССА", "%d КГ" % _spec.mass_kg])
+	var y := 276.0
+	for field in fields:
+		text(field[1], lx, y + 14.0, 13, Color(MUTED, k), heavy)
+		text(field[2], lx + w, y + 16.0, 18, Color(WHITE, k), heavy, HORIZONTAL_ALIGNMENT_RIGHT)
+		draw_rect(Rect2(lx, y + 28.0, w, 4.0), Color(HAIRLINE, HAIRLINE.a * k))
+		var fill: float = _bars.get(field[0], 0.0)
+		if fill > 0.01:
+			card(Rect2(lx, y + 28.0, w * fill, 4.0), Color(AMBER, k), 2.0)
+		y += 54.0
+	y += 10.0
+	var tiles: Array = []
+	if _spec.top_speed_kmh > 0:
+		tiles.append(["СКОРОСТЬ", "%d КМ/Ч" % _spec.top_speed_kmh])
+	if _spec.model_year != "":
+		tiles.append(["ВЫПУСК", _spec.model_year])
+	if _spec.drivetrain != "":
+		tiles.append(["ПРИВОД", _spec.drivetrain.to_upper()])
+	if not tiles.is_empty():
+		var tw: float = (w - 8.0 * (tiles.size() - 1)) / float(tiles.size())
+		for i in tiles.size():
+			var tx := lx + i * (tw + 8.0)
+			card(Rect2(tx, y, tw, 62.0), Color(CARD_FILL, 0.9 * k), 10.0)
+			text(tiles[i][0], tx + 12.0, y + 22.0, 11, Color(MUTED, k), heavy)
+			text(tiles[i][1], tx + 12.0, y + 48.0, 17, Color(WHITE, k), heavy)
+		y += 78.0
+	if _spec.description != "":
+		for line in _wrap(_spec.description, w, 15).slice(0, 5):
+			text(line, lx, y + 16.0, 15, Color(MUTED, k), normal)
+			y += 22.0
+
+
+func _wrap(value: String, width: float, px: int) -> Array:
+	var lines: Array = []
+	var line := ""
+	for word in value.split(" "):
+		var trial := word if line.is_empty() else line + " " + word
+		if normal.get_string_size(trial, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > width and not line.is_empty():
+			lines.append(line)
+			line = word
+		else:
+			line = trial
+	if not line.is_empty():
+		lines.append(line)
+	return lines
+
+
+func _garage_carousel(a: float, buttons: Dictionary) -> void:
+	var cy := _carousel_y()
+	for key in ["previous", "next"]:
 		var rect: Rect2 = buttons[key]
 		var hot: bool = _hot == key
-		var tint := Color(INK, a) if hot or key == "play" else white
-		var fill := Color("#233449", a)
-		if hot or key == "play":
-			fill = white if hot and key == "play" else accent
-		card(rect, fill, 12.0)
+		card(rect, Color(CARD_FILL, a).lightened(0.18 if hot else 0.0), 10.0)
 		var c := rect.get_center()
-		if key == "previous" or key == "next":
-			var dx := 6.0 if key == "previous" else -6.0
-			draw_polyline(PackedVector2Array([c + Vector2(dx, -10), c - Vector2(dx, 0), c + Vector2(dx, 10)]), tint, 3.0, true)
-		else:
-			var label := "НА ТРАССУ" if key == "play" else ("ТЮНИНГ" if key == "tune" else "НАЗАД")
-			text(label, c.x, c.y + 7, 18, tint, heavy, HORIZONTAL_ALIGNMENT_CENTER)
-	origin(Vector2.ZERO)
+		var dx := 5.0 if key == "previous" else -5.0
+		draw_polyline(PackedVector2Array([c + Vector2(dx, -8), c - Vector2(dx, 0), c + Vector2(dx, 8)]), Color(WHITE, a), 2.5, true)
+	text("%02d / %02d" % [_index + 1, _count], 170.0, cy - 38.0, 20, Color(AMBER, a), heavy)
+	for i in _roster.size():
+		var rect: Rect2 = buttons["pick:%d" % i]
+		var selected: bool = i == _index
+		var hot: bool = _hot == "pick:%d" % i
+		var fill := Color(CARD_FILL, 0.92 * a)
+		if hot:
+			fill = fill.lightened(0.1)
+		card(rect, fill, 14.0)
+		if selected:
+			rounded_outline(rect, 14.0, Color(AMBER, a))
+		text("%02d" % (i + 1), rect.position.x + 14.0, rect.position.y + 24.0, 13, Color(AMBER if selected else MUTED, a), heavy)
+		text(_roster[i], rect.position.x + 14.0, rect.end.y - 22.0, 16, Color(WHITE, a), heavy)
+
+
+func _garage_actions(a: float, buttons: Dictionary) -> void:
+	for key in ["back", "tune", "play"]:
+		var rect: Rect2 = buttons[key]
+		var primary: bool = key == "play"
+		var fill := Color(AMBER, a) if primary else Color(CARD_FILL, a)
+		if _hot == key:
+			fill = fill.lightened(0.18)
+		card(rect, fill, 12.0)
+		var tint := Color(INK, a) if primary else Color(WHITE, a)
+		var label := "ВЫБРАТЬ" if primary else ("ТЮНИНГ" if key == "tune" else "НАЗАД")
+		text(label, rect.get_center().x, rect.get_center().y + 6.0, 17, tint, heavy, HORIZONTAL_ALIGNMENT_CENTER)
 
 
 func _settings_panel(a: float) -> void:

@@ -62,11 +62,11 @@ func _start() -> void:
 	_key(KEY_ENTER)
 	await _wait(42)
 	_check(ui.in_garage(), "Open garage")
-	_click((ui._panel_origin + Vector2(400, 105)) * ui._scale_factor)
+	_click(ui._garage_buttons()["next"].get_center() * ui._scale_factor)
 	await _wait(8)
 	_check(current_scene.settings.selected == "lada", "Click next")
 	await _shot("garage")
-	_click((ui._panel_origin + Vector2(300, 465)) * ui._scale_factor)
+	_click(ui._garage_buttons()["play"].get_center() * ui._scale_factor)
 	await _wait(14)
 	current_scene.audio.muted = true
 	_check(current_scene.car.car_id == "lada" and current_scene.car.mass == 1050, "Start selected car")
