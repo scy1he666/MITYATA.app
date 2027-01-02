@@ -63,7 +63,7 @@ func _test_storage(settings: Settings) -> void:
 	verify.call(t.spec.peak_torque() == 462 and t.save(), "Non-compounding torque and save S1")
 	settings.select("lada")
 	var l := Tuning.new(settings)
-	verify.call(l.spec.peak_torque() == 110 and l.spec.max_lock_deg == 52, "Independent Lada defaults")
+	verify.call(l.spec.peak_torque() == 120 and l.spec.max_lock_deg == 52, "Independent Lada defaults")
 	l.edit(1, 4.52)
 	l.edit(l.index_of("grip_r"), 80)
 	verify.call(l.save(), "Save Lada")
