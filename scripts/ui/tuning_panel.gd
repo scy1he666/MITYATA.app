@@ -30,6 +30,8 @@ var _hover := Vector2(-1, -1)
 var _confirm := false
 var _message := ""
 var _failed := false
+# Global row index whose description card is open, -1 when closed.
+var _help := -1
 
 func bind(tuning: Tuning) -> void:
 	setup = tuning
@@ -170,6 +172,12 @@ func _press(point: Vector2) -> void:
 	elif RESET.has_point(point):
 		_confirm = not _confirm
 	else:
+		var icon := _help_hit(point)
+		if icon >= 0:
+			_help = -1 if _help == icon else icon
+			queue_redraw()
+			return
+		_help = -1
 		for i in Tuning.TABS.size():
 			if _tab_rect(i).has_point(point):
 				_choose_tab(i)
@@ -289,7 +297,31 @@ func _draw() -> void:
 		text(Tuning.TABS[i], rect.get_center().x, 97, px, WHITE if active else MUTED, heavy, HORIZONTAL_ALIGNMENT_CENTER)
 	for i in _count():
 		_draw_slider(i)
+	if _help >= 0 and setup.rows[_help].tab == tab:
+		_draw_help(_help)
 	_draw_actions()
+
+
+# Info icon right after the row label.
+func _help_icon(local_row: int) -> Rect2:
+	var label: String = setup.rows[_global(local_row)].label
+	var x := 22.0 + normal.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x + 18.0
+	return Rect2(x - 10.0, ROW_Y + local_row * ROW_H + 9.0, 20.0, 20.0)
+
+
+func _help_hit(point: Vector2) -> int:
+	for i in _count():
+		if _help_icon(i).has_point(point):
+			return _global(i)
+	return -1
+
+
+func _draw_help(index: int) -> void:
+	var row := setup.rows[index]
+	var rect := Rect2(22, 484, 388, 104)
+	card(rect, Color(INK, 0.98), 12.0)
+	text(row.label, 36, 508, 15, AMBER, heavy)
+	draw_multiline_string(normal, Vector2(36, 530), Tuning.HELP.get(row.key, ""), HORIZONTAL_ALIGNMENT_LEFT, 360, 14, -1, Color(WHITE, 0.92))
 
 func _draw_toggle() -> void:
 	card(TOGGLE, DARK if TOGGLE.has_point(_hover) else PANEL, 14.0)
@@ -312,6 +344,11 @@ func _draw_slider(local_row: int) -> void:
 	var x := 28 + RAIL * inverse_lerp(row.lo, row.hi, value)
 	var base := 28 + RAIL * inverse_lerp(row.lo, row.hi, row.base)
 	text(row.label, 22, y + 22, 17, WHITE if hot else MUTED)
+	var icon := _help_icon(local_row)
+	var open := _help == index
+	var lit := open or icon.has_point(_hover)
+	draw_arc(icon.get_center(), 9.0, 0.0, TAU, 24, AMBER if lit else MUTED, 1.5, true)
+	text("i", icon.get_center().x, icon.get_center().y + 5.0, 13, AMBER if lit else MUTED, heavy, HORIZONTAL_ALIGNMENT_CENTER)
 	text(setup.formatted(index), 410, y + 22, 17, AMBER if not is_equal_approx(value, row.base) else WHITE, heavy, HORIZONTAL_ALIGNMENT_RIGHT)
 	card(Rect2(28, y + 40, RAIL, 5), Color("#44566c"), 2.5)
 	card(Rect2(28, y + 40, x - 28, 5), AMBER, 2.5)
