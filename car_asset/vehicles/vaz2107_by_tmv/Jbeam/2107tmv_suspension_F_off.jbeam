@@ -1,0 +1,775 @@
+{
+"2107tmv_suspension_F_off": {
+    "information":{
+        "authors":"тимаев",
+        "name":"OffRoad Independent Front Suspension",
+        "value":500,
+    },
+    "slotType" : "2107tmv_suspension_F",
+    "slots": [
+        ["type",                "default",              "description"],
+        ["2107tmv_brake_F_off",     "2107tmv_brake_F_off",      "Front Brakes"],
+        //The case() is for backwards compatibility for old configs that use "trackwidth_F" variable.
+        //To change the base track width, edit the trackoffset_F offset in the expression.
+        ["wheel_F_4",           "", "Front Wheels",   {"nodeOffset":{"x":"$=case($trackwidth_F == nil, $trackoffset_F+0.20, $trackwidth_F)", "y":-1.189, "z":0.077758},"coreSlot":true}],
+        ["2107tmv_wheeldata_F", "2107tmv_wheeldata_F",  "Front Spindles", {"coreSlot":true}],
+        ["2107tmv_spring_F_off",    "2107tmv_spring_F_off",     "Front Springs"],
+        ["2107tmv_shock_F_off",     "2107tmv_shock_F_off",      "Front Shocks"],
+        ["2107tmv_swaybar_F3_off",  "2107tmv_swaybar_F3_off",   "Front Sway Bar"],
+        ["2107tmv_steering_off",  "2107tmv_steering_off",     "Steering"],
+        ["2107tmv_differential_F_off", "2107tmv_differential_F_off",  "Front Diffiretial"],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$camber_F", "range", "", "Wheel Alignment", 0.998, 0.55, 1.05, "Camber Adjust", "Adjusts the wheel camber angle", {"subCategory":"Front"}],
+        ["$caster_F", "range", "", "Wheel Alignment", 1, 1.015, 0.985, "Caster Adjust", "Adjusts forward rake of the steering axis", {"subCategory":"Front"}],
+        ["$trackoffset_F", "range", "+m", "Wheels", 0.015, 0.015, 0.077, "Wheel Offset", "Spacing of the wheel from the hub", {"stepDis":0.001,"subCategory":"Front"}],
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_upperarm_F_off", ["2107tmv_uppermounts_a_F","2107tmv_uppermounts_b_F","2107tmv_upperarm_F"]],
+        ["2107tmv_lowerarm_F_off", ["2107tmv_lowermounts_a_F","2107tmv_lowermounts_b_F","2107tmv_lowerarm_F"]],
+        ["2107tmv_hubs_F_off", ["2107tmv_hub_F","2107tmv_lowerarm_F","2107tmv_upperarm_F"]],
+        //["2107tmv_wheelhub_L", ["2107tmv_hub_F","2107tmv_lowerarm_F","2107tmv_upperarm_F"]],
+        ["2107tmv_subframe_off",  ["2107tmv_subframe_F"]],
+        //шаровые
+        ["2107tmv_shar_low_off", ["2107tmv_hub_F","2107tmv_lowerarm_F"]],
+        ["2107tmv_shar_up_off", ["2107tmv_hub_F","2107tmv_upperarm_F"]],
+        //защита(временно)
+        //["2107tmv_zashita",  ["2107tmv_subframe_F"]],
+    ],
+    "nodes": [
+         ["id",   "posX",  "posY",  "posZ"],
+         //--FRONT SUBFRAME--
+         //front suspension axis points
+         //lower
+         {"collision":true},
+         {"selfCollision":true},
+         {"nodeWeight":5.1084},
+         {"group":["2107tmv_subframe_F", "2107tmv_lowermounts_a_F"]},
+         ["fx1r",-0.31290,-1.3562, 0.0413],
+         ["fx1l", 0.31290,-1.3562, 0.0413],
+         {"group":["2107tmv_subframe_F", "2107tmv_lowermounts_b_F"]},
+         ["fx2r",-0.31290,-1.0655, 0.0413],
+         ["fx2l", 0.31290,-1.0655, 0.0413],
+         //upper
+         {"nodeWeight":4.257},
+         {"selfCollision":false},
+         {"group":["2107tmv_subframe_F", "2107tmv_uppermounts_a_F"]},
+         ["fx3r",-0.3126,-1.3503, 0.2385],
+         ["fx3l", 0.3126,-1.3503, 0.2385],
+         {"group":["2107tmv_subframe_F", "2107tmv_uppermounts_b_F"]},
+         ["fx4r",-0.3126,-1.0646, 0.2385, {"selfCollision":false}],
+         ["fx4l", 0.3126,-1.0646, 0.2385, {"selfCollision":false}],
+         
+         //top of shock
+         {"nodeWeight":6.149},
+         {"group":["2107tmv_subframe_F", "2107tmv_shocktop_F"]},
+         ["fs1r",-0.3881,-1.20370, 0.4716],
+         ["fs1l", 0.3881,-1.20370, 0.4716],
+
+         //--FRONT INDEPENDENT SUSPENSION--
+         //independent suspension
+         {"selfCollision":false},
+         {"collision":true},
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         //front hub
+         {"nodeWeight":1.419},
+         {"group":"2107tmv_hub_F"},
+         ["fw2r",-0.7374,-1.05340, 0.1013],
+         ["fw2l", 0.7374,-1.05340, 0.1013],
+         //this is the steering axis
+         {"nodeWeight":4.9665},
+         {"group":"2107tmv_lowerarm_F"},
+         ["fh1r",-0.6362,-1.20380, 0.0011],
+         ["fh1l", 0.6362,-1.20380, 0.0011],
+         {"nodeWeight":3.784},
+         {"group":"2107tmv_upperarm_F"},
+         ["fh2r",-0.6362,-1.20370, 0.1954],
+         ["fh2l", 0.6362,-1.20370, 0.1954],
+         //tie rod goes here
+         {"nodeWeight":4.257},
+         {"group":["2107tmv_tierod_F", "2107tmv_hub_F"]},
+         //
+         ["fh3r",-0.601,-1.016, 0.105],
+         ["fh3l", 0.601,-1.016, 0.105],
+         {"selfCollision":false},
+         {"collision":true},
+         //bottom of shock
+         {"nodeWeight":5.676},
+         {"group":"2107tmv_shockbottom_F"},
+         ["fh4r",-0.49480,-1.20790, -0.0149],
+         ["fh4l", 0.49480,-1.20790, -0.0149],
+         {"collision":false},
+         {"group":""},
+         //["fh6r", -0.50, -1.29, 0.36],
+         //["fh6l", 0.50, -1.29, 0.36],
+         //extra hub rigidification node
+         {"nodeWeight":3.5475},
+         {"group":"2107tmv_hub_F"},
+         ["fh5r",-0.7374,-1.33200, 0.1016],
+         ["fh5l", 0.7374,-1.33200, 0.1016],
+         {"group":""},
+         {"collision":true},
+         ["fh4r_c",-0.5089,-1.1979, -0.0499],
+         ["fh4l_c", 0.5089,-1.1979, -0.0499],
+         {"collision":false},
+         ["fdsh1",-0.0024,-1.0450, 0.1284],
+    ],
+    "torsionbars": [
+        ["id1:", "id2:", "id3:", "id4:"],
+        //rigidify steering arm
+        {"spring":200000, "damp":0, "deform":25000, "strength":100000},
+        ["fw1rr", "fw1r", "fh1r", "fh3r"],
+        ["fw1ll", "fw1l", "fh1l", "fh3l"],
+        //rigidify lower shock mount
+        {"spring":1000000, "damp":0, "deform":75000, "strength":1000000},
+        ["fh4r", "fx1r", "fx2r", "fh1r"],
+        ["fh4l", "fx1l", "fx2l", "fh1l"],
+    ],
+    "beams": [
+          ["id1:",  "id2:"],
+          //--FRONT SUBFRAME--
+          {"beamSpring":3762752.4,"beamDamp":60.63},
+          {"beamDeform":21500,"beamStrength":"FLT_MAX"},
+          //diff node
+          ["fx1l","fdsh1"],
+          ["fx1r","fdsh1"],
+          ["fx2r","fdsh1"],
+          ["fx2l","fdsh1"],
+          ["fx3l","fdsh1"],
+          ["fx3r","fdsh1"],
+          ["fdsh1","fx4r"],
+          ["fx4l","fx4l"],
+          ["fdsh1","fx4l"],
+
+          //crossmember lengthwise
+          {"deformLimitExpansion":1.1},
+          ["fx3l",  "fx4l"],
+          ["fx1l",  "fx2l"],
+          ["fx1r",  "fx2r"],
+          ["fx3r",  "fx4r"],
+          //crossmember widthwise
+          ["fx3l",  "fx1l"],
+          ["fx1l",  "fx1r"],
+          ["fx1r",  "fx3r"],
+          ["fx4l",  "fx2l"],
+          ["fx2l",  "fx2r"],
+          ["fx2r",  "fx4r"],
+          //crossing
+          {"beamDeform":12900,"beamStrength":"FLT_MAX"},
+          {"deformLimitExpansion":""},
+          ["fx1l",  "fx2r"],
+          ["fx1r",  "fx2l"],
+          ["fx3l",  "fx2l"],
+          ["fx4l",  "fx1l"],
+          ["fx1r",  "fx4r"],
+          ["fx3r",  "fx2r"],
+          //corners
+          {"beamDeform":10320,"beamStrength":"FLT_MAX"},
+          ["fx4r",  "fx2l"],
+          ["fx3r",  "fx1l"],
+          ["fx3l",  "fx1r"],
+          ["fx4l",  "fx2r"],
+          ["fx3r",  "fx2l"],
+          ["fx4r",  "fx1l"],
+          ["fx3l",  "fx2r"],
+          ["fx4l",  "fx1r"],
+          //upper shock mount
+          {"deformLimitExpansion":1.1},
+          {"beamSpring":4515152.4,"beamDamp":60.63},
+          {"beamDeform":21500,"beamStrength":"FLT_MAX"},
+          ["fs1r",  "fx3r"],
+          ["fs1r",  "fx4r"],
+          ["fs1r",  "fx1r"],
+          ["fs1r",  "fx2r"],
+          ["fs1l",  "fx3l"],
+          ["fs1l",  "fx4l"],
+          ["fs1l",  "fx1l"],
+          ["fs1l",  "fx2l"],
+          {"beamSpring":2257952.4,"beamDamp":60.63},
+          {"deformLimitExpansion":""},
+          ["fs1r",  "fx2l"],
+          ["fs1r",  "fx1l"],
+          ["fs1l",  "fx2r"],
+          ["fs1l",  "fx1r"],
+
+          //attach to body
+          {"beamSpring":3010352.4,"beamDamp":145.512},
+          {"beamDeform":8600,"beamStrength":541800},
+          //front
+          {"breakGroup":"subframemount_FFR"},
+          ["fx1r",  "f10rr"],
+          ["fx1r",  "f11rr"],
+          ["fx1r",  "f12rr"],
+          ["fx1r",  "f12"],
+          ["fx1r",  "f17rr"],
+          {"breakGroup":"subframemount_FFL"},
+          ["fx1l",  "f10ll"],
+          ["fx1l",  "f11ll"],
+          ["fx1l",  "f12ll"],
+          ["fx1l",  "f12"],
+          ["fx1l",  "f17ll"],
+          //rear
+          {"beamSpring":3010352.4,"beamDamp":145.512},
+          {"beamDeform":8600,"beamStrength":541800},
+          {"breakGroup":"subframemount_FRR"},
+          ["fx2r",  "f10rr"],
+          ["fx2r",  "f11rr"],
+          ["fx2r",  "c3r"],
+          ["fx2r",  "f1r"],
+          ["fx2r",  "f1l"],
+          ["fx2r",  "c3l"],
+          ["fx2r",  "f17rr"],
+          {"breakGroup":"subframemount_FRL"},
+          ["fx2l",  "f10ll"],
+          ["fx2l",  "f11ll"],
+          ["fx2l",  "c3l"],
+          ["fx2l",  "f1l"],
+          ["fx2l",  "f1r"],
+          ["fx2l",  "c3r"],
+          ["fx2l",  "f17ll"],
+          {"breakGroup":""},
+
+
+          //FRONT SUSPENSION
+          //double wishbone suspension
+          {"deformLimitExpansion":1.1},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+          {"beamDeform":81528,"beamStrength":538704},
+          {"beamSpring":1129352.4,"beamDamp":80.84},
+          //front hub
+          ["fh1r",  "fh2r"],
+          ["fh1l",  "fh2l"],
+          ["fh1r",  "fh3r"],
+          ["fh1l",  "fh3l"],
+          ["fh2r",  "fh3r"],
+          ["fh2l",  "fh3l"],
+          ["fh1r",  "fh5r"],
+          ["fh1l",  "fh5l"],
+          ["fh2r",  "fh5r"],
+          ["fh2l",  "fh5l"],
+          ["fh3r",  "fh5r"],
+          ["fh3l",  "fh5l"],
+
+          //advanced collision nodes
+          ["fh1l","fh4l_c"],
+          ["fx2l","fh4l_c"],
+          ["fx1l","fh4l_c"],
+          ["fh4l","fh4l_c"],
+
+          ["fh1r","fh4r_c"],
+          ["fx2r","fh4r_c"],
+          ["fx1r","fh4r_c"],
+          ["fh4r","fh4r_c"],
+
+          {"beamSpring":2257952.4,"beamDamp":60.63},
+          ["fh1r",  "fw2r"],
+          ["fh2r",  "fw2r"],
+          ["fh3r",  "fw2r"],
+          ["fh1l",  "fw2l"],
+          ["fh2l",  "fw2l"],
+          ["fh3l",  "fw2l"],
+          ["fw2r",  "fh5r"],
+          ["fw2l",  "fh5l"],
+          //attach to wheel
+          {"beamSpring":3386552.4,"beamDamp":24.252},
+          {"beamDeform":73573,"beamStrength":365500},
+          {"optional":true},
+          {"breakGroup":"wheel_FR"},
+          ["fh1r",  "fw1r",  {"name":"axle_FR"}],
+          ["fh2r",  "fw1r"],
+          ["fh3r",  "fw1r",  {"beamSpring":753152.4,"beamDamp":24.252}],
+          ["fh1r",  "fw1rr"],
+          ["fh2r",  "fw1rr"],
+          ["fh3r",  "fw1rr", {"beamSpring":753152.4,"beamDamp":24.252}],
+          ["fw1r",  "fh5r"],
+          ["fw1rr", "fh5r"],
+          ["fw2r",  "fw1r",  {"beamSpring":2257952.4,"beamDamp":24.252}],
+          ["fw2r",  "fw1rr", {"beamSpring":2257952.4,"beamDamp":24.252}],
+          {"breakGroup":"wheel_FL"},
+          ["fh1l",  "fw1l",  {"name":"axle_FL"}],
+          ["fh2l",  "fw1l"],
+          ["fh3l",  "fw1l",  {"beamSpring":753152.4,"beamDamp":24.252}],
+          ["fh1l",  "fw1ll"],
+          ["fh2l",  "fw1ll"],
+          ["fh3l",  "fw1ll", {"beamSpring":2257952.4,"beamDamp":24.252}],
+          ["fw1l",  "fh5l"],
+          ["fw1ll", "fh5l"],
+          ["fw2l",  "fw1l",  {"beamSpring":753152.4,"beamDamp":40.42}],
+          ["fw2l",  "fw1ll", {"beamSpring":753152.4,"beamDamp":40.42}],
+          {"breakGroup":""},
+          {"optional":false},
+
+          //lower arm
+          {"beamSpring":6772352.4,"beamDamp":808.4},
+          {"beamDeform":47988,"beamStrength":285090},
+          ["fx2r",  "fh1r",  {"dampCutoffHz":500}],
+          ["fx1l",  "fh1l",  {"beamPrecompression":"$caster_FR","beamPrecompressionTime":0.5,"dampCutoffHz":500}],
+          ["fx2l",  "fh1l",  {"dampCutoffHz":500}],
+          ["fx1r",  "fh1r",  {"beamPrecompression":"$caster_FR","beamPrecompressionTime":0.5,"dampCutoffHz":500}],
+
+          {"beamSpring":1881752.4,"beamDamp":80.84},
+          ["fx2r",  "fh4r"],
+          ["fx2l",  "fh4l"],
+          ["fx1r",  "fh4r"],
+          ["fx1l",  "fh4l"],
+          ["fh1r",  "fh4r"],
+          ["fh1l",  "fh4l"],
+
+          //["fx2r","fh6r"],
+          //["fx2l","fh6l"],
+          //["fx1r","fh6r"],
+          //["fx1l","fh6l"],
+          //["fh1r","fh6r"],
+          //["fh1l","fh6l"],
+          //["fh4r","fh6r"],
+          //["fh4l","fh6l"],
+
+          //upper arm
+          {"beamSpring":6019952.4,"beamDamp":808.4},
+          {"beamDeform":36249,"beamStrength":219300},
+          ["fh2l",  "fx3l",  {"beamPrecompression":"$camber_FR","beamPrecompressionTime":0.5,"dampCutoffHz":500}],
+          ["fh2l",  "fx4l",  {"beamPrecompression":"$camber_FR","beamPrecompressionTime":0.5,"dampCutoffHz":500}],
+          ["fh2r",  "fx3r",  {"beamPrecompression":"$camber_FR","beamPrecompressionTime":0.5,"dampCutoffHz":500}],
+          ["fh2r",  "fx4r",  {"beamPrecompression":"$camber_FR","beamPrecompressionTime":0.5,"dampCutoffHz":500}],
+
+          //front limiters
+          {"deformLimitExpansion":""},
+          {"beamPrecompression":1, "beamType":"|BOUNDED", "beamLongBound":0.22, "beamShortBound":0.45},
+          {"beamSpring":0,"beamDamp":0,"beamDeform":556850,"beamStrength":5681160},
+          {"beamLimitSpring":5330000,"beamLimitDamp":20000},
+          //wheel anti invert
+          ["fh3r",  "fx1l"],
+          ["fh3l",  "fx1r"],
+          {"beamPrecompression":1, "beamType":"|BOUNDED", "beamLongBound":0.49, "beamShortBound":0.41},
+          ["fh3r",  "fx1r"],
+          ["fh3l",  "fx1l"],
+          {"beamPrecompression":1, "beamType":"|BOUNDED", "beamLongBound":0.59, "beamShortBound":0.49},
+          ["fw2r",  "fx1r"],
+          ["fw2l",  "fx1l"],
+          ["fw2r",  "fx3r"],
+          ["fw2l",  "fx3l"],
+          ["fh5r",  "fx2r"],
+          ["fh5l",  "fx2l"],
+          ["fh5r",  "fx4r"],
+          ["fh5l",  "fx4l"],
+
+          //firewall collide
+          {"beamPrecompression":0.5, "beamType":"|SUPPORT", "beamLongBound":3},
+          {"beamSpring":6019952.4,"beamDamp":404.2},
+          {"optional":true},
+          ["fw2r",  "c1r"],
+          ["fw2l",  "c1l"],
+          ["fw2r",  "c1rr"],
+          ["fw2l",  "c1ll"],
+
+          ["fw1rr", "f1rr"],
+          ["fw1r",  "f1rr"],
+          ["fw1r",  "c3r"],
+          ["fw1r",  "c3rr",  {"beamPrecompression":0.5}],
+          ["fw1ll", "f1ll"],
+          ["fw1l",  "f1ll"],
+          ["fw1l",  "c3l"],
+          ["fw1l",  "c3ll",  {"beamPrecompression":0.5}],
+          {"optional":false},
+
+          ["fh1r",  "c3r"],
+          ["fh1l",  "c3l"],
+          ["fh1r",  "f1r"],
+          ["fh1l",  "f1l"],
+          ["fh1r",  "f1rr"],
+          ["fh1l",  "f1ll"],
+          ["fh2r",  "c3r"],
+          ["fh2l",  "c3l"],
+          ["fh2r",  "c3rr"],
+          ["fh2l",  "c3ll"],
+          ["fh4r",  "f1rr"],
+          ["fh4l",  "f1ll"],
+
+          //front end collide
+          {"beamPrecompression":0.3, "beamType":"|SUPPORT", "beamLongBound":3},
+          ["fh1r",  "f13rr"],
+          ["fh1r",  "f12rr"],
+          ["fh1l",  "f13ll"],
+          ["fh1l",  "f12ll"],
+          ["fh2r",  "f13rr"],
+          ["fh2r",  "f12rr"],
+          ["fh2l",  "f13ll"],
+          ["fh2l",  "f12ll"],
+
+          //suspension travel hard limit
+          {"beamPrecompression":1, "beamType":"|BOUNDED", "beamLongBound":1, "beamShortBound":1},
+          {"beamSpring":0,"beamDamp":0,"beamDeform":17200,"beamStrength":172000},
+          {"beamLimitSpring":1001000,"beamLimitDamp":250},
+          ["fh1r",  "fx3r",  {"longBoundRange":0.017,"shortBoundRange":0.09,"boundZone":0.02,"beamLimitDampRebound":0,"dampCutoffHz":500}],
+          ["fh1l",  "fx3l",  {"longBoundRange":0.017,"shortBoundRange":0.09,"boundZone":0.02,"beamLimitDampRebound":0,"dampCutoffHz":500}],
+          ["fh1r",  "fx4r",  {"longBoundRange":0.017,"shortBoundRange":0.09,"boundZone":0.02,"beamLimitDampRebound":0,"dampCutoffHz":500}],
+          ["fh1l",  "fx4l",  {"longBoundRange":0.017,"shortBoundRange":0.09,"boundZone":0.02,"beamLimitDampRebound":0,"dampCutoffHz":500}],
+          ["fh2r",  "fx2r",  {"longBoundRange":0.09,"shortBoundRange":0.017,"boundZone":0.02,"beamLimitDampRebound":0,"dampCutoffHz":500}],
+          ["fh2r",  "fx1r",  {"longBoundRange":0.09,"shortBoundRange":0.017,"boundZone":0.02,"beamLimitDampRebound":0,"dampCutoffHz":500}],
+          ["fh2l",  "fx2l",  {"longBoundRange":0.09,"shortBoundRange":0.017,"boundZone":0.02,"beamLimitDampRebound":0,"dampCutoffHz":500}],
+          ["fh2l",  "fx1l",  {"longBoundRange":0.09,"shortBoundRange":0.017,"boundZone":0.02,"beamLimitDampRebound":0,"dampCutoffHz":500}],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"deformLimitExpansion":1.1},
+    ],
+    "triangles": [
+          ["id1:", "id2:", "id3:"],
+          {"triangleType":"NONCOLLIDABLE"},
+          //front subframe
+          ["fx1r", "fx2r", "fx2l"],
+          ["fx2l", "fx1l", "fx1r"],
+          ["fx3r", "fx4r", "fx2r"],
+          ["fx2r", "fx1r", "fx3r"],
+          ["fx3l", "fx1l", "fx2l"],
+          ["fx2l", "fx4l", "fx3l"],
+
+          //front suspension
+          
+          ["fx2r", "fx1r", "fh4r"],
+          ["fh1r", "fx2r", "fh4r"],
+          ["fh4r", "fx1r", "fh1r"],
+          ["fh2r", "fx3r", "fx4r"],
+          ["fh3r", "fh1r", "fw2r"],
+          ["fw2r", "fh1r", "fh5r"],
+          ["fw2r", "fh5r", "fh2r"],
+
+          ["fx1l", "fx2l", "fh4l"],
+          ["fx2l", "fh1l", "fh4l"],
+          ["fx1l", "fh4l", "fh1l"],
+          ["fx3l", "fh2l", "fx4l"],
+          ["fh1l", "fh3l", "fw2l"],
+          ["fh1l", "fw2l", "fh5l"],
+          ["fh5l", "fw2l", "fh2l"],
+          {"triangleType":"NORMALTYPE"},
+    ],
+
+    "pressureWheels": [
+            ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+            //cancel out brake properties
+            {"brakeTorque":0},
+            {"parkingTorque":0},
+            {"enableBrakeThermals":false},
+            {"brakeDiameter":false},
+            {"brakeMass":false},
+            {"brakeType":false},
+            {"rotorMaterial":false},
+            {"brakeVentingCoef":false},
+    ],
+    "quads":[
+        ["id1:","id2:","id3:","id4:"],
+        ["fx4l","fdsh1","fx4l","fx4l"],
+    ],
+},
+"2107tmv_spring_F_off": {
+    "information":{
+        "authors":"тимаев",
+        "name":"OffRoad Front Springs",
+        "value":150,
+    },
+    "slotType" : "2107tmv_spring_F_off",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_springs_F_off", ["2107tmv_shockbottom_F","2107tmv_shocktop_F"]],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$springheight_F", "range", "+m", "Suspension", 0, -0.04, 0.06, "Spring Height", "Raise or lower the suspension height", {"stepDis":0.005, "subCategory":"Front"}],
+        ["$spring_F", "range", "N/m", "Suspension", 75000, 25000, 150000, "Spring Rate", "Spring stiffness", {"stepDis":500, "subCategory":"Front"}]
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          //front springs
+          {"beamType":"|NORMAL"},
+          {"beamSpring":"$spring_F","beamDamp":0,"beamDeform":17200,"beamStrength":172000},
+          //IMPORTANT: if precompressionRange is ~= nil then it supersedes beamPrecompression.
+          //The case() is for backwards compatibility for old configs containing the "rideheight_F" variable.
+          //To change the base ride height, edit the springheight_F offset in the expression.
+          ["fh4r","fs1r", {"beamPrecompression":"$=$rideheight_F", "precompressionRange":"$=case($rideheight_F == nil, ($springheight_F+0.085)*0.7, '')",
+              "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01","colorFactor":0.45,"attackFactor":10,"volumeFactor":2.0,"decayFactor":10,"noiseFactor":0.01,"pitchFactor":0.7,"maxStress":4000}],
+          ["fh4l","fs1l", {"beamPrecompression":"$=$rideheight_F", "precompressionRange":"$=case($rideheight_F == nil, ($springheight_F+0.085)*0.7, '')",
+              "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01","colorFactor":0.45,"attackFactor":10,"volumeFactor":2.0,"decayFactor":10,"noiseFactor":0.01,"pitchFactor":0.7,"maxStress":4000}],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"2107tmv_shock_F_off": {
+    "information":{
+        "authors":"тимаев",
+        "name":"OffRoad Front Shocks",
+        "value":650,
+    },
+    "slotType" : "2107tmv_shock_F_off",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_shock_F_off", ["2107tmv_shockbottom_F","2107tmv_shocktop_F"]],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$damp_bump_F", "range", "N/m/s", "Suspension", 8000, 500, 15000, "Bump Damping", "Damper rate in compression", {"stepDis":100, "subCategory":"Front"}]
+        ["$damp_bump_F_fast", "range", "N/m/s", "Suspension", 16000, 500, 25000, "Fast Bump Damping", "Damper rate in fast compression", {"stepDis":100, "subCategory":"Front"}]
+        ["$damp_rebound_F", "range", "N/m/s", "Suspension", 12000, 500, 15000, "Rebound Damping", "Damper rate in extension", {"stepDis":100, "subCategory":"Front"}]
+    ],
+    "nodes": [
+         ["id", "posX", "posY", "posZ"],
+         //front independent suspension
+         {"selfCollision":false},
+         {"collision":true},
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         {"nodeWeight":6.622},
+         {"group":"2107tmv_lowerarm_F"},
+         //["fh1r", -0.6, -1.275, 0.23],
+         //["fh1l", 0.6, -1.275, 0.23],
+         {"selfCollision":false},
+         //top of shock
+         {"nodeWeight":6.622},
+         {"group":"2107tmv_shocktop_F"},
+         //["fs1r", -0.45, -1.235, 0.52],
+         //["fs1l",  0.45, -1.235, 0.52],
+         {"group":""},
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          //front shocks
+          {"beamPrecompression":1, "beamType":"|BOUNDED", "beamLongBound":1, "beamShortBound":1},
+          {"beamDeform":17200,"beamStrength":172000},
+          {"beamSpring":0,"beamDamp":"$damp_bump_F"},
+          {"beamLimitSpring":0,"beamLimitDamp":0},
+          ["fh4r", "fs1r", {"name":"shock_FR","beamDampRebound":"$damp_rebound_F","beamDampVelocitySplit":1.1,"beamDampFast":"$damp_bump_F_fast","beamDampReboundFast":"$damp_rebound_F","dampCutoffHz":500}],
+          ["fh4l", "fs1l", {"name":"shock_FL","beamDampRebound":"$damp_rebound_F","beamDampVelocitySplit":1.1,"beamDampFast":"$damp_bump_F_fast","beamDampReboundFast":"$damp_rebound_F","dampCutoffHz":500}],
+          //bump stop
+          {"beamSpring":0,"beamDamp":0},
+          {"beamLimitSpring":151000,"beamLimitDamp":10000},
+          ["fh1r", "fs1r", {"longBoundRange":0.1,"shortBoundRange":0.06,"boundZone":0.05,"beamLimitDampRebound":1000,"dampCutoffHz":500}],
+          ["fh1l", "fs1l", {"longBoundRange":0.1,"shortBoundRange":0.06,"boundZone":0.05,"beamLimitDampRebound":1000,"dampCutoffHz":500}],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"2107tmv_swaybar_F3_off": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Front Sway Bar",
+        "value":150,
+    },
+    "slotType" : "2107tmv_swaybar_F3_off",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_swaybar_F_off", ["2107tmv_subframe_F", "2107tmv_upperarm_F"]],
+    ],
+    "nodes": [
+         ["id",    "posX",  "posY",  "posZ"],
+         //anti-roll
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"group":""},
+         {"selfCollision":false},
+         {"collision":true},
+         {"nodeWeight":1.419},
+         //front anti-roll
+         ["arbfr",-0.47500,-1.29000, 0.28000],
+         ["arbfl", 0.47500,-1.29000, 0.28000],
+         {"group":""},
+    ],
+    "torsionbars": [
+        ["id1:", "id2:", "id3:", "id4:"],
+        //15mm 448
+        //16mm 579
+        //17mm 738
+        //18mm 928
+        //19mm 1152
+        {"spring":338, "damp":10, "deform":10000, "strength":9999999},
+        ["arbfr", "fx1r", "fx1l", "arbfl"],
+    ],
+    "beams": [
+          ["id1:",  "id2:"],
+          //--ANTI-ROLL--
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+          {"beamSpring":1881752.4,"beamDamp":80.84},
+          {"beamDeform":12900,"beamStrength":258000},
+          //end links
+          ["arbfr", "fh4r"],
+          ["arbfl", "fh4l"],
+          //rigids
+          ["arbfr", "fx1r"],
+          ["arbfl", "fx1l"],
+          ["arbfr", "fx1l"],
+          ["arbfl", "fx1r"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"2107tmv_steering_off": {
+    "information":{
+        "authors":"тимаев",
+        "name":"OffRoad Steering (LHD)",
+        "value":150,
+    },
+    "slotType" : "2107tmv_steering_off",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        //["2107tmv_tierod_F", ["2107tmv_tierod_F", "2107tmv_steeringbox"]],
+        ["2107tmv_tierod_M_off", ["2107tmv_tierod_F", "2107tmv_steeringbox"]],
+        //["2107tmv_steeringbox", ["2107tmv_steeringbox","2107tmv_floor"]],
+        //["2107tmv_idlerbracket", ["2107tmv_steeringbox","2107tmv_floor"]],
+        //["2107tmv_idler", ["2107tmv_steeringbar_F","2107tmv_steeringbox"]],
+        //["2107tmv_pitman", ["2107tmv_steeringbar_F","2107tmv_steeringbox"]],
+    ],
+    "rails": {
+        "steering_bar":{"links:":["fx8r", "fx8l"], "broken:":[], "looped":false, "capped":true},
+    },
+    "slidenodes": [
+        ["id:", "railName", "attached", "fixToRail", "tolerance", "spring", "strength", "capStrength"],
+        ["fx7r", "steering_bar", true, true, 0.0, 12001000, "FLT_MAX", "FLT_MAX"],
+        ["fx7l", "steering_bar", true, true, 0.0, 12001000, "FLT_MAX", "FLT_MAX"],
+    ],
+    "nodes": [
+         ["id",   "posX",  "posY",  "posZ"],
+         //--steering rod--
+         {"selfCollision":false},
+         {"collision":true},
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"nodeWeight":4.257},
+         {"group":"2107tmv_tierod_F"},
+         ["fx7r",-0.18500,-1.0418, 0.1495],
+         ["fx7l", 0.18500,-1.0418, 0.1495],
+         {"group":"2107tmv_steeringbar_F"},
+         {"nodeWeight":4.73},
+         ["fx8r",-0.29500,-1.0418, 0.1495],
+         ["fx8l", 0.29500,-1.0418, 0.1495, {"nodeWeight":2.365}],
+
+         //steering box
+         {"nodeWeight":3.311},
+         {"group":"2107tmv_steeringbox"},
+         ["fx5r",-0.290,-0.828, 0.223, {"nodeWeight":3.784}],
+         ["fx5l", 0.290,-0.828, 0.223],
+         ["fx6r",-0.290,-0.918, 0.412, {"nodeWeight":3.784}],
+         ["fx6l", 0.290,-0.918, 0.412],
+         {"group":""},
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$toe_FR", "range", "", "Wheel Alignment", 1.001, 0.99, 1.01, "Toe Adjust", "Adjusts the wheel toe-in angle", {"subCategory":"Front"}],
+        ["$steer_center_F", "range", "", "Wheel Alignment", 0, -0.002, 0.002, "Toe Left/Right Trim", "Fine tunes the centerpoint of the steering", {"subCategory":"Front"}]
+    ],
+    "beams": [
+            ["id1:", "id2:"],
+            
+            {"beamSpring":6019952.4,"beamDamp":80.84},
+            {"beamDeform":206400,"beamStrength":756800},
+            {"deformLimitExpansion":1.1},
+            //pitman arm
+            ["fx5r", "fx8r"],
+            ["fx6r", "fx8r"],
+            {"beamSpring":3762752.4},
+            ["fx5l", "fx8l"],
+            ["fx6l", "fx8l"],
+            //idler arm
+
+            //steering bar
+            {"beamSpring":10534352.4},
+            ["fx7r", "fx8r"],
+            ["fx7l", "fx8r"],
+            {"beamSpring":1881752.4},
+            ["fx7l", "fx8l"],
+            //tie rods
+            {"beamSpring":11286752.4,"beamDamp":64.672,"beamDeform":34400,"beamStrength":240800},
+            //{"beamPrecompression":1, "beamType":"|BOUNDED", "beamLongBound":0.2, "beamShortBound":1},
+            ["fh3r", "fx7r", {"beamPrecompression":"$=$toe_FR-$steer_center_F","beamPrecompressionTime":0.5}],
+            ["fh3l", "fx7l", {"beamPrecompression":"$=$toe_FR+$steer_center_F","beamPrecompressionTime":0.5}],
+            /*
+            //moe
+            {"beamPrecompression":1, "beamType":"|BOUNDED", "beamLongBound":1, "beamShortBound":1},
+            {"beamSpring":0,"beamDamp":0,"beamDeform":38700,"beamStrength":387000},
+            {"beamLimitSpring":12001000,"beamLimitDamp":1250},
+            ["fh3r", "fx7r",  {"beamPrecompression":"$=$toe_FR-$steer_center_F","beamPrecompressionTime":0.05,"longBoundRange":0.01,"shortBoundRange":0.01,"boundZone":0.01,"beamLimitDampRebound":0,"dampCutoffHz":500}],
+            ["fh3l", "fx7l",  {"beamPrecompression":"$=$toe_FR+$steer_center_F","beamPrecompressionTime":0.05,"longBoundRange":0.01,"shortBoundRange":0.01,"boundZone":0.01,"beamLimitDampRebound":0,"dampCutoffHz":500}],
+            ["fh3r", "fx7l",  {"beamPrecompression":"$=$toe_FR+$steer_center_F","beamPrecompressionTime":0.05,"longBoundRange":0.01,"shortBoundRange":0.01,"boundZone":0.01,"beamLimitDampRebound":0,"dampCutoffHz":500}],
+            ["fh3l", "fx7r",  {"beamPrecompression":"$=$toe_FR-$steer_center_F","beamPrecompressionTime":0.05,"longBoundRange":0.01,"shortBoundRange":0.01,"boundZone":0.01,"beamLimitDampRebound":0,"dampCutoffHz":500}],
+            */
+
+            {"beamPrecompression":1.0, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},//slidenode damping
+            {"deformLimitExpansion":""},
+            {"beamSpring":0,"beamDamp":121.26,"beamDeform":43000,"beamStrength":"FLT_MAX"},
+            {"breakGroup":"subframemount_FRR"},
+            ["fx7r", "fx4r"],
+            ["fx7r", "fx1r"],
+            {"breakGroup":"subframemount_FRL"},
+            ["fx7l", "fx4l"],
+            ["fx7l", "fx1l"],
+            {"breakGroup":""},
+            //steering damper
+            {"beamPrecompression":1.0, "beamType":"|BOUNDED", "beamLongBound":1.0, "beamShortBound":1.0},
+            {"beamDeform":104782.4,"beamStrength":36842.4},
+            {"beamLimitSpring":0,"beamLimitDamp":0},
+            {"beamSpring":0},
+            {"beamDamp":848.82},
+            ["fh3r", "fx1r", {"beamDampVelocitySplit":0.1,"beamDampFast":1500,"dampCutoffHz":1750}],
+            ["fh3l", "fx1l", {"beamDampVelocitySplit":0.1,"beamDampFast":1500,"dampCutoffHz":1750}],
+            ["fh5r", "fx2r", {"beamDampVelocitySplit":0.1,"beamDampFast":1500,"dampCutoffHz":1750}],
+            ["fh5l", "fx2l", {"beamDampVelocitySplit":0.1,"beamDampFast":1500,"dampCutoffHz":1750}],
+            ["fh3r", "fx3r", {"beamDampVelocitySplit":0.1,"beamDampFast":1500,"dampCutoffHz":1750}],
+            ["fh3l", "fx3l", {"beamDampVelocitySplit":0.1,"beamDampFast":1500,"dampCutoffHz":1750}],
+            ["fh5r", "fx4r", {"beamDampVelocitySplit":0.1,"beamDampFast":1500,"dampCutoffHz":1750}],
+            ["fh5l", "fx4l", {"beamDampVelocitySplit":0.1,"beamDampFast":1500,"dampCutoffHz":1750}],
+            {"beamPrecompression":1.0, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+
+            //steering arms attach
+            {"beamSpring":3386552.4,"beamDamp":101.05},
+            {"beamDeform":362920,"beamStrength":421400},
+            ["fx5r", "f1r"],
+            ["fx5r", "c3r"],
+            ["fx5r", "f1l"],
+            ["fx5r", "c3l"],
+
+            ["fx6r", "f1r"],
+            ["fx6r", "c3r"],
+            ["fx6r", "f1l"],
+            ["fx6r", "c3l"],
+
+            ["fx5l", "f1l"],
+            ["fx5l", "c3l"],
+            ["fx5l", "f1r"],
+            ["fx5l", "c3r"],
+
+            ["fx6l", "f1l"],
+            ["fx6l", "c3l"],
+            ["fx6l", "f1r"],
+            ["fx6l", "c3r"],
+
+            {"beamSpring":3386552.4,"beamDamp":101.05},
+            ["fx6r", "fx5r"],
+            ["fx6l", "fx5l"],
+            ["fx6r", "c4r"],
+            ["fx6l", "c4l"],
+            {"deformLimitExpansion":1.1},
+    ],
+    "triangles": [
+          ["id1:", "id2:", "id3:"],
+          {"triangleType":"NONCOLLIDABLE"},
+          ["fx6l", "fx8l", "fx5l"],
+          ["fx6r", "fx5r", "fx8r"],
+          ["fx7l", "fx5l", "fx8l"],
+          ["fx5r", "fx7r", "fx8r"],
+          {"triangleType":"NORMALTYPE"},
+    ],
+    "hydros": [
+            ["id1:","id2:"],
+            {"beamPrecompression":1.0, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+            {"beamSpring":5267552.4,"beamDamp":40.42,"beamDeform":"FLT_MAX","beamStrength":150500},
+            //["fx7r","fx2l", {"factor":-0.185,"steeringWheelLock":530, "inRate":1.25,"outRate":1.25}],
+            //["fx7l","fx2r", {"factor":0.185,"steeringWheelLock":530, "inRate":1.25,"outRate":1.25}],
+            {"beamPrecompression":1.0, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+    ],
+    "torsionHydros": [
+        ["id1:","id2:","id3:","id4:"],
+        {"spring":1100000, "damp":10, "deform":"FLT_MAX", "strength":170000},
+        ["fx8r","fx5r","fx6r","fx1r", {"factor":-0.46,"steeringWheelLock":520,"inRate":6,"outRate":6,"inputSource":"steering_input"}],
+        ["fx8l","fx5l","fx6l","fx1l", {"factor":-0.46,"steeringWheelLock":520,"inRate":6,"outRate":6,"inputSource":"steering_input"}],
+    ],
+    "input": {
+        "FFBcoef":"$=$ffbstrength*16",
+        //"FFBdeadzone":"$=$ffbdeadzone*16",
+    },
+}
+}

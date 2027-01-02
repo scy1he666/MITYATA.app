@@ -1,0 +1,42 @@
+{
+  "0-100 km/h": 16.0,
+  "0-100 mph": 99.9,
+  "0-200 km/h": 0.0,
+  "0-60 mph": 15.1,
+  "100-0 km/h": 46.5,
+  "100-200 km/h": 0.0,
+  "60-0 mph": 151.2,
+  "60-100 mph": 84.8,
+  "BoundingBox":[
+    [
+      -0.66,
+      -1.93,
+      -0.215
+    ],
+    [
+      1.3,
+      2.6,
+      1.14
+    ]
+  ],
+  "Braking G":0.886,
+  "Config Type":"Factory",
+  "Configuration":"2105 (Old)",
+  "Description":"A complectation of LADA 2105 for Russia",
+  "Drivetrain":"RWD",
+  "Fuel Type":"Gasoline",
+  "Induction Type":"NA",
+  "Off-Road Score":25,
+  "Population":2800000,
+  "Power":83,
+  "PowerPeakRPM":6000,
+  "Propulsion":"ICE",
+  "Top Speed":56.77944296,
+  "Torque":144,
+  "TorquePeakRPM":"3600 - 5700",
+  "Transmission":"Manual",
+  "Value":13000,
+  "Weight":1030,
+  "Weight/Power":5.80794702,
+  "defaultPaintName1":"Green (325) 'Липа зелёная' "
+}

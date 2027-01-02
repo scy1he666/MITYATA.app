@@ -1,0 +1,873 @@
+{
+"2107tmv_licenseplate_F_f": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Front EU License Plate",
+        "value":0,
+    },
+    "slotType" : "2107tmv_licenseplate_F_f",
+    "licenseplateFormat": "52-11",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["licenseplate-52-11-r4", ["2107tmv_fascia"],[],{"pos":{"x":0.0, "y":-1.822, "z":0.391}, "rot":{"x":13, "y":0, "z":5.3}, "scale":{"x":1, "y":1, "z":1}}],
+        ],
+},
+
+"2107tmv_licenseplate_F_EU_us": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Front EU License Plate",
+        "value":0,
+    },
+    "slotType" : "2107tmv_licenseplate_F_us",
+    "licenseplateFormat": "52-11",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["licenseplate-52-11", ["2107tmv_licenseplate_f"],[],{"pos":{"x":0.0, "y":-1.825, "z":0.394}, "rot":{"x":-18, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+         //     2107tmv_ramka_nomer_in    ["2107tmv_ramka_r", ["2107tmv_licenseplate_f"],[],{"pos":{"x":0.0, "y":-1.830, "z":0.391}, "rot":{"x":-18, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+         //["2107tmv_numer_r", ["2107tmv_licenseplate_f"],[],{"pos":{"x":0.0, "y":-1.830, "z":0.391}, "rot":{"x":-18, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+         ["licenseplate-52-11", ["2107tmv_licenseplate_f"],[],{"pos":{"x":0.0, "y":-1.825, "z":0.394}, "rot":{"x":-18, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1},"materialOverride":[["licenseplate-52-11","2107tmv_ramka_nomer_in"]]}],        
+        ],
+    "nodes": [
+         ["id",   "posX",  "posY",  "posZ"],
+         //--HEADLIGHT--
+         //right
+         {"selfCollision":true},
+         {"collision":true},
+         {"nodeMaterial":"|NM_PLASTIC"},
+         {"frictionCoef":0.5},
+         {"nodeWeight":0.86},
+         {"group":"2107tmv_licenseplate_f"},
+         ["ne1r", 0.26150,-1.85510, 0.45240],
+         ["ne3r", 0.25910,-1.85120, 0.36030],
+         ["ne2r",-0.26200,-1.85500, 0.45240],
+         ["ne4r",-0.26200,-1.85130, 0.36030],
+         {"selfCollision":false},
+         {"collision":false},
+         ["ne5r", 0.00160,-1.78070, 0.41430],
+         {"collision":true},  
+         {"selfCollision":true},		 
+         {"group":""},
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          //--HEADLIGHT--
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":1505301.6,"beamDamp":77.4},
+          {"beamDeform":19620.9,"beamStrength":42763.5},
+          //headlight main shape
+          {"deformGroup":""},
+          {"deformLimitExpansion":1.1},
+          ["ne1r", "ne2r"],
+          ["ne3r", "ne4r"],
+          ["ne1r", "ne3r"],
+          ["ne2r", "ne4r"],
+          ["ne1r", "ne4r"],
+          ["ne2r", "ne3r"],
+          ["ne1r", "ne5r"],
+          ["ne2r", "ne5r"],
+          ["ne3r", "ne5r"],
+          ["ne4r", "ne5r"],
+
+          //attach
+          {"deformLimitExpansion":""},
+          {"disableTriangleBreaking":true},
+          {"beamSpring":502101.6,"beamDamp":77.4},
+          {"beamDeform":1715.7,"beamStrength":1715.7},
+          {"breakGroup":"platef1"},
+            ["ne2r", "us1r"],
+            ["ne4r", "us1rrr"],
+            ["ne3r", "us1lll"],
+            ["ne1r", "us1l"],
+            ["ne2r", "us1rrr"],
+           // ["us1r", "ne4r"],
+            ["ne1r", "us1lll"],
+            ["ne3r", "us1l"],
+            //["ne1r", "fb3"],
+            //["ne2r", "fb3"],
+
+
+
+          {"breakGroup":""},
+          {"deformGroup":""},
+
+          //headlight support beams
+          {"beamType":"|SUPPORT", "beamLongBound":4},
+          {"beamSpring":502101.6,"beamDamp":77.4},
+          {"beamDeform":10216.8,"beamStrength":255420},
+          {"optional":true},
+          //["ne2r","rd1r"],
+          //["ne4r","n4"],
+          //["ne1r","rd1r"],
+          {"optional":false},
+
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"deformLimitExpansion":1.1},
+    ],
+    "triangles": [
+            ["id1:", "id2:", "id3:"],
+            //right headlight
+            {"groundModel":"plastic"},
+            {"group":"2107tmv_licenseplate_f"},
+            {"dragCoef":3},
+            ["ne3r", "ne1r", "ne4r"],
+            ["ne4r", "ne1r", "ne2r"],
+
+            {"group":""},
+    ],	
+},
+
+
+
+
+
+
+
+
+
+
+
+    /////////////05
+    "2107tmv_licenseplate_F_EU_05": {
+        "information":{
+            "authors":"тимаев",
+            "name":"Front EU License Plate",
+            "value":0,
+        },
+        "slotType" : "2107tmv_licenseplate_F_05",
+        "licenseplateFormat": "52-11",
+        "flexbodies": [
+             ["mesh", "[group]:", "nonFlexMaterials"],
+             ["2107tmv_licenseplate_F_05", ["2107tmv_licenseplate_f"]],
+             //["2107tmv_ramka_r", ["2107tmv_licenseplate_f"],[],{"pos":{"x":0.0, "y":-1.837, "z":0.391}, "rot":{"x":6, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+             //["2107tmv_numer_r", ["2107tmv_licenseplate_f"],[],{"pos":{"x":0.0, "y":-1.837, "z":0.391}, "rot":{"x":6, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+            ],
+        "nodes": [
+             ["id",   "posX",  "posY",  "posZ"],
+             //--HEADLIGHT--
+             //right
+             {"selfCollision":true},
+             {"collision":true},
+             {"nodeMaterial":"|NM_PLASTIC"},
+             {"frictionCoef":0.5},
+             {"nodeWeight":0.86},
+             {"group":"2107tmv_licenseplate_f"},
+             ["ne1r", 0.262,-1.747, 0.373],
+             ["ne3r", 0.259,-1.779, 0.260],
+             ["ne2r",-0.262,-1.747, 0.373],
+             ["ne4r",-0.262,-1.779, 0.260],
+             {"selfCollision":false},
+             {"collision":false},
+             ["ne5r", 0.002,-1.696, 0.306],
+             {"collision":true},  
+             {"selfCollision":true},		 
+             {"group":""},
+        ],
+    "beams": [
+          ["id1:", "id2:"],
+          //--HEADLIGHT--
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":1505301.6,"beamDamp":77.4},
+          {"beamDeform":19620.9,"beamStrength":42763.5},
+          //headlight main shape
+          {"deformGroup":""},
+          {"deformLimitExpansion":1.1},
+          ["ne1r", "ne2r"],
+          ["ne3r", "ne4r"],
+          ["ne1r", "ne3r"],
+          ["ne2r", "ne4r"],
+          ["ne1r", "ne4r"],
+          ["ne2r", "ne3r"],
+          ["ne1r", "ne5r"],
+          ["ne2r", "ne5r"],
+          ["ne3r", "ne5r"],
+          ["ne4r", "ne5r"],
+
+          //attach
+          {"deformLimitExpansion":""},
+          {"disableTriangleBreaking":true},
+          {"beamSpring":502101.6,"beamDamp":77.4},
+          {"beamDeform":4295.7,"beamStrength":4295.7},
+          {"breakGroup":"platef1"},
+            ["ne2r", "fb1r"],
+            ["ne4r", "fb3r"],
+            ["ne3r", "fb3l"],
+            ["ne1r", "fb1l"],
+            ["ne2r", "fb3r"],
+            ["fb1r", "ne4r"],
+            ["ne1r", "fb3l"],
+            ["ne3r", "fb1l"],
+            ["ne1r", "fb3"],
+            ["ne2r", "fb3"],
+            
+            ["ne1r", "fb6r"],
+            ["ne3r", "fb6r"],
+            ["ne2r", "fb6r"],
+            ["ne4r", "fb6r"],
+            ["ne1l", "fb6l"],
+            ["ne3l", "fb6l"],
+            ["ne2l", "fb6l"],
+            ["ne4l", "fb6l"],
+
+          {"breakGroup":""},
+          {"deformGroup":""},
+
+          //headlight support beams
+          {"beamType":"|SUPPORT", "beamLongBound":4},
+          {"beamSpring":502101.6,"beamDamp":77.4},
+          {"beamDeform":10216.8,"beamStrength":255420},
+          {"optional":true},
+          //["ne2r","rd1r"],
+          //["ne4r","n4"],
+          //["ne1r","rd1r"],
+          {"optional":false},
+
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"deformLimitExpansion":1.1},
+    ],
+    "triangles": [
+            ["id1:", "id2:", "id3:"],
+            //right headlight
+            {"groundModel":"plastic"},
+            {"group":"2107tmv_licenseplate_f"},
+            {"dragCoef":3},
+            ["ne3r", "ne1r", "ne4r"],
+            ["ne4r", "ne1r", "ne2r"],
+
+            {"group":""},
+    ],	
+
+    },
+    "2107tmv_licenseplate_F_EU_05_upper": {
+        "information":{
+            "authors":"тимаев",
+            "name":"Front EU License Plate (On Bumper)",
+            "value":0,
+        },
+        "slotType" : "2107tmv_licenseplate_F_05",
+        "licenseplateFormat": "52-11",
+        "flexbodies": [
+             ["mesh", "[group]:", "nonFlexMaterials"],
+             ["2107tmv_licenseplate_F_05_upper", ["2107tmv_licenseplate_f"]],
+             //["2107tmv_ramka_r", ["2107tmv_licenseplate_f"],[],{"pos":{"x":0.0, "y":-1.837, "z":0.391}, "rot":{"x":6, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+             //["2107tmv_numer_r", ["2107tmv_licenseplate_f"],[],{"pos":{"x":0.0, "y":-1.837, "z":0.391}, "rot":{"x":6, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+            ],
+        "nodes": [
+             ["id",   "posX",  "posY",  "posZ"],
+             //--HEADLIGHT--
+             //right
+             {"selfCollision":true},
+             {"collision":true},
+             {"nodeMaterial":"|NM_PLASTIC"},
+             {"frictionCoef":0.5},
+             {"nodeWeight":0.86},
+             {"group":"2107tmv_licenseplate_f"},
+             ["ne1r", 0.26150,-1.85510, 0.45240],
+             ["ne3r", 0.25910,-1.85120, 0.36030],
+             ["ne2r",-0.26200,-1.85500, 0.45240],
+             ["ne4r",-0.26200,-1.85130, 0.36030],
+             {"selfCollision":false},
+             {"collision":false},
+             ["ne5r", 0.00160,-1.78070, 0.41430],
+             {"collision":true},  
+             {"selfCollision":true},		 
+             {"group":""},
+        ],
+    "beams": [
+          ["id1:", "id2:"],
+          //--HEADLIGHT--
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":1505301.6,"beamDamp":77.4},
+          {"beamDeform":19620.9,"beamStrength":42763.5},
+          //headlight main shape
+          {"deformGroup":""},
+          {"deformLimitExpansion":1.1},
+          ["ne1r", "ne2r"],
+          ["ne3r", "ne4r"],
+          ["ne1r", "ne3r"],
+          ["ne2r", "ne4r"],
+          ["ne1r", "ne4r"],
+          ["ne2r", "ne3r"],
+          ["ne1r", "ne5r"],
+          ["ne2r", "ne5r"],
+          ["ne3r", "ne5r"],
+          ["ne4r", "ne5r"],
+
+          //attach
+          {"deformLimitExpansion":""},
+          {"disableTriangleBreaking":true},
+          {"beamSpring":502101.6,"beamDamp":77.4},
+          {"beamDeform":4295.7,"beamStrength":4295.7},
+          {"breakGroup":"platef1"},
+            ["ne2r", "fb1r"],
+            ["ne4r", "fb3r"],
+            ["ne3r", "fb3l"],
+            ["ne1r", "fb1l"],
+            ["ne2r", "fb3r"],
+            ["fb1r", "ne4r"],
+            ["ne1r", "fb3l"],
+            ["ne3r", "fb1l"],
+            ["ne1r", "fb3"],
+            ["ne2r", "fb3"],
+            
+            ["ne1r", "fb6r"],
+            ["ne3r", "fb6r"],
+            ["ne2r", "fb6r"],
+            ["ne4r", "fb6r"],
+            ["ne1l", "fb6l"],
+            ["ne3l", "fb6l"],
+            ["ne2l", "fb6l"],
+            ["ne4l", "fb6l"],
+
+          {"breakGroup":""},
+          {"deformGroup":""},
+
+          //headlight support beams
+          {"beamType":"|SUPPORT", "beamLongBound":4},
+          {"beamSpring":502101.6,"beamDamp":77.4},
+          {"beamDeform":10216.8,"beamStrength":255420},
+          {"optional":true},
+          //["ne2r","rd1r"],
+          //["ne4r","n4"],
+          //["ne1r","rd1r"],
+          {"optional":false},
+
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"deformLimitExpansion":1.1},
+    ],
+    "triangles": [
+            ["id1:", "id2:", "id3:"],
+            //right headlight
+            {"groundModel":"plastic"},
+            {"group":"2107tmv_licenseplate_f"},
+            {"dragCoef":3},
+            ["ne3r", "ne1r", "ne4r"],
+            ["ne4r", "ne1r", "ne2r"],
+
+            {"group":""},
+    ],	
+
+    },
+"2107tmv_licenseplate_F_EU": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Front EU License Plate",
+        "value":0,
+    },
+    "slotType" : "2107tmv_licenseplate_F",
+    "licenseplateFormat": "52-11",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_licenseplate_F_07", ["2107tmv_licenseplate_f"]],
+    ],
+    "nodes": [
+         ["id",   "posX",  "posY",  "posZ"],
+         //--HEADLIGHT--
+         //right
+         {"selfCollision":true},
+         {"collision":true},
+         {"nodeMaterial":"|NM_PLASTIC"},
+         {"frictionCoef":0.5},
+         {"nodeWeight":0.86},
+         {"group":"2107tmv_licenseplate_f"},
+         ["ne1r", 0.26950,-1.85210, 0.44700],
+         ["ne3r", 0.26710,-1.85430, 0.33890],
+         ["ne2r",-0.27000,-1.85200, 0.44700],
+         ["ne4r",-0.27000,-1.85440, 0.33890],
+         {"selfCollision":false},
+         {"collision":false},
+         ["ne5r", 0.00170,-1.78970, 0.39470],
+         {"collision":true},  
+         {"selfCollision":true},		 
+         {"group":""},
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          //--HEADLIGHT--
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":1505301.6,"beamDamp":77.4},
+          {"beamDeform":19620.9,"beamStrength":42763.5},
+          //headlight main shape
+          {"deformGroup":""},
+          {"deformLimitExpansion":1.1},
+          ["ne1r", "ne2r"],
+          ["ne3r", "ne4r"],
+          ["ne1r", "ne3r"],
+          ["ne2r", "ne4r"],
+          ["ne1r", "ne4r"],
+          ["ne2r", "ne3r"],
+          ["ne1r", "ne5r"],
+          ["ne2r", "ne5r"],
+          ["ne3r", "ne5r"],
+          ["ne4r", "ne5r"],
+
+          //attach
+          {"deformLimitExpansion":""},
+          {"disableTriangleBreaking":true},
+          {"beamSpring":502101.6,"beamDamp":77.4},
+          {"beamDeform":4295.7,"beamStrength":4295.7},
+          {"breakGroup":"platef1"},
+            ["ne2r", "fb1r"],
+            ["ne4r", "fb3r"],
+            ["ne3r", "fb3l"],
+            ["ne1r", "fb1l"],
+            ["ne2r", "fb3r"],
+            ["fb1r", "ne4r"],
+            ["ne1r", "fb3l"],
+            ["ne3r", "fb1l"],
+            ["ne1r", "fb3"],
+            ["ne2r", "fb3"],
+            
+            ["ne1r", "fb6r"],
+            ["ne3r", "fb6r"],
+            ["ne2r", "fb6r"],
+            ["ne4r", "fb6r"],
+            ["ne1l", "fb6l"],
+            ["ne3l", "fb6l"],
+            ["ne2l", "fb6l"],
+            ["ne4l", "fb6l"],
+
+          {"breakGroup":""},
+          {"deformGroup":""},
+
+          //headlight support beams
+          {"beamType":"|SUPPORT", "beamLongBound":4},
+          {"beamSpring":502101.6,"beamDamp":77.4},
+          {"beamDeform":10216.8,"beamStrength":255420},
+          {"optional":true},
+          //["ne2r","rd1r"],
+          //["ne4r","n4"],
+          //["ne1r","rd1r"],
+          {"optional":false},
+
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"deformLimitExpansion":1.1},
+    ],
+    "triangles": [
+            ["id1:", "id2:", "id3:"],
+            //right headlight
+            {"groundModel":"plastic"},
+            {"group":"2107tmv_licenseplate_f"},
+            {"dragCoef":3},
+            ["ne3r", "ne1r", "ne4r"],
+            ["ne4r", "ne1r", "ne2r"],
+
+            {"group":""},
+    ],	
+},
+"2107tmv_lightrack_plate_EU": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Front EU License Plate",
+        "value":0,
+    },
+    "slotType" : "2107tmv_lightrack_plate",
+    "licenseplateFormat": "52-11",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["licenseplate-52-11-r4", ["2107tmv_fascia"],[],{"pos":{"x":0.0, "y":-1.795, "z":0.445}, "rot":{"x":6, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+    ],
+},
+"2107tmv_licenseplate_R_EU": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Rear EU License Plate",
+        "value":0,
+    },
+    "slotType" : "2107tmv_licenseplate_R",
+    "licenseplateFormat": "52-11",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_licenseplate_R", ["2107tmv_fascia_R"]],
+        ],   
+},
+"2107tmv_licenseplate_R_EU_04": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Rear EU License Plate",
+        "value":0,
+    },
+    "slotType" : "2107tmv_licenseplate_R_04",
+    "licenseplateFormat": "52-11",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_licenseplate_R_04", ["2107tmv_trunk"]],
+        ],
+},
+"2107tmv_licenseplate_R_EU_ramka": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Rear EU Ramka",
+        "value":0,
+    },
+    "slotType" : "2107tmv_licenseplate_R",
+    "licenseplateFormat": "52-11",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_ramka_r", ["2107tmv_licenseplate_r"],[],{"pos":{"x":0.0, "y":2.228, "z":0.715}, "rot":{"x":-2, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+        ],
+    "nodes": [
+         ["id",    "posX",  "posY",  "posZ"],
+         //--HEADLIGHT--
+         //right
+         {"selfCollision":true},
+         {"collision":true},
+         {"nodeMaterial":"|NM_PLASTIC"},
+         {"frictionCoef":0.5},
+         {"nodeWeight":0.86},
+         {"group":"2107tmv_licenseplate_r"},
+         ["rne1r",-0.25930, 2.25010, 0.76470],
+         ["rne3r",-0.25690, 2.24620, 0.64500],
+         ["rne2r", 0.25760, 2.25000, 0.76470],
+         ["rne4r", 0.25760, 2.24630, 0.64500],
+         {"selfCollision":false},
+         {"collision":false},
+         ["rne5r",-0.00260, 2.20190, 0.70650],
+         {"collision":true},  
+         {"selfCollision":true},		 
+         {"group":""},
+    ],
+    "beams": [
+          ["id1:",  "id2:"],
+          //--HEADLIGHT--
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":1505301.6,"beamDamp":77.4},
+          {"beamDeform":19620.9,"beamStrength":42763.5},
+          //headlight main shape
+          {"deformGroup":""},
+          {"deformLimitExpansion":1.1},
+          ["rne1r", "rne2r"],
+          ["rne3r", "rne4r"],
+          ["rne1r", "rne3r"],
+          ["rne2r", "rne4r"],
+          ["rne1r", "rne4r"],
+          ["rne2r", "rne3r"],
+          ["rne1r", "rne5r"],
+          ["rne2r", "rne5r"],
+          ["rne3r", "rne5r"],
+          ["rne4r", "rne5r"],
+
+          //attach
+          {"deformLimitExpansion":""},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":0.1, "beamShortBound":0.1},
+
+          //{"beamSpring":200600,"beamDamp":10},
+          {"beamSpring":250800,"beamDamp":8.6},
+          {"beamDeform":3435.7,"beamStrength":2575.7},
+          {"breakGroup":"plater1"},
+            //["rne2r", "r8ll"],
+            ["rne4r", "r7ll"],
+            ["rne2r", "r7ll"],
+            
+            ["rne4r", "r8ll"],
+            ["rne1r", "r8rr"],
+
+            ["rne3r", "r7rr"],
+            ["rne3r", "r8rr"],
+            ["rne1r", "r7rr"],
+            ["rne3r", "r8"],
+            ["rne4r", "r8"],
+
+
+            ["rne1r", "r8"],
+            ["rne2r", "r8"],
+
+            ["rne1r", "r7"],
+            ["rne2r", "r7"],
+
+
+            ["rne2r", "r8ll"],
+
+
+            ["rne2r", "r7rr"],
+            ["rne4r", "r8rr"],
+            ["rne3r", "r8ll"],
+            ["rne1r", "r7ll"],
+
+
+            ["rne4r", "r7"],
+            ["rne3r", "r7"],
+
+            ["rne5r", "r6"],
+
+
+            
+          {"breakGroup":""},
+          {"deformGroup":""},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+
+          //headlight support beams
+          {"beamType":"|SUPPORT", "beamLongBound":4},
+          {"beamSpring":502101.6,"beamDamp":77.4},
+          {"beamDeform":10216.8,"beamStrength":255420},
+          {"optional":true},
+          //["ne2r","rd1r"],
+          //["ne4r","rn4"],
+          //["rne1r","rd1r"],
+          {"optional":false},
+
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"deformLimitExpansion":1.1},
+    ],
+    "triangles": [
+            ["id1:",  "id2:",  "id3:"],
+            //right headlight
+            {"groundModel":"plastic"},
+            {"group":"2107tmv_licenseplate_r"},
+            {"dragCoef":3},
+            ["rne3r", "rne1r", "rne4r"],
+            ["rne4r", "rne1r", "rne2r"],
+
+            {"group":""},
+    ],	
+},
+
+
+
+
+
+/////////////// trunk on 04
+
+
+
+
+
+
+"2107tmv_licenseplate_R_EU_trunk": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Rear EU License Plate",
+        "value":0,
+    },
+    "slotType" : "2107tmv_licenseplate_R_t",
+    "licenseplateFormat": "52-11",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["licenseplate-52-11", ["2107tmv_licenseplate_r"],[],{"pos":{"x":0.0, "y":2.158, "z":0.715}, "rot":{"x":25, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+         ["2107tmv_ramka_r", ["2107tmv_licenseplate_r"],[],{"pos":{"x":0.0, "y":2.158, "z":0.715}, "rot":{"x":25, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+         ["2107tmv_numer_r", ["2107tmv_licenseplate_r"],[],{"pos":{"x":0.0, "y":2.158, "z":0.715}, "rot":{"x":25, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+
+        ],
+        "nodes": [
+            ["id",    "posX",  "posY",  "posZ"],
+            //--HEADLIGHT--
+            //right
+            {"selfCollision":true},
+            {"collision":true},
+            {"nodeMaterial":"|NM_PLASTIC"},
+            {"frictionCoef":0.5},
+            {"nodeWeight":0.86},
+            {"group":"2107tmv_licenseplate_r"},
+            ["rne1r",-0.25930, 2.15960, 0.77160],
+            ["rne3r",-0.25690, 2.20800, 0.66210],
+            ["rne2r", 0.25760, 2.15950, 0.77160],
+            ["rne4r", 0.25760, 2.20810, 0.66210],
+            {"selfCollision":false},
+            {"collision":false},
+            ["rne5r",-0.00260, 2.08140, 0.69830],
+            {"collision":true},  
+            {"selfCollision":true},		 
+            {"group":""},
+       ],
+       "beams": [
+             ["id1:",  "id2:"],
+             //--HEADLIGHT--
+             {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+             {"beamSpring":1505301.6,"beamDamp":77.4},
+             {"beamDeform":19620.9,"beamStrength":42763.5},
+             //headlight main shape
+             {"deformGroup":""},
+             {"deformLimitExpansion":1.1},
+             ["rne1r", "rne2r"],
+             ["rne3r", "rne4r"],
+             ["rne1r", "rne3r"],
+             ["rne2r", "rne4r"],
+             ["rne1r", "rne4r"],
+             ["rne2r", "rne3r"],
+             ["rne1r", "rne5r"],
+             ["rne2r", "rne5r"],
+             ["rne3r", "rne5r"],
+             ["rne4r", "rne5r"],
+   
+             //attach
+             {"deformLimitExpansion":""},
+             {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":0.1, "beamShortBound":0.1},
+   
+             //{"beamSpring":200600,"beamDamp":10},
+             {"beamSpring":334400,"beamDamp":86},
+             {"beamDeform":3435.7,"beamStrength":2575.7},
+             {"breakGroup":"plater1"},
+               //["rne2r", "r8ll"],
+               ["rne4r", "t3l01"],
+               //["rne2r", "t3l01"],
+               
+               //["rne4r", "t3r01"],
+               ["rne1r", "t3r01"],
+   
+               //["rne3r", "t3l01"],
+               ["rne3r", "t3r01"],
+               ["rne1r", "t3l01"],
+               ["rne3r", "t3"],
+               ["rne4r", "t3"],
+   
+   
+               ["rne1r", "t3"],
+               ["rne2r", "t3"],
+   
+               ["rne1r", "t4"],
+               ["rne2r", "t4"],
+   
+   
+               ["rne2r", "t3l01"],
+   
+   
+               ["rne2r", "t4r"],
+               ["rne4r", "t3r01"],
+               ["rne3r", "t3l01"],
+               ["rne1r", "t4l"],
+   
+   
+               ["rne4r", "t4"],
+               ["rne3r", "t4"],
+   
+
+
+
+
+
+
+
+                  ["rne4r", "t301"],
+               ["rne3r", "t301"],
+
+
+
+
+               ["rne5r", "t3"],
+   
+   
+
+
+               ["rne4r", "t4r"],
+               ["rne3r", "t4l"],
+
+               ["rne4r", "t4l"],
+               ["rne3r", "t4r"],
+             
+               //["rne4r", "t301"],
+               //["rne3r", "t301"],
+
+
+
+
+
+               ["rne1r", "t4r"],
+               ["rne2r", "t4l"],
+
+
+
+
+             {"breakGroup":""},
+             {"deformGroup":""},
+             {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+   
+             //front bumper support beams
+             {"beamPrecompression":1,"beamType":"|SUPPORT", "beamLongBound":6},
+             {"beamSpring":502436,"beamDamp":17.2},
+             {"beamDeform":18060,"beamStrength":172000},
+             {"beamPrecompression":0.20},
+             {"optional":true},
+
+             ["rne4r", "t3l01"],
+             ["rne2r", "t3l01"],
+             
+             ["rne4r", "t3r01"],
+             ["rne1r", "t3r01"],
+ 
+             ["rne3r", "t3l01"],
+             ["rne3r", "t3r01"],
+             ["rne1r", "t3l01"],
+             ["rne3r", "t3"],
+             ["rne4r", "t3"],
+ 
+ 
+             ["rne1r", "t3"],
+             ["rne2r", "t3"],
+ 
+             ["rne1r", "t4"],
+             ["rne2r", "t4"],
+ 
+ 
+             ["rne2r", "t3l01"],
+ 
+ 
+             ["rne2r", "t4r"],
+             ["rne4r", "t3r01"],
+             ["rne3r", "t3l01"],
+             ["rne1r", "t4l"],
+ 
+ 
+             ["rne4r", "t4"],
+             ["rne3r", "t4"],
+ 
+
+
+
+
+
+
+
+                ["rne4r", "t301"],
+             ["rne3r", "t301"],
+
+
+
+
+             ["rne5r", "t3"],
+ 
+ 
+
+
+             ["rne4r", "t4r"],
+             ["rne3r", "t4l"],
+
+             ["rne4r", "t4l"],
+             ["rne3r", "t4r"],
+           
+             ["rne4r", "t301"],
+             ["rne3r", "t301"],
+
+
+
+
+
+             ["rne1r", "t4r"],
+             ["rne2r", "t4l"],
+
+
+
+
+
+             ["rne4r", "t3"],
+             ["rne3r", "t3"],
+
+             {"optional":false},
+   
+             {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+             {"deformLimitExpansion":1.1},
+       ],
+       "triangles": [
+               ["id1:",  "id2:",  "id3:"],
+               //right headlight
+               {"groundModel":"plastic"},
+               {"group":"2107tmv_licenseplate_r"},
+               {"dragCoef":3},
+               ["rne3r", "rne1r", "rne4r"],
+               ["rne4r", "rne1r", "rne2r"],
+   
+               {"group":""},
+       ],	
+       
+},
+
+}

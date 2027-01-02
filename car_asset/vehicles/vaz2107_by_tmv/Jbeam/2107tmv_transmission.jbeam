@@ -1,0 +1,1347 @@
+{
+"2107tmv_transmission_5M_off": {
+    "information":{
+        "authors":"тимаев",
+        "name":"5-Speed Manual Transmission With Transfer Case",
+        "value":250,
+    },
+    "slotType" : "2107tmv_transmission",
+    "slots": [
+        ["type",                  "default",                   "description"],
+        ["2107tmv_flywheel",      "2107tmv_flywheel",          "Flywheel",     {"coreSlot":true}],
+        ["2107tmv_transfer_case", "2107tmv_transfer_case_RWD", "Transfercase", {"coreSlot":true}],
+        ["2107tmv_shifter",       "2107tmv_shifter_5M_07",     "Shifter",      {"coreSlot":true}],
+    ],
+    "powertrain": [
+        ["type", "name", "inputName", "inputIndex"],
+        //["frictionClutch", "clutch", "mainEngine", 1],
+        ["manualGearbox", "gearbox", "clutch", 1],
+    ],
+    
+    "gearbox": {
+        "uiName":"Gearbox",
+        "gearRatios":[-3.53, 0, 3.667, 2.1, 1.361, 1.00, 0.801],
+        "friction": 0.70,
+        "dynamicFriction": 0.00071,
+        "torqueLossCoef": 0.0155,
+        "gearboxNode:":["tra1"],
+
+        "gearWhineCoefsInput":  [0.60, 0.00, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12],
+        "gearWhineCoefsOutput": [0.00, 0.00, 0.24, 0.24, 0.24, 0.24, 0.24, 0.24, 0.24, 0.24],
+        "gearWhineInputEvent": "event:>Vehicle>Transmission>helical_01>twine_in_tuned",
+        "gearWhineOutputEvent": "event:>Vehicle>Transmission>helical_01>twine_out_tuned",
+
+        //"forwardInputPitchCoef":1
+        //"forwardOutputPitchCoef":1
+        //"reverseInputPitchCoef":0.7
+        //"reverseOutputPitchCoef":0.7
+
+        //"gearWhineInputPitchCoefSmoothing":50
+        //"gearWhineOutputPitchCoefSmoothing":50
+        //"gearWhineInputVolumeCoefSmoothing":10
+        //"gearWhineOutputVolumeCoefSmoothing":10
+
+        //"gearWhineFixedCoefOutput": 0.7
+        //"gearWhineFixedCoefInput": 0.4
+    },
+    "vehicleController": {
+        "calculateOptimalLoadShiftPoints": true,
+        "shiftDownRPMOffsetCoef":1.2,
+        "lowShiftDownRPM":[0,0,0,1600,1900,1700],
+        "lowShiftUpRPM":[0,0,3400,2800,2700],
+        "clutchInRate":5.58,
+        "clutchOutRate":6.5,
+    },
+    "engine":{
+        "transmissionType":"manual",
+        // -1, 0 (neutral), 1, etc
+        "gears":[-3.48, 0, 3.29, 2.04, 1.39, 1.0],
+        "clutchDuration":0.15,
+        //"clutchTorque":180
+    },
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_gearbox", ["2107tmv_engine","2107tmv_transmission"]],
+    ],
+    "controller": [
+        ["fileName"],
+        ["propAnimation/hPattern", {"name":"hPattern"}],
+
+    ]
+    "hPattern": {
+        "gearCoordinates": [
+            ["gearIndex",   "x",      "y"]
+            [-1,            1.0,       -1.0]
+            [0,             0.0,        0.0]
+            [1,            -1.00,       1.0]
+            [2,            -1.00,      -1.0]
+            [3,             0.00,       1.0]
+            [4,             0.00,      -1.0]
+            [5,             1.00,       1.0]
+        ]
+        "shiftSoundNode:":["sh_b3"]
+        "shiftSoundEventHPatternGearIn": "event:>Vehicle>Interior>Gearshift>manual_modern_03_in",
+        "shiftSoundEventHPatternGearOut": "event:>Vehicle>Interior>Gearshift>manual_modern_03_out",
+        "shiftSoundVolumeHPatternGearIn": 1,
+        "shiftSoundVolumeHPatternGearOut": 1,
+    },
+    
+    "nodes": [
+         ["id",     "posX",  "posY",  "posZ"],
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         {"collision":true},
+         {"selfCollision":false},
+         //--SHIFTER---  has to be jbeamed to allow for realistic movement
+         {"group":"2107tmv_shifterboot_M"},
+         {"nodeWeight":0.387}
+         ["sh_b1l", 0.02460,-0.57590, 0.48100],
+         ["sh_b1r",-0.07580,-0.57590, 0.48100],
+         ["sh_b2l", 0.02460,-0.49120, 0.46970],
+         ["sh_b2r",-0.07580,-0.49120, 0.46970],
+
+         ["sh_b3", -0.04460,-0.58590, 0.42120],
+         {"selfCollision":true},
+         {"nodeWeight":0.344}
+         {"group":"2107tmv_shifterknob_M"},
+         ["sh_l3", -0.00450,-0.46690, 0.61490],
+         ["sh_l4",  0.02470,-0.37590, 0.75180],
+         {"selfCollision":false},
+         {"nodeWeight":0.258}
+         {"group":["2107tmv_shifterknob_M","2107tmv_shifterboot_M"]},
+         ["sh_l1l", 0.00480,-0.55230, 0.51400],
+         ["sh_l1r",-0.05600,-0.55230, 0.51400],
+         ["sh_l2l", 0.00480,-0.49350, 0.49390],
+         ["sh_l2r",-0.05600,-0.49350, 0.49390],
+         //--4 Speed Manual--
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         {"selfCollision":false},
+         {"collision":true},
+         {"group":"2107tmv_transmission"},
+         {"nodeWeight":12.04},
+         ["tra1",   0.00100,-0.37800, 0.34500],
+         {"group":""},
+    ],
+    "beams":[
+        ["id1:",   "id2:"],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+        //main shape
+        {"beamSpring":335236,"beamDamp":47.3},
+        {"beamDeform":222740,"beamStrength":"FLT_MAX"},
+        {"deformLimitExpansion":1.1},
+        ["sh_b1l", "sh_b1r"],
+        ["sh_b1l", "sh_b2l"],
+        ["sh_b1l", "sh_b2r"],
+        ["sh_b1r", "sh_b2l"],
+        ["sh_b1r", "sh_b2r"],
+        ["sh_b2l", "sh_b2r"],
+
+        ["sh_b1l", "sh_b3"],
+        ["sh_b1r", "sh_b3"],
+        ["sh_b2l", "sh_b3"],
+        ["sh_b2r", "sh_b3"],
+        //lever
+        {"beamSpring":268356,"beamDamp":30.1},
+        ["sh_l4",  "sh_l1l"],
+        ["sh_l4",  "sh_l1r"],
+        ["sh_l4",  "sh_l2l"],
+        ["sh_l4",  "sh_l2r"],
+
+        ["sh_l3",  "sh_l1l"],
+        ["sh_l3",  "sh_l1r"],
+        ["sh_l3",  "sh_l2l"],
+        ["sh_l3",  "sh_l2r"],
+        ["sh_l3",  "sh_l4"],
+
+        ["sh_l1l", "sh_l1r"],
+        ["sh_l1l", "sh_l2l"],
+        ["sh_l1l", "sh_l2r"],
+
+        ["sh_l1r", "sh_l2l"],
+        ["sh_l1r", "sh_l2r"],
+        ["sh_l2l", "sh_l2r"],
+        //hinge
+        {"beamSpring":268356,"beamDamp":21.5},
+        ["sh_b3",  "sh_l3"],
+        ["sh_b3",  "sh_l1l"],
+        ["sh_b3",  "sh_l1r"],
+        ["sh_b3",  "sh_l2l"],
+        ["sh_b3",  "sh_l2r"],
+
+        //stabilize the shifter
+        {"beamSpring":0,"beamDamp":150.5},
+        ["sh_b1l", "sh_l3"],
+        ["sh_b1r", "sh_l3"],
+        ["sh_b2l", "sh_l3"],
+        {"breakGroup":""},
+
+        
+        //attach to body
+        {"beamSpring":250800,"beamDamp":60.2},
+        {"beamDeform":860,"beamStrength":"FLT_MAX"},
+        ["sh_b1l", "f7r"],
+        ["sh_b1r", "f7r"],
+        ["sh_b2l", "f7r"],
+        ["sh_b2r", "f7r"],
+        ["sh_b3",  "f7r"],
+
+        ["sh_b1l", "f7l"],
+        ["sh_b1r", "f7l"],
+        ["sh_b2l", "f7l"],
+        ["sh_b2r", "f7l"],
+        ["sh_b3",  "f7l"],
+
+        ["sh_b1l", "f2r"],
+        ["sh_b1r", "f2r"],
+        ["sh_b2l", "f2r"],
+        ["sh_b2r", "f2r"],
+        ["sh_b3",  "f2r"],
+
+        ["sh_b1l", "f2l"],
+        ["sh_b1r", "f2l"],
+        ["sh_b2l", "f2l"],
+        ["sh_b2r", "f2l"],
+        ["sh_b3",  "f2l"],
+
+        ["sh_b1l", "f1r"],
+        ["sh_b1r", "f1r"],
+        ["sh_b2l", "f1r"],
+        ["sh_b2r", "f1r"],
+        ["sh_b3",  "f1r"],
+
+        ["sh_b1l", "f1l"],
+        ["sh_b1r", "f1l"],
+        ["sh_b2l", "f1l"],
+        ["sh_b2r", "f1l"],
+        ["sh_b3",  "f1l"],
+        {"beamSpring":167200,"beamDamp":17.2},
+        ["sh_b1l", "dsh"],
+        ["sh_b1r", "dsh"],
+        ["sh_b2l", "dsh"],
+        ["sh_b2r", "dsh"],
+        ["sh_b3",  "dsh"],
+        /*
+        ["sh_b1l", "dsh2"],
+        ["sh_b1r", "dsh2"],
+        ["sh_b2l", "dsh2"],
+        ["sh_b2r", "dsh2"],
+        ["sh_b3", "dsh2"],
+		*/
+        //support beams
+        {"beamType":"|SUPPORT","beamPrecompression":0.86,"beamLongBound":2},
+        {"beamSpring":168036,"beamDamp":43},
+        {"beamDeform":13760,"beamStrength":"FLT_MAX"},
+        ["sh_l1r", "sh_b2l"],
+        ["sh_l2r", "sh_b1l"],
+        ["sh_l2l", "sh_b1r"],
+        ["sh_l1l", "sh_b2r"],
+        {"beamPrecompression":0.85}
+        ["sh_l3",  "sh_b1l"],
+        ["sh_l3",  "sh_b1r"],
+        ["sh_l3",  "sh_b2l"],
+        ["sh_l3",  "sh_b2r"],
+        //--TRANSMISSION CONE--
+        {"beamSpring":12540836,"beamDamp":344},
+        {"beamDeform":150500,"beamStrength":"FLT_MAX"},
+        ["tra1",   "e1r"],
+        ["tra1",   "e3r"],
+        ["tra1",   "e1l"],
+        ["tra1",   "e3l"],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+      {"beamSpring":1458820,"beamDamp":118.68,"beamDeform":77400,"beamStrength":"FLT_MAX"},
+      {"beamSpring":39438.3, "beamDamp":193.5},
+      {"boundZone":""},
+      {"breakGroup":""},
+        ["sh_l3", "f1r",{"name":"engineShake"}],
+        
+
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+    "torsionHydros": [
+        ["id1:","id2:","id3:","id4:"],
+        {"spring":200, "damp":1, "deform":"FLT_MAX", "strength":1000},
+        ["sh_b2l","sh_b1l","sh_b1r","sh_l3",  {"inputSource":"hPatternAxisY","factor":-0.20}],
+        ["sh_b1r","sh_b1l","sh_b2l","sh_l3",  {"inputSource":"hPatternAxisX","factor":-0.15}],
+        ["sh_b1r","sh_b2r","sh_b2l","sh_l3",  {"inputSource":"hPatternAxisY","factor":0.20}],
+        ["sh_b2l","sh_b2r","sh_b1r","sh_l3",  {"inputSource":"hPatternAxisX","factor":0.15}],
+    ],
+    "torsionbars": [
+        ["id1:", "id2:", "id3:", "id4:"],
+        {"spring":100, "damp":0.2, "deform":30000, "strength":1000},
+        ["sh_b1r", "sh_b3", "sh_l3", "sh_l1r"],
+        ["sh_b2r", "sh_b3", "sh_l3", "sh_l2r"],
+        ["sh_b2l", "sh_b3", "sh_l3", "sh_l2l"],
+        ["sh_b1l", "sh_b3", "sh_l3", "sh_l1l"],
+
+    ],
+},
+    "2107tmv_transmission_5M_dis": {
+    "information":{
+        "authors":"тимаев",
+        "name":"5-Speed Manual Transmission",
+        "value":250,
+    },
+    "slotType" : "2107tmv_transmission_dis",
+    "slots": [
+        ["type",                  "default",                   "description"],
+        //["2107tmv_transfer_case", "2107tmv_transfer_case_RWD", "Transfercase", {"coreSlot":true}],
+        ["2107tmv_shifter",       "2107tmv_shifter_5M_07",     "Shifter",      {"coreSlot":true}],
+    ],
+    
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_gearbox", ["2107tmv_engine","2107tmv_transmission"]],
+    ],
+    "controller": [
+        ["fileName"],
+        ["propAnimation/hPattern", {"name":"hPattern"}],
+
+    ]
+    "hPattern": {
+        "gearCoordinates": [
+            ["gearIndex",   "x",      "y"]
+            [-1,            1.0,       -1.0]
+            [0,             0.0,        0.0]
+            [1,            -1.00,       1.0]
+            [2,            -1.00,      -1.0]
+            [3,             0.00,       1.0]
+            [4,             0.00,      -1.0]
+            [5,             1.00,       1.0]
+        ]
+        "shiftSoundNode:":["sh_b3"]
+        "shiftSoundEventHPatternGearIn": "event:>Vehicle>Interior>Gearshift>manual_modern_03_in",
+        "shiftSoundEventHPatternGearOut": "event:>Vehicle>Interior>Gearshift>manual_modern_03_out",
+        "shiftSoundVolumeHPatternGearIn": 1,
+        "shiftSoundVolumeHPatternGearOut": 1,
+    },
+    
+    "nodes": [
+         ["id",     "posX",  "posY",  "posZ"],
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         {"collision":true},
+         {"selfCollision":false},
+         //--SHIFTER---  has to be jbeamed to allow for realistic movement
+         {"group":"2107tmv_shifterboot_M"},
+         {"nodeWeight":0.387}
+         ["sh_b1l", 0.02460,-0.57590, 0.48100],
+         ["sh_b1r",-0.07580,-0.57590, 0.48100],
+         ["sh_b2l", 0.02460,-0.49120, 0.46970],
+         ["sh_b2r",-0.07580,-0.49120, 0.46970],
+
+         ["sh_b3", -0.04460,-0.58590, 0.42120],
+         {"selfCollision":true},
+         {"nodeWeight":0.344}
+         {"group":"2107tmv_shifterknob_M"},
+         ["sh_l3", -0.00450,-0.46690, 0.61490],
+         ["sh_l4",  0.02470,-0.37590, 0.75180],
+         {"selfCollision":false},
+         {"nodeWeight":0.258}
+         {"group":["2107tmv_shifterknob_M","2107tmv_shifterboot_M"]},
+         ["sh_l1l", 0.00480,-0.55230, 0.51400],
+         ["sh_l1r",-0.05600,-0.55230, 0.51400],
+         ["sh_l2l", 0.00480,-0.49350, 0.49390],
+         ["sh_l2r",-0.05600,-0.49350, 0.49390],
+         //--4 Speed Manual--
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         {"selfCollision":false},
+         {"collision":true},
+         {"group":"2107tmv_transmission"},
+         {"nodeWeight":12.04},
+         ["tra1",   0.00100,-0.37800, 0.34500],
+         {"group":""},
+    ],
+    "beams":[
+        ["id1:",   "id2:"],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+        //main shape
+        {"beamSpring":335236,"beamDamp":47.3},
+        {"beamDeform":222740,"beamStrength":"FLT_MAX"},
+        {"deformLimitExpansion":1.1},
+        ["sh_b1l", "sh_b1r"],
+        ["sh_b1l", "sh_b2l"],
+        ["sh_b1l", "sh_b2r"],
+        ["sh_b1r", "sh_b2l"],
+        ["sh_b1r", "sh_b2r"],
+        ["sh_b2l", "sh_b2r"],
+
+        ["sh_b1l", "sh_b3"],
+        ["sh_b1r", "sh_b3"],
+        ["sh_b2l", "sh_b3"],
+        ["sh_b2r", "sh_b3"],
+        //lever
+        {"beamSpring":268356,"beamDamp":30.1},
+        ["sh_l4",  "sh_l1l"],
+        ["sh_l4",  "sh_l1r"],
+        ["sh_l4",  "sh_l2l"],
+        ["sh_l4",  "sh_l2r"],
+
+        ["sh_l3",  "sh_l1l"],
+        ["sh_l3",  "sh_l1r"],
+        ["sh_l3",  "sh_l2l"],
+        ["sh_l3",  "sh_l2r"],
+        ["sh_l3",  "sh_l4"],
+
+        ["sh_l1l", "sh_l1r"],
+        ["sh_l1l", "sh_l2l"],
+        ["sh_l1l", "sh_l2r"],
+
+        ["sh_l1r", "sh_l2l"],
+        ["sh_l1r", "sh_l2r"],
+        ["sh_l2l", "sh_l2r"],
+        //hinge
+        {"beamSpring":268356,"beamDamp":21.5},
+        ["sh_b3",  "sh_l3"],
+        ["sh_b3",  "sh_l1l"],
+        ["sh_b3",  "sh_l1r"],
+        ["sh_b3",  "sh_l2l"],
+        ["sh_b3",  "sh_l2r"],
+
+        //stabilize the shifter
+        {"beamSpring":0,"beamDamp":150.5},
+        ["sh_b1l", "sh_l3"],
+        ["sh_b1r", "sh_l3"],
+        ["sh_b2l", "sh_l3"],
+        {"breakGroup":""},
+
+        
+        //attach to body
+        {"beamSpring":250800,"beamDamp":60.2},
+        {"beamDeform":860,"beamStrength":"FLT_MAX"},
+        ["sh_b1l", "f7r"],
+        ["sh_b1r", "f7r"],
+        ["sh_b2l", "f7r"],
+        ["sh_b2r", "f7r"],
+        ["sh_b3",  "f7r"],
+
+        ["sh_b1l", "f7l"],
+        ["sh_b1r", "f7l"],
+        ["sh_b2l", "f7l"],
+        ["sh_b2r", "f7l"],
+        ["sh_b3",  "f7l"],
+
+        ["sh_b1l", "f2r"],
+        ["sh_b1r", "f2r"],
+        ["sh_b2l", "f2r"],
+        ["sh_b2r", "f2r"],
+        ["sh_b3",  "f2r"],
+
+        ["sh_b1l", "f2l"],
+        ["sh_b1r", "f2l"],
+        ["sh_b2l", "f2l"],
+        ["sh_b2r", "f2l"],
+        ["sh_b3",  "f2l"],
+
+        ["sh_b1l", "f1r"],
+        ["sh_b1r", "f1r"],
+        ["sh_b2l", "f1r"],
+        ["sh_b2r", "f1r"],
+        ["sh_b3",  "f1r"],
+
+        ["sh_b1l", "f1l"],
+        ["sh_b1r", "f1l"],
+        ["sh_b2l", "f1l"],
+        ["sh_b2r", "f1l"],
+        ["sh_b3",  "f1l"],
+        {"beamSpring":167200,"beamDamp":17.2},
+        ["sh_b1l", "dsh"],
+        ["sh_b1r", "dsh"],
+        ["sh_b2l", "dsh"],
+        ["sh_b2r", "dsh"],
+        ["sh_b3",  "dsh"],
+        /*
+        ["sh_b1l", "dsh2"],
+        ["sh_b1r", "dsh2"],
+        ["sh_b2l", "dsh2"],
+        ["sh_b2r", "dsh2"],
+        ["sh_b3", "dsh2"],
+		*/
+        //support beams
+        {"beamType":"|SUPPORT","beamPrecompression":0.86,"beamLongBound":2},
+        {"beamSpring":168036,"beamDamp":43},
+        {"beamDeform":13760,"beamStrength":"FLT_MAX"},
+        ["sh_l1r", "sh_b2l"],
+        ["sh_l2r", "sh_b1l"],
+        ["sh_l2l", "sh_b1r"],
+        ["sh_l1l", "sh_b2r"],
+        {"beamPrecompression":0.85}
+        ["sh_l3",  "sh_b1l"],
+        ["sh_l3",  "sh_b1r"],
+        ["sh_l3",  "sh_b2l"],
+        ["sh_l3",  "sh_b2r"],
+        //--TRANSMISSION CONE--
+        {"beamSpring":12540836,"beamDamp":344},
+        {"beamDeform":150500,"beamStrength":"FLT_MAX"},
+        ["tra1",   "e1r"],
+        ["tra1",   "e3r"],
+        ["tra1",   "e1l"],
+        ["tra1",   "e3l"],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+      {"beamSpring":1458820,"beamDamp":118.68,"beamDeform":77400,"beamStrength":"FLT_MAX"},
+      {"beamSpring":39438.3, "beamDamp":193.5},
+      {"boundZone":""},
+      {"breakGroup":""},
+        ["sh_l3", "f1r",{"name":"engineShake"}],
+        
+
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+    "torsionHydros": [
+        ["id1:","id2:","id3:","id4:"],
+        {"spring":200, "damp":1, "deform":"FLT_MAX", "strength":1000},
+        ["sh_b2l","sh_b1l","sh_b1r","sh_l3",  {"inputSource":"hPatternAxisY","factor":-0.20}],
+        ["sh_b1r","sh_b1l","sh_b2l","sh_l3",  {"inputSource":"hPatternAxisX","factor":-0.15}],
+        ["sh_b1r","sh_b2r","sh_b2l","sh_l3",  {"inputSource":"hPatternAxisY","factor":0.20}],
+        ["sh_b2l","sh_b2r","sh_b1r","sh_l3",  {"inputSource":"hPatternAxisX","factor":0.15}],
+    ],
+    "torsionbars": [
+        ["id1:", "id2:", "id3:", "id4:"],
+        {"spring":100, "damp":0.2, "deform":30000, "strength":1000},
+        ["sh_b1r", "sh_b3", "sh_l3", "sh_l1r"],
+        ["sh_b2r", "sh_b3", "sh_l3", "sh_l2r"],
+        ["sh_b2l", "sh_b3", "sh_l3", "sh_l2l"],
+        ["sh_b1l", "sh_b3", "sh_l3", "sh_l1l"],
+
+    ],
+},
+    "2107tmv_shifter_5M_07": {
+    "information":{
+        "authors":"тимаев",
+        "name":"5-Speed Shifter 2107",
+        "value":250,
+    },
+    "slotType" : "2107tmv_shifter",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_shifter_M_07", ["2107tmv_body","2107tmv_shifterknob_M","2107tmv_shifterboot_M"]],
+    ],
+},
+    "2107tmv_shifter_5M_05": {
+    "information":{
+        "authors":"тимаев",
+        "name":"5-Speed Shifter 2105",
+        "value":250,
+    },
+    "slotType" : "2107tmv_shifter",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_shifter_M_05", ["2107tmv_body","2107tmv_shifterknob_M","2107tmv_shifterboot_M"]],
+    ],
+        "nodes": [
+         ["id",     "posX",  "posY",  "posZ"],
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         {"collision":true},
+         {"selfCollision":false},
+         //--SHIFTER---  has to be jbeamed to allow for realistic movement
+         {"group":"2107tmv_shifterboot_M"},
+         {"nodeWeight":0.387}
+         ["sh_b1l", 0.0510,-0.5631, 0.4578],
+         ["sh_b1r",-0.0547,-0.5631, 0.4578],
+         ["sh_b2l", 0.0513,-0.4398, 0.449],
+         ["sh_b2r",-0.0574,-0.4398, 0.449],
+
+         ["sh_b3", -0.01190,-0.545, 0.3923],
+         {"selfCollision":true},
+         {"nodeWeight":0.344}
+         {"group":"2107tmv_shifterknob_M"},
+         ["sh_l3",  0.01360,-0.45450, 0.60980],
+         ["sh_l4",  0.04480,-0.36430, 0.74660],
+         {"selfCollision":false},
+         {"nodeWeight":0.258}
+         {"group":["2107tmv_shifterknob_M","2107tmv_shifterboot_M"]},
+         ["sh_l1l", 0.03750,-0.5206, 0.5327],
+         ["sh_l1r",-0.02330,-0.5206, 0.5327],
+         ["sh_l2l", 0.03750,-0.4613, 0.5141],
+         ["sh_l2r",-0.02330,-0.4613, 0.5141],
+         //--4 Speed Manual--
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         {"selfCollision":false},
+         {"collision":true},
+         {"group":"2107tmv_transmission"},
+         {"nodeWeight":12.04},
+
+         {"group":""},
+    ],
+},
+"2107tmv_transmission_5M": {
+    "information":{
+        "authors":"тимаев",
+        "name":"5-Speed Manual Transmission",
+        "value":250,
+    },
+    "slotType" : "2107tmv_transmission",
+    "slots": [
+        ["type",                  "default",                   "description"],
+        ["2107tmv_flywheel",      "2107tmv_flywheel",          "Flywheel",     {"coreSlot":true}],
+        //["2107tmv_transfer_case", "2107tmv_transfer_case_RWD", "Transfercase", {"coreSlot":true}],
+        ["2107tmv_shifter",       "2107tmv_shifter_5M_07",     "Shifter",      {"coreSlot":true}],
+    ],
+    "powertrain": [
+        ["type", "name", "inputName", "inputIndex"],
+        //["frictionClutch", "clutch", "mainEngine", 1],
+        ["manualGearbox", "gearbox", "clutch", 1],
+    ],
+    
+    "gearbox": {
+        "uiName":"Gearbox",
+        "gearRatios":[-3.53, 0, 3.667, 2.1, 1.361, 1.00, 0.801],
+        "friction": 0.10,
+        "dynamicFriction": 0.00011,
+        "torqueLossCoef": 0.0215,
+        "gearboxNode:":["tra1"],
+
+        "gearWhineCoefsInput":  [0.60, 0.00, 0.32, 0.32, 0.32, 0.32, 0.32, 0.32, 0.32, 0.32],
+        "gearWhineCoefsOutput": [0.00, 0.00, 0.24, 0.24, 0.24, 0.24, 0.24, 0.24, 0.24, 0.24],
+        "gearWhineInputEvent": "event:>Vehicle>Transmission>helical_01>twine_in_tuned",
+        "gearWhineOutputEvent": "event:>Vehicle>Transmission>helical_01>twine_out_tuned",
+
+        //"forwardInputPitchCoef":1
+        //"forwardOutputPitchCoef":1
+        //"reverseInputPitchCoef":0.7
+        //"reverseOutputPitchCoef":0.7
+
+        //"gearWhineInputPitchCoefSmoothing":50
+        //"gearWhineOutputPitchCoefSmoothing":50
+        //"gearWhineInputVolumeCoefSmoothing":10
+        //"gearWhineOutputVolumeCoefSmoothing":10
+
+        //"gearWhineFixedCoefOutput": 0.7
+        //"gearWhineFixedCoefInput": 0.4
+    },
+    "vehicleController": {
+        "calculateOptimalLoadShiftPoints": true,
+        "shiftDownRPMOffsetCoef":1.2,
+        "lowShiftDownRPM":[0,0,0,1600,1900,1700],
+        "lowShiftUpRPM":[0,0,3400,2800,2700],
+        "clutchInRate":5.58,
+        "clutchOutRate":6.5,
+    },
+    "engine":{
+        "transmissionType":"manual",
+        // -1, 0 (neutral), 1, etc
+        "gears":[-3.48, 0, 3.29, 2.04, 1.39, 1.0],
+        "clutchDuration":0.15,
+        //"clutchTorque":180
+    },
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_gearbox", ["2107tmv_engine","2107tmv_transmission"]],
+    ],
+    "controller": [
+        ["fileName"],
+        ["propAnimation/hPattern", {"name":"hPattern"}],
+
+    ]
+    "hPattern": {
+        "gearCoordinates": [
+            ["gearIndex",   "x",      "y"]
+            [-1,            1.0,       -1.0]
+            [0,             0.0,        0.0]
+            [1,            -1.00,       1.0]
+            [2,            -1.00,      -1.0]
+            [3,             0.00,       1.0]
+            [4,             0.00,      -1.0]
+            [5,             1.00,       1.0]
+        ]
+        "shiftSoundNode:":["sh_b3"]
+        "shiftSoundEventHPatternGearIn": "event:>Vehicle>Interior>Gearshift>manual_modern_03_in",
+        "shiftSoundEventHPatternGearOut": "event:>Vehicle>Interior>Gearshift>manual_modern_03_out",
+        "shiftSoundVolumeHPatternGearIn": 1,
+        "shiftSoundVolumeHPatternGearOut": 1,
+    },
+    
+    "nodes": [
+         ["id",     "posX",  "posY",  "posZ"],
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         {"collision":true},
+         {"selfCollision":false},
+         //--SHIFTER---  has to be jbeamed to allow for realistic movement
+         {"group":"2107tmv_shifterboot_M"},
+         {"nodeWeight":0.387}
+         ["sh_b1l", 0.02460,-0.57590, 0.48100],
+         ["sh_b1r",-0.07580,-0.57590, 0.48100],
+         ["sh_b2l", 0.02460,-0.49120, 0.46970],
+         ["sh_b2r",-0.07580,-0.49120, 0.46970],
+
+         ["sh_b3", -0.04460,-0.58590, 0.42120],
+         {"selfCollision":true},
+         {"nodeWeight":0.344}
+         {"group":"2107tmv_shifterknob_M"},
+         ["sh_l3", -0.00450,-0.46690, 0.61490],
+         ["sh_l4",  0.02470,-0.37590, 0.75180],
+         {"selfCollision":false},
+         {"nodeWeight":0.258}
+         {"group":["2107tmv_shifterknob_M","2107tmv_shifterboot_M"]},
+         ["sh_l1l", 0.00480,-0.55230, 0.51400],
+         ["sh_l1r",-0.05600,-0.55230, 0.51400],
+         ["sh_l2l", 0.00480,-0.49350, 0.49390],
+         ["sh_l2r",-0.05600,-0.49350, 0.49390],
+         //--4 Speed Manual--
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         {"selfCollision":false},
+         {"collision":true},
+         {"group":"2107tmv_transmission"},
+         {"nodeWeight":12.04},
+         ["tra1",   0.00100,-0.37800, 0.34500],
+         {"group":""},
+    ],
+    "beams":[
+        ["id1:",   "id2:"],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+        //main shape
+        {"beamSpring":335236,"beamDamp":47.3},
+        {"beamDeform":222740,"beamStrength":"FLT_MAX"},
+        {"deformLimitExpansion":1.1},
+        ["sh_b1l", "sh_b1r"],
+        ["sh_b1l", "sh_b2l"],
+        ["sh_b1l", "sh_b2r"],
+        ["sh_b1r", "sh_b2l"],
+        ["sh_b1r", "sh_b2r"],
+        ["sh_b2l", "sh_b2r"],
+
+        ["sh_b1l", "sh_b3"],
+        ["sh_b1r", "sh_b3"],
+        ["sh_b2l", "sh_b3"],
+        ["sh_b2r", "sh_b3"],
+        //lever
+        {"beamSpring":268356,"beamDamp":30.1},
+        ["sh_l4",  "sh_l1l"],
+        ["sh_l4",  "sh_l1r"],
+        ["sh_l4",  "sh_l2l"],
+        ["sh_l4",  "sh_l2r"],
+
+        ["sh_l3",  "sh_l1l"],
+        ["sh_l3",  "sh_l1r"],
+        ["sh_l3",  "sh_l2l"],
+        ["sh_l3",  "sh_l2r"],
+        ["sh_l3",  "sh_l4"],
+
+        ["sh_l1l", "sh_l1r"],
+        ["sh_l1l", "sh_l2l"],
+        ["sh_l1l", "sh_l2r"],
+
+        ["sh_l1r", "sh_l2l"],
+        ["sh_l1r", "sh_l2r"],
+        ["sh_l2l", "sh_l2r"],
+        //hinge
+        {"beamSpring":268356,"beamDamp":21.5},
+        ["sh_b3",  "sh_l3"],
+        ["sh_b3",  "sh_l1l"],
+        ["sh_b3",  "sh_l1r"],
+        ["sh_b3",  "sh_l2l"],
+        ["sh_b3",  "sh_l2r"],
+
+        //stabilize the shifter
+        {"beamSpring":0,"beamDamp":150.5},
+        ["sh_b1l", "sh_l3"],
+        ["sh_b1r", "sh_l3"],
+        ["sh_b2l", "sh_l3"],
+        {"breakGroup":""},
+
+        
+        //attach to body
+        {"beamSpring":250800,"beamDamp":60.2},
+        {"beamDeform":860,"beamStrength":"FLT_MAX"},
+        ["sh_b1l", "f7r"],
+        ["sh_b1r", "f7r"],
+        ["sh_b2l", "f7r"],
+        ["sh_b2r", "f7r"],
+        ["sh_b3",  "f7r"],
+
+        ["sh_b1l", "f7l"],
+        ["sh_b1r", "f7l"],
+        ["sh_b2l", "f7l"],
+        ["sh_b2r", "f7l"],
+        ["sh_b3",  "f7l"],
+
+        ["sh_b1l", "f2r"],
+        ["sh_b1r", "f2r"],
+        ["sh_b2l", "f2r"],
+        ["sh_b2r", "f2r"],
+        ["sh_b3",  "f2r"],
+
+        ["sh_b1l", "f2l"],
+        ["sh_b1r", "f2l"],
+        ["sh_b2l", "f2l"],
+        ["sh_b2r", "f2l"],
+        ["sh_b3",  "f2l"],
+
+        ["sh_b1l", "f1r"],
+        ["sh_b1r", "f1r"],
+        ["sh_b2l", "f1r"],
+        ["sh_b2r", "f1r"],
+        ["sh_b3",  "f1r"],
+
+        ["sh_b1l", "f1l"],
+        ["sh_b1r", "f1l"],
+        ["sh_b2l", "f1l"],
+        ["sh_b2r", "f1l"],
+        ["sh_b3",  "f1l"],
+        {"beamSpring":167200,"beamDamp":17.2},
+        ["sh_b1l", "dsh"],
+        ["sh_b1r", "dsh"],
+        ["sh_b2l", "dsh"],
+        ["sh_b2r", "dsh"],
+        ["sh_b3",  "dsh"],
+        /*
+        ["sh_b1l", "dsh2"],
+        ["sh_b1r", "dsh2"],
+        ["sh_b2l", "dsh2"],
+        ["sh_b2r", "dsh2"],
+        ["sh_b3", "dsh2"],
+		*/
+        //support beams
+        {"beamType":"|SUPPORT","beamPrecompression":0.86,"beamLongBound":2},
+        {"beamSpring":168036,"beamDamp":43},
+        {"beamDeform":13760,"beamStrength":"FLT_MAX"},
+        ["sh_l1r", "sh_b2l"],
+        ["sh_l2r", "sh_b1l"],
+        ["sh_l2l", "sh_b1r"],
+        ["sh_l1l", "sh_b2r"],
+        {"beamPrecompression":0.85}
+        ["sh_l3",  "sh_b1l"],
+        ["sh_l3",  "sh_b1r"],
+        ["sh_l3",  "sh_b2l"],
+        ["sh_l3",  "sh_b2r"],
+        //--TRANSMISSION CONE--
+        {"beamSpring":12540836,"beamDamp":344},
+        {"beamDeform":150500,"beamStrength":"FLT_MAX"},
+        ["tra1",   "e1r"],
+        ["tra1",   "e3r"],
+        ["tra1",   "e1l"],
+        ["tra1",   "e3l"],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+      {"beamSpring":1458820,"beamDamp":118.68,"beamDeform":77400,"beamStrength":"FLT_MAX"},
+      {"beamSpring":39438.3, "beamDamp":193.5},
+      {"boundZone":""},
+      {"breakGroup":""},
+        ["sh_l3", "f1r",{"name":"engineShake"}],
+        
+
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+    "torsionHydros": [
+        ["id1:","id2:","id3:","id4:"],
+        {"spring":200, "damp":1, "deform":"FLT_MAX", "strength":1000},
+        ["sh_b2l","sh_b1l","sh_b1r","sh_l3",  {"inputSource":"hPatternAxisY","factor":-0.20}],
+        ["sh_b1r","sh_b1l","sh_b2l","sh_l3",  {"inputSource":"hPatternAxisX","factor":-0.15}],
+        ["sh_b1r","sh_b2r","sh_b2l","sh_l3",  {"inputSource":"hPatternAxisY","factor":0.20}],
+        ["sh_b2l","sh_b2r","sh_b1r","sh_l3",  {"inputSource":"hPatternAxisX","factor":0.15}],
+    ],
+    "torsionbars": [
+        ["id1:", "id2:", "id3:", "id4:"],
+        {"spring":100, "damp":0.2, "deform":30000, "strength":1000},
+        ["sh_b1r", "sh_b3", "sh_l3", "sh_l1r"],
+        ["sh_b2r", "sh_b3", "sh_l3", "sh_l2r"],
+        ["sh_b2l", "sh_b3", "sh_l3", "sh_l2l"],
+        ["sh_b1l", "sh_b3", "sh_l3", "sh_l1l"],
+
+    ],
+},
+"2107tmv_transmission_5M_splt": {
+    "information":{
+        "authors":"тимаев",
+        "name":"5-Speed Manual Transmission sp",
+        "value":250,
+    },
+    "slotType" : "2107tmv_transmission11",
+    "slots": [
+        ["type",                  "default",                   "description"],
+        ["2107tmv_flywheel",      "2107tmv_flywheel",          "Flywheel",     {"coreSlot":true}],
+        ["2107tmv_transfer_case", "2107tmv_transfer_case_RWD", "Transfercase", {"coreSlot":true}],
+    ],
+    "powertrain": [
+        ["type", "name", "inputName", "inputIndex"],
+        ["frictionClutch", "clutch", "mainEngine", 1],
+        ["manualGearbox", "gearbox", "clutch", 1],
+    ],
+    "gearbox": {
+        "uiName":"Gearbox",
+        "gearRatios":[-3.40, 0, 4.09, 2.42, 1.82, 1.32, 1.05],
+        "friction": 0.70,
+        "dynamicFriction": 0.00071,
+        "torqueLossCoef": 0.0155,
+        "gearboxNode:":["tra1"],
+
+        "gearWhineCoefsInput":  [0.60, 0.00, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12],
+        "gearWhineCoefsOutput": [0.00, 0.00, 0.24, 0.24, 0.24, 0.24, 0.24, 0.24, 0.24, 0.24],
+        "gearWhineInputEvent": "event:>Vehicle>Transmission>helical_01>twine_in_tuned",
+        "gearWhineOutputEvent": "event:>Vehicle>Transmission>helical_01>twine_out_tuned",
+
+        //"forwardInputPitchCoef":1
+        //"forwardOutputPitchCoef":1
+        //"reverseInputPitchCoef":0.7
+        //"reverseOutputPitchCoef":0.7
+
+        //"gearWhineInputPitchCoefSmoothing":50
+        //"gearWhineOutputPitchCoefSmoothing":50
+        //"gearWhineInputVolumeCoefSmoothing":10
+        //"gearWhineOutputVolumeCoefSmoothing":10
+
+        //"gearWhineFixedCoefOutput": 0.7
+        //"gearWhineFixedCoefInput": 0.4
+    },
+    "vehicleController": {
+        "calculateOptimalLoadShiftPoints": true,
+        "shiftDownRPMOffsetCoef":1.2,
+        "lowShiftDownRPM":[0,0,0,1600,1900,1700,1700],
+        "lowShiftUpRPM":[0,0,3400,2800,2700,2700],
+    },
+    "engine":{
+        "transmissionType":"manual",
+        // -1, 0 (neutral), 1, etc
+        "gears":[-3.48, 0, 3.29, 2.04, 1.59, 1.2, 0.98],
+        "clutchDuration":0.15,
+        //"clutchTorque":180
+    },
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_transmission_new", ["2107tmv_engine","2107tmv_transmission"]],
+        ["2107tmv_shifter_5M", ["2107tmv_body","2107tmv_shifterknob_M","2107tmv_shifterboot_M"]],
+    ],
+    "controller": [
+        ["fileName"],
+        ["propAnimation/hPattern", {"name":"hPattern"}],
+
+    ]
+    "hPattern": {
+        "gearCoordinates": [
+            ["gearIndex",   "x",      "y"]
+            [-1,            1.0,       -1.0]
+            [0,             0.0,        0.0]
+            [1,            -1.00,       1.0]
+            [2,            -1.00,      -1.0]
+            [3,             0.00,       1.0]
+            [4,             0.00,      -1.0]
+            [5,             1.00,       1.0]
+        ]
+        "shiftSoundNode:":["sh_b3"]
+        "shiftSoundEventHPatternGearIn": "event:>Vehicle>Interior>Gearshift>manual_modern_03_in",
+        "shiftSoundEventHPatternGearOut": "event:>Vehicle>Interior>Gearshift>manual_modern_03_out",
+        "shiftSoundVolumeHPatternGearIn": 1,
+        "shiftSoundVolumeHPatternGearOut": 1,
+    },
+    "nodes": [
+         ["id",     "posX",  "posY",  "posZ"],
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         {"collision":true},
+         {"selfCollision":false},
+         //--SHIFTER---  has to be jbeamed to allow for realistic movement
+         {"group":"2107tmv_shifterboot_M"},
+         {"nodeWeight":0.387}
+         ["sh_b1l", 0.04420,-0.54300, 0.48310],
+         ["sh_b1r",-0.05580,-0.54300, 0.48310],
+         ["sh_b2l", 0.04420,-0.45800, 0.48310],
+         ["sh_b2r",-0.05580,-0.45800, 0.48310],
+
+         ["sh_b3",  0.00000,-0.50630, 0.42000],
+         {"selfCollision":true},
+         {"nodeWeight":0.344}
+         {"group":"2107tmv_shifterknob_M"},
+         ["sh_l3", -0.00580,-0.45290, 0.63250],
+         ["sh_l4", -0.00370,-0.42440, 0.71120],
+         {"selfCollision":false},
+         {"nodeWeight":0.258}
+         {"group":["2107tmv_shifterknob_M","2107tmv_shifterboot_M"]},
+         ["sh_l1l", 0.02450,-0.52410, 0.51890],
+         ["sh_l1r",-0.03610,-0.52410, 0.51890],
+         ["sh_l2l", 0.02450,-0.46350, 0.50680],
+         ["sh_l2r",-0.03610,-0.46350, 0.50680],
+         //--4 Speed Manual--
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         {"selfCollision":false},
+         {"collision":true},
+         {"group":"2107tmv_transmission"},
+         {"nodeWeight":12.04},
+         ["tra1",   0.00000,-0.45360, 0.40030],
+         {"group":""},
+    ],
+    "beams":[
+        ["id1:",   "id2:"],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+        //main shape
+        {"beamSpring":335236,"beamDamp":47.3},
+        {"beamDeform":222740,"beamStrength":"FLT_MAX"},
+        {"deformLimitExpansion":1.1},
+        ["sh_b1l", "sh_b1r"],
+        ["sh_b1l", "sh_b2l"],
+        ["sh_b1l", "sh_b2r"],
+        ["sh_b1r", "sh_b2l"],
+        ["sh_b1r", "sh_b2r"],
+        ["sh_b2l", "sh_b2r"],
+
+        ["sh_b1l", "sh_b3"],
+        ["sh_b1r", "sh_b3"],
+        ["sh_b2l", "sh_b3"],
+        ["sh_b2r", "sh_b3"],
+        //lever
+        {"beamSpring":101156,"beamDamp":30.1},
+        ["sh_l4",  "sh_l1l"],
+        ["sh_l4",  "sh_l1r"],
+        ["sh_l4",  "sh_l2l"],
+        ["sh_l4",  "sh_l2r"],
+
+        ["sh_l3",  "sh_l1l"],
+        ["sh_l3",  "sh_l1r"],
+        ["sh_l3",  "sh_l2l"],
+        ["sh_l3",  "sh_l2r"],
+        ["sh_l3",  "sh_l4"],
+
+        ["sh_l1l", "sh_l1r"],
+        ["sh_l1l", "sh_l2l"],
+        ["sh_l1l", "sh_l2r"],
+
+        ["sh_l1r", "sh_l2l"],
+        ["sh_l1r", "sh_l2r"],
+        ["sh_l2l", "sh_l2r"],
+        //hinge
+        {"beamSpring":101156,"beamDamp":21.5},
+        ["sh_b3",  "sh_l3"],
+        ["sh_b3",  "sh_l1l"],
+        ["sh_b3",  "sh_l1r"],
+        ["sh_b3",  "sh_l2l"],
+        ["sh_b3",  "sh_l2r"],
+
+        //stabilize the shifter
+        {"beamSpring":0,"beamDamp":150.5},
+        ["sh_b1l", "sh_l3"],
+        ["sh_b1r", "sh_l3"],
+        ["sh_b2l", "sh_l3"],
+        ["sh_b2r", "sh_l3"],
+        {"breakGroup":""},
+        //attach to body
+        {"beamSpring":250800,"beamDamp":60.2},
+        {"beamDeform":860,"beamStrength":"FLT_MAX"},
+        ["sh_b1l", "f7_spr"],
+        ["sh_b1r", "f7_spr"],
+        ["sh_b2l", "f7_spr"],
+        ["sh_b2r", "f7_spr"],
+        ["sh_b3",  "f7_spr"],
+
+        ["sh_b1l", "f7_spl"],
+        ["sh_b1r", "f7_spl"],
+        ["sh_b2l", "f7_spl"],
+        ["sh_b2r", "f7_spl"],
+        ["sh_b3",  "f7_spl"],
+
+        ["sh_b1l", "f2_spr"],
+        ["sh_b1r", "f2_spr"],
+        ["sh_b2l", "f2_spr"],
+        ["sh_b2r", "f2_spr"],
+        ["sh_b3",  "f2_spr"],
+
+        ["sh_b1l", "f2_spl"],
+        ["sh_b1r", "f2_spl"],
+        ["sh_b2l", "f2_spl"],
+        ["sh_b2r", "f2_spl"],
+        ["sh_b3",  "f2_spl"],
+
+        ["sh_b1l", "f1r"],
+        ["sh_b1r", "f1r"],
+        ["sh_b2l", "f1r"],
+        ["sh_b2r", "f1r"],
+        ["sh_b3",  "f1r"],
+
+        ["sh_b1l", "f1l"],
+        ["sh_b1r", "f1l"],
+        ["sh_b2l", "f1l"],
+        ["sh_b2r", "f1l"],
+        ["sh_b3",  "f1l"],
+        {"beamSpring":167200,"beamDamp":17.2},
+        ["sh_b1l", "dsh"],
+        ["sh_b1r", "dsh"],
+        ["sh_b2l", "dsh"],
+        ["sh_b2r", "dsh"],
+        ["sh_b3",  "dsh"],
+        /*
+        ["sh_b1l", "dsh2"],
+        ["sh_b1r", "dsh2"],
+        ["sh_b2l", "dsh2"],
+        ["sh_b2r", "dsh2"],
+        ["sh_b3", "dsh2"],
+		*/
+        //support beams
+        {"beamType":"|SUPPORT","beamPrecompression":0.86,"beamLongBound":2},
+        {"beamSpring":168036,"beamDamp":43},
+        {"beamDeform":13760,"beamStrength":"FLT_MAX"},
+        ["sh_l1r", "sh_b2l"],
+        ["sh_l2r", "sh_b1l"],
+        ["sh_l2l", "sh_b1r"],
+        ["sh_l1l", "sh_b2r"],
+        {"beamPrecompression":0.85}
+        ["sh_l3",  "sh_b1l"],
+        ["sh_l3",  "sh_b1r"],
+        ["sh_l3",  "sh_b2l"],
+        ["sh_l3",  "sh_b2r"],
+        //--TRANSMISSION CONE--
+        {"breakGroup":["body_splt_attach_2r","body_splt_attach_2l"]},
+        {"beamSpring":12540836,"beamDamp":344},
+        {"beamDeform":150500,"beamStrength":48160},
+        ["tra1",   "e1r"],
+        ["tra1",   "e3r"],
+        ["tra1",   "e1l"],
+        ["tra1",   "e3l"],
+        {"breakGroup":""},
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+    "torsionHydros": [
+        ["id1:","id2:","id3:","id4:"],
+        {"spring":200, "damp":1, "deform":"FLT_MAX", "strength":1000},
+        ["sh_b2l","sh_b1l","sh_b1r","sh_l3",  {"inputSource":"hPatternAxisY","factor":-0.20}],
+        ["sh_b1r","sh_b1l","sh_b2l","sh_l3",  {"inputSource":"hPatternAxisX","factor":-0.15}],
+        ["sh_b1r","sh_b2r","sh_b2l","sh_l3",  {"inputSource":"hPatternAxisY","factor":0.20}],
+        ["sh_b2l","sh_b2r","sh_b1r","sh_l3",  {"inputSource":"hPatternAxisX","factor":0.15}],
+    ],
+    "torsionbars": [
+        ["id1:", "id2:", "id3:", "id4:"],
+        {"spring":100, "damp":0.2, "deform":30000, "strength":1000},
+        ["sh_b1r", "sh_b3", "sh_l3", "sh_l1r"],
+        ["sh_b2r", "sh_b3", "sh_l3", "sh_l2r"],
+        ["sh_b2l", "sh_b3", "sh_l3", "sh_l2l"],
+        ["sh_b1l", "sh_b3", "sh_l3", "sh_l1l"],
+
+    ],
+},
+"2107tmv_converter": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Locking Torque Converter",
+        "value":150,
+    },
+    "slotType" : "2107tmv_converter",
+    "torqueConverter": {
+        "uiName":"Torque Converter",
+        "converterDiameter": 0.25,
+        "converterStiffness":7,
+        "couplingAVRatio":0.9,
+        "stallTorqueRatio":1.5,
+        "lockupClutchTorque":220,
+        "additionalEngineInertia":0.10,
+    },
+    "vehicleController": {
+        "torqueConverterLockupRPM":1300,
+        "torqueConverterLockupMinGear":3,
+    },
+},
+"2107tmv_flywheel": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Flywheel",
+        "value":150,
+    },
+    "slotType" : "2107tmv_flywheel",
+    "powertrain": [
+        ["type", "name", "inputName", "inputIndex"],
+        ["frictionClutch", "clutch", "mainEngine", 1],
+    ],
+    "clutch": {
+        "uiName":"Clutch",
+        "additionalEngineInertia":0.09,
+        "clutchMass":4.3,
+        "clutchStiffness":0.600,
+        "lockSpringCoef":0.19,
+    },
+},
+"2107tmv_flywhee_old": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Flywheel (DAMAGED CLUTCH)",
+        "value":150,
+    },
+    "slotType" : "2107tmv_flywheel",
+    "powertrain": [
+        ["type", "name", "inputName", "inputIndex"],
+        ["frictionClutch", "clutch", "mainEngine", 1],
+    ],
+    "clutch": {
+        "uiName":"Clutch",
+        "additionalEngineInertia":0.09,
+        "clutchMass":0.3,
+        //"thermalsEnabled": true, // Включен ли нагрев
+        //"maxClutchTemp": 400
+        //"clutchStiffness": 50 // Жесткость сцепления
+        //"clutchFreePlay": 1
+        //"lockSpringCoef": 10
+        //"lockDampRatio ": 0
+        //"clutchTorqueRating": 40,    
+
+
+
+        "clutchTorqueRating": 60, 
+        
+        // Жесткость смыкания дисков. Высокое значение (25-40) делает момент включения резким и мгновенным.
+        "clutchStiffness": 1.0,
+        
+        // Свободный ход (люфт). Минимальный люфт убирает плавную серую зону, сцепление хватает резко.
+        "clutchFreePlay": 0.0001,
+
+        // НАСТРОЙКИ ДЁРГАННОСТИ И ПИНКОВ (Торсионная упругость)
+        // Коэффициент жесткости внутренней пружины. Сток = 1. Значение 4.5 заставит трансмиссию жестко 
+        // пинаться, вибрировать и «козлить» при резком броске педали.
+        "lockSpringCoef": 0.03,
+
+        // Коэффициент затухания колебаний. Мы занижаем его (сток = 1), чтобы игра НЕ гасила 
+        // резкие удары. Это усилит эффект дёрганности и заставит стрелку тахометра прыгать при броске.
+        "lockDampRatio": 0.00000000001,
+
+        // НАСТРОЙКИ СТОЙКОСТИ К ПЕРЕГРЕВУ (Чтобы оно не сгорало сразу от постоянных проскальзываний)
+        "clutchMaxSafeTemp": 450,
+        "clutchPermanentDamageTempThreshold": 700,
+        "clutchCoolingCoef": 12.5,
+        "clutchEnergyCoef": 0.02
+    },
+    "engine":{
+        "clutchDuration":0.55,
+        "clutchTorque":100,
+         "inertia": 0.4, 
+    },
+},
+"2107tmv_flywheel_race": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Ultra Light Flywheel",
+        "value":600,
+    },
+    "slotType" : "2107tmv_flywheel",
+    "powertrain": [
+        ["type", "name", "inputName", "inputIndex"],
+        ["frictionClutch", "clutch", "mainEngine", 1],
+    ],
+    "clutch": {
+        "uiName":"Clutch",
+        "additionalEngineInertia":0.02,
+        "clutchMass":3.2,
+        "clutchStiffness":0.700,
+        "lockSpringCoef":0.20,
+    },
+},
+"2107tmv_flywheel_light": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Lightened Flywheel",
+        "value":300,
+    },
+    "slotType" : "2107tmv_flywheel",
+    "powertrain": [
+        ["type", "name", "inputName", "inputIndex"],
+        ["frictionClutch", "clutch", "mainEngine", 1],
+    ],
+    "clutch": {
+        "uiName":"Clutch",
+        "additionalEngineInertia":0.05,
+        "clutchMass":3.9,
+        "clutchStiffness":0.650,
+        "lockSpringCoef":0.19,
+    },
+},
+"2107tmv_transfer_case_AWD": {
+    "information":{
+        "authors":"тимаев",
+        "name":"4WD Transfer Case",
+        "value":1350,
+    },
+    "slotType" : "2107tmv_transfer_case",
+    "controller": [
+        ["fileName"],
+        ["driveModes", {"name":"transfercaseControl"}]
+        ["4wd", {"driveModesTransfercaseNames":["transfercaseControl"], "driveModesRangeNames":["transfercaseControl"]}]
+    ],
+
+    "transfercaseControl":{
+        "uiName": "Transfercase"
+        "quickAccessTitle":"Transfercase"
+        "quickAccessIcon":"radial_highrangebox"
+        "quickAccessLevel":"/powertrain/"
+        "enabledModes":["2hi", "4hi", "4lo"]
+        "defaultMode": "2hi"
+        "modes": {
+            "2hi": {
+                "name": "2WD High Gear",
+                "order": 10,
+                "settings": [
+                    ["type"]
+                    ["powertrainDeviceMode", {"deviceName":"rangebox", "mode":"high"}]
+                    ["powertrainDeviceMode", {"deviceName":"transfercase_F", "mode":"disconnected"}]
+                    ["powertrainDeviceMode", {"deviceName":"wheelaxleFR", "mode":"disconnected"}]
+                    ["powertrainDeviceMode", {"deviceName":"wheelaxleFL", "mode":"disconnected"}]
+                    ["electricsValue", {"electricsName":"transfercase_state", "value":1}]
+                    ["simpleControlButton", {"buttonId":"transfercase", "icon":"powertrain_transfercase_high-2", "uiName":"Transfercase"}]
+                    ["quickAccess", {"icon":"powertrain_transfercase_high-2"}]
+                ],
+            },
+            "4hi": {
+                "name": "4WD High Gear",
+                "order": 20,
+                "settings": [
+                    ["type"]
+                    ["powertrainDeviceMode", {"deviceName":"rangebox", "mode":"high"}]
+                    ["powertrainDeviceMode", {"deviceName":"transfercase_F", "mode":"connected"}]
+                    ["powertrainDeviceMode", {"deviceName":"wheelaxleFR", "mode":"connected"}]
+                    ["powertrainDeviceMode", {"deviceName":"wheelaxleFL", "mode":"connected"}]
+                    ["electricsValue", {"electricsName":"transfercase_state", "value":0.33}]
+                    ["simpleControlButton", {"buttonId":"transfercase", "icon":"powertrain_transfercase_high-4", "uiName":"Transfercase"}]
+                    ["quickAccess", {"icon":"powertrain_transfercase_high-4"}]
+                ],
+            },
+            "4lo": {
+                "name": "4WD Low Gear",
+                "order": 30,
+                "settings": [
+                    ["type"]
+                    ["powertrainDeviceMode", {"deviceName":"rangebox", "mode":"low"}]
+                    ["powertrainDeviceMode", {"deviceName":"transfercase_F", "mode":"connected"}]
+                    ["powertrainDeviceMode", {"deviceName":"wheelaxleFR", "mode":"connected"}]
+                    ["powertrainDeviceMode", {"deviceName":"wheelaxleFL", "mode":"connected"}]
+                    ["electricsValue", {"electricsName":"transfercase_state", "value":-1}]
+                    ["simpleControlButton", {"buttonId":"transfercase", "icon":"powertrain_transfercase_low-4", "uiName":"Transfercase"}]
+                    ["quickAccess", {"icon":"powertrain_transfercase_low-4"}]
+                ],
+            },
+        }
+    }
+    "powertrain" : [
+        ["type", "name", "inputName", "inputIndex"],
+        ["rangeBox", "rangebox", "gearbox", 1, {"uiSimpleModeControl":false, "gearRatios":[1,2.2], "uiName":"Rangebox"}],
+        //locked center diff
+        ["differential", "transfercase", "rangebox", 1, {"diffType":"locked", "lockTorque":8000, "friction":0.44, "dynamicFriction":0.00048, "torqueLossCoef":0.012, "uiName":"Transfer Case", "defaultVirtualInertia":0.1}],
+        //disconnecting front shaft
+        ["shaft", "transfercase_F", "transfercase", 2, {"uiSimpleModeControl":false, "canDisconnect":true, "friction":0.44, "dynamicFriction":0.00048, "uiName":"Front Output Shaft"}],
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_rangebox", ["2107tmv_transmission","2107tmv_engine"]],
+    ],
+    "nodes": [
+         ["id",    "posX",  "posY",  "posZ"],
+         //--tcase weight--
+         {"selfCollision":false},
+         {"collision":false},
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"group":"2107tmv_off_transmission"},
+         {"nodeWeight":20.425},
+         ["tcase", 0.13000,-0.27000, 0.22000],
+         {"group":""},
+    ],
+    "beams": [
+          ["id1:",  "id2:"],
+          {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":4180836,"beamDamp":43},
+          {"beamDeform":43000,"beamStrength":"FLT_MAX"},
+          ["tcase", "e1r"],
+          ["tcase", "e3r"],
+          ["tcase", "e1l"],
+          ["tcase", "e3l"],
+          ["tcase", "tra1"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+}

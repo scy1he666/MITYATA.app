@@ -1,0 +1,42 @@
+{
+    "header" : {
+        "version" : 1
+    },
+    "eventName" : "event:>Engine>default",
+    "samples" : 
+    [
+        [
+           ["art/sound/engine/2JZ_Exhaust/800.wav", 800],
+["art/sound/engine/2JZ_Exhaust/1500.wav", 1500],
+["art/sound/engine/2JZ_Exhaust/1950.wav", 1950],
+["art/sound/engine/2JZ_Exhaust/2450.wav", 2450],
+["art/sound/engine/2JZ_Exhaust/2900.wav", 2900],
+["art/sound/engine/2JZ_Exhaust/3550.wav", 3550],
+["art/sound/engine/2JZ_Exhaust/3900.wav", 3900],
+["art/sound/engine/2JZ_Exhaust/4400.wav", 4400],
+["art/sound/engine/2JZ_Exhaust/4900.wav", 4900],
+["art/sound/engine/2JZ_Exhaust/5500.wav", 5500],
+["art/sound/engine/2JZ_Exhaust/5800.wav", 5800],
+["art/sound/engine/2JZ_Exhaust/6300.wav", 6300],
+["art/sound/engine/2JZ_Exhaust/6900.wav", 6900],
+["art/sound/engine/2JZ_Exhaust/7400.wav", 7400],
+["art/sound/engine/2JZ_Exhaust/7900.wav", 7900]
+        ],
+        [
+           ["art/sound/engine/2JZ_Exhaust/1500o.wav", 1500],
+["art/sound/engine/2JZ_Exhaust/1950o.wav", 1950],
+["art/sound/engine/2JZ_Exhaust/2450o.wav", 2450],
+["art/sound/engine/2JZ_Exhaust/2900o.wav", 2900],
+["art/sound/engine/2JZ_Exhaust/3550o.wav", 3550],
+["art/sound/engine/2JZ_Exhaust/3900o.wav", 3900],
+["art/sound/engine/2JZ_Exhaust/4400o.wav", 4400],
+["art/sound/engine/2JZ_Exhaust/4900o.wav", 4900],
+["art/sound/engine/2JZ_Exhaust/5500o.wav", 5500],
+["art/sound/engine/2JZ_Exhaust/5800o.wav", 5800],
+["art/sound/engine/2JZ_Exhaust/6300o.wav", 6300],
+["art/sound/engine/2JZ_Exhaust/6900o.wav", 6900],
+["art/sound/engine/2JZ_Exhaust/7400o.wav", 7400],
+["art/sound/engine/2JZ_Exhaust/7900o.wav", 7900]
+        ]
+    ]
+}

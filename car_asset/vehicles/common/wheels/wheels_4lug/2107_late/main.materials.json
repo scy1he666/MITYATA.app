@@ -1,0 +1,350 @@
+{
+  "vaz2107tmv_wheel_late_1": {
+    "name": "vaz2107tmv_wheel_late_1",
+    "mapTo": "vaz2107tmv_wheel_late_1",
+    "class": "Material",
+    "Stages": [
+      {
+        "ambientOcclusionMap": "/vehicles/common/wheels/wheels_4lug/2107_late/vaz2107tmv_wheel_late_1_ao.data.png",
+        "baseColorFactor": [
+          0.873992026,
+          0.873992026,
+          0.873992026,
+          1
+        ],
+        "baseColorMap": "/vehicles/common/wheels/wheels_4lug/2107_late/vaz2107tmv_wheel_late_1_b.color.png",
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0,
+        "metallicFactor": 0.418000013,
+        "normalMap": "/vehicles/common/wheels/wheels_4lug/2107_late/vaz2107tmv_wheel_late_1_n.normal.png",
+        "opacityMap": "/vehicles/common/wheels/wheels_4lug/2107_late/vaz2107tmv_wheel_late_1_o.data.png",
+        "roughnessFactor": 0.541999996
+      },
+      {
+        "baseColorFactor": null,
+        "clearCoatFactor": null,
+        "clearCoatRoughnessFactor": null,
+        "metallicFactor": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "clearCoatFactor": null,
+        "clearCoatRoughnessFactor": null,
+        "metallicFactor": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "clearCoatFactor": null,
+        "clearCoatRoughnessFactor": null,
+        "metallicFactor": null,
+        "roughnessFactor": null
+      }
+    ],
+    "alphaRef": 70,
+    "alphaTest": true,
+    "doubleSided": true,
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_wheel_late_1_black": {
+    "name": "vaz2107tmv_wheel_late_1_black",
+    "mapTo": "vaz2107tmv_wheel_late_1_black",
+    "class": "Material",
+    "Stages": [
+      {
+        "ambientOcclusionMap": "/vehicles/common/wheels/wheels_4lug/2107_late/vaz2107tmv_wheel_late_1_ao.data.png",
+        "baseColorFactor": [
+          0.873992026,
+          0.873992026,
+          0.873992026,
+          1
+        ],
+        "baseColorMap": "/vehicles/common/wheels/wheels_4lug/2107_late/black/vaz2107tmv_wheel_late_1_b.color.png",
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0,
+        "normalMap": "/vehicles/common/wheels/wheels_4lug/2107_late/vaz2107tmv_wheel_late_1_n.normal.png",
+        "opacityMap": "/vehicles/common/wheels/wheels_4lug/2107_late/vaz2107tmv_wheel_late_1_o.data.png",
+        "roughnessFactor": 0.237000003
+      },
+      {
+        "baseColorFactor": null,
+        "clearCoatFactor": null,
+        "clearCoatRoughnessFactor": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "clearCoatFactor": null,
+        "clearCoatRoughnessFactor": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "clearCoatFactor": null,
+        "clearCoatRoughnessFactor": null,
+        "roughnessFactor": null
+      }
+    ],
+    "alphaRef": 70,
+    "alphaTest": true,
+    "doubleSided": true,
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_wheel_late_1_gray": {
+    "name": "vaz2107tmv_wheel_late_1_gray",
+    "mapTo": "vaz2107tmv_wheel_late_1_gray",
+    "class": "Material",
+    "Stages": [
+      {
+        "ambientOcclusionMap": "/vehicles/common/wheels/wheels_4lug/2107_late/vaz2107tmv_wheel_late_1_ao.data.png",
+        "baseColorMap": "/vehicles/common/wheels/wheels_4lug/2107_late/gray/vaz2107tmv_wheel_late_1_b.color.png",
+        "clearCoatFactor": 0.749000013,
+        "clearCoatRoughnessFactor": 0,
+        "metallicFactor": 1,
+        "normalMap": "/vehicles/common/wheels/wheels_4lug/2107_late/vaz2107tmv_wheel_late_1_n.normal.png",
+        "opacityMap": "/vehicles/common/wheels/wheels_4lug/2107_late/vaz2107tmv_wheel_late_1_o.data.png",
+        "roughnessFactor": 0.54400003
+      },
+      {
+        "clearCoatFactor": null,
+        "clearCoatRoughnessFactor": null,
+        "metallicFactor": null,
+        "roughnessFactor": null
+      },
+      {
+        "clearCoatFactor": null,
+        "clearCoatRoughnessFactor": null,
+        "metallicFactor": null,
+        "roughnessFactor": null
+      },
+      {
+        "clearCoatFactor": null,
+        "clearCoatRoughnessFactor": null,
+        "metallicFactor": null,
+        "roughnessFactor": null
+      }
+    ],
+    "alphaRef": 70,
+    "alphaTest": true,
+    "doubleSided": true,
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_wheel_late_1_paint": {
+    "name": "vaz2107tmv_wheel_late_1_paint",
+    "mapTo": "vaz2107tmv_wheel_late_1_paint",
+    "class": "Material",
+    "Stages": [
+      {
+        "ambientOcclusionMap": "/vehicles/common/wheels/wheels_4lug/2107_late/vaz2107tmv_wheel_late_1_ao.data.png",
+        "baseColorFactor": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "baseColorMap": "/vehicles/common/wheels/wheels_4lug/2107_late/vaz2107tmv_wheel_late_1_b.color.png",
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0,
+        "metallicFactor": null,
+        "normalMap": "/vehicles/common/wheels/wheels_4lug/2107_late/vaz2107tmv_wheel_late_1_n.normal.png",
+        "opacityMap": "/vehicles/common/wheels/wheels_4lug/2107_late/vaz2107tmv_wheel_late_1_o.data.png",
+        "paletteClearCoat": false,
+        "paletteClearCoatRoughness": false,
+        "paletteMetallic": false,
+        "paletteRoughness": false,
+        "roughnessFactor": 0
+      },
+      {
+        "ambientOcclusionMap": "/vehicles/common/wheels/wheels_4lug/2107_late/vaz2107tmv_wheel_late_1_ao.data.png",
+        "baseColorFactor": null,
+        "baseColorMap": "/vehicles/common/wheels/wheels_4lug/2107_late/vaz2107tmv_wheel_late_1_b.color.png",
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0,
+        "colorPaletteMap": "/vehicles/common/wheels/wheels_4lug/2107_late/palette/vaz2107tmv_wheel_late_1_b.color.png",
+        "metallicFactor": 1,
+        "normalMap": "/vehicles/common/wheels/wheels_4lug/2107_late/vaz2107tmv_wheel_late_1_n.normal.png",
+        "opacityMap": "/vehicles/common/wheels/wheels_4lug/2107_late/vaz2107tmv_wheel_late_1_o.data.png",
+        "paletteClearCoat": null,
+        "paletteClearCoatRoughness": null,
+        "paletteMetallic": null,
+        "paletteRoughness": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "clearCoatFactor": null,
+        "clearCoatRoughnessFactor": null,
+        "metallicFactor": null,
+        "paletteClearCoat": null,
+        "paletteClearCoatRoughness": null,
+        "paletteMetallic": null,
+        "paletteRoughness": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "clearCoatFactor": null,
+        "clearCoatRoughnessFactor": null,
+        "metallicFactor": null,
+        "paletteClearCoat": null,
+        "paletteClearCoatRoughness": null,
+        "paletteMetallic": null,
+        "paletteRoughness": null,
+        "roughnessFactor": null
+      }
+    ],
+    "activeLayers": 2,
+    "alphaRef": 70,
+    "alphaTest": true,
+    "doubleSided": true,
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_wheel_late_1_rusty": {
+    "name": "vaz2107tmv_wheel_late_1_rusty",
+    "mapTo": "vaz2107tmv_wheel_late_1_rusty",
+    "class": "Material",
+    "Stages": [
+      {
+        "ambientOcclusionMap": "/vehicles/common/wheels/wheels_4lug/2107_late/vaz2107tmv_wheel_late_1_ao.data.png",
+        "baseColorFactor": [
+          0.816716015,
+          0.816716015,
+          0.816716015,
+          1
+        ],
+        "baseColorMap": "/vehicles/common/wheels/wheels_4lug/2107_late/rusty/vaz2107tmv_wheel_late_1_b.color.png",
+        "clearCoatRoughnessFactor": 0,
+        "metallicFactor": 0.337000012,
+        "normalMap": "/vehicles/common/wheels/wheels_4lug/2107_late/rusty/vaz2107tmv_wheel_late_1_n.normal.png",
+        "normalMapStrength": 0.699999988,
+        "opacityMap": "/vehicles/common/wheels/wheels_4lug/2107_late/vaz2107tmv_wheel_late_1_o.data.png",
+        "roughnessFactor": 0.734000027
+      },
+      {
+        "baseColorFactor": null,
+        "clearCoatRoughnessFactor": null,
+        "metallicFactor": null,
+        "normalMapStrength": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "clearCoatRoughnessFactor": null,
+        "metallicFactor": null,
+        "normalMapStrength": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "clearCoatRoughnessFactor": null,
+        "metallicFactor": null,
+        "normalMapStrength": null,
+        "roughnessFactor": null
+      }
+    ],
+    "alphaRef": 70,
+    "alphaTest": true,
+    "doubleSided": true,
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_wheel_late_1_rusty2": {
+    "name": "vaz2107tmv_wheel_late_1_rusty2",
+    "mapTo": "vaz2107tmv_wheel_late_1_rusty2",
+    "class": "Material",
+    "Stages": [
+      {
+        "ambientOcclusionMap": "/vehicles/common/wheels/wheels_4lug/2107_late/vaz2107tmv_wheel_late_1_ao.data.png",
+        "baseColorFactor": [
+          0.816716015,
+          0.816716015,
+          0.816716015,
+          1
+        ],
+        "baseColorMap": "/vehicles/common/wheels/wheels_4lug/2107_late/low_rusty/vaz2107tmv_wheel_late_1_b.color.png",
+        "clearCoatRoughnessFactor": 0,
+        "metallicFactor": 0.344000012,
+        "normalMap": "/vehicles/common/wheels/wheels_4lug/2107_late/low_rusty/vaz2107tmv_wheel_late_1_n.normal.png",
+        "opacityMap": "/vehicles/common/wheels/wheels_4lug/2107_late/vaz2107tmv_wheel_late_1_o.data.png",
+        "roughnessFactor": 0.734000027
+      },
+      {
+        "baseColorFactor": null,
+        "clearCoatRoughnessFactor": null,
+        "metallicFactor": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "clearCoatRoughnessFactor": null,
+        "metallicFactor": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "clearCoatRoughnessFactor": null,
+        "metallicFactor": null,
+        "roughnessFactor": null
+      }
+    ],
+    "alphaRef": 70,
+    "alphaTest": true,
+    "doubleSided": true,
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_wheel_late_1_swamp": {
+    "name": "vaz2107tmv_wheel_late_1_swamp",
+    "mapTo": "vaz2107tmv_wheel_late_1_swamp",
+    "class": "Material",
+    "Stages": [
+      {
+        "ambientOcclusionMap": "/vehicles/common/wheels/wheels_4lug/2107_late/vaz2107tmv_wheel_late_1_ao.data.png",
+        "baseColorFactor": [
+          0.873992026,
+          0.873992026,
+          0.873992026,
+          1
+        ],
+        "baseColorMap": "/vehicles/common/wheels/wheels_4lug/2107_late/bolotki/vaz2107tmv_wheel_late_1_b.color.png",
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0,
+        "metallicFactor": 0.344000012,
+        "normalMap": "/vehicles/common/wheels/wheels_4lug/2107_late/vaz2107tmv_wheel_late_1_n.normal.png",
+        "opacityMap": "/vehicles/common/wheels/wheels_4lug/2107_late/vaz2107tmv_wheel_late_1_o.data.png",
+        "roughnessFactor": 0.469999999
+      },
+      {
+        "baseColorFactor": null,
+        "clearCoatFactor": null,
+        "clearCoatRoughnessFactor": null,
+        "metallicFactor": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "clearCoatFactor": null,
+        "clearCoatRoughnessFactor": null,
+        "metallicFactor": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "clearCoatFactor": null,
+        "clearCoatRoughnessFactor": null,
+        "metallicFactor": null,
+        "roughnessFactor": null
+      }
+    ],
+    "alphaRef": 70,
+    "alphaTest": true,
+    "doubleSided": true,
+    "dynamicCubemap": true,
+    "version": 1.5
+  }
+}

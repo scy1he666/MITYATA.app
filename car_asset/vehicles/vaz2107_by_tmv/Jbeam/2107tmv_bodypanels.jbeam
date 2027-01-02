@@ -1,0 +1,40 @@
+{
+"2107tmv_bodypanels111": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Early Body Panels",
+        "value":1600,
+    },
+    "slotType" : "2107tmv_bodypanels",
+    "slots": [
+        ["type",                   "default",                   "description"],
+        ["2107tmv_trunk",          "2107tmv_trunk",             "Trunk"],
+        ["2107tmv_taillight",      "2107tmv_taillight",         "Taillights"],
+        ["2107tmv_licenseplate_R", "2107tmv_licenseplate_R_EU", "Rear License Plate"],
+
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_bodypanels",             ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],
+    ],
+},
+"2107tmv_bodypanels_kab111": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Early Body Panels",
+        "value":1600,
+    },
+    "slotType" : "2107tmv_bodypanels_kab",
+    "slots": [
+        ["type",                   "default",                   "description"],
+        ["2107tmv_trunk_kab",      "2107tmv_trunk_kab",         "Trunk"],
+        ["2107tmv_taillight",      "2107tmv_taillight",         "Taillights"],
+        ["2107tmv_licenseplate_R", "2107tmv_licenseplate_R_EU", "Rear License Plate"],
+
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_bodypanels",             ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],
+    ],
+},
+}

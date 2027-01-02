@@ -1,0 +1,901 @@
+{
+//kolxoz
+"2107tmv_mb_07": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Plastic Hood Deflector",
+        "value":2,
+    },
+    "slotType" : "2107tmv_mb_07",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_mb_07", ["2107tmv_hood"]],
+    ],
+},    
+"2107tmv_mb_05": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Plastic Hood Deflector",
+        "value":2,
+    },
+    "slotType" : "2107tmv_mb_05",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_mb_05", ["2107tmv_hood"]],
+    ],
+},
+"2107tmv_vozduxanit": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Flow Hood Deflector",
+        "value":2,
+    },
+    "slotType" : "2107tmv_vozduxanit",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_hood_deflectors", ["2107tmv_hood"]],
+    ],
+},     
+    //kapoty
+"2107tmv_hood_early": {
+    "information":{
+        "authors":"тимаев",
+        "name":"2107 Hood",
+        "value":230,
+    },
+    "slotType" : "2107tmv_hood",
+    "slots": [
+    ["type",                "default",               "description"],
+    ["2107tmv_mb_07", "", "Hood Deflector"],
+    ["2107tmv_vozduxanit", "", "Flow Hood Deflector"],
+    ],
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_hood_07", ["2107tmv_hood"]],
+         ["2107tmv_hood_metall", ["2107tmv_hood"]],
+         ["2107tmv_hood_hinge",             ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],
+    ],
+    "controller": [
+        ["fileName"],
+        ["advancedCouplerControl", {"name":"hoodLatchCoupler"}],
+        ["advancedCouplerControl", {"name":"hoodCatchCoupler"}],
+    ]
+    "hoodLatchCoupler":{
+        "groupType": "autoCoupling",
+        "couplerNodes":[
+            ["cid1",    "cid2",     "autoCouplingStrength",    "autoCouplingRadius",   "autoCouplingLockRadius",   "autoCouplingSpeed", "couplingStartRadius",  "breakGroup"]
+            ["c2",      "h7",        30000,                     0.03,                   0.005,                      0.2,                 0.1,                   "hood_latch"],
+        ]
+        "attachSoundVolume":1,
+        "detachSoundVolume":1,
+        "soundNode:":["c2"]
+        "attachSoundEvent": "event:>Vehicle>Latches>Hood>vintage_04_close",
+        "detachSoundEvent": "event:>Vehicle>Latches>Hood>vintage_05_open_lever",
+        "breakSoundEvent":""
+        "openForceMagnitude": 0,
+        "openForceDuration": 0.0,
+        "closeForceMagnitude": 0,
+        "closeForceDuration": 0.0
+    }
+    "hoodCatchCoupler":{
+        "groupType": "autoCoupling",
+        "couplerNodes":[
+            ["cid1",    "cid2",     "autoCouplingStrength",    "autoCouplingRadius",   "autoCouplingLockRadius",   "autoCouplingSpeed", "couplingStartRadius",  "breakGroup"]
+            ["h8",      "h1",        30000,                     0.01,                   0.005,                      0.2,                 0.1,                   "hood_latch"],
+        ]
+        "attachSoundVolume":1,
+        "detachSoundVolume":1,
+        "soundNode:":["h8"]
+        "attachSoundEvent": "event:>Vehicle>Latches>Hood>vintage_04_close",
+        "detachSoundEvent": "event:>Vehicle>Latches>Hood>vintage_05_open_hood",
+        "breakSoundEvent":""
+        "openForceMagnitude": 75,
+        "openForceDuration": 1.2,
+        "closeForceMagnitude": 100,
+        "closeForceDuration": 1.5
+    }
+    "triggers":[
+        ["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
+        ["hood_l",                 "", "h1rr","h1r","h2rr",    "box", {"x":0.1363, "y":0.0159, "z":0.0454}, {"x":0.000, "y":2.857, "z":359.000}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":-0.0165, "y":-0.0387, "z":-0.0410}],
+        ["hood_r",                 "", "h1ll","h1l","h2ll",    "box", {"x":0.1363, "y":0.0159, "z":0.0454}, {"x":0.000, "y":2.857, "z":359.000}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":-0.0179, "y":-0.0408, "z":0.0263}],
+        ["hood_int", "", "c1rr","c1r","c2rr", "box", {"x":0.08, "y":0.08, "z":0.08}, {"x":350.000, "y":343.543, "z":351.507}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":1.3350, "y":-0.2139, "z":-0.4600}],
+    ],
+    "triggerEventLinks":[
+        ["triggerId:triggers", "action", "targetEventId:events"],
+        ["hood_l", "action0", "hoodCatch"],
+        ["hood_r", "action0", "hoodCatch"],
+        ["hood_int", "action0", "hoodRelease"],
+    ],
+    "events":[
+        ["id", "title", "desc"],
+        ["hoodCatch", "ui.inputActions.miramar.hoodCatch.title", "ui.inputActions.miramar.hoodCatch.description", {"onDown":"controller.getControllerSafe('hoodCatchCoupler').toggleGroupConditional({{'hoodLatchCoupler','attached','vehicle.advancedCouplerControl.releaseHoodFirstInterior'}})"}],
+        ["hoodRelease", "ui.inputActions.miramar.hoodLatch.title", "ui.inputActions.miramar.hoodLatch.description", {"onDown":"controller.getControllerSafe('hoodLatchCoupler').toggleGroup()"}],
+    ],
+    "nodes": [
+        ["id",   "posX",  "posY",  "posZ"],
+        //--HOOD--
+        {"nodeMaterial":"|NM_METAL"},
+        {"frictionCoef":0.5},
+        {"collision":true},
+        {"selfCollision":true},
+        {"group":"2107tmv_hood"},
+        {"nodeWeight":0.6708},
+        ["h1rr",-0.71230,-0.84350, 0.92390],
+        ["h1r", -0.31010,-0.87390, 0.96560],
+        ["h1",   0.00000,-0.87390, 0.96560],
+        ["h1l",  0.30990,-0.87390, 0.96560],
+        ["h1ll", 0.71210,-0.84350, 0.92390],
+
+        ["h2rr",-0.70020,-1.30720, 0.90050],
+        ["h2r", -0.32240,-1.31690, 0.92050],
+        ["h2l",  0.32170,-1.31690, 0.92050],
+        ["h2ll", 0.69950,-1.30720, 0.90050],
+
+
+        ["h4rr",-0.66480,-1.76700, 0.81340],
+        ["h4r", -0.31720,-1.81430, 0.81640],
+        ["h4",   0.00000,-1.82010, 0.81910],
+        ["h4l",  0.31720,-1.81430, 0.81640],
+        ["h4ll", 0.66480,-1.76700, 0.81340],
+        {"selfCollision":false},
+        {"collision":false},
+        //front hinge nodes
+        {"group":""},
+        ["h5r", -0.318,-1.812, 0.781],
+        ["h5l",  0.318,-1.812, 0.781],
+        //rigidifiers
+        {"group":""},
+        ["h6",   0.00000,-0.99650, 0.76070],
+        ["h6_f", 0.00000,-1.49270, 0.74930],
+        {"selfCollision":false},
+        {"group":""},
+        //cowl latch
+        ["c2",   0.00000,-0.96760, 0.87320],
+        //latch node
+        {"nodeWeight":0.473},
+        ["h7",   0.00000,-0.96760, 0.87320],
+        //catch node
+        ["h8",   0.00000,-0.87390, 0.96560],
+   ],
+   "slidenodes": [
+       ["id:", "railName", "attached", "fixToRail", "tolerance", "spring", "strength", "capStrength"],
+       ["h1", "hrail", true, true, 0.0, 800100, "FLT_MAX", "FLT_MAX"],
+       ["c2", "crail", true, true, 0.0, 800100, "FLT_MAX", "FLT_MAX"],
+   ],
+   "rails": {
+       "hrail":{"links:":["h1l", "h1r"], "broken:":[], "looped":false, "capped":true},
+       "crail":{"links:":["c2l", "c2r"], "broken:":[], "looped":false, "capped":true},
+   },
+   "beams": [
+         ["id1:", "id2:"],
+         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+         //--HOOD--
+         {"beamSpring":538768.56,"beamDamp":49.88},
+         {"beamDeform":8926.8,"beamStrength":"FLT_MAX"},
+         //hood main shape
+         {"deformLimitExpansion":1.1},
+         ["h1rr", "h2rr"],
+         ["h1r",  "h2r"],
+         ["h1l",  "h2l"],
+         ["h1ll", "h2ll"],
+         ["h2rr", "h3rr"],
+         ["h2r",  "h3r"],
+         ["h2l",  "h3l"],
+         ["h2ll", "h3ll"],
+         ["h3rr", "h4rr"],
+         ["h3r",  "h4r"],
+         ["h3",   "h4"],
+         ["h3l",  "h4l"],
+         ["h3ll", "h4ll"],
+         //widthwise
+         ["h1rr", "h1r"],
+         ["h1r",  "h1l"],
+         ["h1l",  "h1ll"],
+         ["h2rr", "h2r"],
+         ["h2r",  "h2l"],
+         ["h2l",  "h2ll"],
+         ["h3rr", "h3r"],
+         ["h3r",  "h3"],
+         ["h3",   "h3l"],
+         ["h3l",  "h3ll"],
+         ["h4rr", "h4r"],
+         ["h4r",  "h4"],
+         ["h4",   "h4l"],
+         ["h4l",  "h4ll"],
+         {"beamSpring":346488.56,"beamDamp":49.88},
+         //front
+         ["h4r",  "h5r"],
+         ["h4l",  "h5l"],
+         //surficial crossing
+         {"deformLimitExpansion":""},
+         {"beamSpring":204368.56,"beamDamp":49.88},
+         {"beamDeform":5194.4,"beamStrength":"FLT_MAX"},
+         ["h1rr", "h2r"],
+         ["h1r",  "h2rr"],
+         ["h1r",  "h2l"],
+         ["h1l",  "h2r"],
+         ["h1l",  "h2ll"],
+         ["h1ll", "h2l"],
+         ["h2rr", "h3r"],
+         ["h2r",  "h3rr"],
+         ["h2r",  "h3"],
+         ["h2l",  "h3"],
+         ["h2l",  "h3r"],
+         ["h2r",  "h3l"],
+         ["h2l",  "h3ll"],
+         ["h2ll", "h3l"],
+         ["h3rr", "h4r"],
+         ["h3r",  "h4rr"],
+         ["h3r",  "h4"],
+         ["h3",   "h4r"],
+         ["h3",   "h4l"],
+         ["h3l",  "h4"],
+         ["h3l",  "h4ll"],
+         ["h3ll", "h4l"],
+         //hinge
+         ["h5r",  "h4"],
+         ["h5l",  "h4"],
+         ["h5r",  "h4rr"],
+         ["h5l",  "h4ll"],
+         //rigids
+         {"beamSpring":251301.6,"beamDamp":43},
+         {"beamDeform":1032,"beamStrength":"FLT_MAX"},
+         ["h2rr", "h4rr"],
+         ["h2r",  "h4r"],
+         ["h2r",  "h4"],
+         ["h2l",  "h4"],
+         ["h2l",  "h4l"],
+         ["h2ll", "h4ll"],
+         ["h1rr", "h3rr"],
+         ["h1r",  "h3"],
+         ["h1l",  "h3"],
+         ["h1ll", "h3ll"],
+         
+         ["h4ll", "h4rr",  {"beamDeform":172,"beamDamp":989}],
+         //["h1rr","h4rr"],
+         //["h1r","h4r"],
+         //["h1ll","h4ll"],
+         //["h1l","h4l"],
+         
+         ["h1rr", "h1ll"],
+         
+         ["h1rr", "h2l"],
+         ["h1ll", "h2r"],
+         
+         {"beamDeform":5031},
+         //hinge corner
+         ["h2rr", "h5r"],
+         ["h2r",  "h5r"],
+         ["h2l",  "h5l"],
+         ["h2ll", "h5l"],
+         //rigidifier1
+         {"beamSpring":418384.56,"beamDamp":41.28},
+         {"beamDeform":3440,"beamStrength":"FLT_MAX"},
+         ["h6",   "h1rr",  {"beamDeform":4300}],
+         ["h6",   "h2rr",  {"beamDeform":860}],
+         ["h6",   "h3rr"],
+         //["h6","h4rr"],
+         ["h6",   "h1r",   {"beamDeform":4300}],
+         ["h6",   "h2r",   {"beamDeform":860}],
+         ["h6",   "h3r"],
+         //["h6","h4r"],
+         ["h6",   "h3"],
+         //["h6","h4"],
+         ["h6",   "h1l",   {"beamDeform":4300}],
+         ["h6",   "h2l",   {"beamDeform":860}],
+         ["h6",   "h3l"],
+         //["h6","h4l"],
+         ["h6",   "h1ll",  {"beamDeform":4300}],
+         ["h6",   "h2ll",  {"beamDeform":860}],
+         ["h6",   "h3ll"],
+         //["h6","h4ll"],
+
+         //rigidifier2 
+         
+        ["h4",   "h6_f"],
+        ["h4l",  "h6_f"],
+        ["h4r",  "h6_f"],
+        ["h4ll", "h6_f",  {"beamDeform":4300}],
+        ["h4rr", "h6_f",  {"beamDeform":4300}],
+        ["h4ll", "h6",    {"beamDeform":4300}],
+        ["h4rr", "h6",    {"beamDeform":4300}],
+        ["h2ll", "h6_f"],
+        ["h2rr", "h6_f"],
+        ["h2l",  "h6_f"],
+        ["h2r",  "h6_f"],
+        
+        ["h6",   "h6_f",  {"beamDeform":4902}],
+        
+         //latch node
+         ["h7",   "h1l"],
+         ["h7",   "h1ll"],
+         ["h7",   "h1"],
+         ["h7",   "h1r"],
+         ["h7",   "h1rr"],
+         ["h7",   "h2l"],
+         ["h7",   "h2r"],
+
+         //curl enticer
+         {"beamSpring":585584.56,"beamDamp":41.28},
+         {"beamDeform":5160,"beamStrength":"FLT_MAX"},
+         ["h4rr", "h2r"],
+         ["h4ll", "h2l"],
+         ["h4",   "h2rr"],
+         ["h4",   "h2ll"],
+
+                   //damping
+                   {"beamDeform":21362.4,"beamStrength":174150},
+                   {"beamSpring":0,"beamDamp":12.9},
+         
+                   {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":2.0},
+         
+                   {"breakGroup":"hoodhinge_R"},
+                   ["h1rr", "c2rr"],
+                   {"breakGroup":"hoodhinge_L"},
+                   ["h1ll", "c2ll"],
+                   {"breakGroup":""},
+                   
+                   //pop open
+                   {"breakGroupType":1},
+                   {"beamType":"|SUPPORT", "beamLongBound":15},
+                   {"beamSpring":6688,"beamDamp":8.6},
+                   {"beamDeform":3440,"beamStrength":8600},
+                   {"beamPrecompression":1.05},
+                   ["h1",   "c3r",   {"breakGroup":"hoodhinge_R"}],
+                   ["h1",   "c3l",   {"breakGroup":"hoodhinge_L"}],
+         
+                   //limiter
+                   {"beamPrecompression":1, "beamType":"|BOUNDED", "beamLongBound":0.73, "beamShortBound":1},
+                   {"beamSpring":0,"beamDamp":86},
+                   {"beamLimitSpring":60100,"beamLimitDamp":50},
+                   {"beamDeform":1720,"beamStrength":60200},
+                   ["h2rr", "f11rr", {"breakGroup":"hoodhinge_R"}],
+                   ["h2ll", "f11ll", {"breakGroup":"hoodhinge_L"}],
+                   
+                   //gas struts
+                   {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0}
+                   {"beamSpring":836,"beamDamp":86},
+                   {"beamDeform":3440,"beamStrength":8600},
+                   {"beamPrecompression":2.8},
+                   ["rd1l", "h2l", {"breakGroup":"hoodhinge_R"}],
+                   //["h1ll", "f14ll", {"breakGroup":"hoodhinge_L"}],
+                   {"beamPrecompression":1},
+                   {"breakGroupType":0},
+                   {"breakGroup":""},
+
+                   
+         //catch
+         {"beamPrecompression":1, "beamType":"|BOUNDED", "beamLongBound":1, "beamShortBound":1},
+         {"beamSpring":0,"beamDamp":86},
+         {"beamLimitSpring":501000,"beamLimitDamp":20},
+         {"beamDeform":6020,"beamStrength":77400},
+         {"longBoundRange":0.02, "shortBoundRange":0.01},
+         {"beamPrecompression":1.02},
+         ["h8",   "c2"],
+         ["h8",   "c3rr"],
+         ["h8",   "c3ll"],
+         {"beamPrecompression":1.0},
+         {"longBoundRange":0.0, "shortBoundRange":0.0},
+         ["h8",   "c2r"],
+         ["h8",   "c2l"],
+         {"beamLimitSpring":101000,"beamLimitDamp":20},
+         ["h8",   "f17rr"],
+         ["h8",   "f17ll"],
+         
+         ["h8",   "f11rr"],
+         ["h8",   "f11ll"],
+
+         ["h8",   "f13rr"],
+         ["h8",   "f13ll"],
+
+         {"longBoundRange":"", "shortBoundRange":""},
+
+         //hood support beams
+         {"beamPrecompression":1, "beamType":"|SUPPORT", "beamLongBound":15},
+         {"beamSpring":384944.56,"beamDamp":249.4},
+         {"beamDeform":21801,"beamStrength":1096500},
+         {"beamPrecompression":1},
+         ["h1ll", "c3ll"],
+         ["h1rr", "c3rr"],
+         ["h1ll", "c1ll"],
+         ["h1rr", "c1rr"],
+         ["h1l",  "c4l"],
+         ["h1r",  "c4r"],
+         ["h1l",  "c1l"],
+         ["h1r",  "c1r"],
+         ["h2rr", "f10rr"],
+         ["h1rr", "f10rr"],
+         ["h1ll", "f10ll"],
+         ["h2ll", "f10ll"],
+         ["h3ll", "f10ll"],
+         ["h3rr", "f10rr"],
+         {"beamPrecompression":0.92},
+         ["h4rr", "f13rr"],
+         ["h4ll", "f13ll"],
+         ["h4r",  "f13"],
+         ["h4l",  "f13"],
+         ["h4",   "f13"],
+         {"beamPrecompression":1},
+         //to engine
+         {"optional":true},
+
+         {"optional":false},
+         {"beamPrecompression":1.0},
+         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+         {"deformLimitExpansion":1.1},
+
+         {"beamSpring":418836,"beamDamp":215},
+         {"beamDeform":4300,"beamStrength":"FLT_MAX"},
+         //latch slidenodes attach
+         ["h1",   "h1r"],
+         ["c2",   "c2r"],
+   ],
+
+    "triangles": [
+            ["id1:", "id2:", "id3:"],
+            //hood
+            {"groundModel":"metal"},
+            {"group":"2107tmv_hood"},
+            {"dragCoef":10},
+            ["h1r",  "h1rr", "h2r"],
+            ["h1rr", "h2rr", "h2r"],
+            ["h1l",  "h1r",  "h2r"],
+            ["h1l",  "h2r",  "h2l"],
+            ["h1ll", "h1l",  "h2l"],
+            ["h1ll", "h2l",  "h2ll"],
+            ["h2r",  "h2rr", "h3rr"],
+            ["h2r",  "h3rr", "h3r"],
+            ["h2r",  "h3r",  "h3"],
+            ["h2l",  "h2r",  "h3"],
+            ["h2l",  "h3",   "h3l"],
+            ["h2ll", "h2l",  "h3ll"],
+            ["h2l",  "h3l",  "h3ll"],
+            ["h3r",  "h3rr", "h4rr"],
+            ["h3r",  "h4rr", "h4r"],
+            ["h3",   "h3r",  "h4r"],
+            ["h3",   "h4r",  "h4"],
+            ["h3l",  "h4ll", "h3ll"],
+            ["h4l",  "h4ll", "h3l"],
+            ["h3",   "h4l",  "h3l"],
+            ["h4",   "h4l",  "h3"],
+            ["h4l",  "h2l",  "h4r"],
+        ["h2r",  "h4r",  "h2l"],
+        ["h4ll", "h2ll", "h4l"],
+        ["h2ll", "h2l",  "h4l"],
+        ["h2rr", "h4r",  "h2r"],
+        ["h4rr", "h4r",  "h2rr"],
+            {"group":""},
+    ],
+},
+"2107tmv_hood_early_05": {
+    "information":{
+        "authors":"тимаев",
+        "name":"2105 Hood",
+        "value":230,
+    },
+    "slotType" : "2107tmv_hood",
+    "slots": [
+    ["type",                "default",               "description"],
+    ["2107tmv_mb_05", "", "Hood Deflector"],
+    ["2107tmv_vozduxanit", "", "Flow Hood Deflector"],
+    ],
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_hood_05", ["2107tmv_hood"]],
+         ["2107tmv_hood_metall", ["2107tmv_hood"]],
+         ["2107tmv_hood_hinge",             ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],
+    ],
+    "controller": [
+        ["fileName"],
+        ["advancedCouplerControl", {"name":"hoodLatchCoupler"}],
+        ["advancedCouplerControl", {"name":"hoodCatchCoupler"}],
+    ]
+    "hoodLatchCoupler":{
+        "groupType": "autoCoupling",
+        "couplerNodes":[
+            ["cid1",    "cid2",     "autoCouplingStrength",    "autoCouplingRadius",   "autoCouplingLockRadius",   "autoCouplingSpeed", "couplingStartRadius",  "breakGroup"]
+            ["c2",      "h7",        60000,                     0.03,                   0.005,                      0.2,                 0.1,                   "hood_latch"],
+        ]
+        "attachSoundVolume":1,
+        "detachSoundVolume":1,
+        "soundNode:":["c2"]
+        "attachSoundEvent": "event:>Vehicle>Latches>Hood>vintage_04_close",
+        "detachSoundEvent": "event:>Vehicle>Latches>Hood>vintage_05_open_lever",
+        "breakSoundEvent":""
+        "openForceMagnitude": 0,
+        "openForceDuration": 0.0,
+        "closeForceMagnitude": 0,
+        "closeForceDuration": 0.0
+    }
+    "hoodCatchCoupler":{
+        "groupType": "autoCoupling",
+        "couplerNodes":[
+            ["cid1",    "cid2",     "autoCouplingStrength",    "autoCouplingRadius",   "autoCouplingLockRadius",   "autoCouplingSpeed", "couplingStartRadius",  "breakGroup"]
+            ["h8",      "h1",        60000,                     0.021,                   0.005,                      0.2,                 0.1,                   "hood_latch"],
+        ]
+        "attachSoundVolume":1,
+        "detachSoundVolume":1,
+        "soundNode:":["h8"]
+        "attachSoundEvent": "event:>Vehicle>Latches>Hood>vintage_04_close",
+        "detachSoundEvent": "event:>Vehicle>Latches>Hood>vintage_05_open_hood",
+        "breakSoundEvent":""
+        "openForceMagnitude": 75,
+        "openForceDuration": 1.0,
+        "closeForceMagnitude": 40,
+        "closeForceDuration": 1.0
+    }
+    "triggers":[
+        ["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
+        ["hood_l",                 "", "h1rr","h1r","h2rr",    "box", {"x":0.08, "y":0.08, "z":0.08}, {"x":0, "y":0, "z":-1}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.02, "y":-0.04, "z":-0.09}],
+        ["hood_r",                 "", "h1ll","h1l","h2ll",    "box", {"x":0.08, "y":0.08, "z":0.08}, {"x":0, "y":0, "z":-1}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.02, "y":-0.04, "z":0.01}],
+        ["hood_int", "", "c1rr","c1r","c2rr", "box", {"x":0.08, "y":0.08, "z":0.08}, {"x":-10, "y":-10, "z":-4}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":1.34, "y":-0.2, "z":-0.46}],
+    ],
+    "triggerEventLinks":[
+        ["triggerId:triggers", "action", "targetEventId:events"],
+        ["hood_l", "action0", "hoodCatch"],
+        ["hood_r", "action0", "hoodCatch"],
+        ["hood_int", "action0", "hoodRelease"],
+    ],
+    "events":[
+        ["id", "title", "desc"],
+        ["hoodCatch", "ui.inputActions.miramar.hoodCatch.title", "ui.inputActions.miramar.hoodCatch.description", {"onDown":"controller.getControllerSafe('hoodCatchCoupler').toggleGroupConditional({{'hoodLatchCoupler','attached','vehicle.advancedCouplerControl.releaseHoodFirstInterior'}})"}],
+        ["hoodRelease", "ui.inputActions.miramar.hoodLatch.title", "ui.inputActions.miramar.hoodLatch.description", {"onDown":"controller.getControllerSafe('hoodLatchCoupler').toggleGroup()"}],
+    ],
+    "nodes": [
+        ["id",   "posX",  "posY",  "posZ"],
+        //--HOOD--
+        {"nodeMaterial":"|NM_METAL"},
+        {"frictionCoef":0.5},
+        {"collision":true},
+        {"selfCollision":true},
+        {"group":"2107tmv_hood"},
+        {"nodeWeight":0.6708},
+        ["h1rr",-0.71230,-0.84350, 0.92390],
+        ["h1r", -0.31010,-0.87390, 0.96560],
+        ["h1",   0.00000,-0.87390, 0.96560],
+        ["h1l",  0.30990,-0.87390, 0.96560],
+        ["h1ll", 0.71210,-0.84350, 0.92390],
+
+        ["h2rr",-0.700,-1.307, 0.900],
+        ["h2r", -0.322,-1.317, 0.920],
+        ["h2l",  0.322,-1.317, 0.920],
+        ["h2ll", 0.700,-1.307, 0.900],
+
+
+        ["h4rr",-0.66480,-1.76700, 0.81340],
+        ["h4r", -0.31720,-1.81430, 0.81640],
+        ["h4",   0.00000,-1.82010, 0.81910],
+        ["h4l",  0.31720,-1.81430, 0.81640],
+        ["h4ll", 0.66480,-1.76700, 0.81340],
+        {"selfCollision":false},
+        {"collision":false},
+        //front hinge nodes
+        {"group":""},
+        ["h5r", -0.318,-1.791, 0.77],
+        ["h5l",  0.318,-1.791, 0.77],
+        //rigidifiers
+        {"group":""},
+        ["h6",   0.00000,-0.99650, 0.76070],
+        ["h6_f", 0.00000,-1.49270, 0.74930],
+        {"selfCollision":false},
+        {"group":""},
+        //cowl latch
+        ["c2",   0.00000,-0.96760, 0.87320],
+        //latch node
+        {"nodeWeight":0.473},
+        ["h7",   0.00000,-0.96760, 0.87320],
+        //catch node
+        ["h8",   0.00000,-0.87390, 0.96560],
+   ],
+   "slidenodes": [
+       ["id:", "railName", "attached", "fixToRail", "tolerance", "spring", "strength", "capStrength"],
+       ["h1", "hrail", true, true, 0.0, 800100, "FLT_MAX", "FLT_MAX"],
+       ["c2", "crail", true, true, 0.0, 800100, "FLT_MAX", "FLT_MAX"],
+   ],
+   "rails": {
+       "hrail":{"links:":["h1l", "h1r"], "broken:":[], "looped":false, "capped":true},
+       "crail":{"links:":["c2l", "c2r"], "broken:":[], "looped":false, "capped":true},
+   },
+   "beams": [
+         ["id1:", "id2:"],
+         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+         //--HOOD--
+         {"beamSpring":538768.56,"beamDamp":49.88},
+         {"beamDeform":8926.8,"beamStrength":"FLT_MAX"},
+         //hood main shape
+         {"deformLimitExpansion":1.1},
+         ["h1rr", "h2rr"],
+         ["h1r",  "h2r"],
+         ["h1l",  "h2l"],
+         ["h1ll", "h2ll"],
+         ["h2rr", "h3rr"],
+         ["h2r",  "h3r"],
+         ["h2l",  "h3l"],
+         ["h2ll", "h3ll"],
+         ["h3rr", "h4rr"],
+         ["h3r",  "h4r"],
+         ["h3",   "h4"],
+         ["h3l",  "h4l"],
+         ["h3ll", "h4ll"],
+         //widthwise
+         ["h1rr", "h1r"],
+         ["h1r",  "h1l"],
+         ["h1l",  "h1ll"],
+         ["h2rr", "h2r"],
+         ["h2r",  "h2l"],
+         ["h2l",  "h2ll"],
+         ["h3rr", "h3r"],
+         ["h3r",  "h3"],
+         ["h3",   "h3l"],
+         ["h3l",  "h3ll"],
+         ["h4rr", "h4r"],
+         ["h4r",  "h4"],
+         ["h4",   "h4l"],
+         ["h4l",  "h4ll"],
+         {"beamSpring":346488.56,"beamDamp":49.88},
+         //front
+         ["h4r",  "h5r"],
+         ["h4l",  "h5l"],
+         //surficial crossing
+         {"deformLimitExpansion":""},
+         {"beamSpring":204368.56,"beamDamp":49.88},
+         {"beamDeform":5194.4,"beamStrength":"FLT_MAX"},
+         ["h1rr", "h2r"],
+         ["h1r",  "h2rr"],
+         ["h1r",  "h2l"],
+         ["h1l",  "h2r"],
+         ["h1l",  "h2ll"],
+         ["h1ll", "h2l"],
+         ["h2rr", "h3r"],
+         ["h2r",  "h3rr"],
+         ["h2r",  "h3"],
+         ["h2l",  "h3"],
+         ["h2l",  "h3r"],
+         ["h2r",  "h3l"],
+         ["h2l",  "h3ll"],
+         ["h2ll", "h3l"],
+         ["h3rr", "h4r"],
+         ["h3r",  "h4rr"],
+         ["h3r",  "h4"],
+         ["h3",   "h4r"],
+         ["h3",   "h4l"],
+         ["h3l",  "h4"],
+         ["h3l",  "h4ll"],
+         ["h3ll", "h4l"],
+         //hinge
+         ["h5r",  "h4"],
+         ["h5l",  "h4"],
+         ["h5r",  "h4rr"],
+         ["h5l",  "h4ll"],
+         //rigids
+         {"beamSpring":251301.6,"beamDamp":43},
+         {"beamDeform":1032,"beamStrength":"FLT_MAX"},
+         ["h2rr", "h4rr"],
+         ["h2r",  "h4r"],
+         ["h2r",  "h4"],
+         ["h2l",  "h4"],
+         ["h2l",  "h4l"],
+         ["h2ll", "h4ll"],
+         ["h1rr", "h3rr"],
+         ["h1r",  "h3"],
+         ["h1l",  "h3"],
+         ["h1ll", "h3ll"],
+         
+         ["h4ll", "h4rr",  {"beamDeform":172,"beamDamp":989}],
+         //["h1rr","h4rr"],
+         //["h1r","h4r"],
+         //["h1ll","h4ll"],
+         //["h1l","h4l"],
+         
+         ["h1rr", "h1ll"],
+         
+         ["h1rr", "h2l"],
+         ["h1ll", "h2r"],
+         
+         {"beamDeform":5031},
+         //hinge corner
+         ["h2rr", "h5r"],
+         ["h2r",  "h5r"],
+         ["h2l",  "h5l"],
+         ["h2ll", "h5l"],
+         //rigidifier1
+         {"beamSpring":418384.56,"beamDamp":41.28},
+         {"beamDeform":3440,"beamStrength":"FLT_MAX"},
+         ["h6",   "h1rr",  {"beamDeform":4300}],
+         ["h6",   "h2rr",  {"beamDeform":860}],
+         ["h6",   "h3rr"],
+         //["h6","h4rr"],
+         ["h6",   "h1r",   {"beamDeform":4300}],
+         ["h6",   "h2r",   {"beamDeform":860}],
+         ["h6",   "h3r"],
+         //["h6","h4r"],
+         ["h6",   "h3"],
+         //["h6","h4"],
+         ["h6",   "h1l",   {"beamDeform":4300}],
+         ["h6",   "h2l",   {"beamDeform":860}],
+         ["h6",   "h3l"],
+         //["h6","h4l"],
+         ["h6",   "h1ll",  {"beamDeform":4300}],
+         ["h6",   "h2ll",  {"beamDeform":860}],
+         ["h6",   "h3ll"],
+         //["h6","h4ll"],
+
+         //rigidifier2 
+         
+        ["h4",   "h6_f"],
+        ["h4l",  "h6_f"],
+        ["h4r",  "h6_f"],
+        ["h4ll", "h6_f",  {"beamDeform":4300}],
+        ["h4rr", "h6_f",  {"beamDeform":4300}],
+        ["h4ll", "h6",    {"beamDeform":4300}],
+        ["h4rr", "h6",    {"beamDeform":4300}],
+        ["h2ll", "h6_f"],
+        ["h2rr", "h6_f"],
+        ["h2l",  "h6_f"],
+        ["h2r",  "h6_f"],
+        
+        ["h6",   "h6_f",  {"beamDeform":4902}],
+        
+         //latch node
+         ["h7",   "h1l"],
+         ["h7",   "h1ll"],
+         ["h7",   "h1"],
+         ["h7",   "h1r"],
+         ["h7",   "h1rr"],
+         ["h7",   "h2l"],
+         ["h7",   "h2r"],
+
+         //curl enticer
+         {"beamSpring":585584.56,"beamDamp":41.28},
+         {"beamDeform":5160,"beamStrength":"FLT_MAX"},
+         ["h4rr", "h2r"],
+         ["h4ll", "h2l"],
+         ["h4",   "h2rr"],
+         ["h4",   "h2ll"],
+
+                   //damping
+                   {"beamDeform":21362.4,"beamStrength":174150},
+                   {"beamSpring":0,"beamDamp":12.9},
+         
+                   {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":2.0},
+         
+                   {"breakGroup":"hoodhinge_R"},
+                   ["h1rr", "c2rr"],
+                   {"breakGroup":"hoodhinge_L"},
+                   ["h1ll", "c2ll"],
+                   {"breakGroup":""},
+                   
+                   //pop open
+                   {"breakGroupType":1},
+                   {"beamType":"|SUPPORT", "beamLongBound":15},
+                   {"beamSpring":6688,"beamDamp":8.6},
+                   {"beamDeform":3440,"beamStrength":8600},
+                   {"beamPrecompression":1.05},
+                   ["h1",   "c3r",   {"breakGroup":"hoodhinge_R"}],
+                   ["h1",   "c3l",   {"breakGroup":"hoodhinge_L"}],
+         
+                   //limiter
+                   {"beamPrecompression":1, "beamType":"|BOUNDED", "beamLongBound":0.73, "beamShortBound":1},
+                   {"beamSpring":0,"beamDamp":86},
+                   {"beamLimitSpring":60100,"beamLimitDamp":50},
+                   {"beamDeform":1720,"beamStrength":60200},
+                   ["h2rr", "f11rr", {"breakGroup":"hoodhinge_R"}],
+                   ["h2ll", "f11ll", {"breakGroup":"hoodhinge_L"}],
+                   
+                   //gas struts
+                   {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":3.0}
+                   {"beamSpring":836,"beamDamp":86},
+                   {"beamDeform":3440,"beamStrength":8600},
+                   {"beamPrecompression":3.0},
+                   ["rd1l", "h2l", {"breakGroup":"hoodhinge_R"}],
+                   //["h1ll", "f14ll", {"breakGroup":"hoodhinge_L"}],
+                   {"beamPrecompression":1},
+                   {"breakGroupType":0},
+                   {"breakGroup":""},
+
+                   
+         //catch
+         {"beamPrecompression":1, "beamType":"|BOUNDED", "beamLongBound":1, "beamShortBound":1},
+         {"beamSpring":0,"beamDamp":86},
+         {"beamLimitSpring":501000,"beamLimitDamp":20},
+         {"beamDeform":6020,"beamStrength":77400},
+         {"longBoundRange":0.02, "shortBoundRange":0.01},
+         {"beamPrecompression":1.02},
+         ["h8",   "c2"],
+         ["h8",   "c3rr"],
+         ["h8",   "c3ll"],
+         {"beamPrecompression":1.0},
+         {"longBoundRange":0.0, "shortBoundRange":0.0},
+         ["h8",   "c2r"],
+         ["h8",   "c2l"],
+         {"beamLimitSpring":101000,"beamLimitDamp":20},
+         ["h8",   "f17rr"],
+         ["h8",   "f17ll"],
+         
+         ["h8",   "f11rr"],
+         ["h8",   "f11ll"],
+
+         ["h8",   "f13rr"],
+         ["h8",   "f13ll"],
+
+         {"longBoundRange":"", "shortBoundRange":""},
+
+         //hood support beams
+         {"beamPrecompression":1, "beamType":"|SUPPORT", "beamLongBound":15},
+         {"beamSpring":384944.56,"beamDamp":249.4},
+         {"beamDeform":21801,"beamStrength":1096500},
+         {"beamPrecompression":1},
+         ["h1ll", "c3ll"],
+         ["h1rr", "c3rr"],
+         ["h1ll", "c1ll"],
+         ["h1rr", "c1rr"],
+         ["h1l",  "c4l"],
+         ["h1r",  "c4r"],
+         ["h1l",  "c1l"],
+         ["h1r",  "c1r"],
+         ["h2rr", "f10rr"],
+         ["h1rr", "f10rr"],
+         ["h1ll", "f10ll"],
+         ["h2ll", "f10ll"],
+         ["h3ll", "f10ll"],
+         ["h3rr", "f10rr"],
+         {"beamPrecompression":0.92},
+         ["h4rr", "f13rr"],
+         ["h4ll", "f13ll"],
+         ["h4r",  "f13"],
+         ["h4l",  "f13"],
+         ["h4",   "f13"],
+         {"beamPrecompression":1},
+         //to engine
+         {"optional":true},
+
+         {"optional":false},
+         {"beamPrecompression":1.0},
+         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+         {"deformLimitExpansion":1.1},
+
+         {"beamSpring":418836,"beamDamp":215},
+         {"beamDeform":4300,"beamStrength":"FLT_MAX"},
+         //latch slidenodes attach
+         ["h1",   "h1r"],
+         ["c2",   "c2r"],
+   ],
+
+
+    "triangles": [
+            ["id1:", "id2:", "id3:"],
+            //hood
+            {"groundModel":"metal"},
+            {"group":"2107tmv_hood"},
+            {"dragCoef":10},
+            ["h1r",  "h1rr", "h2r"],
+            ["h1rr", "h2rr", "h2r"],
+            ["h1l",  "h1r",  "h2r"],
+            ["h1l",  "h2r",  "h2l"],
+            ["h1ll", "h1l",  "h2l"],
+            ["h1ll", "h2l",  "h2ll"],
+            ["h2r",  "h2rr", "h3rr"],
+            ["h2r",  "h3rr", "h3r"],
+            ["h2r",  "h3r",  "h3"],
+            ["h2l",  "h2r",  "h3"],
+            ["h2l",  "h3",   "h3l"],
+            ["h2ll", "h2l",  "h3ll"],
+            ["h2l",  "h3l",  "h3ll"],
+            ["h3r",  "h3rr", "h4rr"],
+            ["h3r",  "h4rr", "h4r"],
+            ["h3",   "h3r",  "h4r"],
+            ["h3",   "h4r",  "h4"],
+            ["h3l",  "h4ll", "h3ll"],
+            ["h4l",  "h4ll", "h3l"],
+            ["h3",   "h4l",  "h3l"],
+            ["h4",   "h4l",  "h3"],
+            ["h4l",  "h2l",  "h4r"],
+        ["h2r",  "h4r",  "h2l"],
+        ["h4ll", "h2ll", "h4l"],
+        ["h2ll", "h2l",  "h4l"],
+        ["h2rr", "h4r",  "h2r"],
+        ["h4rr", "h4r",  "h2rr"],
+            {"group":""},
+    ],
+},
+}

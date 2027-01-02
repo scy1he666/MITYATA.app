@@ -1,0 +1,1077 @@
+//Автор мода: тимаев 
+// ЛЮБЫЕ переделки и доработки с целью выложить в общий доступ, или заработать денег с продажи моего мода, !ЗАПРЕЩЕНЫ!
+{
+"vaz2107tmv": {
+    "information":{
+        "authors":"тимаев",
+        "name":"VAZ 2107 by тимаев"
+    },
+    "slotType" : "main",
+    "slots": [
+        ["type",                    "default",             "description"],
+        ["skin_glass07",              "",                    "Glass Skin\Tint"],
+        ["skin_glassint07",              "",                    "Glass Skin\Tint (Interior)"],
+        ["paint_design",            "",                    "Body Paint Design"],
+        ["skin_doorpanels",         "skin_doorpanels",     "Door Panels Skin",        {"coreSlot":true}],
+        ["skin_seats",              "skin_seats",          "Seats Skin",              {"coreSlot":true}],
+        ["skin_frame",              "",                    "Frame Skin"],
+        ["licenseplate_design_2_1", "",                    "License Plate Design"],
+        ["2107tmv_body",            "2107tmv_body",        "Body",                    {"coreSlot":true}],
+        ["2107tmv_mod",             "",                    "Additional Modification"],
+        //["2107tmv_garland",         "",                    "Garland"],
+    ],
+    "scaledragCoef":2.1,
+    "controller": [
+        ["fileName"],
+        //["vaz2107tmv_electrics"],
+        ["vehicleController", {}],
+        //["lowRpmLamp", {}],
+        ["hydraulics/hydraulicsCombustionEngineControl", {"name":"hydraulicsControl"}],
+        //["accumulatorIgnitionLock", {"breakGroup": "accumulator_break"}] 
+        //["vaz_custom_electrics"]
+        //["vazelectrics", {"fileName": "lua/vehicle/vazelectrics.lua"}],
+        //["vaz_custom_electrics", {"fileName": "lua/vaz_custom_electrics.lua"}],
+    ],
+    "hydraulicsControl":{
+        "mode":"electricsRaiseAndConnect",
+        "relevantPump":"pump1",
+        "relevantElectrics":["hydraulicPTOControl","upfit_tilt","upfit_extendRetract","upfit_extendRetractFeet","upfit_winch"],
+        "raisedIdleRPM": 1500,
+        "actOnNegativeElectric": true
+    },
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$brakestrength", "range", "", "Brakes", 1, 0.6, 1.0, "Brake Force Multiplier", "Scales the overall brake torque for this setup", {"minDis":60, "maxDis":100}],
+        ["$ffbstrength", "range", "", "Chassis", 1, 0.5, 1.5, "Setup-Specific Force Feedback Multiplier", "Scales the force feedback strength for THIS SETUP ONLY", {"minDis":50, "maxDis":150}]
+    ],
+       "components": {
+        "electrics": {
+            "customValues": [
+                ["electricsName", "electricsFunction"],
+                ["lowfuel_filament", "electrics.lowFuel"],
+                ["oil_filament", "electrics.oilRpmAlert", 0],
+                ["acc_filament", "electrics.accRpmAlert", 0],
+                ["choke_filament","electrics.choke"],
+                ["ignitionLevel_filament","electrics.ignitionLevel"],
+                ["lowbeam_filament","electrics.lowbeam * electrics.electricalLoadCoef"],
+                ["highbeam_filament","electrics.highbeam * electrics.electricalLoadCoef"],
+                ["lowhighbeam_filament","electrics.lowhighbeam * electrics.electricalLoadCoef"],
+                ["customLight_lowhighBrakeSignal_L_filament","(electrics.lowhighbeam  + electrics.brakelight_signal_L) * electrics.electricalLoadCoef"],
+                ["customLight_lowhighBrakeSignal_R_filament","(electrics.lowhighbeam  + electrics.brakelight_signal_R) * electrics.electricalLoadCoef"],
+                ["taillight_filament","electrics.lowhighbeam * electrics.electricalLoadCoef"],
+                ["brakelight_filament","electrics.brakelights * electrics.electricalLoadCoef"],
+                ["reverselight_filament","electrics.reverse * electrics.electricalLoadCoef"],
+                ["foglight_filament","electrics.fog * electrics.electricalLoadCoef"],
+                ["signal_L_filament","electrics.signal_L * electrics.electricalLoadCoef"],
+                ["signal_R_filament","electrics.signal_R  * electrics.electricalLoadCoef"],
+                ["hazard_filament","electrics.hazard * electrics.electricalLoadCoef"],
+                //["signal_R_filament","electrics.blinkTimerThreshold = 0.1"],
+
+                //["plafon_L_filament","electrics.plafon_L * electrics.electricalLoadCoef"],
+                //["plafon_R_filament","electrics.plafon_R * electrics.electricalLoadCoef"],
+                ["plafon_L_filament","((electrics.plafon_L or 0) + (electrics.doorFLCoupler_notAttached or 0)+(electrics.doorFRCoupler_notAttached or 0) + (electrics.doorRLCoupler_notAttached or 0) + (electrics.doorRRCoupler_notAttached or 0)) * electrics.electricalLoadCoef"],
+                ["plafon_MID_filament","((electrics.plafon_MID or 0) + (electrics.doorFLCoupler_notAttached or 0)+(electrics.doorFRCoupler_notAttached or 0) + (electrics.doorRLCoupler_notAttached or 0) + (electrics.doorRRCoupler_notAttached or 0)) * electrics.electricalLoadCoef"],
+                ["plafon_R_filament","((electrics.plafon_R or 0) + (electrics.doorFLCoupler_notAttached or 0)+(electrics.doorFRCoupler_notAttached or 0) + (electrics.doorRLCoupler_notAttached or 0) + (electrics.doorRRCoupler_notAttached or 0)) * electrics.electricalLoadCoef"],
+                ["parkingbrakelight_filament","electrics.parkingbrakelight or 0"],
+                //["plafonbtn_R_filament","electrics.plafonbtn_R or 0"],
+                //["volts_filament","electrics.volts * electrics.electricalLoadCoef"],
+                ["turnsignal_filament","(electrics.signal_R  + electrics.signal_L) * electrics.electricalLoadCoef"],
+                //["running","electrics.running * electrics.electricalLoadCoef"],
+                ["police_flasher_filament","pwm(sign(electrics.lightbar), 0.5, 0.5) * electrics.electricalLoadCoef"],
+            ]
+            "smoothers": [
+                ["electricsName", "smootherType", "params"],
+                ["lowfuel_filament","temporalNonLinear", [15,15]],
+                ["oil_filament","temporalNonLinear", [15,15]],
+                ["acc_filament","temporalNonLinear", [15,15]],
+                ["choke_filament","temporal", [10,10]],
+                ["ignitionLevel_filament","temporal", [19,19]],
+                ["lowbeam_filament","temporalNonLinear", [10,10]],
+                ["highbeam_filament","temporalNonLinear", [10,10]],
+                ["lowhighbeam_filament","temporalNonLinear", [10,10]],
+                ["taillight_signal_L_filament","temporalNonLinear", [15,15]],
+                ["taillight_signal_R_filament","temporalNonLinear", [15,15]],
+                ["customLight_lowhighBrakeSignal_L_filament","temporalNonLinear", [5,5]],
+                ["customLight_lowhighBrakeSignal_R_filament","temporalNonLinear", [5,5]],
+                ["taillight_filament","temporalNonLinear", [10,10]],
+                ["brakelight_filament","temporalNonLinear", [10,10]],
+                ["reverselight_filament","temporalNonLinear", [10,10]],
+                ["foglight_filament","temporalNonLinear", [10,10]],
+                ["signal_L_filament","temporalNonLinear", [15,15]],
+                ["signal_R_filament","temporalNonLinear", [15,15]],
+                ["hazard_filament","temporalNonLinear", [15,15]],
+                ["plafon_L_filament","temporalNonLinear", [6,17]],
+                ["plafon_MID_filament","temporalNonLinear", [6,17]],
+                ["plafon_R_filament","temporalNonLinear", [6,17]],
+                //["plafonbtn_L_filament","temporalNonLinear", [17,17]],
+                ["parkingbrakelight_filament","temporalNonLinear", [17,17]],
+                ["turnsignal_filament","temporalNonLinear", [15,15]],
+                ["police_flasher_filament","temporalNonLinear", [4,4]],
+            ]
+            //"blinkTimerThreshold":0.1    
+        }
+    }
+    "glowMap":{
+            "vaz2107tmv_chmsl_brake":    {"simpleFunction":{"brakelight_filament":0.49},                   "off":"vaz2107tmv_lights", "on":"vaz2107tmv_lights_brake_on", "on_intense":"vaz2107tmv_lights_brake_on",        "materialEmissiveScaling":{"on_max":0.49}},
+
+
+            "vaz2107tmv_taillightglass_brake":    {"simpleFunction": {"brakelight_filament": 0.49}, "off": "vaz2107tmv_taillightglass_brake", "on": "vaz2107tmv_taillightglass_brake_on", "on_intense": "vaz2107tmv_taillightglass_brake_on", "materialEmissiveScaling": {"on_max": 0.49}},
+            "vaz2107tmv_taillightglass_reverse": {"simpleFunction": {"reverselight_filament": 0.49}, "off": "vaz2107tmv_taillightglass_reverse", "on": "vaz2107tmv_taillightglass_reverse_on", "on_intense": "vaz2107tmv_taillightglass_reverse_on", "materialEmissiveScaling": {"on_max": 0.49}},
+            "vaz2107tmv_taillightglass_taillight":    {"simpleFunction": {"lowhighbeam_filament": 0.49, "fog": 0.4}, "off": "vaz2107tmv_taillightglass_taillight", "on": "vaz2107tmv_taillightglass_taillight_on", "on_intense": "vaz2107tmv_taillightglass_taillight_on", "materialEmissiveScaling": {"on_max": 0.49}},
+            "vaz2107tmv_taillightglass_signal_R":    {"simpleFunction": {"signal_R": 0.49}, "off": "vaz2107tmv_taillightglass_signal_R", "on": "vaz2107tmv_taillightglass_signal_R_on", "on_intense": "vaz2107tmv_taillightglass_signal_R_on", "materialEmissiveScaling": {"on_max": 0.49}},
+            "vaz2107tmv_taillightglass_signal_L":    {"simpleFunction": {"signal_L": 0.49}, "off": "vaz2107tmv_taillightglass_signal_L", "on": "vaz2107tmv_taillightglass_signal_L_on", "on_intense": "vaz2107tmv_taillightglass_signal_L_on", "materialEmissiveScaling": {"on_max": 0.49}},
+            //gauges
+            "vaz2107tmv_hazard_btn":    {"simpleFunction":{"hazrd_filament":0.49},                   "off":"vaz2107tmv_taillightglass_taillight", "on":"vaz2107tmv_taillightglass_taillight_on", "on_intense":"vaz2107tmv_taillightglass_taillight_on",        "materialEmissiveScaling":{"on_max":0.49}},
+            "vaz2107tmv_hazard":    {"simpleFunction":{"turnsignal_filament":0.49},                   "off":"vaz2107tmv_taillightglass_taillight", "on":"vaz2107tmv_taillightglass_taillight_on", "on_intense":"vaz2107tmv_taillightglass_taillight_on",        "materialEmissiveScaling":{"on_max":0.49}},
+            "vaz2107tmv_belt":    {"simpleFunction":{"running":0.49},                   "off":"vaz2107tmv_gauges_off", "on":"vaz2107tmv_gauges_on", "on_intense":"vaz2107tmv_gauges_on",        "materialEmissiveScaling":{"on_max":0.49}},
+            "vaz2107tmv_gauges":    {"simpleFunction":{"lowhighbeam_filament":0.49},                   "off":"vaz2107tmv_gauges_off", "on":"vaz2107tmv_gauges_on", "on_intense":"vaz2107tmv_gauges_on",        "materialEmissiveScaling":{"on_max":0.49}},
+            "vaz2107tmv_gauges_strelki":    {"simpleFunction":{"lowhighbeam_filament":0},                   "off":"vaz2107tmv_gauges_off", "on":"vaz2107tmv_gauges_on", "on_intense":"vaz2107tmv_gauges_on",        "materialEmissiveScaling":{"on_max":0.00009}},
+            "vaz2107tmv_turnsignals":    {"simpleFunction":{"turnsignal_filament":0.49},                   "off":"vaz2107tmv_gauges_off", "on":"vaz2107tmv_gauges_on", "on_intense":"vaz2107tmv_gauges_on",        "materialEmissiveScaling":{"on_max":0.49}},
+            "vaz2107tmv_acc":            {"simpleFunction":{"acc_filament":0.49},                   "off":"vaz2107tmv_gauges_off", "on":"vaz2107tmv_gauges_on", "on_intense":"vaz2107tmv_gauges_on",        "materialEmissiveScaling":{"on_max":0.49}},
+            "vaz2107tmv_choke":            {"simpleFunction":{"choke_filament":0.49},                   "off":"vaz2107tmv_gauges_off", "on":"vaz2107tmv_gauges_on", "on_intense":"vaz2107tmv_gauges_on",        "materialEmissiveScaling":{"on_max":0.49}},
+            "vaz2107tmv_oil":            {"simpleFunction":{"oil_filament":0.49},                   "off":"vaz2107tmv_gauges_off", "on":"vaz2107tmv_gauges_on", "on_intense":"vaz2107tmv_gauges_off",        "materialEmissiveScaling":{"on_max":0.49}},
+            "vaz2107tmv_katafots":    {"simpleFunction":{"fog_filament":1},                   "off":"vaz2107tmv_lights", "on":"vaz2107tmv_lights", "on_intense":"vaz2107tmv_lights",        "materialEmissiveScaling":{"on_max":0.49}},
+            "vaz2107tmv_lights_gabs":    {"simpleFunction":{"fog_filament":0.49,"lowhighbeam_filament":1},                   "off":"vaz2107tmv_gauges_off", "on":"vaz2107tmv_gauges_on", "on_intense":"vaz2107tmv_gauges_on",        "materialEmissiveScaling":{"on_max":0.49}},
+            "vaz2107tmv_fog_R":    {"simpleFunction":{"fog_filament":0.49},                   "off":"vaz2107tmv_taillightglass_brake", "on":"vaz2107tmv_taillightglass_brake_on", "on_intense":"vaz2107tmv_taillightglass_brake_on",        "materialEmissiveScaling":{"on_max":0.49}},
+            "vaz2107tmv_lights_dash":    {"simpleFunction":{"highbeam_filament":0.49},                   "off":"vaz2107tmv_gauges_off", "on":"vaz2107tmv_gauges_on", "on_intense":"vaz2107tmv_gauges_on",        "materialEmissiveScaling":{"on_max":0.49}},
+            //"vaz2107tmv_oil":            {"simpleFunction":{"oil_filament":0.49},                   "off":"vaz2107tmv_gauges_off", "on":"vaz2107tmv_gauges_on", "on_intense":"vaz2107tmv_gauges_on",        "materialEmissiveScaling":{"on_max":0.49}},
+            "vaz2107tmv_park":           {"simpleFunction":{"parkingbrakelight_filament":0.49},                   "off":"vaz2107tmv_gauges_off", "on":"vaz2107tmv_gauges_on", "on_intense":"vaz2107tmv_gauges_on",        "materialEmissiveScaling":{"on_max":0.49}},            
+            "vaz2107tmv_plafon_L":            {"simpleFunction":{"plafon_L_filament":0.49},                   "off":"vaz2107tmv_detals", "on":"vaz2107tmv_detals_on", "on_intense":"vaz2107tmv_detals_on",        "materialEmissiveScaling":{"on_max":0.49}},        
+            "vaz2107tmv_plafon_MID":            {"simpleFunction":{"plafon_MID_filament":0.49},                   "off":"vaz2107tmv_detals", "on":"vaz2107tmv_detals_on", "on_intense":"vaz2107tmv_detals_on",        "materialEmissiveScaling":{"on_max":0.49}},        
+            "vaz2107tmv_plafon_R":            {"simpleFunction":{"plafon_R_filament":0.49},                   "off":"vaz2107tmv_detals", "on":"vaz2107tmv_detals_on", "on_intense":"vaz2107tmv_detals_on",        "materialEmissiveScaling":{"on_max":0.49}},        
+            "vaz2107tmv_lowfuel":    {"simpleFunction":{"lowfuel_filament":0.49},                   "off":"vaz2107tmv_gauges_off", "on":"vaz2107tmv_gauges_on", "on_intense":"vaz2107tmv_gauges_on",        "materialEmissiveScaling":{"on_max":0.49}},
+            "vaz2107tmv_platelight":    {"simpleFunction":{"lowhighbeam_filament":0.19},                   "off":"vaz2107tmv_lights", "on":"vaz2107tmv_lights_on", "on_intense":"vaz2107tmv_lights_on",        "materialEmissiveScaling":{"on_max":0.49}},
+        },
+	
+},
+
+  //------------------------------NAKLY-----------------------------------
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  "2107tmv_nakla_lobash_4k": {
+    "information":{
+        "authors":"тимаев",
+        "name":"4k",
+        "value":50,
+    }
+    "slotType" : "2107tmv_nakla_lobash",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_nakla_4k", ["2107tmv_windshield"]],
+		 ],
+},
+
+
+"2107tmv_nakla_BPAN": {
+    "information":{
+        "authors":"тимаев",
+        "name":"БПАН",
+        "value":50,
+    }
+    "slotType" : "2107tmv_sticker_trunkglass",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        {"deformGroup":"backlight_break", "deformMaterialBase":"2107tmv_winshield", "deformMaterialDamaged":"invis"},
+        ["2107tmv_trunkglass_stickers", ["2107tmv_trunk"]],
+        {"deformGroup":"", "deformMaterialBase":"", "deformMaterialDamaged":""},
+		 ],
+},
+
+"2107tmv_nakla_EBLAN": {
+    "information":{
+        "authors":"тимаев",
+        "name":"ЕБЛАН",
+        "value":50,
+    }
+    "slotType" : "2107tmv_sticker_trunkglass",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        {"deformGroup":"backlight_break", "deformMaterialBase":"2107tmv_winshield", "deformMaterialDamaged":"invis"},
+        ["2107tmv_trunkglass_stickers", ["2107tmv_trunk"],[] {"materialOverride":[["2107tmv_BPAN","2107tmv_EBLAN"]]}],
+        {"deformGroup":"", "deformMaterialBase":"", "deformMaterialDamaged":""},
+		 ],
+},
+
+///talons
+
+
+"2107tmv_talon_1": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Tehnical ticket (90)",
+        "value":50,
+    }
+    "slotType" : "2107tmv_talon_lobash",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        {"deformGroup":"windshield_break", "deformMaterialBase":"2107tmv_talon_1", "deformMaterialDamaged":"invis"},
+        ["2107tmv_talons", ["2107tmv_windshield"]],
+        {"deformGroup":""},
+		 ],
+},
+
+
+
+
+
+///////////////thrusters
+
+
+
+
+
+"2107tmv_uskoritel": {
+    "information":{
+        "authors":"Bagusik",
+        "name":"SLOW TRHUSTER", 
+    }
+       "slotType" : "2107tmv_mod", 
+	"thrusters": [       
+		["id1:", "id2:", "factor", "thrustLimit", "control"],
+
+        ["f2r", "f9r", 400000, 5000, "throttle"],
+        ["f2l", "f9l", 400000, 5000, "throttle"],
+
+
+        ["f9r", "f2r", 1000000, 5000, "brake"],
+        ["f9l", "f2l", 1000000, 5000, "brake"],     
+    ],
+ },
+"2107tmv_uskoritel_medium": {
+    "information":{
+        "authors":"Bagusik",
+        "name":"MEDIUM TRHUSTER", 
+    }
+       "slotType" : "2107tmv_mod", 
+	"thrusters": [       
+		["id1:", "id2:", "factor", "thrustLimit", "control"],
+
+        ["f2r", "f9r", 400000, 20000, "throttle"],
+        ["f2l", "f9l", 400000, 20000, "throttle"],
+
+
+        ["f9r", "f2r", 1000000, 5000, "brake"],
+        ["f9l", "f2l", 1000000, 5000, "brake"],     
+    ],
+ },
+ 
+"2107tmv_uskoritel_fast": {
+    "information":{
+        "authors":"Bagusik",
+        "name":"FAST TRHUSTER", 
+    }
+       "slotType" : "2107tmv_mod", 
+	"thrusters": [       
+		["id1:", "id2:", "factor", "thrustLimit", "control"],
+        ["f2r", "f9r", 1000000, 50000, "throttle"],
+        ["f2l", "f9l", 1000000, 50000, "throttle"],
+        
+        ["f9r", "f2r", 1000000, 5000, "brake"],
+        ["f9l", "f2l", 1000000, 5000, "brake"],        
+    ],
+ },
+
+
+
+
+ "2107tmv_uskoritel_vertolet": {
+    "information":{
+        "authors":"Bagusik",
+        "name":"HELICOPTER TRHUSTER", 
+    }
+       "slotType" : "2107tmv_mod", 
+	"thrusters": [       
+		["id1:", "id2:", "factor", "thrustLimit", "control"],
+        ["fe3r", "f1rr", 1000000, 50000, "throttle"],
+        ["f4ll", "f4l", 1000000, 50000, "throttle"],
+
+        ["f3l", "fi3l", 1000000, 5000, "throttle"],
+        ["f3r", "fi3r", 1000000, 5000, "throttle"],
+        ["f2l", "fi2l", 1000000, 5000, "throttle"],
+        ["f2r", "fi2r", 1000000, 5000, "throttle"],                
+    ],
+ },
+
+
+
+
+ "2107tmv_uskoritel_fast_ULTRA": {
+    "information":{
+        "authors":"Bagusik",
+        "name":"ULTRA FAST TRHUSTER", 
+    }
+       "slotType" : "2107tmv_mod", 
+	"thrusters": [       
+		["id1:", "id2:", "factor", "thrustLimit", "control"],
+        ["f2r", "f9r", 200000, 70000, "throttle"],
+        ["f2l", "f9l", 200000, 70000, "throttle"],
+
+
+        ["f9r", "f2r", 1000000, 5000, "brake"],
+        ["f9l", "f2l", 1000000, 5000, "brake"],     
+    ],
+ },
+
+
+
+//////////////// NE            NAKLY
+"2107tmv_dvornichki": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Headlights Wipers",
+        "value":50,
+    }
+    "slotType" : "2107tmv_dvornichki",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_dvorni4ki", ["2107tmv_radsupport"]],
+        ],
+},
+"2107tmv_podruchniki": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Chrome Door Handles",
+        "value":50,
+    }
+    "slotType" : "2107tmv_podruchniki",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_door_FR_vst", ["2107tmv_door_FR"]],
+         ["2107tmv_door_FL_vst", ["2107tmv_door_FL"]],
+
+         ["2107tmv_door_RR_vst", ["2107tmv_door_RR"]],
+         ["2107tmv_door_RL_vst", ["2107tmv_door_RL"]],
+        ],
+        "triggers":[
+        ["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
+        ["door_FR", "", "d9r","d8r","d6r", "box", {"x":0.135, "y":0.022, "z":0.045}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.028, "y":0.080, "z":-0.03}],
+        ["door_FL", "", "d9l","d8l","d6l", "box", {"x":0.135, "y":0.022, "z":0.045}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.028, "y":0.080, "z":0.01}],
+        
+        ["door_RR", "", "d19r","d20r","d17r", "box", {"x":0.135, "y":0.045, "z":0.035}, {"x":0, "y":-1.5, "z":2}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.653, "y":0.085, "z":0.025}],
+        ["door_RL", "", "d19l","d20l","d17l", "box", {"x":0.135, "y":0.045, "z":0.035}, {"x":0, "y":1.5, "z":-2}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.653, "y":0.085, "z":-0.070}],
+    ],
+},
+"2107tmv_podruchniki_black": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Plastic Door Handles",
+        "value":50,
+    }
+    "slotType" : "2107tmv_podruchniki",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_door_FR_vst_plastic", ["2107tmv_door_FR"]],
+         ["2107tmv_door_FL_vst_plastic", ["2107tmv_door_FL"]],
+
+         ["2107tmv_door_RR_vst_plastic", ["2107tmv_door_RR"]],
+         ["2107tmv_door_RL_vst_plastic", ["2107tmv_door_RL"]],
+        ],
+        "triggers":[
+        ["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
+        ["door_FR", "", "d9r","d8r","d6r", "box", {"x":0.135, "y":0.022, "z":0.045}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.028, "y":0.080, "z":-0.03}],
+        ["door_FL", "", "d9l","d8l","d6l", "box", {"x":0.135, "y":0.022, "z":0.045}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.028, "y":0.080, "z":0.01}],
+        
+        ["door_RR", "", "d19r","d20r","d17r", "box", {"x":0.135, "y":0.045, "z":0.035}, {"x":0, "y":-1.5, "z":2}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.653, "y":0.085, "z":0.025}],
+        ["door_RL", "", "d19l","d20l","d17l", "box", {"x":0.135, "y":0.045, "z":0.035}, {"x":0, "y":1.5, "z":-2}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.653, "y":0.085, "z":-0.070}],
+    ],
+},
+"2107tmv_podruchniki_euro": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Euro Door Handles",
+        "value":50,
+    }
+    "slotType" : "2107tmv_podruchniki",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_dh_euro_FR", ["2107tmv_door_FR"]],
+         ["2107tmv_dh_euro_FL", ["2107tmv_door_FL"]],
+
+         ["2107tmv_dh_euro_RR", ["2107tmv_door_RR"]],
+         ["2107tmv_dh_euro_RL", ["2107tmv_door_RL"]],
+        ],
+    "triggers":[
+        ["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
+        ["door_FR", "", "d9r","d8r","d6r", "box", {"x":0.1294, "y":0.0220, "z":0.0405}, {"x":351.473, "y":0.000, "z":0.000}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.0278, "y":0.0836, "z":-0.0159}],
+        ["door_FL", "", "d9l","d8l","d6l", "box", {"x":0.1262, "y":0.0220, "z":0.0444}, {"x":0.000, "y":2.715, "z":0.000}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.0280, "y":0.0756, "z":-0.0087}],
+    
+        ["door_RR", "", "d19r","d20r","d17r", "box", {"x":0.1155, "y":0.0450, "z":0.0350}, {"x":13.696, "y":358.500, "z":2.434}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.6679, "y":0.0698, "z":0.0131}],
+        ["door_RL", "", "d19l","d20l","d17l", "box", {"x":0.1155, "y":0.0450, "z":0.0350}, {"x":349.182, "y":358.500, "z":356.682}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.6679, "y":0.0821, "z":-0.0552}],
+
+    ],    
+},
+"2107tmv_wipers_eraly": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Chrome Wipers",
+        "value":50,
+    }
+    "slotType" : "2107tmv_wipers",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_wipers_early", ["2107tmv_body"]],
+        ],
+},
+"2107tmv_wipers_late": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Black Wipers",
+        "value":50,
+    }
+    "slotType" : "2107tmv_wipers",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_wipers_late", ["2107tmv_body"]],
+        ],
+},
+
+
+
+
+"2107tmv_garland": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Cristmas Garland",
+        "value":50,
+    }
+    "slotType" : "2107tmv_garland",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_garland", ["2107tmv_body"]],
+         ["2107tmv_garland_hood", ["2107tmv_hood"]],
+         ["2107tmv_garland_trunk", ["2107tmv_trunk"]],
+         ["2107tmv_garland_fender_L", ["2107tmv_fender_L"]],
+         ["2107tmv_garland_fender_R", ["2107tmv_fender_R"]],
+         ["2107tmv_garland_FL", ["2107tmv_door_FL"]],
+         ["2107tmv_garland_FR", ["2107tmv_door_FR"]],
+         ["2107tmv_garland_RL", ["2107tmv_door_RL"]],
+         ["2107tmv_garland_RR", ["2107tmv_door_RR"]],
+       
+       
+       
+         ["2107tmv_garland_rf", ["2107tmv_body"]],
+       
+        ],
+},
+
+//skins
+//doorpanels
+"2107tmv_skin_dp_late": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Late Black \ Gray Door Panels",
+        "value":5
+    },
+    "slotType" : "skin_doorpanels",
+    "skinName" : "doorpanels_late"
+},
+"2107tmv_skin_dp_red": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Red Door Panels",
+        "value":55
+    },
+    "slotType" : "skin_doorpanels",
+    "skinName" : "doorpanels_red"
+},
+"2107tmv_skin_dp_red2": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Raspberry Red \ Black Door Panels",
+        "value":35
+    },
+    "slotType" : "skin_doorpanels",
+    "skinName" : "doorpanels_red2"
+},
+"2107tmv_skin_dp_blue": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Blue Door Panels",
+        "value":35
+    },
+    "slotType" : "skin_doorpanels",
+    "skinName" : "doorpanels_blue"
+},
+"2107tmv_skin_dp_gray": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Gray \ Bright brown Door Panels",
+        "value":35
+    },
+    "slotType" : "skin_doorpanels",
+    "skinName" : "doorpanels_gray"
+},
+"2107tmv_skin_dp_default": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Brown Door Panels",
+        "value":5
+    },
+    "slotType" : "skin_doorpanels",
+    "skinName" : ""
+},
+//seats
+"2107tmv_skin_seats_default": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Brown Seats",
+        "value":105
+    },
+    "slotType" : "skin_seats",
+    "skinName" : ""
+},
+"2107tmv_skin_seats_late": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Late Seats",
+        "value":55
+    },
+    "slotType" : "skin_seats",
+    "skinName" : "seats_late"
+},
+"2107tmv_skin_seats_red": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Red Seats",
+        "value":350
+    },
+    "slotType" : "skin_seats",
+    "skinName" : "seats_red"
+},
+"2107tmv_skin_seats_black": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Black Seats",
+        "value":350
+    },
+    "slotType" : "skin_seats",
+    "skinName" : "seats_black"
+},
+"2107tmv_skin_seats_gray": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Gray Seats",
+        "value":350
+    },
+    "slotType" : "skin_seats",
+    "skinName" : "seats_gray"
+},
+"2107tmv_skin_seats_blue": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Blue Seats",
+        "value":350
+    },
+    "slotType" : "skin_seats",
+    "skinName" : "seats_blue"
+},
+//int
+"2107tmv_skin_carpet_black": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Black Carpet",
+        "value":105
+    },
+    "slotType" : "skin_carpet",
+    "skinName" : ""
+},
+"2107tmv_skin_carpet_blackroof": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Black Carpet And Ceiling",
+        "value":105
+    },
+    "slotType" : "skin_carpet",
+    "skinName" : "carpet_blackroof"
+},
+"2107tmv_skin_carpet_red": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Red Carpet",
+        "value":105
+    },
+    "slotType" : "skin_carpet",
+    "skinName" : "carpet_red"
+},
+"2107tmv_skin_carpet_blue": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Blue Carpet",
+        "value":105
+    },
+    "slotType" : "skin_carpet",
+    "skinName" : "carpet_blue"
+},
+//body
+"2107tmv_skin_dps": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Russian Police",
+        "value":5
+    },
+    "slotType" : "paint_design",
+    "skinName" : "dps"
+},
+"2107tmv_skin_rusty_new": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Rusty",
+        "value":5
+    },
+    "slotType" : "paint_design",
+    "skinName" : "rusty"
+},
+"2107tmv_skin_rusty_metal": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Rusty Frame",
+        "value":5
+    },
+    "slotType" : "skin_frame",
+    "skinName" : "rusty_metal"
+},
+"2107tmv_skin_snowy": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Snowy",
+        "value":5
+    },
+    "slotType" : "paint_design",
+    "skinName" : "snowy"
+},
+"2107tmv_skin_old": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Old",
+        "value":5
+    },
+    "slotType" : "paint_design",
+    "skinName" : "old"
+},
+"2107tmv_skin_2color": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Colorable Roof",
+        "value":5
+    },
+    "slotType" : "paint_design",
+    "skinName" : "2color"
+},
+"2107tmv_skin_2color_f": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Colorable Front",
+        "value":5
+    },
+    "slotType" : "paint_design",
+    "skinName" : "2color_f"
+},
+"2107tmv_skin_2color_doors": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Colorable Right Doors",
+        "value":5
+    },
+    "slotType" : "paint_design",
+    "skinName" : "2color_doors"
+},
+"2107tmv_skin_debil": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Debil",
+        "value":5
+    },
+    "slotType" : "paint_design",
+    "skinName" : "debil"
+},
+"2107tmv_skin_tint_r": {
+    "information":{
+        "authors":"тимаев",
+        "name":"30% Tint | Rear glass",
+        "value":5
+    },
+    "slotType" : "skin_glass07",
+    "skinName" : "tint_r"
+},
+"2107tmv_skin_tint_r_int": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Tint | Rear glass",
+        "value":5
+    },
+    "slotType" : "skin_glassint07",
+    "skinName" : "tint_r_int"
+},
+"2107tmv_skin_tint_30": {
+    "information":{
+        "authors":"тимаев",
+        "name":"30% Tint | All glass",
+        "value":5
+    },
+    "slotType" : "skin_glass07",
+    "skinName" : "tint_30"
+},
+"2107tmv_skin_tint_int_30": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Tint | All glass",
+        "value":5
+    },
+    "slotType" : "skin_glassint07",
+    "skinName" : "tint_int_30"
+},
+"2107tmv_skin_tint_5": {
+    "information":{
+        "authors":"тимаев",
+        "name":"5% Tint | All glass",
+        "value":5
+    },
+    "slotType" : "skin_glass07",
+    "skinName" : "tint_5"
+},
+"2107tmv_skin_tint_5_debil": {
+    "information":{
+        "authors":"тимаев",
+        "name":"5% Tint | All glass | Debil In Car",
+        "value":5
+    },
+    "slotType" : "skin_glass07",
+    "skinName" : "tint_5_debil"
+},
+//lightbars
+"2107tmv_lightbar_police": {
+    "information":{
+        "authors":"BeamNG",
+        "name":"Police Light Bar",
+        "value":860
+    },
+    "slotType" : ["2107tmv_roof_accessory2"],
+    "slots": [
+        ["type", "default", "description"],
+        ["soundscape_siren","soundscape_siren_5", "Siren Audio"]
+    ],
+    "soundscape": [
+        ["name", "src"],
+        //affects siren location because siren soundscape part is loaded after
+        {"node:":"rf2"}
+    ],
+    "controller": [
+        ["fileName"],
+        ["beaconSpin"],
+        ["lightbar", {
+            "defaultModeIndex": 1,
+            "modes": [
+                ["name", "config"],
+                ["Chase", [
+                    ["electric", "value", "duration"],
+                        //["lightbar_R1", 0, 0.10],
+                        //["lightbar_R1", 0, 0.10],
+//
+                        //["lightbar_R2", 1, 0.10],
+                        //["lightbar_R2", 0, 0.10],
+//
+                        //["lightbar_R3", 0, 0.10],
+                        //["lightbar_R3", 1, 0.10],
+//
+                        //["lightbar_R4", 1, 0.10],
+                        //["lightbar_R4", 0, 0.10],
+//
+                        //["lightbar_R5", 0, 0.10],
+                        //["lightbar_R5", 0, 0.10],
+//
+                        //["lightbar_L1", 0, 0.10],
+                        //["lightbar_L1", 0, 0.10],
+//
+                        //["lightbar_L2", 0, 0.10],
+                        //["lightbar_L2", 1, 0.10],
+//
+                        //["lightbar_L3", 1, 0.10],
+                        //["lightbar_L3", 0, 0.10],
+//
+                        //["lightbar_L4", 0, 0.10],
+                        //["lightbar_L4", 1, 0.10],
+//
+                        //["lightbar_L5", 0, 0.10],
+                        //["lightbar_L5", 0, 0.10],
+
+                        ["beacon_l", 1, 0],
+                        ["beacon_r", 1, 0]
+                    ]
+                ]
+                ["Scene", [
+                    ["electric", "value", "duration"],
+                        //["lightbar_R1", 1, 0.25],
+                        //["lightbar_R1", 1, 0.25],
+//
+                        //["lightbar_R2", 1, 0.25],
+                        //["lightbar_R2", 0, 0.25],
+//
+                        //["lightbar_R3", 0, 0.25],
+                        //["lightbar_R3", 1, 0.25],
+//
+                        //["lightbar_R4", 1, 0.25],
+                        //["lightbar_R4", 0, 0.25],
+//
+                        //["lightbar_R5", 1, 0.25],
+                        //["lightbar_R5", 1, 0.25],
+//
+                        //["lightbar_L1", 1, 0.25],
+                        //["lightbar_L1", 1, 0.25],
+//
+                        //["lightbar_L2", 0, 0.25],
+                        //["lightbar_L2", 1, 0.25],
+//
+                        //["lightbar_L3", 1, 0.25],
+                        //["lightbar_L3", 0, 0.25],
+//
+                        //["lightbar_L4", 0, 0.25],
+                        //["lightbar_L4", 1, 0.25],
+//
+                        //["lightbar_L5", 1, 0.25],
+                        //["lightbar_L5", 1, 0.25],
+
+                        ["beacon_l", 1, 0],
+                        ["beacon_r", 1, 0]
+                    ]
+                ]
+            ]
+        }]
+    ],
+    "glowMap":{
+            //"halogen_light_bar_lights_R1":                   {"simpleFunction":"lightbar_R1", "off":"policeparts_lights_white", "on":"policeparts_lights_white_on"},
+            //"halogen_light_bar_lights_R2":                   {"simpleFunction":"lightbar_R2", "off":"policeparts_lights_white", "on":"policeparts_lights_blue_on"},
+            //"halogen_light_bar_lights_R3":                   {"simpleFunction":"lightbar_R3", "off":"policeparts_lights_white", "on":"policeparts_lights_red_on"},
+            //"halogen_light_bar_lights_R4":                   {"simpleFunction":"lightbar_R4", "off":"policeparts_lights_white", "on":"policeparts_lights_blue_on"},
+            //"halogen_light_bar_lights_R5":                   {"simpleFunction":"lightbar_R5", "off":"policeparts_lights_white", "on":"policeparts_lights_white_on"},
+
+            //"halogen_light_bar_lights_L1":                   {"simpleFunction":"lightbar_L1", "off":"policeparts_lights_white", "on":"policeparts_lights_white_on"},
+            //"halogen_light_bar_lights_L2":                   {"simpleFunction":"lightbar_L2", "off":"policeparts_lights_white", "on":"policeparts_lights_red_on"},
+            //"halogen_light_bar_lights_L3":                   {"simpleFunction":"lightbar_L3", "off":"policeparts_lights_white", "on":"policeparts_lights_blue_on"},
+            //"halogen_light_bar_lights_L4":                   {"simpleFunction":"lightbar_L4", "off":"policeparts_lights_white", "on":"policeparts_lights_red_on"},
+            //"halogen_light_bar_lights_L5":                   {"simpleFunction":"lightbar_L5", "off":"policeparts_lights_white", "on":"policeparts_lights_white_on"},
+
+            "acm_police_lightbar_flash_L":                   {"simpleFunction":"beaconSpin", "off":"tmv_police_lightbar", "on":"tmv_police_lightbar_on"},
+            //"halogen_light_bar_reflector_LL":                   {"simpleFunction":"beaconSpin", "off":"policeparts_lights_white", "on":"policeparts_lights_red_on"},
+            "acm_police_lightbar_flash_R":                   {"simpleFunction":"beaconSpin", "off":"tmv_police_lightbar", "on":"tmv_police_lightbar_on"},
+            //"halogen_light_bar_reflector_RR":                   {"simpleFunction":"beaconSpin", "off":"policeparts_lights_white", "on":"policeparts_lights_blue_on"},
+
+            //"halogen_light_bar_glass_L":                   {"simpleFunction":"beaconSpin", "off":"policeparts_glass_red", "on":"policeparts_glass_red"},
+            //"halogen_light_bar_glass_R":                   {"simpleFunction":"beaconSpin", "off":"policeparts_glass_blue", "on":"policeparts_glass_blue"},
+
+        },
+    "props": [
+        ["func"      , "mesh"              , "idRef:", "idX:", "idY:"            , "baseRotation"        , "rotation"                 , "translation"        , "min", "max", "offset", "multiplier"],
+        ["beaconSpin","acm_lightbar_reflector_L", "lb3","lb3l", "lb4"  {"x":90, "y":180, "z":0} , {"x":0, "y":0, "z":1}    , {"x":0.0, "y":0, "z":0}, -360, 360, 0, 1,{"baseTranslation":{"x":0.31, "y":0.125, "z":-0.008},"deformGroup":"lightbar_L"}],
+        //["beaconSpin","halogen_light_bar_reflector_LL", "lb3","lb3l", "lb4",  {"x":90, "y":0, "z":0} , {"x":0, "y":0, "z":1}    , {"x":0.0, "y":0, "z":0}, -360, 360, 0, 1,{"baseTranslation":{"x":0.43, "y":0.125, "z":-0.03},"deformGroup":"lightbar_L"}],
+        ["beaconSpin","acm_lightbar_reflector_R", "lb3","lb3r", "lb4",  {"x":90, "y":180, "z":-180} , {"x":0, "y":0, "z":1}    , {"x":0.0, "y":0, "z":0}, -360, 360, 0, 1,{"baseTranslation":{"x":0.31, "y":0.125, "z":0.008},"deformGroup":"lightbar_R"}],
+        //["beaconSpin","halogen_light_bar_reflector_RR", "lb3","lb3r", "lb4",  {"x":90, "y":0, "z":-180} , {"x":0, "y":0, "z":1}    , {"x":0.0, "y":0, "z":0}, -360, 360, 0, 1,{"baseTranslation":{"x":0.43, "y":0.125, "z":0.03},"deformGroup":"lightbar_R"}],
+        {
+            "lightInnerAngle":0,
+            "lightOuterAngle":50,
+            "lightBrightness":0.6,
+            "lightRange":15,
+            "lightColor":{"r":255, "g":0, "b":0, "a":250}
+            "lightAttenuation":{"x":0, "y":1, "z":1},
+            "lightCastShadows":false,
+            "texSize":64,
+            "shadowSoftness":1,
+            "flareName":"vehicleHeadLightFlare",
+            "flareScale":0.1,
+        },
+        ["beaconSpin","SPOTLIGHT", "lb3","lb3l", "lb4"  {"x":90, "y":0, "z":0} , {"x":0, "y":0, "z":1}    , {"x":0.0, "y":0, "z":0}, -360, 360, 0, 1,{"baseTranslation":{"x":0.6, "y":0.47, "z":-0.068},"deformGroup":"lightbar_L"}],
+        //["beaconSpin","SPOTLIGHT", "lb3","lb3l", "lb4",  {"x":90, "y":180, "z":0} , {"x":0, "y":0, "z":1}    , {"x":0.0, "y":0, "z":0}, -360, 360, 0, 1,{"baseTranslation":{"x":0.750, "y":0.47, "z":-0.03},"deformGroup":"lightbar_L"}],
+        {
+            "lightColor":{"r":0, "g":0, "b":255, "a":250}
+            "lightBrightness":0.8,
+
+        },
+        ["beaconSpin","SPOTLIGHT", "lb3","lb3r", "lb4",  {"x":90, "y":0, "z":-180} , {"x":0, "y":0, "z":1}    , {"x":0.0, "y":0, "z":0}, -360, 360, 0, 1,{"baseTranslation":{"x":0.6, "y":0.47, "z":0.068},"deformGroup":"lightbar_R"}],
+        //["beaconSpin","SPOTLIGHT", "lb3","lb3r", "lb4",  {"x":90, "y":180, "z":-180} , {"x":0, "y":0, "z":1}    , {"x":0.0, "y":0, "z":0}, -360, 360, 0, 1,{"baseTranslation":{"x":0.750, "y":0.47, "z":0.03},"deformGroup":"lightbar_R"}],
+        {
+            "lightInnerAngle":0,
+            "lightOuterAngle":50,
+            "lightBrightness":0.6,
+            "lightRange":0.75,
+            "lightColor":{"r":255, "g":0, "b":0, "a":250}
+            "lightAttenuation":{"x":0, "y":1, "z":1},
+            "lightCastShadows":false,
+            "texSize":64,
+            "shadowSoftness":1,
+            "flareName":"vehicleHeadLightFlare",
+            "flareScale":0.07,
+        },
+        //["beaconSpin","POINTLIGHT", "lb3","lb3l", "lb4"  {"x":90, "y":180, "z":0} , {"x":0, "y":0, "z":1}    , {"x":0.0, "y":0, "z":0}, -360, 360, 0, 1,{"baseTranslation":{"x":0.43, "y":0.47, "z":-0.03},"deformGroup":"lightbar_L"}],
+        //["beaconSpin","POINTLIGHT", "lb3","lb3l", "lb4",  {"x":90, "y":0, "z":0} , {"x":0, "y":0, "z":1}    , {"x":0.0, "y":0, "z":0}, -360, 360, 0, 1,{"baseTranslation":{"x":0.750, "y":0.47, "z":-0.03},"deformGroup":"lightbar_L"}],
+        {
+            "lightColor":{"r":0, "g":0, "b":255, "a":250}
+            "lightBrightness":0.8,
+
+        },
+        //["beaconSpin","POINTLIGHT", "lb3","lb3r", "lb4",  {"x":90, "y":180, "z":-180} , {"x":0, "y":0, "z":1}    , {"x":0.0, "y":0, "z":0}, -360, 360, 0, 1,{"baseTranslation":{"x":0.43, "y":0.47, "z":0.03},"deformGroup":"lightbar_R"}],
+        //["beaconSpin","POINTLIGHT", "lb3","lb3r", "lb4",  {"x":90, "y":0, "z":-180} , {"x":0, "y":0, "z":1}    , {"x":0.0, "y":0, "z":0}, -360, 360, 0, 1,{"baseTranslation":{"x":0.750, "y":0.47, "z":0.03},"deformGroup":"lightbar_R"}],
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["acm_lightbar_base", ["vaz2110bob_lightbar"], [], {"pos":{"x": 0.0, "y":0.26, "z":1.362}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1.15, "y":1.15, "z":1.15}}],
+        ["acm_lightbar_mount", ["vaz2110bob_lightbar"], [], {"pos":{"x": 0.0, "y":0.26, "z":1.362}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1.07, "y":1.15, "z":1.15}}],
+        //{"deformGroup":"lightbar_M", "deformMaterialBase":"policeparts_lights_white", "deformMaterialDamaged":"policeparts_lights_white"},
+        //["halogen_light_bar_lights", ["vaz2110bob_lightbar"], [], {"pos":{"x": 0.0, "y":0.26, "z":1.4}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1.15, "y":1.15, "z":1.15}}],
+        //lights
+        //{"deformGroup":"lightbar_M", "deformMaterialBase":"policeparts_glass_white", "deformMaterialDamaged":"policeparts_glass_white_dmg"},
+        //["halogen_light_bar_glass", ["vaz2110bob_lightbar"], [], {"pos":{"x": 0.0, "y":0.26, "z":1.4}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1.15, "y":1.15, "z":1.15},"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound3", "deformVolume":0.5}],
+        {"deformGroup":"lightbar_R", "deformMaterialBase":"policeparts_glass_blue", "deformMaterialDamaged":"policeparts_glass_blue_dmg"},
+        ["acm_lightbar_glass_R", ["vaz2110bob_lightbar"], [], {"pos":{"x": 0.0, "y":0.26, "z":1.362}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1.15, "y":1.15, "z":1.15},"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound3", "deformVolume":0.5}],
+        {"deformGroup":"lightbar_L", "deformMaterialBase":"policeparts_glass_red", "deformMaterialDamaged":"policeparts_glass_red_dmg"},
+        ["acm_lightbar_glass_L", ["vaz2110bob_lightbar"], [], {"pos":{"x": 0.0, "y":0.26, "z":1.362}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1.15, "y":1.15, "z":1.15},"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound3", "deformVolume":0.5}],
+        {"deformGroup":""}
+    ],
+
+    "nodes": [
+         ["id", "posX", "posY", "posZ"],
+         {"group":"vaz2110bob_lightbar"},
+         {"collision":true},
+         {"selfCollision":true},
+         {"nodeMaterial":"|NM_GLASS"},
+         {"frictionCoef":0.7},
+         {"nodeWeight":0.95},
+         ["lb1", 0.0, 0.1755, 1.5379],
+         ["lb2", 0.0, 0.3125, 1.5379],
+         ["lb3", 0.0, 0.1355, 1.4279],
+         ["lb4", 0.0, 0.3725, 1.4279],
+         ["lb1l", 0.49, 0.1755, 1.5379],
+         ["lb2l", 0.49, 0.3125, 1.5379],
+         ["lb3l", 0.58, 0.1355, 1.4279],
+         ["lb4l", 0.58, 0.3725, 1.4279],
+         ["lb1r", -0.49, 0.1755, 1.5379],
+         ["lb2r", -0.49, 0.3125, 1.5379],
+         ["lb3r", -0.58, 0.1355, 1.4279],
+         ["lb4r", -0.58, 0.3725, 1.4279],
+         {"group":""}
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":701000,"beamDamp":60},
+          {"beamDeform":6000,"beamStrength":"FLT_MAX"},
+          //left side
+          {"deformationTriggerRatio":0.1},
+          {"deformGroup":"lightbar_L"},
+          ["lb1","lb2"],
+          ["lb1","lb3"],
+          ["lb1","lb4"],
+          ["lb1","lb1l"],
+          ["lb1","lb2l"],
+          ["lb1","lb3l"],
+          ["lb1","lb4l"],
+          ["lb2","lb3"],
+          ["lb2","lb4"],
+          ["lb2","lb1l"],
+          ["lb2","lb2l"],
+          ["lb2","lb3l"],
+          ["lb2","lb4l"],
+          ["lb3","lb4"],
+          ["lb3","lb1l"],
+          ["lb3","lb2l"],
+          ["lb3","lb3l"],
+          ["lb3","lb4l"],
+          ["lb4","lb1l"],
+          ["lb4","lb2l"],
+          ["lb4","lb3l"],
+          ["lb4","lb4l"],
+          ["lb1l","lb2l"],
+          ["lb1l","lb3l"],
+          ["lb1l","lb4l"],
+          ["lb2l","lb3l"],
+          ["lb2l","lb4l"],
+          ["lb3l","lb4l"],
+          //right side
+          {"deformGroup":"lightbar_R"},
+          ["lb1","lb2"],
+          ["lb1","lb3"],
+          ["lb1","lb4"],
+          ["lb1","lb1r"],
+          ["lb1","lb2r"],
+          ["lb1","lb3r"],
+          ["lb1","lb4r"],
+          ["lb2","lb3"],
+          ["lb2","lb4"],
+          ["lb2","lb1r"],
+          ["lb2","lb2r"],
+          ["lb2","lb3r"],
+          ["lb2","lb4r"],
+          ["lb3","lb4"],
+          ["lb3","lb1r"],
+          ["lb3","lb2r"],
+          ["lb3","lb3r"],
+          ["lb3","lb4r"],
+          ["lb4","lb1r"],
+          ["lb4","lb2r"],
+          ["lb4","lb3r"],
+          ["lb4","lb4r"],
+          ["lb1r","lb2r"],
+          ["lb1r","lb3r"],
+          ["lb1r","lb4r"],
+          ["lb2r","lb3r"],
+          ["lb2r","lb4r"],
+          ["lb3r","lb4r"],
+          //attachment
+          {"beamDeform":5760,"beamStrength":15600},
+          //left
+          {"deformationTriggerRatio":0.3},
+          {"deformGroup":["lightbar_R","lightbar_L","lightbar_M"]},
+          {"breakGroup":"lightbar_left"},
+          ["lb3l","rf2l"],
+          ["lb3l","rf2"],
+          ["lb4l","rf3l"],
+          ["lb4l","rf3l"],
+          ["lb1l","rf2l"],
+          ["lb1l","rf2l"],
+          ["lb2l","rf3l"],
+          ["lb2l","rf3l"],
+          {"breakGroup":""},
+          //right
+          {"deformGroup":["lightbar_R","lightbar_L","lightbar_M"]},
+          {"breakGroup":"lightbar_right"},
+          ["lb3r","rf2r"],
+          ["lb3r","rf2"],
+          ["lb4r","rf3r"],
+          ["lb4r","rf3r"],
+          ["lb1r","rf2r"],
+          ["lb1r","rf2r"],
+          ["lb2r","rf3r"],
+          ["lb2r","rf3r"],
+          {"deformGroup":""},
+          {"breakGroup":""}
+    ],
+    "triangles": [
+            ["id1:","id2:","id3:"],
+            {"dragCoef":14},
+            //rear end
+            {"group":"vaz2110bob_lightbar"},
+            ["lb1r", "lb3r", "lb3"],
+            ["lb1r", "lb3", "lb1"],
+            ["lb3", "lb3l", "lb1l"],
+            ["lb3", "lb1l", "lb1"],
+            ["lb2l", "lb4l", "lb4"],
+            ["lb2l", "lb4", "lb2"],
+            ["lb4", "lb4r", "lb2r"],
+            ["lb2", "lb4", "lb2r"],
+            ["lb1l", "lb2l", "lb1"],
+            ["lb2l", "lb2", "lb1"],
+            ["lb2", "lb2r", "lb1r"],
+            ["lb1", "lb2", "lb1r"],
+            ["lb1l", "lb3l", "lb4l"],
+            ["lb1l", "lb4l", "lb2l"],
+            ["lb2r", "lb4r", "lb3r"],
+            ["lb2r", "lb3r", "lb1r"]
+    ]
+},
+}

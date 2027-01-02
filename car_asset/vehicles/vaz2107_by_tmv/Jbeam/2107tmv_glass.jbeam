@@ -1,0 +1,1308 @@
+{
+    "2107tmv_chmsl": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Chmsl",
+        "value":200,
+    },
+    "slotType" : "2107tmv_chmsl",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         //glass
+         {"deformGroup":"backlight_break", "deformMaterialBase":"vaz2107tmv_glass", "deformMaterialDamaged":"invis"},
+         ["2107tmv_chmsl", ["2107tmv_body"]],
+         {"deformGroup":""},
+    ],
+    },
+"2107tmv_spoiler_glass": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Blacklight Spoiler (Body Color)",
+        "value":200,
+    },
+    "slotType" : "2107tmv_spoiler_glass",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         //glass
+         {"deformGroup":"backlight_break", "deformMaterialBase":"vaz2107tmv_glass", "deformMaterialDamaged":"invis"},
+         ["2107tmv_roofspioler", ["2107tmv_body"]],
+         {"deformGroup":""},
+    ],
+},
+"2107tmv_backlight": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Backlight",
+        "value":200,
+    },
+    "slotType" : "2107tmv_backlight",
+    "slots": [
+        ["type",             "default",          "description"],
+        ["2107tmv_chmsl", "", "Chmsl"],
+        ["2107tmv_window_decal", "", "Rear Window Sticker"],
+        ["2107tmv_spoiler_glass", "", "Spoiler"],
+    ],
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         //glass
+         ["2107tmv_backlight_locker", ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R",]],
+         {"deformGroup":"backlight_break", "deformMaterialBase":"vaz2107tmv_glass", "deformMaterialDamaged":"vaz2107tmv_glass_dmg"},
+         ["2107tmv_backlight", ["2107tmv_body"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound9", "deformVolume":0.8}],
+         {"deformGroup":"backlight_break", "deformMaterialBase":"vaz2107tmv_glass", "deformMaterialDamaged":"invis"},
+         ["2107tmv_backlight_int", ["2107tmv_body"]],
+         {"deformGroup":""},
+    ],
+    "sounds": {
+        "$+cabinFilterCoef": 0.12
+    },
+    "nodes": [
+         ["id",   "posX",  "posY",  "posZ"],
+         {"selfCollision":true},
+         {"collision":true},
+         {"frictionCoef":0.5},
+         {"group":"2107tmv_body"},
+         {"nodeMaterial":"|NM_METAL"},
+
+         //--ADD WEIGHT--
+
+         //rear window
+         //roof
+         {"nodeWeight":2.666},
+         ["rf4r",-0.59330, 1.11570, 1.37770],
+         ["rf4",  0.00000, 1.17180, 1.41760, {"nodeWeight":1.634}],
+         ["rf4l", 0.59330, 1.11570, 1.37770],
+         //c pillar
+         {"nodeWeight":2.236},
+         ["p10r",-0.65340, 1.28650, 1.17950],//weight added by glass
+         ["p10l", 0.65340, 1.28650, 1.17950],//weight added by glass
+         //base of rear window/trunk
+         {"nodeWeight":1.892},
+         ["tb1r",-0.70060, 1.45710, 0.94240,{"group":["2107tmv_body","2107tmv_bulkhead_R"]}],
+         ["tb1",  0.00000, 1.64920, 0.97850,{"group":["2107tmv_body","2107tmv_bulkhead_R"]}],              
+         ["tb1l", 0.70060, 1.45710, 0.94240,{"group":["2107tmv_body","2107tmv_bulkhead_R"]}],
+         {"group":""},
+
+         //windshield 12kg, rear windshield 10kg, sedan window 3kg, coupe window 4kg
+         //1046
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          {"beamSpring":753236,"beamDamp":43},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          //weak windshield beams
+          {"disableMeshBreaking":true,"disableTriangleBreaking":true},
+          {"deformGroup":"backlight_break", "deformationTriggerRatio":0.03},
+          //brittle glass beams
+          {"beamDeform":2631.6,"beamStrength":2614.4},
+          {"breakGroup":"backlight"},
+          ["rf4",  "tb1"],
+          ["rf4",  "tb1l"],
+          ["rf4",  "tb1r"],
+          ["rf4r", "tb1"],
+          ["rf4l", "tb1"],
+          ["tb1r", "rf4l"],
+          ["tb1l", "rf4r"],
+          ["p10r", "p10l"],
+          ["p10r", "rf4l"],
+          ["p10r", "tb1l"],
+          ["p10l", "rf4r"],
+          ["p10l", "tb1r"],
+          {"breakGroup":""},
+          {"disableMeshBreaking":false,"disableTriangleBreaking":false},
+          {"deformGroup":""},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"deformLimitExpansion":1.1},
+    ],
+    "triangles": [
+            ["id1:", "id2:", "id3:"],
+            {"group":"backlight"},
+            {"dragCoef":8},
+            ["p10l", "tb1l", "tb1"],
+            ["tb1",  "tb1r", "p10r"],
+            ["tb1",  "p10r", "p10l"],
+            ["p10l", "p10r", "rf4"],
+            ["rf4",  "p10r", "rf4r"],
+            ["p10l", "rf4",  "rf4l"],
+            {"group":""},
+    ],
+},
+"2107tmv_tailgateglass": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Taulgate Glass",
+        "value":200,
+    },
+    "slotType" : "2107tmv_tailgateglass",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         //glass
+         ["2107tmv_backlight_locker_04", ["2107tmv_trunk"]],
+         {"deformGroup":"backlight_break", "deformMaterialBase":"vaz2107tmv_glass", "deformMaterialDamaged":"vaz2107tmv_glass_dmg"},
+         ["2107tmv_backlight_04", ["2107tmv_trunk"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound9", "deformVolume":0.8}],
+         {"deformGroup":""},
+    ],
+    "sounds": {
+        "$+cabinFilterCoef": 0.12
+    },
+          "trunkCoupler":{
+      "openForceMagnitude": 115,
+      "openForceDuration": 0.8,
+      "closeForceMagnitude": 70,
+      "closeForceDuration": 1.6,
+  }
+    "nodes": [
+         ["id",   "posX",  "posY",  "posZ"],
+         {"selfCollision":true},
+         {"collision":true},
+         {"frictionCoef":0.5},
+         {"group":"2107tmv_trunk"},
+         {"nodeMaterial":"|NM_METAL"},
+         //--ADD WEIGHT--
+         {"nodeWeight":1.462},
+         ["t1",   0.000, 1.749, 1.366],
+         ["t1rr",-0.28950, 1.70990, 1.37280], 
+         ["t1ll", 0.28950, 1.70990, 1.37280], 
+         ["t6r", -0.55450, 1.89370, 1.14330],
+         ["t6l",  0.55450, 1.88810, 1.13990],
+         ["t2",   0.00000, 2.07480, 0.90770],
+         ["t2rr",-0.28930, 2.06780, 0.90440], 
+         ["t2ll", 0.28930, 2.06780, 0.90440], 
+         {"group":""},
+
+         //windshield 12kg, rear windshield 10kg, sedan window 3kg, coupe window 4kg
+         //1046
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          {"beamSpring":753236,"beamDamp":43},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          //weak windshield beams
+          {"disableMeshBreaking":true,"disableTriangleBreaking":false},
+          {"deformGroup":"backlight_break", "deformationTriggerRatio":0.03},
+          //brittle glass beams
+          {"beamDeform":1427.6,"beamStrength":2614.4},
+          {"breakGroup":"backlight"},
+          ["t6r",  "t6l"],
+          ["t1rr", "t2rr"],
+          ["t1ll", "t2ll"],
+          ["t1",   "t2"],
+          ["t1ll", "t2rr"],
+          ["t1rr", "t2ll"],
+          ["t1",   "t2ll"],
+          ["t1",   "t2rr"],
+          ["t1rr", "t2"],
+          ["t1ll", "t2"],
+          ["t1ll", "t6r"],
+          ["t1rr", "t6l"],
+          ["t6l",  "t2rr"],
+          ["t6r",  "t2ll"],
+          {"breakGroup":""},
+          {"disableMeshBreaking":false,"disableTriangleBreaking":false},
+          {"deformGroup":""},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"deformLimitExpansion":1.1},
+    ],
+    "triangles": [
+            ["id1:", "id2:", "id3:"],
+            {"group":"backlight"},
+            {"dragCoef":8},
+            ["t6r",  "t1rr", "t2rr"],
+            ["t1ll", "t6l",  "t2ll"],
+            ["t1",   "t1ll", "t2ll"],
+            ["t1",   "t2rr", "t1rr"],
+            ["t2ll", "t2",   "t1"],
+            ["t2rr", "t1",   "t2"],
+            {"group":""},
+    ],
+},
+"2107tmv_backl_empty": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Empty",
+        "value":200,
+    },
+    "slotType" : "2107tmv_backlight",
+    "nodes": [
+         ["id",   "posX",  "posY",  "posZ"],
+         {"selfCollision":true},
+         {"collision":true},
+         {"frictionCoef":0.5},
+         {"group":"2107tmv_body"},
+         {"nodeMaterial":"|NM_METAL"},
+
+         //--ADD WEIGHT--
+
+         //rear window
+         //roof
+         {"nodeWeight":2.666},
+         ["rf4r",-0.59330, 1.11570, 1.37770],
+         ["rf4",  0.00000, 1.17180, 1.41760, {"nodeWeight":1.634}],
+         ["rf4l", 0.59330, 1.11570, 1.37770],
+         //c pillar
+         {"nodeWeight":2.236},
+         ["p10r",-0.65340, 1.28650, 1.17950],//weight added by glass
+         ["p10l", 0.65340, 1.28650, 1.17950],//weight added by glass
+         //base of rear window/trunk
+         {"nodeWeight":1.892},
+         ["tb1r",-0.70060, 1.45710, 0.94240],
+         ["tb1",  0.00000, 1.64920, 0.97850],               
+         ["tb1l", 0.70060, 1.45710, 0.94240],
+         {"group":""},
+
+         //windshield 12kg, rear windshield 10kg, sedan window 3kg, coupe window 4kg
+         //1046
+    ],
+},
+"2107tmv_doorglass_FR": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Front Right Door Glass",
+        "value":60,
+    },
+    "slotType" : "2107tmv_doorglass_FR",
+    "flexbodies":[
+		["mesh", "[group]:", "nonFlexMaterials"],
+		
+		{"deformGroup":"glass_FR_break"},
+		{"deformMaterialBase":"vaz2107tmv_glass", "deformMaterialDamaged":"invis"},
+		{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound5", "deformVolume":0.6},
+		["2107tmv_doorglass_FR", ["2107tmv_window_FR"]],
+		{"deformSound":false, "deformVolume":false},
+        {"deformMaterialBase":"invis", "deformMaterialDamaged":"vaz2107tmv_glass_dmg"},
+		["2107tmv_doorglass_FR", ["2107tmv_door_FR"], [], {"materialOverride":[["vaz2107tmv_glass","invis"],["vaz2107tmv_glass_int","invis"]]}],
+		{"deformGroup":""},
+    ],
+	"controller": [
+        ["fileName"],
+        ["sound/linearMovement", {"name":"slidingGlassFRMovement"}]
+    ],
+    "slidingGlassFRMovement": {
+        "hasSegments":false
+        "hasEndstops":false
+        "movementSoundEvent":"vehicles/vaz2107_by_tmv/sounds/window_up.ogg",
+        "movementSoundVolume":1.0,
+        "movementSoundNode:":["g_fr"]
+        "positionSensorBeamTag":"slidingGlassFRMovement"
+        "minPosition":0
+        "maxPosition": 1
+        "debugMode": false
+
+        "movementSoundPitchMaxVelocity":0.0
+        "movementSoundVolumeCoefMinVelocity":0.02
+        "movementSoundVolumeCoefMaxVelocity":0.08
+        "movementSoundPlayingThresholdVelocity":0.02
+        "movementSoundPlayingThresholdVolume":0.1
+    },
+    "sounds": {
+		"$+cabinFilterCoef": 0.2
+    },
+	
+    "nodes":[
+		["id",    "posX",  "posY",  "posZ"],
+		{"selfCollision":false},
+		{"collision":true},
+		{"flictionCoef":0.5},
+		{"nodeMaterial":"|NM_METAL"},
+		{"group":"2107tmv_window_FR"},
+		{"nodeWeight":0.086},
+		["g_1fr",-0.65280, 0.25710, 1.34200],
+		["g_2fr",-0.64070,-0.29330, 1.31580],
+		["g_3fr",-0.70760, 0.24770, 0.95330],
+		["g_4fr",-0.69840,-0.29330, 0.94530],
+		{"group":""},
+		["g_fr", -0.55790, 0.00720, 1.08620, {"collision":false}],
+        ["g_5fr",-0.79140,-0.29540, 0.62860],
+        ["g_6fr",-0.79040,-0.29330, 0.35510],
+	],
+		
+    "beams":[
+		["id1:",  "id2:"],
+		{"beamType":"|NORMAL", "beamPrecompression":1, "beamLongBound":1.0, "beamShortBound":1.0},
+		{"disableMeshBreaking":true},
+
+		{"beamSpring":41800,"beamDamp":8.6},
+		{"beamDeform":602,"beamStrength":688},
+        {"breakGroup":"glass_FR"},
+        {"deformGroup":"glass_FR_break", "deformationTriggerRatio":0.02},
+		["g_fr",  "g_1fr"],
+		["g_fr",  "g_2fr"],
+		["g_fr",  "g_3fr"],
+		["g_fr",  "g_4fr"],
+
+		["g_1fr", "g_2fr"],
+		["g_1fr", "g_3fr"],
+		["g_1fr", "g_4fr"],
+		["g_2fr", "g_3fr"],
+		["g_2fr", "g_4fr"],
+		["g_3fr", "g_4fr"],
+        {"beamSpring":8.36,"beamDamp":43},
+		{"beamDeform":43,"beamStrength":86},
+		{"deformLimitExpansion":0.1}, 
+        //break groub on door 2
+        ["d12r",  "d8r"],
+        ["d11r",  "d8r"],
+        ["d12r",  "d7r"],
+        ["d11r",  "d9r"],
+        ["d12r",  "d5r"],
+        ["d11r",  "d5r"],
+        ["d12r",  "d4r"],
+        ["d11r",  "d4r"],
+        ["d12r",  "d6r"],
+        ["d11r",  "d6r"],
+        ["d14r",  "d5r"],
+
+        ["d16r",  "d4r"],
+
+
+		{"beamSpring":41800,"beamDamp":77.4},
+		{"beamDeform":"FLT_MAX","beamStrength":"FLT_MAX"},
+        ["g_6fr", "d1r"],
+        ["g_6fr", "d2r"],
+
+        ["g_5fr", "d5r"],
+        ["g_5fr", "d4r"],
+        ["g_5fr", "d8r"],
+        ["g_5fr", "d7r"],
+        ["g_5fr", "d2r"],
+        ["g_5fr", "d1r"],
+		{"breakGroup":""},
+		{"deformGroup":""}, 
+       ],
+	
+	"slidenodes": [ 
+		["id:", "railName", "attached", "fixToRail", "tolerance", "spring", "strength", "capStrength"],
+ 
+		["g_1fr", "fr1up", true, true, 0, 100000, "10000", "FLT_MAX"],
+		["g_2fr", "fr2up", true, true, 0, 100000, "10000", "FLT_MAX"],
+		["g_3fr", "fr1", true, true, 0, 100000, "10000", "FLT_MAX"],
+		["g_4fr", "fr2", true, true, 0, 100000, "10000", "FLT_MAX"],
+
+        //["g_5fl", "fix_fl1", true, true, 0, 1201000, "FLT_MAX", "FLT_MAX"],
+		["g_6fr", "fix_fr2", true, true, 0, 1020850, "FLT_MAX", "FLT_MAX"],
+	],
+	
+	"rails": {
+		"fr1":{"links:":["d12r","d3r"], "looped":false, "capped":false, "breakGroup":"glass_FR"},
+    	"fr2":{"links:":["d11r","g_6fr"], "looped":false, "capped":false, "breakGroup":"glass_FR"}
+		"fr1up":{"links:":["d12r","d6r"], "looped":false, "capped":true, "breakGroup":"glass_FR"},
+    	"fr2up":{"links:":["d11r","g_5fr"], "looped":false, "capped":true, "breakGroup":"glass_FR"}
+    	"fix_fr2":{"links:":["d2r","d1r"], "looped":false, "capped":false, "breakGroup":"glass_FR"}
+	},
+	
+	"triangles":[
+		["id1:", "id2:", "id3:"],
+		{"breakGroup":"glass_FR"},
+        ["d12r", "d9r",  "d8r"],
+        ["d12r", "d8r",  "d11r"],
+        ["d7r",  "d11r", "d8r"],
+		{"breakGroup":""},
+	],
+		
+	"hydros": [
+		["id1:","id2:"],
+		{"beamDeform":150500,"beamStrength":"FLT_MAX"},
+		{"beamSpring":33523.6,"beamDamp":34.4},
+		{"beamPrecompression":1.0},
+		{"breakGroupType":1},
+		{"breakGroup":"glass_FR"},
+		["d3r","g_3fr", {"inputSource":"openFR","inLimit":0.33,"outLimit":1,"inRate":1,"outRate":1}],
+		["g_6fr","g_4fr", {"tag":"slidingGlassFRMovement","inputSource":"openFR","inLimit":0.33,"outLimit":1,"inRate":1,"outRate":1}], 
+        {"breakGroup":""},
+    ],
+},
+"2107tmv_doorglass_FL":{
+    "information":{
+		"authors":"тимаев",
+		"name":"Front Left Door Glass",
+		"value":50,
+    },
+    "slotType" : "2107tmv_doorglass_FL",
+    "flexbodies":[
+		["mesh", "[group]:", "nonFlexMaterials"],
+		
+		{"deformGroup":"glass_FL_break"},
+		{"deformMaterialBase":"vaz2107tmv_glass", "deformMaterialDamaged":"invis"},
+		{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound5", "deformVolume":0.6},
+		["2107tmv_doorglass_FL", ["2107tmv_window_FL"]],
+		{"deformSound":false, "deformVolume":false},
+        {"deformMaterialBase":"invis", "deformMaterialDamaged":"vaz2107tmv_glass_dmg"},
+		["2107tmv_doorglass_FL", ["2107tmv_door_FL"], [], {"materialOverride":[["vaz2107tmv_glass","invis"],["vaz2107tmv_glass_int","invis"]]}],
+		{"deformGroup":""},
+    ],
+	"controller": [
+        ["fileName"],
+        ["sound/linearMovement", {"name":"slidingGlassFLMovement"}]
+    ],
+    "slidingGlassFLMovement": {
+        "hasSegments":false
+        "hasEndstops":false
+        "movementSoundEvent":"vehicles/vaz2107_by_tmv/sounds/window_up.ogg",
+        "movementSoundVolume":1.0,
+        "movementSoundNode:":["g_fl"]
+        "positionSensorBeamTag":"slidingGlassFLMovement"
+        "minPosition":0
+        "maxPosition": 1
+        "debugMode": false
+
+        "movementSoundPitchMaxVelocity":0.0
+        "movementSoundVolumeCoefMinVelocity":0.02
+        "movementSoundVolumeCoefMaxVelocity":0.08
+        "movementSoundPlayingThresholdVelocity":0.02
+        "movementSoundPlayingThresholdVolume":0.1
+    },
+    "sounds": {
+		"$+cabinFilterCoef": 0.2
+    },
+	
+    "nodes":[
+		["id",    "posX",  "posY",  "posZ"],
+		{"selfCollision":false},
+		{"collision":true},
+		{"flictionCoef":0.5},
+		{"nodeMaterial":"|NM_METAL"},
+		{"group":"2107tmv_window_FL"},
+		{"nodeWeight":0.086},
+		["g_1fl", 0.65280, 0.25710, 1.34200],
+		["g_2fl", 0.64070,-0.29330, 1.31580],
+		["g_3fl", 0.70760, 0.24770, 0.95330],
+		["g_4fl", 0.69840,-0.29330, 0.94530],
+		{"group":""},
+		["g_fl",  0.55790, 0.00720, 1.08620, {"collision":false}],
+        ["g_5fl", 0.79140,-0.29540, 0.62860],
+        ["g_6fl", 0.79040,-0.29330, 0.35510],
+	],
+		
+    "beams":[
+		["id1:",  "id2:"],
+		{"beamType":"|NORMAL", "beamPrecompression":1, "beamLongBound":1.0, "beamShortBound":1.0},
+		{"disableMeshBreaking":true},
+
+		{"beamSpring":41800,"beamDamp":8.6},
+		{"beamDeform":602,"beamStrength":688},
+        {"breakGroup":"glass_FL"},
+        {"deformGroup":"glass_FL_break", "deformationTriggerRatio":0.02},
+		["g_fl",  "g_1fl"],
+		["g_fl",  "g_2fl"],
+		["g_fl",  "g_3fl"],
+		["g_fl",  "g_4fl"],
+
+		["g_1fl", "g_2fl"],
+		["g_1fl", "g_3fl"],
+		["g_1fl", "g_4fl"],
+		["g_2fl", "g_3fl"],
+		["g_2fl", "g_4fl"],
+		["g_3fl", "g_4fl"],
+        {"beamSpring":8.36,"beamDamp":43},
+		{"beamDeform":43,"beamStrength":86},
+		{"deformLimitExpansion":0.1}, 
+        //break groub on door
+        ["d12l",  "d8l"],
+        ["d11l",  "d8l"],
+        ["d12l",  "d7l"],
+        ["d11l",  "d9l"],
+        ["d12l",  "d5l"],
+        ["d11l",  "d5l"],
+        ["d12l",  "d4l"],
+        ["d11l",  "d4l"],
+        ["d12l",  "d6l"],
+        ["d11l",  "d6l"],
+        ["d14l",  "d5l"],
+
+        ["d16l",  "d4l"],
+
+
+		{"beamSpring":41800,"beamDamp":77.4},
+		{"beamDeform":"FLT_MAX","beamStrength":"FLT_MAX"},
+        ["g_6fl", "d1l"],
+        ["g_6fl", "d2l"],
+
+        ["g_5fl", "d5l"],
+        ["g_5fl", "d4l"],
+        ["g_5fl", "d8l"],
+        ["g_5fl", "d7l"],
+        ["g_5fl", "d2l"],
+        ["g_5fl", "d1l"],
+		{"breakGroup":""},
+		{"deformGroup":""},
+        ],
+	
+	"slidenodes": [ 
+		["id:", "railName", "attached", "fixToRail", "tolerance", "spring", "strength", "capStrength"],
+ 
+		["g_1fl", "fl1up", true, true, 0, 50000, "10000", "FLT_MAX"],
+		["g_2fl", "fl2up", true, true, 0, 50000, "10000", "FLT_MAX"],
+		["g_3fl", "fl1", true, true, 0, 100000, "10000", "FLT_MAX"],
+		["g_4fl", "fl2", true, true, 0, 100000, "10000", "FLT_MAX"],
+
+        //["g_5fl", "fix_fl1", true, true, 0, 1201000, "FLT_MAX", "FLT_MAX"],
+		["g_6fl", "fix_fl2", true, true, 0, 1020850, "FLT_MAX", "FLT_MAX"],
+	],
+	
+	"rails": {
+		"fl1":{"links:":["d12l","d3l"], "looped":false, "capped":false, "breakGroup":"glass_FL"},
+    	"fl2":{"links:":["d11l","g_6fl"], "looped":false, "capped":false}, "breakGroup":"glass_FL"
+		"fl1up":{"links:":["d12l","d6l"], "looped":false, "capped":true, "breakGroup":"glass_FL"},
+    	"fl2up":{"links:":["d11l","g_5fl"], "looped":false, "capped":true, "breakGroup":"glass_FL"}
+    	"fix_fl2":{"links:":["d2l","d1l"], "looped":false, "capped":false, "breakGroup":"glass_FL"}
+	},
+	
+	"triangles":[
+		["id1:", "id2:", "id3:"],
+		{"breakGroup":"glass_FL"},
+        ["d8l",  "d9l",  "d12l"],
+        ["d11l", "d8l",  "d12l"],
+        ["d8l",  "d11l", "d7l"],
+		{"breakGroup":""},
+	],
+		
+	"hydros": [
+		["id1:","id2:"],
+		{"beamDeform":150500,"beamStrength":2580},
+		{"beamSpring":33523.6,"beamDamp":34.4},
+		{"beamPrecompression":1.0},
+		{"breakGroupType":1},
+		{"breakGroup":"glass_FL"},
+		["d3l","g_3fl", {"inputSource":"openFL","inLimit":0.33,"outLimit":1,"inRate":1,"outRate":1}],
+		["g_6fl","g_4fl", {"tag":"slidingGlassFLMovement","inputSource":"openFL","inLimit":0.33,"outLimit":1,"inRate":1,"outRate":1}], 
+        {"breakGroup":""},
+    ],
+},
+//tok
+
+
+"2107tmv_doorglass_RL": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Rear Left Door Glass",
+        "value":60,
+    },
+    "slotType" : "2107tmv_doorglass_RL",
+    "flexbodies":[
+		["mesh", "[group]:", "nonFlexMaterials"],
+		
+		{"deformGroup":"glass_RL_break"},
+		{"deformMaterialBase":"vaz2107tmv_glass", "deformMaterialDamaged":"invis"},
+		{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound5", "deformVolume":0.6},
+		["2107tmv_doorglass_RL", ["2107tmv_window_RL"]],
+		{"deformSound":false, "deformVolume":false},
+        {"deformMaterialBase":"invis", "deformMaterialDamaged":"vaz2107tmv_glass_dmg"},
+		["2107tmv_doorglass_RL", ["2107tmv_door_RL"], [], {"materialOverride":[["vaz2107tmv_glass","invis"],["vaz2107tmv_glass_int","invis"]]}],
+        {"deformMaterialBase":"vaz2107tmv_glass", "deformMaterialDamaged":"vaz2107tmv_glass_dmg"},
+		["2107tmv_doorglass_RRL", ["2107tmv_door_RL"]],
+
+        {"deformGroup":""},
+    ],
+	"controller": [
+        ["fileName"],
+        ["sound/linearMovement", {"name":"slidingGlassRLMovement"}]
+    ],
+    "slidingGlassRLMovement": {
+        "hasSegments":false
+        "hasEndstops":false
+        "movementSoundEvent":"vehicles/vaz2107_by_tmv/sounds/window_up.ogg",
+        "movementSoundVolume":1.0,
+        "movementSoundNode:":["g_rl"]
+        "positionSensorBeamTag":"slidingGlassRLMovement"
+        "minPosition":0
+        "maxPosition": 1
+        "debugMode": false
+
+        "movementSoundPitchMaxVelocity":0.0
+        "movementSoundVolumeCoefMinVelocity":0.02
+        "movementSoundVolumeCoefMaxVelocity":0.08
+        "movementSoundPlayingThresholdVelocity":0.02
+        "movementSoundPlayingThresholdVolume":0.1
+    },
+    "sounds": {
+		"$+cabinFilterCoef": 0.2
+    },
+	
+    "nodes":[
+		["id",    "posX",  "posY",  "posZ"],
+		{"selfCollision":false},
+		{"collision":true},
+		{"flictionCoef":0.5},
+		{"nodeMaterial":"|NM_METAL"},
+		{"group":"2107tmv_window_RL"},
+		{"nodeWeight":0.086},
+		["g_1rl", 0.65580, 0.96430, 1.33650],
+		["g_2rl", 0.65420, 0.30410, 1.34200],
+		["g_3rl", 0.70540, 0.96430, 0.95970],
+		["g_4rl", 0.70950, 0.30760, 0.95970],
+		{"group":""},
+		["g_rl",  0.56520, 0.61680, 1.10450, {"collision":false}],
+        ["g_5rl", 0.74990, 0.96430, 0.62140],
+	],
+		
+    "beams":[
+		["id1:",  "id2:"],
+		{"beamType":"|NORMAL", "beamPrecompression":1, "beamLongBound":1.0, "beamShortBound":1.0},
+		{"disableMeshBreaking":true},
+
+		{"beamSpring":41800,"beamDamp":8.6},
+		{"beamDeform":172,"beamStrength":258},
+        {"breakGroup":"glass_RL"},
+        {"deformGroup":"glass_RL_break", "deformationTriggerRatio":0.02},
+		["g_rl",  "g_1rl"],
+		["g_rl",  "g_2rl"],
+		["g_rl",  "g_3rl"],
+		["g_rl",  "g_4rl"],
+
+		["g_1rl", "g_2rl"],
+		["g_1rl", "g_3rl"],
+		["g_1rl", "g_4rl"],
+		["g_2rl", "g_3rl"],
+		["g_2rl", "g_4rl"],
+		["g_3rl", "g_4rl"],
+        {"beamSpring":8.36,"beamDamp":86},
+		{"beamDeform":43,"beamStrength":86},
+		{"deformLimitExpansion":0.1}, 
+        ["d24l",  "d20l"],
+		["d23l",  "d20l"],
+        ["d24l",  "d21l"],
+		["d23l",  "d19l"],
+        ["d23l",  "d30l"],
+        ["d24l",  "d30l"],
+        ["d24l",  "d27l"],
+        ["d19l",  "d30l"],
+
+		{"beamSpring":41800,"beamDamp":77.4},
+		{"beamDeform":"FLT_MAX","beamStrength":"FLT_MAX"},
+        ["g_5rl", "d18l"],
+        ["g_5rl", "d30l"],
+        ["g_5rl", "d16l"],
+        ["g_5rl", "d31l"],
+        ["g_5rl", "d21l"],
+        ["g_5rl", "d20l"],
+        {"breakGroup":""},
+		{"deformGroup":""},
+    ],
+	
+	"slidenodes": [ 
+		["id:", "railName", "attached", "fixToRail", "tolerance", "spring", "strength", "capStrength"],
+ 
+		["g_1rl", "rl1up", true, true, 0, 50000, "10000", "FLT_MAX"],
+		["g_2rl", "rl2up", true, true, 0, 50000, "10000", "FLT_MAX"],
+		["g_3rl", "rl1", true, true, 0, 100000, "10000", "FLT_MAX"],
+		["g_4rl", "rl2", true, true, 0, 100000, "10000", "FLT_MAX"],
+
+        //["g_5fl", "fix_fl1", true, true, 0, 1201000, "FLT_MAX", "FLT_MAX"],
+		//["g_6rl", "fix_rl2", true, true, 0, 1201000, "FLT_MAX", "FLT_MAX"],
+	],
+	
+	"rails": {
+		"rl1":{"links:":["d24l","g_5rl"], "looped":false, "capped":false, "breakGroup":"glass_RL"},
+    	"rl2":{"links:":["d23l","d15l"], "looped":false, "capped":false, "breakGroup":"glass_RL"}
+		"rl1up":{"links:":["d24l","d18l"], "looped":false, "capped":true, "breakGroup":"glass_RL"},
+    	"rl2up":{"links:":["d23l","d17l"], "looped":false, "capped":true, "breakGroup":"glass_RL"}
+	},
+	
+	"triangles":[
+		["id1:", "id2:", "id3:"],
+		{"breakGroup":"glass_RL"},
+        ["d21l", "d24l", "d20l"],
+        ["d20l", "d24l", "d23l"],
+        ["d23l", "d19l", "d20l"],
+		{"breakGroup":""},
+	],
+		
+	"hydros": [
+		["id1:","id2:"],
+		{"beamDeform":150500,"beamStrength":2580},
+		{"beamSpring":16803.6,"beamDamp":34.4},
+		{"beamPrecompression":1.0},
+		{"breakGroupType":1},
+		{"breakGroup":"glass_RL"},
+		["d17l","g_4rl", {"inputSource":"openRL","inLimit":0.27,"outLimit":1,"inRate":1,"outRate":1}],
+		["g_5rl","g_3rl", {"tag":"slidingGlassRLMovement","inputSource":"openRL","inLimit":0.27,"outLimit":1,"inRate":1,"outRate":1}], 
+        {"breakGroup":""},
+    ],
+},
+"2107tmv_doorglass_RR": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Rear Right Door Glass",
+        "value":60,
+    },
+    "slotType" : "2107tmv_doorglass_RR",
+    "flexbodies":[
+		["mesh", "[group]:", "nonFlexMaterials"],
+		
+		{"deformGroup":"glass_RR_break"},
+		{"deformMaterialBase":"vaz2107tmv_glass", "deformMaterialDamaged":"invis"},
+		{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound5", "deformVolume":0.6},
+		["2107tmv_doorglass_RR", ["2107tmv_window_RR"]],
+		{"deformSound":false, "deformVolume":false},
+        {"deformMaterialBase":"invis", "deformMaterialDamaged":"vaz2107tmv_glass_dmg"},
+		["2107tmv_doorglass_RR", ["2107tmv_door_RR"], [], {"materialOverride":[["vaz2107tmv_glass","invis"],["vaz2107tmv_glass_int","invis"]]}],
+        {"deformMaterialBase":"vaz2107tmv_glass", "deformMaterialDamaged":"vaz2107tmv_glass_dmg"},
+		["2107tmv_doorglass_RRR", ["2107tmv_door_RR"]],
+
+        {"deformGroup":""},
+    ],
+	"controller": [
+        ["fileName"],
+        ["sound/linearMovement", {"name":"slidingGlassRRMovement"}]
+    ],
+    "slidingGlassRRMovement": {
+        "hasSegments":false
+        "hasEndstops":false
+        "movementSoundEvent":"vehicles/vaz2107_by_tmv/sounds/window_up.ogg",
+        "movementSoundVolume":1.0,
+        "movementSoundNode:":["g_rr"]
+        "positionSensorBeamTag":"slidingGlassRRMovement"
+        "minPosition":0
+        "maxPosition": 1
+        "debugMode": false
+
+        "movementSoundPitchMaxVelocity":0.0
+        "movementSoundVolumeCoefMinVelocity":0.02
+        "movementSoundVolumeCoefMaxVelocity":0.08
+        "movementSoundPlayingThresholdVelocity":0.02
+        "movementSoundPlayingThresholdVolume":0.1
+    },
+    "sounds": {
+		"$+cabinFilterCoef": 0.2
+    },
+	
+    "nodes":[
+		["id",    "posX",  "posY",  "posZ"],
+		{"selfCollision":false},
+		{"collision":true},
+		{"flictionCoef":0.5},
+		{"nodeMaterial":"|NM_METAL"},
+		{"group":"2107tmv_window_RR"},
+		{"nodeWeight":0.086},
+		["g_1rr",-0.65580, 0.96430, 1.33650],
+		["g_2rr",-0.65420, 0.30410, 1.34200],
+		["g_3rr",-0.70540, 0.96430, 0.95970],
+		["g_4rr",-0.70950, 0.30760, 0.95970],
+		{"group":""},
+		["g_rr", -0.56520, 0.61680, 1.10450, {"collision":false}],
+        ["g_5rr",-0.74990, 0.96430, 0.62140],
+	],
+		
+    "beams":[
+		["id1:",  "id2:"],
+		{"beamType":"|NORMAL", "beamPrecompression":1, "beamLongBound":1.0, "beamShortBound":1.0},
+		{"disableMeshBreaking":true},
+
+		{"beamSpring":41800,"beamDamp":8.6},
+		{"beamDeform":172,"beamStrength":258},
+        {"breakGroup":"glass_RR"},
+        {"deformGroup":"glass_RR_break", "deformationTriggerRatio":0.02},
+		["g_rr",  "g_1rr"],
+		["g_rr",  "g_2rr"],
+		["g_rr",  "g_3rr"],
+		["g_rr",  "g_4rr"],
+
+		["g_1rr", "g_2rr"],
+		["g_1rr", "g_3rr"],
+		["g_1rr", "g_4rr"],
+		["g_2rr", "g_3rr"],
+		["g_2rr", "g_4rr"],
+		["g_3rr", "g_4rr"],
+        {"beamSpring":8.36,"beamDamp":86},
+		{"beamDeform":43,"beamStrength":86},
+		{"deformLimitExpansion":0.1}, 
+        ["d24r",  "d20r"],
+		["d23r",  "d20r"],
+        ["d24r",  "d21r"],
+		["d23r",  "d19r"],
+        ["d23r",  "d30r"],
+        ["d24r",  "d30r"],
+        ["d24r",  "d27r"],
+        ["d19r",  "d30r"],
+
+
+		{"beamSpring":41800,"beamDamp":77.4},
+		{"beamDeform":"FLT_MAX","beamStrength":"FLT_MAX"},
+        ["g_5rr", "d18r"],
+        ["g_5rr", "d30r"],
+        ["g_5rr", "d16r"],
+        ["g_5rr", "d31r"],
+        ["g_5rr", "d21r"],
+        ["g_5rr", "d20r"],
+		{"breakGroup":""},
+		{"deformGroup":""}, 
+       ],
+	
+	"slidenodes": [ 
+		["id:", "railName", "attached", "fixToRail", "tolerance", "spring", "strength", "capStrength"],
+ 
+		["g_1rr", "rr1up", true, true, 0, 50000, "10000", "FLT_MAX"],
+		["g_2rr", "rr2up", true, true, 0, 50000, "10000", "FLT_MAX"],
+		["g_3rr", "rr1", true, true, 0, 100000, "10000", "FLT_MAX"],
+		["g_4rr", "rr2", true, true, 0, 100000, "10000", "FLT_MAX"],
+
+        //["g_5fl", "fix_fl1", true, true, 0, 1201000, "FLT_MAX", "FLT_MAX"],
+		//["g_6rl", "fix_rl2", true, true, 0, 1201000, "FLT_MAX", "FLT_MAX"],
+	],
+	
+	"rails": {
+		"rr1":{"links:":["d24r","g_5rr"], "looped":false, "capped":false, "breakGroup":"glass_RR"},
+    	"rr2":{"links:":["d23r","d15r"], "looped":false, "capped":false, "breakGroup":"glass_RR"}
+		"rr1up":{"links:":["d24r","d18r"], "looped":false, "capped":true, "breakGroup":"glass_RR"},
+    	"rr2up":{"links:":["d23r","d17r"], "looped":false, "capped":true, "breakGroup":"glass_RR"}
+	},
+	
+	"triangles":[
+		["id1:", "id2:", "id3:"],
+		{"breakGroup":"glass_RR"},
+        ["d20r", "d24r", "d21r"],
+        ["d23r", "d24r", "d20r"],
+        ["d20r", "d19r", "d23r"],
+		{"breakGroup":""},
+	],
+		
+	"hydros": [
+		["id1:","id2:"],
+		{"beamDeform":150500,"beamStrength":2580},
+		{"beamSpring":16803.6,"beamDamp":34.4},
+		{"beamPrecompression":1.0},
+		{"breakGroupType":1},
+		{"breakGroup":"glass_RR"},
+		["d17r","g_4rr", {"inputSource":"openRR","inLimit":0.27,"outLimit":1,"inRate":1,"outRate":1}],
+		["g_5rr","g_3rr", {"tag":"slidingGlassRRMovement","inputSource":"openRR","inLimit":0.27,"outLimit":1,"inRate":1,"outRate":1}], 
+        {"breakGroup":""},
+    ],
+},
+//04
+"2107tmv_doorglass_RL_04": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Rear Left Door Glass",
+        "value":60,
+    },
+    "slotType" : "2107tmv_doorglass_RL_04",
+    "flexbodies":[
+		["mesh", "[group]:", "nonFlexMaterials"],
+		
+		{"deformGroup":"glass_RL_break"},
+		{"deformMaterialBase":"vaz2107tmv_glass", "deformMaterialDamaged":"invis"},
+		{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound5", "deformVolume":0.6},
+		["2107tmv_doorglass_RL_04", ["2107tmv_window_RL"]],
+		{"deformSound":false, "deformVolume":false},
+        {"deformMaterialBase":"invis", "deformMaterialDamaged":"vaz2107tmv_glass_dmg"},
+		["2107tmv_doorglass_RL_04", ["2107tmv_door_RL"], [], {"materialOverride":[["vaz2107tmv_glass","invis"],["vaz2107tmv_glass_int","invis"]]}],
+        {"deformMaterialBase":"vaz2107tmv_glass", "deformMaterialDamaged":"vaz2107tmv_glass_dmg"},
+		["2107tmv_doorglass_RRL_04", ["2107tmv_door_RL"]],
+
+        {"deformGroup":""},
+    ],
+	"controller": [
+        ["fileName"],
+        ["sound/linearMovement", {"name":"slidingGlassRLMovement"}]
+    ],
+    "slidingGlassRLMovement": {
+        "hasSegments":false
+        "hasEndstops":false
+        "movementSoundEvent":"vehicles/vaz2107_by_tmv/sounds/window_up.ogg",
+        "movementSoundVolume":1.0,
+        "movementSoundNode:":["g_rl"]
+        "positionSensorBeamTag":"slidingGlassRLMovement"
+        "minPosition":0
+        "maxPosition": 1
+        "debugMode": false
+
+        "movementSoundPitchMaxVelocity":0.0
+        "movementSoundVolumeCoefMinVelocity":0.02
+        "movementSoundVolumeCoefMaxVelocity":0.08
+        "movementSoundPlayingThresholdVelocity":0.02
+        "movementSoundPlayingThresholdVolume":0.1
+    },
+    "sounds": {
+		"$+cabinFilterCoef": 0.2
+    },
+	
+    "nodes":[
+		["id",    "posX",  "posY",  "posZ"],
+		{"selfCollision":false},
+		{"collision":true},
+		{"flictionCoef":0.5},
+		{"nodeMaterial":"|NM_METAL"},
+		{"group":"2107tmv_window_RL"},
+		{"nodeWeight":0.086},
+		["g_1rl", 0.65580, 0.96430, 1.33650],
+		["g_2rl", 0.65420, 0.30410, 1.34200],
+		["g_3rl", 0.70540, 0.96430, 0.95970],
+		["g_4rl", 0.70950, 0.30760, 0.95970],
+		{"group":""},
+		["g_rl",  0.56520, 0.61680, 1.10450, {"collision":false}],
+        ["g_5rl", 0.74990, 0.96430, 0.62140],
+	],
+		
+    "beams":[
+		["id1:",  "id2:"],
+		{"beamType":"|NORMAL", "beamPrecompression":1, "beamLongBound":1.0, "beamShortBound":1.0},
+		{"disableMeshBreaking":true},
+
+		{"beamSpring":41800,"beamDamp":8.6},
+		{"beamDeform":172,"beamStrength":258},
+        {"breakGroup":"glass_RL"},
+        {"deformGroup":"glass_RL_break", "deformationTriggerRatio":0.02},
+		["g_rl",  "g_1rl"],
+		["g_rl",  "g_2rl"],
+		["g_rl",  "g_3rl"],
+		["g_rl",  "g_4rl"],
+
+		["g_1rl", "g_2rl"],
+		["g_1rl", "g_3rl"],
+		["g_1rl", "g_4rl"],
+		["g_2rl", "g_3rl"],
+		["g_2rl", "g_4rl"],
+		["g_3rl", "g_4rl"],
+        {"beamSpring":8.36,"beamDamp":86},
+		{"beamDeform":43,"beamStrength":86},
+		{"deformLimitExpansion":0.1}, 
+        ["d24l",  "d20l"],
+		["d23l",  "d20l"],
+        ["d24l",  "d21l"],
+		["d23l",  "d19l"],
+        ["d23l",  "d30l"],
+        ["d24l",  "d30l"],
+        ["d24l",  "d27l"],
+        ["d19l",  "d30l"],
+
+		{"beamSpring":41800,"beamDamp":77.4},
+		{"beamDeform":"FLT_MAX","beamStrength":"FLT_MAX"},
+        ["g_5rl", "d18l"],
+        ["g_5rl", "d30l"],
+        ["g_5rl", "d16l"],
+        ["g_5rl", "d31l"],
+        ["g_5rl", "d21l"],
+        ["g_5rl", "d20l"],
+        {"breakGroup":""},
+		{"deformGroup":""},
+    ],
+	
+	"slidenodes": [ 
+		["id:", "railName", "attached", "fixToRail", "tolerance", "spring", "strength", "capStrength"],
+ 
+		["g_1rl", "rl1up", true, true, 0, 50000, "10000", "FLT_MAX"],
+		["g_2rl", "rl2up", true, true, 0, 50000, "10000", "FLT_MAX"],
+		["g_3rl", "rl1", true, true, 0, 100000, "10000", "FLT_MAX"],
+		["g_4rl", "rl2", true, true, 0, 100000, "10000", "FLT_MAX"],
+
+        //["g_5fl", "fix_fl1", true, true, 0, 1201000, "FLT_MAX", "FLT_MAX"],
+		//["g_6rl", "fix_rl2", true, true, 0, 1201000, "FLT_MAX", "FLT_MAX"],
+	],
+	
+	"rails": {
+		"rl1":{"links:":["d24l","g_5rl"], "looped":false, "capped":false, "breakGroup":"glass_RL"},
+    	"rl2":{"links:":["d23l","d15l"], "looped":false, "capped":false, "breakGroup":"glass_RL"}
+		"rl1up":{"links:":["d24l","d18l"], "looped":false, "capped":true, "breakGroup":"glass_RL"},
+    	"rl2up":{"links:":["d23l","d17l"], "looped":false, "capped":true, "breakGroup":"glass_RL"}
+	},
+	
+	"triangles":[
+		["id1:", "id2:", "id3:"],
+		{"breakGroup":"glass_RL"},
+        ["d21l", "d24l", "d20l"],
+        ["d20l", "d24l", "d23l"],
+        ["d23l", "d19l", "d20l"],
+		{"breakGroup":""},
+	],
+		
+	"hydros": [
+		["id1:","id2:"],
+		{"beamDeform":150500,"beamStrength":2580},
+		{"beamSpring":16803.6,"beamDamp":34.4},
+		{"beamPrecompression":1.0},
+		{"breakGroupType":1},
+		{"breakGroup":"glass_RL"},
+		["d17l","g_4rl", {"inputSource":"openRL","inLimit":0.27,"outLimit":1,"inRate":1,"outRate":1}],
+		["g_5rl","g_3rl", {"tag":"slidingGlassRLMovement","inputSource":"openRL","inLimit":0.27,"outLimit":1,"inRate":1,"outRate":1}], 
+        {"breakGroup":""},
+    ],
+},
+"2107tmv_doorglass_RR_04": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Rear Right Door Glass",
+        "value":60,
+    },
+    "slotType" : "2107tmv_doorglass_RR_04",
+    "flexbodies":[
+		["mesh", "[group]:", "nonFlexMaterials"],
+		
+		{"deformGroup":"glass_RR_break"},
+		{"deformMaterialBase":"vaz2107tmv_glass", "deformMaterialDamaged":"invis"},
+		{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound5", "deformVolume":0.6},
+		["2107tmv_doorglass_RR_04", ["2107tmv_window_RR"]],
+		{"deformSound":false, "deformVolume":false},
+        {"deformMaterialBase":"invis", "deformMaterialDamaged":"vaz2107tmv_glass_dmg"},
+		["2107tmv_doorglass_RR_04", ["2107tmv_door_RR"], [], {"materialOverride":[["vaz2107tmv_glass","invis"],["vaz2107tmv_glass_int","invis"]]}],
+        {"deformMaterialBase":"vaz2107tmv_glass", "deformMaterialDamaged":"vaz2107tmv_glass_dmg"},
+		["2107tmv_doorglass_RRR_04", ["2107tmv_door_RR"]],
+
+        {"deformGroup":""},
+    ],
+	"controller": [
+        ["fileName"],
+        ["sound/linearMovement", {"name":"slidingGlassRRMovement"}]
+    ],
+    "slidingGlassRRMovement": {
+        "hasSegments":false
+        "hasEndstops":false
+        "movementSoundEvent":"vehicles/vaz2107_by_tmv/sounds/window_up.ogg",
+        "movementSoundVolume":1.0,
+        "movementSoundNode:":["g_rr"]
+        "positionSensorBeamTag":"slidingGlassRRMovement"
+        "minPosition":0
+        "maxPosition": 1
+        "debugMode": false
+
+        "movementSoundPitchMaxVelocity":0.0
+        "movementSoundVolumeCoefMinVelocity":0.02
+        "movementSoundVolumeCoefMaxVelocity":0.08
+        "movementSoundPlayingThresholdVelocity":0.02
+        "movementSoundPlayingThresholdVolume":0.1
+    },
+    "sounds": {
+		"$+cabinFilterCoef": 0.2
+    },
+	
+    "nodes":[
+		["id",    "posX",  "posY",  "posZ"],
+		{"selfCollision":false},
+		{"collision":true},
+		{"flictionCoef":0.5},
+		{"nodeMaterial":"|NM_METAL"},
+		{"group":"2107tmv_window_RR"},
+		{"nodeWeight":0.086},
+		["g_1rr",-0.65580, 0.96430, 1.33650],
+		["g_2rr",-0.65420, 0.30410, 1.34200],
+		["g_3rr",-0.70540, 0.96430, 0.95970],
+		["g_4rr",-0.70950, 0.30760, 0.95970],
+		{"group":""},
+		["g_rr", -0.56520, 0.61680, 1.10450, {"collision":false}],
+        ["g_5rr",-0.74990, 0.96430, 0.62140],
+	],
+		
+    "beams":[
+		["id1:",  "id2:"],
+		{"beamType":"|NORMAL", "beamPrecompression":1, "beamLongBound":1.0, "beamShortBound":1.0},
+		{"disableMeshBreaking":true},
+
+		{"beamSpring":41800,"beamDamp":8.6},
+		{"beamDeform":172,"beamStrength":258},
+        {"breakGroup":"glass_RR"},
+        {"deformGroup":"glass_RR_break", "deformationTriggerRatio":0.02},
+		["g_rr",  "g_1rr"],
+		["g_rr",  "g_2rr"],
+		["g_rr",  "g_3rr"],
+		["g_rr",  "g_4rr"],
+
+		["g_1rr", "g_2rr"],
+		["g_1rr", "g_3rr"],
+		["g_1rr", "g_4rr"],
+		["g_2rr", "g_3rr"],
+		["g_2rr", "g_4rr"],
+		["g_3rr", "g_4rr"],
+        {"beamSpring":8.36,"beamDamp":86},
+		{"beamDeform":43,"beamStrength":86},
+		{"deformLimitExpansion":0.1}, 
+        ["d24r",  "d20r"],
+		["d23r",  "d20r"],
+        ["d24r",  "d21r"],
+		["d23r",  "d19r"],
+        ["d23r",  "d30r"],
+        ["d24r",  "d30r"],
+        ["d24r",  "d27r"],
+        ["d19r",  "d30r"],
+
+
+		{"beamSpring":41800,"beamDamp":77.4},
+		{"beamDeform":"FLT_MAX","beamStrength":"FLT_MAX"},
+        ["g_5rr", "d18r"],
+        ["g_5rr", "d30r"],
+        ["g_5rr", "d16r"],
+        ["g_5rr", "d31r"],
+        ["g_5rr", "d21r"],
+        ["g_5rr", "d20r"],
+		{"breakGroup":""},
+		{"deformGroup":""}, 
+       ],
+	
+	"slidenodes": [ 
+		["id:", "railName", "attached", "fixToRail", "tolerance", "spring", "strength", "capStrength"],
+ 
+		["g_1rr", "rr1up", true, true, 0, 50000, "10000", "FLT_MAX"],
+		["g_2rr", "rr2up", true, true, 0, 50000, "10000", "FLT_MAX"],
+		["g_3rr", "rr1", true, true, 0, 100000, "10000", "FLT_MAX"],
+		["g_4rr", "rr2", true, true, 0, 100000, "10000", "FLT_MAX"],
+
+        //["g_5fl", "fix_fl1", true, true, 0, 1201000, "FLT_MAX", "FLT_MAX"],
+		//["g_6rl", "fix_rl2", true, true, 0, 1201000, "FLT_MAX", "FLT_MAX"],
+	],
+	
+	"rails": {
+		"rr1":{"links:":["d24r","g_5rr"], "looped":false, "capped":false, "breakGroup":"glass_RR"},
+    	"rr2":{"links:":["d23r","d15r"], "looped":false, "capped":false, "breakGroup":"glass_RR"}
+		"rr1up":{"links:":["d24r","d18r"], "looped":false, "capped":true, "breakGroup":"glass_RR"},
+    	"rr2up":{"links:":["d23r","d17r"], "looped":false, "capped":true, "breakGroup":"glass_RR"}
+	},
+	
+	"triangles":[
+		["id1:", "id2:", "id3:"],
+		{"breakGroup":"glass_RR"},
+        ["d20r", "d24r", "d21r"],
+        ["d23r", "d24r", "d20r"],
+        ["d20r", "d19r", "d23r"],
+		{"breakGroup":""},
+	],
+		
+	"hydros": [
+		["id1:","id2:"],
+		{"beamDeform":150500,"beamStrength":2580},
+		{"beamSpring":16803.6,"beamDamp":34.4},
+		{"beamPrecompression":1.0},
+		{"breakGroupType":1},
+		{"breakGroup":"glass_RR"},
+		["d17r","g_4rr", {"inputSource":"openRR","inLimit":0.27,"outLimit":1,"inRate":1,"outRate":1}],
+		["g_5rr","g_3rr", {"tag":"slidingGlassRRMovement","inputSource":"openRR","inLimit":0.27,"outLimit":1,"inRate":1,"outRate":1}], 
+        {"breakGroup":""},
+    ],
+},
+"2107tmv_quarterglass_RL": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Left Quarterglass",
+        "value":200,
+    },
+    "slotType" : "2107tmv_quarterglass_RL",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         //glass
+         {"deformGroup":"quarterglass_RL_break", "deformMaterialBase":"vaz2107tmv_glass", "deformMaterialDamaged":"vaz2107tmv_glass_dmg"},
+         ["2107tmv_quarterglass_L", ["2107tmv_body"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound9", "deformVolume":0.8}],
+         {"deformGroup":""},
+    ],
+    "sounds": {
+        "$+cabinFilterCoef": 0.12
+    },
+    "nodes": [
+         ["id",      "posX",  "posY",  "posZ"],
+         {"selfCollision":true},
+         {"collision":true},
+         {"frictionCoef":0.5},
+         {"group":"2107tmv_body"},
+         {"nodeMaterial":"|NM_METAL"},
+         //--ADD WEIGHT--
+         {"nodeWeight":1.462},
+         ["q1l",     0.73380, 1.13560, 0.94570],
+         ["tb1_el",  0.68140, 1.55310, 0.93270],   
+         ["tb1_ell", 0.66930, 1.93800, 0.93680],
+         ["rft1l",   0.63860, 1.81790, 1.12960],
+         ["rft2ll",  0.59190, 1.62110, 1.37330],   
+         ["rf4l",    0.61460, 1.04340, 1.40180],
+         ["p9l",     0.67980, 1.11550, 1.16160, {"group":["2107tmv_body"]}],
+         {"group":""},
+
+         //windshield 12kg, rear windshield 10kg, sedan window 3kg, coupe window 4kg
+         //1046
+    ],
+    "beams": [
+          ["id1:",    "id2:"],
+          {"beamSpring":753236,"beamDamp":43},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          //weak windshield beams
+          {"disableMeshBreaking":true,"disableTriangleBreaking":false},
+          {"deformGroup":"quarterglass_RL_break", "deformationTriggerRatio":0.03},
+          //brittle glass beams
+          {"beamDeform":1427.6,"beamStrength":5194.4},
+          {"breakGroup":"quarterglass_RL"},
+          ["tb1_el",  "rft2ll"],
+          ["tb1_el",  "rf4l"],
+          ["tb1_el",  "rft1l"],
+          ["tb1_ell", "rf4l"],
+          ["q1l",     "rft2ll"],
+          ["rft1l",   "p9l"],
+          {"breakGroup":""},
+          {"disableMeshBreaking":false,"disableTriangleBreaking":false},
+          {"deformGroup":""},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"deformLimitExpansion":1.1},
+    ],
+    "triangles": [
+          ["id1:",  "id2:",  "id3:"],
+          {"group":"quarterglass_RL"},
+          {"dragCoef":8},
+          ["rft1l", "p9l",   "tb1_el"],
+          ["p9l",   "q1l",   "tb1_el"],
+          ["p9l",   "rft1l", "rf4l"],
+          {"group":""},
+    ],
+},
+"2107tmv_quarterglass_RR": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Right Quarterglass",
+        "value":200,
+    },
+    "slotType" : "2107tmv_quarterglass_RR",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         //glass
+         {"deformGroup":"quarterglass_RR_break", "deformMaterialBase":"vaz2107tmv_glass", "deformMaterialDamaged":"vaz2107tmv_glass_dmg"},
+         ["2107tmv_quarterglass_R", ["2107tmv_body"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound9", "deformVolume":0.8}],
+         {"deformGroup":""},
+    ],
+    "sounds": {
+        "$+cabinFilterCoef": 0.12
+    },
+    "nodes": [
+         ["id",      "posX",  "posY",  "posZ"],
+         {"selfCollision":true},
+         {"collision":true},
+         {"frictionCoef":0.5},
+         {"group":"2107tmv_body"},
+         {"nodeMaterial":"|NM_METAL"},
+         //--ADD WEIGHT--
+         {"nodeWeight":1.462},
+         ["q1r",    -0.73380, 1.13560, 0.94570],
+         ["tb1_er", -0.68140, 1.55310, 0.93270],   
+         ["tb1_err",-0.66930, 1.93800, 0.93680],
+         ["rft1r",  -0.63860, 1.81790, 1.12960],
+         ["rft2rr", -0.59190, 1.62110, 1.37330],   
+         ["rf4r",   -0.61460, 1.04340, 1.40180],
+         ["p9r",    -0.67980, 1.11550, 1.16160, {"group":["2107tmv_body"]}],
+         {"group":""},
+
+         //windshield 12kg, rear windshield 10kg, sedan window 3kg, coupe window 4kg
+         //1046
+    ],
+    "beams": [
+          ["id1:",    "id2:"],
+          {"beamSpring":753236,"beamDamp":43},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          //weak windshield beams
+          {"disableMeshBreaking":true,"disableTriangleBreaking":false},
+          {"deformGroup":"quarterglass_RR_break", "deformationTriggerRatio":0.03},
+          //brittle glass beams
+          {"beamDeform":1427.6,"beamStrength":5194.4},
+          {"breakGroup":"quarterglass_RR"},
+          ["tb1_er",  "rft2rr"],
+          ["tb1_er",  "rf4r"],
+          ["tb1_er",  "rft1r"],
+          ["tb1_err", "rf4r"],
+          ["q1r",     "rft2rr"],
+          ["rft1r",   "p9r"],
+          {"breakGroup":""},
+          {"disableMeshBreaking":false,"disableTriangleBreaking":false},
+          {"deformGroup":""},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"deformLimitExpansion":1.1},
+    ],
+    "triangles": [
+          ["id1:",   "id2:",  "id3:"],
+          {"group":"quarterglass_RR"},
+          {"dragCoef":8},
+          ["tb1_er", "p9r",   "rft1r"],
+          ["tb1_er", "q1r",   "p9r"],
+          ["rf4r",   "rft1r", "p9r"],
+          {"group":""},
+    ],
+},
+}

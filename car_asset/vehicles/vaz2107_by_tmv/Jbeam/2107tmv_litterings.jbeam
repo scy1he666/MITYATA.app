@@ -1,0 +1,563 @@
+{
+//left fender
+"2107tmv_ltrng_L_1200S": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1200S",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltring_L",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_ltrng_L_1200S", ["2107tmv_fender_RL"]],
+   ],
+},
+"2107tmv_ltrng_L_1300S": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1300S",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltring_L",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_ltrng_L_1300S", ["2107tmv_fender_RL"]],
+   ],
+},
+"2107tmv_ltrng_L_1500S": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1500S",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltring_L",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_ltrng_L_1500S", ["2107tmv_fender_RL"]],
+   ],
+},
+"2107tmv_ltrng_L_1500L": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1500L",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltring_L",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_ltrng_L_1500L", ["2107tmv_fender_RL"]],
+   ],
+},
+"2107tmv_ltrng_L_1200": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1200",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltring_L",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_ltrng_L_1200", ["2107tmv_fender_RL"]],
+   ],
+},
+"2107tmv_ltrng_L_1300": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1300",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltring_L",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_ltrng_L_1300", ["2107tmv_fender_RL"]],
+   ],
+},
+"2107tmv_ltrng_L_1500": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1500",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltring_L",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_ltrng_L_1500", ["2107tmv_fender_RL"]],
+   ],
+},
+"2107tmv_ltrng_L_1600": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1600",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltring_L",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_ltrng_L_1600", ["2107tmv_fender_RL"]],
+   ],
+},
+//right fender
+"2107tmv_ltrng_R_1200S": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1200S",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltring_R",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_ltrng_R_1200S", ["2107tmv_fender_RR"]],
+   ],
+},
+"2107tmv_ltrng_R_1300S": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1300S",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltring_R",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_ltrng_R_1300S", ["2107tmv_fender_RR"]],
+   ],
+},
+"2107tmv_ltrng_R_1500S": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1500S",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltring_R",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_ltrng_R_1500S", ["2107tmv_fender_RR"]],
+   ],
+},
+"2107tmv_ltrng_R_1500L": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1500L",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltring_R",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_ltrng_R_1500L", ["2107tmv_fender_RR"]],
+   ],
+},
+"2107tmv_ltrng_R_1200": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1200",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltring_R",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_ltrng_R_1200", ["2107tmv_fender_RR"]],
+   ],
+},
+"2107tmv_ltrng_R_1300": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1300",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltring_R",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_ltrng_R_1300", ["2107tmv_fender_RR"]],
+   ],
+},
+"2107tmv_ltrng_R_1500": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1500",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltring_R",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_ltrng_R_1500", ["2107tmv_fender_RR"]],
+   ],
+},
+"2107tmv_ltrng_R_1600": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1600",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltring_R",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_ltrng_R_1600", ["2107tmv_fender_RR"]],
+   ],
+},
+//trunk
+"2107tmv_trunk_ltrng_1200S": {
+  "information":{
+      "authors":"тимаев",
+      "name":"ЖИГУЛИ 1200S",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltrng_trunk",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_trunk_ltrng_1200S", ["2107tmv_trunk"]],
+   ],
+},
+"2107tmv_trunk_ltrng_1300S": {
+  "information":{
+      "authors":"тимаев",
+      "name":"ЖИГУЛИ 1300S",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltrng_trunk",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_trunk_ltrng_1300S", ["2107tmv_trunk"]],
+   ],
+},
+"2107tmv_trunk_ltrng_1500S": {
+  "information":{
+      "authors":"тимаев",
+      "name":"ЖИГУЛИ 1500S",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltrng_trunk",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_trunk_ltrng_1500S", ["2107tmv_trunk"]],
+   ],
+},
+"2107tmv_trunk_ltrng_lada1200S": {
+  "information":{
+      "authors":"тимаев",
+      "name":"LADA 1200S",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltrng_trunk",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_trunk_ltrng_lada1200S", ["2107tmv_trunk"]],
+   ],
+},
+"2107tmv_trunk_ltrng_lada1300S": {
+  "information":{
+      "authors":"тимаев",
+      "name":"LADA 1300S",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltrng_trunk",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_trunk_ltrng_lada1300S", ["2107tmv_trunk"]],
+   ],
+},
+"2107tmv_trunk_ltrng_lada1500S": {
+  "information":{
+      "authors":"тимаев",
+      "name":"LADA 1500S",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltrng_trunk",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_trunk_ltrng_lada1500S", ["2107tmv_trunk"]],
+   ],
+},
+"2107tmv_trunk_ltrng_1500L": {
+  "information":{
+      "authors":"тимаев",
+      "name":"ЖИГУЛИ 1500L",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltrng_trunk",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_trunk_ltrng_1500L", ["2107tmv_trunk"]],
+   ],
+},
+"2107tmv_trunk_ltrng_zhiguli": {
+  "information":{
+      "authors":"тимаев",
+      "name":"ЖИГУЛИ",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltrng_trunk",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_trunk_ltrng_zhiguli", ["2107tmv_trunk"]],
+   ],
+},
+"2107tmv_trunk_ltrng_lada2105": {
+  "information":{
+      "authors":"тимаев",
+      "name":"LADA 2105",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltrng_trunk",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_trunk_ltrng_lada2105", ["2107tmv_trunk"]],
+   ],
+},
+"2107tmv_trunk_ltrng_lada2107": {
+  "information":{
+      "authors":"тимаев",
+      "name":"LADA 2107",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltrng_trunk",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_trunk_ltrng_lada2107", ["2107tmv_trunk"]],
+   ],
+},
+"2107tmv_trunk_ltrng_ebanoe": {
+  "information":{
+      "authors":"тимаев",
+      "name":"ЖИГУЛИ ЕБАНОЕ",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltrng_trunk",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_trunk_ltrng_ebanoe", ["2107tmv_trunk"]],
+   ],
+},
+//for 2104
+
+"2107tmv_trunk_ltrng_lada2104": {
+  "information":{
+      "authors":"тимаев",
+      "name":"LADA 2104",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltrng_tailgate",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_trunk_ltrng_lada2104", ["2107tmv_trunk"]],
+   ],
+},
+"2107tmv_trunk_ltrng_1300": {
+  "information":{
+      "authors":"тимаев",
+      "name":"ЖИГУЛИ 1300",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltrng_tailgate",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_trunk_ltrng_1300", ["2107tmv_trunk"]],
+   ],
+},
+"2107tmv_trunk_ltrng_1500": {
+  "information":{
+      "authors":"тимаев",
+      "name":"ЖИГУЛИ 1500",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltrng_tailgate",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_trunk_ltrng_1500", ["2107tmv_trunk"]],
+   ],
+},
+//Grille Littering
+"2107tmv_grille_ltrng_05": {
+  "information":{
+      "authors":"тимаев",
+      "name":"Lada Logo",
+      "value":50,
+  }
+  "slotType" : "2107tmv_grille_ltrng_05",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_grille_ltrng_05", ["2107tmv_resh_2107"]],
+   ],
+},
+"2107tmv_grille_ltrng_LADA": {
+  "information":{
+      "authors":"тимаев",
+      "name":"LADA",
+      "value":50,
+  }
+  "slotType" : "2107tmv_grille_ltrng_05_ext",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_grille_ltrng_LADA", ["2107tmv_resh_2107"]],
+   ],
+},
+"2107tmv_grille_ltrng_07": {
+  "information":{
+      "authors":"тимаев",
+      "name":"Lada Logo",
+      "value":50,
+  }
+  "slotType" : "2107tmv_grille_ltrng_07",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_grille_ltrng_07", ["2107tmv_resh_2107"]],
+   ],
+},
+//gbox
+"2107tmv_glovebox_ltrng_1200S": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1200S",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltrng_glovebox",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_glovebox_ltrng_1200S", ["2107tmv_bardach_2107"]],
+   ],
+},
+"2107tmv_glovebox_ltrng_1300S": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1300S",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltrng_glovebox",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_glovebox_ltrng_1300S", ["2107tmv_bardach_2107"]],
+   ],
+},
+"2107tmv_glovebox_ltrng_1500S": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1500S",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltrng_glovebox",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_glovebox_ltrng_1500S", ["2107tmv_bardach_2107"]],
+   ],
+},
+"2107tmv_glovebox_ltrng_1500L": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1500L",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltrng_glovebox",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_glovebox_ltrng_1500L", ["2107tmv_bardach_2107"]],
+   ],
+},
+"2107tmv_glovebox_ltrng_LADA": {
+  "information":{
+      "authors":"тимаев",
+      "name":"LADA",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltrng_glovebox",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_glovebox_ltrng_LADA", ["2107tmv_bardach_2107"]],
+   ],
+},
+"2107tmv_glovebox_ltrng_zhiguli": {
+  "information":{
+      "authors":"тимаев",
+      "name":"ЖИГУЛИ",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltrng_glovebox",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_glovebox_ltrng_zhiguli", ["2107tmv_bardach_2107"]],
+   ],
+},
+"2107tmv_glovebox_ltrng_empty": {
+  "information":{
+      "authors":"тимаев",
+      "name":"Empty",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltrng_glovebox",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_glovebox_ltrng_empty", ["2107tmv_bardach_2107"]],
+   ],
+},
+//04 fender litterings
+"2107tmv_ltrng_L_1300_04": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1300",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltring_L_04",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_ltrng_L_1300_04", ["2107tmv_fender_RL"]],
+   ],
+},
+"2107tmv_ltrng_L_1500_04": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1500",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltring_L_04",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_ltrng_L_1500_04", ["2107tmv_fender_RL"]],
+   ],
+},
+"2107tmv_ltrng_L_1600_04": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1600",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltring_L_04",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_ltrng_L_1600_04", ["2107tmv_fender_RL"]],
+   ],
+},
+//R
+"2107tmv_ltrng_R_1300_04": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1300",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltring_R_04",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_ltrng_R_1300_04", ["2107tmv_fender_RR"]],
+   ],
+},
+"2107tmv_ltrng_R_1500_04": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1500",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltring_R_04",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_ltrng_R_1500_04", ["2107tmv_fender_RR"]],
+   ],
+},
+"2107tmv_ltrng_R_1600_04": {
+  "information":{
+      "authors":"тимаев",
+      "name":"1600",
+      "value":50,
+  }
+  "slotType" : "2107tmv_ltring_R_04",
+  "flexbodies": [
+       ["mesh", "[group]:", "nonFlexMaterials"],
+       ["2107tmv_ltrng_R_1600_04", ["2107tmv_fender_RR"]],
+   ],
+},
+}

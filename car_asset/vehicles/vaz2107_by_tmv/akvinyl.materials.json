@@ -1,0 +1,1 @@
+{"tmv_whitevinyl": {"name": "tmv_whitevinyl", "mapTo": "tmv_whitevinyl", "class": "Material", "version": 1.5, "activeLayers": 1, "Stages": [{"baseColorFactor": [0.94, 0.94, 0.94, 1], "metallicFactor": 0.16, "roughnessFactor": 0.24}, {}, {}, {}], "doubleSided": true}}

@@ -1,0 +1,749 @@
+{
+"2107tmv_door_RR_04": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Wagon Rear Right Door",
+        "value":300,
+    },
+    "slotType" : "2107tmv_door_RR_04",
+    "slots": [
+        ["type",                        "default",                     "description"],
+        ["2107tmv_doorpanel_RR",        "2107tmv_doorpanel_RR",        "Rear Right Door Panel"],
+        ["2107tmv_glasshandle_RR",      "2107tmv_glasshandle_RR",      "Rear Right Glass Handle"],
+        ["2107tmv_handle_int_RR",       "2107tmv_handle_int_RR",       "Rear Right Interior Handle"],
+        ["2107tmv_doorglass_RR_04",     "2107tmv_doorglass_RR_04",     "Rear Right Door Glass"],
+        ["2107tmv_RR_vstavka_kuzov_04", "2107tmv_RR_vstavka_kuzov_04", "Window Frame",               {"coreSlot":true}],
+    ],
+    "flexbodies": [
+         ["mesh","[group]:","nonFlexMaterials"],
+         ["2107tmv_door_RR", ["2107tmv_door_RR"]],
+         ["2107tmv_door_RR_metall", ["2107tmv_door_RR"]],
+         ["2107tmv_door_RR_metall_ds", ["2107tmv_door_RR"]],
+         {"deformGroup":""},
+    ],
+    "components": {
+        "electrics": {
+            "customValues": [
+                ["electricsName", "electricsFunction"],
+                ["doorhandle_RR_int_fade","(electrics.handle_int_RR or 0) * electrics.electricalLoadCoef"],
+                ["doorhandle_RR_fade","(electrics.handle_RR or 0) * electrics.electricalLoadCoef"],
+            ]
+            "smoothers": [
+                ["electricsName", "smootherType", "params"],
+                ["doorhandle_RR_int_fade","temporalNonLinear", [18,18]],
+                ["doorhandle_RR_fade","temporalNonLinear", [18,18]],
+            ]
+        }
+    }
+    "controller": [
+        ["fileName"],
+        ["advancedCouplerControl", {"name":"doorRRCoupler"}],
+    ]
+    "doorRRCoupler":{
+        "couplerNodes":[
+            ["cid1",    "cid2",     "autoCouplingStrength",    "autoCouplingRadius",   "autoCouplingLockRadius",   "autoCouplingSpeed", "couplingStartRadius",  "breakGroup"]
+            ["q1r",     "d27rr",     20000,                     0.01,                   0.005,                      0.2,                 0.1,                   "doorRR_latch"],
+        ]
+        "groupType": "autoCoupling",
+        "attachSoundVolume":1,
+        "detachSoundVolume":1,
+        "soundNode:":["d27rr"]
+        "attachSoundEvent": "event:>Vehicle>Latches>Door>80s_05_close",
+        "detachSoundEvent": "event:>Vehicle>Latches>Door>vintage_08_open",
+        "breakSoundEvent":""
+        "openForceMagnitude": 20,
+        "openForceDuration": 0.2,
+        "closeForceMagnitude": 35,
+        "closeForceDuration": 0.4
+    }
+    	     "props": [
+        ["func",         "mesh",                  "idRef:", "idX:", "idY:", "baseRotation",           "rotation",                 "translation",        "min", "max", "offset", "multiplier"],
+        //handle
+        ["doorhandle_RR_fade", "2107tmv_doorhandle_RR_out", "d20r","d21r","d18r", {"x":49.635, "y":-131.076, "z":88.795}, {"x":0, "y":40, "z":0}, {"x":0.0, "y":0, "z":0}, 0, 1, 0, 1],    
+    ],		
+    "triggers":[
+        ["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
+        ["door_RR", "", "d19r","d20r","d17r", "box", {"x":0.135, "y":0.045, "z":0.035}, {"x":0, "y":-1.5, "z":2}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.653, "y":0.085, "z":0.025}],
+        ["door_RR_int", "", "d30r","d17r","d31r", "box", {"x":0.10, "y":0.03, "z":0.03}, {"x":-5, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.026, "y":0.020, "z":-0.155}, {"color": [0.0, 0.00, 0.00, 0]}],
+    ],
+    "triggerEventLinks":[
+        ["triggerId:triggers", "action", "targetEventId:events"],
+        ["door_RR", "action0", "doorLatch_RR"],
+        ["door_RR", "action0", "handle_RR"],		
+        ["door_RR_int", "action0", "doorLatch_RR"],
+        ["door_RR_int", "action0", "handle_int_RR"],
+    ],
+    "events":[
+        ["id", "title", "desc"],
+        ["doorLatch_RR", "ui.inputActions.miramar.doorLatch_RR.title", "ui.inputActions.miramar.doorLatch_RR.description", {"onUp":"controller.getControllerSafe('doorRRCoupler').toggleGroup()"}],
+        ["handle_RR", "", "", {"onDown":"electrics.values.handle_RR = 1", /*"order": 0*/, "onUp":"electrics.values.handle_RR = 0", "order": 10}]
+        ["handle_int_RR", "", "", {"onDown":"electrics.values.handle_int_RR = 1", /*"order": 0*/, "onUp":"electrics.values.handle_int_RR = 0", "order": 1}]
+    ],
+    "sounds": {
+        "$+cabinFilterCoef": 0.03
+    },
+    "nodes": [
+         ["id",    "posX",  "posY",  "posZ"],
+         //rear left door
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"selfCollision":true},
+         {"collision":true},
+         {"group":"2107tmv_door_RR"},
+         {"nodeWeight":0.946},
+         ["d15r", -0.79480, 0.31300, 0.36970],
+         ["d16r", -0.78110, 0.86550, 0.38400],
+         ["d17r", -0.82400, 0.31180, 0.63000],
+         ["d18r", -0.81510, 0.96430, 0.63000],
+         ["d19r", -0.77710, 0.30410, 0.95010],
+         ["d20r", -0.78300, 0.63000, 0.95410, {"selfCollision":false}],
+        
+         ["d30r", -0.82200, 0.63000, 0.63000],
+         ["d31r", -0.78440, 0.60150, 0.37610],
+
+
+
+
+         ["d21r", -0.78290, 1.16810, 0.95390],
+         {"nodeWeight":1.118},
+         ["d23r", -0.65420, 0.30410, 1.34200],
+         ["d24r", -0.65580, 0.96430, 1.33650],
+         //rigidifier
+         {"selfCollision":false},
+         {"collision":false},
+         {"nodeWeight":1.29},
+         {"group":""},
+         ["d27r", -0.45000, 0.60000, 0.80000],
+         {"group":""},
+
+         //latch node
+         {"nodeWeight":0.516},
+         ["d27rr",-0.73300, 1.13560, 0.94570],
+    ],
+    "beams": [
+        ["id1:", "id2:"],
+        {"beamPrecompression":1, "beamType":"|NORMAL","beamLongBound":1.0, "beamShortBound":1.0},
+        //--DOORS--
+        //rear
+        {"beamSpring":1004036,"beamDamp":77.4},
+        {"beamDeform":7439,"beamStrength":"FLT_MAX"},
+        //rear door main shape
+        {"deformLimitExpansion":1.1},
+
+        ["d16r", "d31r"],
+        ["d31r", "d15r"],
+        ["d18r", "d30r"],
+        ["d30r", "d17r"],
+
+
+        ["d19r", "d20r"],
+        ["d20r", "d21r"],
+        ["d19r", "d22r"],
+        ["d22r", "d23r"],
+        ["d23r", "d24r"],
+        ["d24r", "d25r"],
+        ["d25r", "d26r"],
+        ["d26r", "d21r"],
+        ["d15r", "d17r"],
+        ["d16r", "d18r"],
+        ["d17r", "d19r"],
+        ["d18r", "d21r"],
+
+//moe
+
+          ["d20r", "d30r"],
+          ["d30r", "d31r"],
+          ["d21r", "d24r"],
+          
+        {"beamDeform":1720},
+        //surficial crossing
+        {"deformLimitExpansion":""},
+
+//verh
+          ["d19r", "d30r"],
+          ["d20r", "d17r"],
+          ["d30r", "d21r"],
+          ["d20r", "d18r"],
+
+//niz
+
+          ["d17r", "d31r"],
+          ["d15r", "d30r"],
+          ["d30r", "d16r"],
+          ["d18r", "d31r"],
+
+
+        {"beamDeform":292.4},
+        {"beamSpring":669636,"beamDamp":77.4},
+        //corner rigids
+        ["d15r", "d19r"],
+        ["d16r", "d19r"],
+        ["d16r", "d20r"],
+        ["d16r", "d21r"],
+        ["d24r", "d26r"],
+        ["d23r", "d25r"],
+        ["d22r", "d20r"],
+        ["d26r", "d20r"],
+        ["d25r", "d21r"],
+        ["d22r", "d24r"],
+        ["d22r", "d17r"],
+        ["d26r", "d18r"],
+        //["d19l","d21l"],
+
+
+//moe
+
+
+
+          ["d31r", "d20r"],
+          ["d30r", "d24r"],
+          ["d30r", "d25r"],
+          ["d30r", "d23r"],
+          //["d31l", "d19l"],
+
+        {"beamDeform":4988,"beamStrength":"FLT_MAX"},
+        //window frame
+        ["d23r", "d17r"],
+        ["d24r", "d17r"],
+        ["d24r", "d18r"],
+        ["d25r", "d18r"],
+        ["d23r", "d19r"],
+        //rigidifier
+        {"beamSpring":1004036,"beamDamp":77.4},
+        {"beamDeform":3268,"beamStrength":"FLT_MAX"},
+        ["d15r", "d27r"],
+        ["d16r", "d27r"],
+        ["d17r", "d27r"],
+        ["d18r", "d27r"],
+        ["d19r", "d27r"],
+        ["d20r", "d27r",  {"beamDeform":860}],
+        ["d21r", "d27r"],
+
+//moe
+
+          ["d30r", "d27r"],
+          ["d31r", "d27r"],
+
+
+       //kuzov
+
+       //nemoe
+
+        {"beamDeform":3732.4,"beamDamp":163.4},
+        {"deformGroup":"doorglass_RL_break","deformationTriggerRatio":0.05},
+        ["d22r", "d27r"],
+        ["d23r", "d27r"],
+        ["d24r", "d27r"],
+        ["d25r", "d27r"],
+        ["d26r", "d27r"],
+        {"deformGroup":""},
+
+        //latch node
+        {"beamDeform":9030,"beamStrength":"FLT_MAX"},
+        ["d18r", "d27rr"],
+        ["d17r", "d27rr"],
+        ["d16r", "d27rr"],
+        ["d21r", "d27rr"],
+
+        //pop open
+        {"beamPrecompression":1.01,"beamSpring":41800,"beamDamp":275.2,"beamDeform":34400,"beamStrength":12900,"breakGroupType":1,"breakGroup":"doorhinge_b_rr","beamType":"|SUPPORT", "beamLongBound":35},
+        ["f4r",  "d27rr"],
+        //outer detent
+        {"beamPrecompression":3.0,"beamLongBound":4.1,"beamShortBound":0.01,"beamSpring":167.2,"beamDamp":68.8,"beamStrength":11180,"boundZone":0.01,"beamLimitSpring":0,"beamLimitDamp":0,"beamType":"|BOUNDED"},
+        ["d18r", "f4rr"],
+        //inner detent
+        {"beamPrecompression":2.0,"beamLongBound":0.9,"beamShortBound":0.1,"beamSpring":167.2,"beamDamp":68.8,"beamStrength":11180,"boundZone":0.01,"beamLimitSpring":0,"beamLimitDamp":0,"beamType":"|BOUNDED"},
+        ["d18r", "f4rr"],
+        //limiter & damping
+        {"beamLongBound":5.7,"beamLimitSpring":500000,"beamLimitDamp":100,"beamShortBound":1,"beamPrecompression":1,"beamSpring":0,"beamDamp":4.3,"beamDeform":2580,"beamStrength":8600,"boundZone":""},
+        ["d18r", "f4rr"],
+        {"beamLimitSpring":0,"beamLimitDamp":0,"beamType":"|NORMAL","beamLongBound":1,"breakGroup":"","breakGroupType":0},
+
+        //rear door support beams
+        {"disableTriangleBreaking":true},
+        {"beamType":"|SUPPORT","beamLongBound":25},
+        {"beamSpring":669636,"beamDamp":43},
+        {"beamDeform":8599.14,"beamStrength":87720},
+        {"beamPrecompression":0.98},
+        ["d16r", "f4r"],
+        //["d18r","f9r"],
+        ["d21r", "int2r"],
+        ["d21r", "q2r"],
+        ["d25r", "rf4r"],
+        ["d17r", "f3lr",  {"beamPrecompression":0.95}],
+        ["d20r", "p6r",   {"beamPrecompression":0.9}],
+        ["d20r", "q1r",   {"beamPrecompression":0.9}],
+        ["d15r", "f3r"],
+        ["d15r", "f2lr"],
+        ["d20r", "c3rrr", {"beamPrecompression":0.9}],
+        ["d23r", "rf2"],
+        ["d25r", "rf3"],
+        ["d18r", "f4lr"],
+        ["d20r", "c1lr",  {"beamPrecompression":0.85}],
+
+        ["d17r", "p4r",   {"beamPrecompression":0.98}],
+        ["d17r", "p3r",   {"beamPrecompression":0.65}],
+
+        ["d17r", "f3r",   {"beamPrecompression":0.96}],
+
+        ["d26r", "rf4r",  {"beamPrecompression":0.98}],
+        ["d26r", "p9r",   {"beamPrecompression":0.98}],
+        ["d24r", "rf3r",  {"beamPrecompression":0.98}],
+
+        ["d21r", "q1r"],
+        ["d18r", "q5r"],
+        {"beamPrecompression":1.0},
+
+        //--REAR DOOR HINGE--
+        {"beamType":"|NORMAL","beamLongBound":1, "beamShortBound":1},
+        {"beamSpring":1171236,"beamDamp":77.4},
+        {"beamDeform":34400,"beamStrength":29240},
+        {"breakGroup":"doorhinge_b_rr"},
+        ["d15r", "f3rr"],
+        ["d15r", "f4rr"],
+        ["d15r", "p4r"],
+        ["d15r", "p3r"],
+        ["d19r", "p3r"],
+        ["d19r", "p4r"],
+        ["d19r", "p5r"],
+        ["d19r", "p6r"],
+        {"breakGroup":""},
+        {"beamPrecompression":1.0},
+        {"disableTriangleBreaking":false},
+        {"beamPrecompression":1, "beamType":"|NORMAL","beamLongBound":1.0, "beamShortBound":1.0},
+        {"deformLimitExpansion":1.1},
+  ],
+      "triangles": [
+            ["id1:", "id2:", "id3:"],
+            //rear left door
+            {"groundModel":"metal"},
+            {"group":"2107tmv_door_RR"},
+            {"dragCoef":12},
+
+
+            ["d22r", "d19r", "d20r"],
+            ["d24r", "d23r", "d22r"],
+            ["d24r", "d22r", "d20r"],
+            ["d24r", "d20r", "d26r"],
+            ["d25r", "d24r", "d26r"],
+            ["d26r", "d20r", "d21r"],
+
+//moe
+
+            ["d30r", "d16r", "d31r"],
+            ["d30r", "d18r", "d16r"],
+            ["d17r", "d31r", "d15r"],
+            ["d31r", "d17r", "d30r"],
+            ["d19r", "d30r", "d17r"],
+            ["d30r", "d19r", "d20r"],
+            ["d20r", "d18r", "d30r"],
+            ["d18r", "d20r", "d21r"],
+            {"group":""},
+    ],
+},
+"2107tmv_door_RL_04": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Wagon Rear Left Door",
+        "value":300,
+    },
+    "slotType" : "2107tmv_door_RL_04",
+    "slots": [
+        ["type",                        "default",                     "description"],
+        ["2107tmv_doorpanel_RL",        "2107tmv_doorpanel_RL",        "Rear Left Door Panel"],
+        ["2107tmv_glasshandle_RL",      "2107tmv_glasshandle_RL",      "Rear Left Glass Handle"],
+        ["2107tmv_handle_int_RL",       "2107tmv_handle_int_RL",       "Rear Left Interior Handle"],
+        ["2107tmv_doorglass_RL_04",     "2107tmv_doorglass_RL_04",     "Rear Left Door Glass"],
+        ["2107tmv_RL_vstavka_kuzov_04", "2107tmv_RL_vstavka_kuzov_04", "Window Frame",              {"coreSlot":true}],
+    ],
+    "flexbodies": [
+         ["mesh","[group]:","nonFlexMaterials"],
+         ["2107tmv_door_RL", ["2107tmv_door_RL"]],
+         ["2107tmv_door_RL_metall", ["2107tmv_door_RL"]],
+         ["2107tmv_door_RL_metall_ds", ["2107tmv_door_RL"]],
+         {"deformGroup":""},
+    ],
+    "components": {
+        "electrics": {
+            "customValues": [
+                ["electricsName", "electricsFunction"],
+                ["doorhandle_RL_int_fade","(electrics.handle_int_RL or 0) * electrics.electricalLoadCoef"],
+                ["doorhandle_RL_fade","(electrics.handle_RL or 0) * electrics.electricalLoadCoef"],
+            ]
+            "smoothers": [
+                ["electricsName", "smootherType", "params"],
+                ["doorhandle_RL_int_fade","temporalNonLinear", [18,18]],
+                ["doorhandle_RL_fade","temporalNonLinear", [18,18]],
+            ]
+        }
+    }
+    "controller": [
+        ["fileName"],
+        ["advancedCouplerControl", {"name":"doorRLCoupler"}],
+    ]
+    "doorRLCoupler":{
+        "couplerNodes":[
+            ["cid1",    "cid2",     "autoCouplingStrength",    "autoCouplingRadius",   "autoCouplingLockRadius",   "autoCouplingSpeed", "couplingStartRadius",  "breakGroup"]
+            ["q1l",     "d27ll",     20000,                     0.01,                   0.005,                      0.2,                 0.1,                   "doorRL_latch"],
+        ]
+        "groupType": "autoCoupling",
+        "attachSoundVolume":1,
+        "detachSoundVolume":1,
+        "soundNode:":["d27ll"]
+        "attachSoundEvent": "event:>Vehicle>Latches>Door>80s_05_close",
+        "detachSoundEvent": "event:>Vehicle>Latches>Door>vintage_08_open",
+        "breakSoundEvent":""
+        "openForceMagnitude": 20,
+        "openForceDuration": 0.2,
+        "closeForceMagnitude": 35,
+        "closeForceDuration": 0.4
+    }
+    	     "props": [
+        ["func",         "mesh",                  "idRef:", "idX:", "idY:", "baseRotation",           "rotation",                 "translation",        "min", "max", "offset", "multiplier"],
+        //handle
+        ["doorhandle_RL_fade", "2107tmv_doorhandle_RL_out", "d20l","d21l","d18l", {"x":0, "y":-180, "z":91.5}, {"x":0, "y":-40, "z":1.5}, {"x":0.0, "y":0, "z":0}, 0, 1, 0, 1],    
+    ],		
+    "triggers":[
+        ["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
+        ["door_RL", "", "d19l","d20l","d17l", "box", {"x":0.135, "y":0.045, "z":0.035}, {"x":0, "y":1.5, "z":-2}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.653, "y":0.085, "z":-0.070}],
+        ["door_RL_int", "", "d30l","d17l","d31l", "box", {"x":0.10, "y":0.03, "z":0.03}, {"x":5, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.026, "y":0.020, "z":0.125}, {"color": [0.0, 0.00, 0.00, 0]}],
+    ],
+    "triggerEventLinks":[
+        ["triggerId:triggers", "action", "targetEventId:events"],
+        ["door_RL", "action0", "doorLatch_RL"],
+        ["door_RL", "action0", "handle_RL"],		
+        ["door_RL_int", "action0", "doorLatch_RL"],
+        ["door_RL_int", "action0", "handle_int_RL"],
+    ],
+    "events":[
+        ["id", "title", "desc"],
+        ["doorLatch_RL", "ui.inputActions.miramar.doorLatch_RL.title", "ui.inputActions.miramar.doorLatch_RL.description", {"onUp":"controller.getControllerSafe('doorRLCoupler').toggleGroup()"}],
+        ["handle_RL", "", "", {"onDown":"electrics.values.handle_RL = 1", /*"order": 0*/, "onUp":"electrics.values.handle_RL = 0", "order": 10}]
+        ["handle_int_RL", "", "", {"onDown":"electrics.values.handle_int_RL = 1", /*"order": 0*/, "onUp":"electrics.values.handle_int_RL = 0", "order": 1}]
+    ],
+    "sounds": {
+        "$+cabinFilterCoef": 0.03
+    },
+    "nodes": [
+         ["id",    "posX",  "posY",  "posZ"],
+         //rear left door
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"selfCollision":true},
+         {"collision":true},
+         {"group":"2107tmv_door_RL"},
+         {"nodeWeight":0.946},
+         ["d15l",  0.79480, 0.31300, 0.36970],
+         ["d16l",  0.78110, 0.86550, 0.38400],
+         ["d17l",  0.82400, 0.31180, 0.63000],
+         ["d18l",  0.81510, 0.96430, 0.63000],
+         ["d19l",  0.77710, 0.30410, 0.95010],
+         ["d20l",  0.78300, 0.63000, 0.95410, {"selfCollision":false}],
+        
+         ["d30l",  0.82200, 0.63000, 0.63000],
+         ["d31l",  0.78440, 0.60150, 0.37610],
+
+
+
+
+         ["d21l",  0.78290, 1.16810, 0.95390],
+         {"nodeWeight":1.118},
+         ["d23l",  0.65420, 0.30410, 1.34200],
+         ["d24l",  0.65260, 0.96430, 1.33650],
+         //rigidifier
+         {"selfCollision":false},
+         {"collision":false},
+         {"nodeWeight":1.29},
+         {"group":""},
+         ["d27l",  0.45000, 0.60000, 0.80000],
+         {"group":""},
+
+         //latch node
+         {"nodeWeight":0.516},
+         ["d27ll", 0.73380, 1.13560, 0.94570],
+    ],
+    "beams": [
+        ["id1:", "id2:"],
+        {"beamPrecompression":1, "beamType":"|NORMAL","beamLongBound":1.0, "beamShortBound":1.0},
+        //--DOORS--
+        //rear
+        {"beamSpring":1004036,"beamDamp":77.4},
+        {"beamDeform":7439,"beamStrength":"FLT_MAX"},
+        //rear door main shape
+        {"deformLimitExpansion":1.1},
+        //["d15l","d16l"],
+        //["d17l","d18l"],
+
+        ["d16l", "d31l"],
+        ["d31l", "d15l"],
+        ["d18l", "d30l"],
+        ["d30l", "d17l"],
+
+
+        ["d19l", "d20l"],
+        ["d20l", "d21l"],
+        ["d19l", "d22l"],
+        ["d22l", "d23l"],
+        ["d23l", "d24l"],
+        ["d24l", "d25l"],
+        ["d25l", "d26l"],
+        ["d26l", "d21l"],
+        ["d15l", "d17l"],
+        ["d16l", "d18l"],
+        ["d17l", "d19l"],
+        //["d18l","d20l"],
+        ["d18l", "d21l"],
+
+//moe
+
+          ["d20l", "d30l"],
+          ["d30l", "d31l"],
+          ["d21l", "d24l"],
+          
+        {"beamDeform":1720},
+        //surficial crossing
+        {"deformLimitExpansion":""},
+        //["d15l","d18l"],
+       // ["d16l","d17l"],
+       // ["d18l","d19l"],
+       //["d20l","d17l"],
+
+
+//verh
+          ["d19l", "d30l"],
+          ["d20l", "d17l"],
+          ["d30l", "d21l"],
+          ["d20l", "d18l"],
+
+//niz
+
+          ["d17l", "d31l"],
+          ["d15l", "d30l"],
+          ["d30l", "d16l"],
+          ["d18l", "d31l"],
+
+
+        {"beamDeform":292.4},
+        {"beamSpring":669636,"beamDamp":77.4},
+        //corner rigids
+        ["d15l", "d19l"],
+        ["d16l", "d19l"],
+        ["d16l", "d20l"],
+        ["d16l", "d21l"],
+        ["d24l", "d26l"],
+        ["d23l", "d25l"],
+        ["d22l", "d20l"],
+        ["d26l", "d20l"],
+        ["d25l", "d21l"],
+        ["d22l", "d24l"],
+        ["d22l", "d17l"],
+        ["d26l", "d18l"],
+        //["d19l","d21l"],
+
+
+//moe
+
+
+
+          ["d31l", "d20l"],
+          ["d30l", "d24l"],
+          ["d30l", "d25l"],
+          ["d30l", "d23l"],
+          //["d31l", "d19l"],
+
+        {"beamDeform":4988,"beamStrength":"FLT_MAX"},
+        //window frame
+        ["d23l", "d17l"],
+        ["d24l", "d17l"],
+        ["d24l", "d18l"],
+        ["d25l", "d18l"],
+        ["d23l", "d19l"],
+        //rigidifier
+        {"beamSpring":1004036,"beamDamp":77.4},
+        {"beamDeform":3268,"beamStrength":"FLT_MAX"},
+        ["d15l", "d27l"],
+        ["d16l", "d27l"],
+        ["d17l", "d27l"],
+        ["d18l", "d27l"],
+        ["d19l", "d27l"],
+        ["d20l", "d27l",  {"beamDeform":860}],
+        ["d21l", "d27l"],
+
+//moe
+
+          ["d30l", "d27l"],
+          ["d31l", "d27l"],
+
+
+       //kuzov
+
+       //nemoe
+
+        {"beamDeform":3732.4,"beamDamp":163.4},
+        {"deformGroup":"doorglass_RL_break","deformationTriggerRatio":0.05},
+        ["d22l", "d27l"],
+        ["d23l", "d27l"],
+        ["d24l", "d27l"],
+        ["d25l", "d27l"],
+        ["d26l", "d27l"],
+        {"deformGroup":""},
+
+        //latch node
+        {"beamDeform":9030,"beamStrength":"FLT_MAX"},
+        ["d18l", "d27ll"],
+        ["d17l", "d27ll"],
+        ["d16l", "d27ll"],
+        ["d21l", "d27ll"],
+
+        //pop open
+        {"beamPrecompression":1.01,"beamSpring":41800,"beamDamp":275.2,"beamDeform":34400,"beamStrength":12900,"breakGroupType":1,"breakGroup":"doorhinge_b_ll","beamType":"|SUPPORT", "beamLongBound":35},
+        ["f4l",  "d27ll"],
+        //outer detent
+        {"beamPrecompression":3.0,"beamLongBound":4.1,"beamShortBound":0.01,"beamSpring":167.2,"beamDamp":68.8,"beamStrength":11180,"boundZone":0.01,"beamLimitSpring":0,"beamLimitDamp":0,"beamType":"|BOUNDED"},
+        ["d18l", "f4ll"],
+        //inner detent
+        {"beamPrecompression":2.0,"beamLongBound":0.9,"beamShortBound":0.1,"beamSpring":167.2,"beamDamp":68.8,"beamStrength":11180,"boundZone":0.01,"beamLimitSpring":0,"beamLimitDamp":0,"beamType":"|BOUNDED"},
+        ["d18l", "f4ll"],
+        //limiter & damping
+        {"beamLongBound":5.7,"beamLimitSpring":500000,"beamLimitDamp":100,"beamShortBound":1,"beamPrecompression":1,"beamSpring":0,"beamDamp":4.3,"beamDeform":2580,"beamStrength":8600,"boundZone":""},
+        ["d18l", "f4ll"],
+        {"beamLimitSpring":0,"beamLimitDamp":0,"beamType":"|NORMAL","beamLongBound":1,"breakGroup":"","breakGroupType":0},
+
+        //rear door support beams
+        {"disableTriangleBreaking":true},
+        {"beamType":"|SUPPORT","beamLongBound":25},
+        {"beamSpring":669636,"beamDamp":43},
+        {"beamDeform":8599.14,"beamStrength":87720},
+        {"beamPrecompression":0.98},
+        ["d16l", "f4l"],
+        //["d18l","f9l"],
+        ["d21l", "int2l"],
+        ["d21l", "q2l"],
+        ["d25l", "rf4l"],
+        ["d17l", "f3ll",  {"beamPrecompression":0.95}],
+        ["d20l", "p6l",   {"beamPrecompression":0.9}],
+        ["d20l", "q1l",   {"beamPrecompression":0.9}],
+        ["d15l", "f3l"],
+        ["d15l", "f2ll"],
+        ["d20l", "c3lll", {"beamPrecompression":0.9}],
+        ["d23l", "rf2"],
+        ["d25l", "rf3"],
+        ["d18l", "f4ll"],
+        ["d20l", "c1ll",  {"beamPrecompression":0.85}],
+
+        ["d17l", "p4l",   {"beamPrecompression":0.98}],
+        ["d17l", "p3l",   {"beamPrecompression":0.65}],
+
+        ["d17l", "f3l",   {"beamPrecompression":0.96}],
+
+        ["d26l", "rf4l",  {"beamPrecompression":0.98}],
+        ["d26l", "p9l",   {"beamPrecompression":0.98}],
+        ["d24l", "rf3l",  {"beamPrecompression":0.98}],
+
+        ["d21l", "q1l"],
+        ["d18l", "q5l"],
+        {"beamPrecompression":1.0},
+
+        //--REAR DOOR HINGE--
+        {"beamType":"|NORMAL","beamLongBound":1, "beamShortBound":1},
+        {"beamSpring":1171236,"beamDamp":77.4},
+        {"beamDeform":34400,"beamStrength":29240},
+        //{"breakGroup":"doorhinge_a_ll"},
+        {"breakGroup":"doorhinge_b_ll"},
+        ["d15l", "f3ll"],
+        ["d15l", "f4ll"],
+        ["d15l", "p4l"],
+        ["d15l", "p3l"],
+        ["d19l", "p3l"],
+        ["d19l", "p4l"],
+        ["d19l", "p5l"],
+        ["d19l", "p6l"],
+        {"breakGroup":""},
+        {"beamPrecompression":1.0},
+        {"disableTriangleBreaking":false},
+        {"beamPrecompression":1, "beamType":"|NORMAL","beamLongBound":1.0, "beamShortBound":1.0},
+        {"deformLimitExpansion":1.1},
+  ],
+      "triangles": [
+            ["id1:", "id2:", "id3:"],
+            //rear left door
+            {"groundModel":"metal"},
+            {"group":"2107tmv_door_RL"},
+            {"dragCoef":12},
+            //["d17l","d15l","d16l"],
+            //["d17l","d16l","d18l"],
+            //["d19l","d17l","d18l"],
+            //["d19l","d18l","d20l"],
+            //["d20l","d18l","d21l"],
+
+
+            ["d22l", "d19l", "d20l"],
+            ["d24l", "d23l", "d22l"],
+            ["d24l", "d22l", "d20l"],
+            ["d24l", "d20l", "d26l"],
+            ["d25l", "d24l", "d26l"],
+            ["d26l", "d20l", "d21l"],
+
+//moe
+
+            ["d30l", "d31l", "d16l"],
+            ["d30l", "d16l", "d18l"],
+            ["d17l", "d15l", "d31l"],
+            ["d31l", "d30l", "d17l"],
+            ["d19l", "d17l", "d30l"],
+            ["d30l", "d20l", "d19l"],
+            ["d20l", "d30l", "d18l"],
+            ["d18l", "d21l", "d20l"],
+            {"group":""},
+    ],
+},
+//rear doors
+  "2107tmv_RR_vstavka_kuzov_04": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Window Frame",
+        "value":50,
+    }
+    "slotType" : "2107tmv_RR_vstavka_kuzov_04",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_door_RR_vstavka_04", ["2107tmv_door_RR"]],
+        ],
+},
+"2107tmv_RR_vstavka_kuzov_black_04": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Window Frame Black",
+        "value":50,
+    }
+    "slotType" : "2107tmv_RR_vstavka_kuzov_04",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_door_RR_vstavka_04_black", ["2107tmv_door_RR"]],
+        ],
+},
+  "2107tmv_RL_vstavka_kuzov_04": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Window Frame",
+        "value":50,
+    }
+    "slotType" : "2107tmv_RL_vstavka_kuzov_04",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_door_RL_vstavka_04", ["2107tmv_door_RL"]],
+        ],
+},
+"2107tmv_RL_vstavka_kuzov_black_04": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Window Frame Black",
+        "value":50,
+    }
+    "slotType" : "2107tmv_RL_vstavka_kuzov_04",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_door_RL_vstavka_04_black", ["2107tmv_door_RL"]],
+        ],
+},
+}

@@ -1,0 +1,202 @@
+{
+"v8_black_grille": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Чёрная решётка 2107",
+        "value":190,
+    },
+    "slotType" : "long23_2107tmv_resh",
+    "slots": [
+    ["type",                    "default",                 "description"],
+    ["long23_2107tmv_grille_ltrng_07", "lim7_2107tmv_grille_ltrng_07", "Grille Littering"],
+    ],
+    "flexbodies": [
+    ["mesh", "[group]:", "nonFlexMaterials"],
+    ["v8_2107tmv_resh_07", ["2107tmv_resh_2107"]],
+		["v8_2107tmv_resh_07_up", ["2107tmv_hood"]],
+    ["2107tmv_resh_holder", ["2107tmv_body"]],
+    ],
+    "nodes": [
+         ["id",        "posX",  "posY",  "posZ"],
+         //--HEADLIGHT--
+         //right
+         {"selfCollision":true},
+         {"collision":true},
+         {"nodeMaterial":"|NM_PLASTIC"},
+         {"frictionCoef":0.5},
+         {"nodeWeight":0.86},
+         {"group":"2107tmv_resh_2107"},
+         ["123grhe1r", 0.31350,-1.84190, 0.76310],
+         ["123grhe3r", 0.31920,-1.80040, 0.54770],
+         ["123grhe2r",-0.31530,-1.84180, 0.76310],
+         ["123grhe4r",-0.32070,-1.80030, 0.54770],
+         ["123grhe6r",-0.00230,-1.84190, 0.76310],
+         ["123grhe7r",-0.00230,-1.81050, 0.54790],		 
+		
+         {"collision":false, "selfCollision":false},
+         ["123grhe5r",-0.00230,-1.74200, 0.67170],
+         {"group":""},
+    ],
+    "beams": [
+          ["id1:",      "id2:"],
+          //--HEADLIGHT--
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":836501.6,"beamDamp":129},
+          {"beamDeform":11020.9,"beamStrength":8363.5},
+          //headlight main shape
+          {"deformGroup":"", "deformationTriggerRatio":0.005},
+          {"deformLimitExpansion":1.1},
+
+
+          ["123grhe1r", "123grhe3r"],
+            ["123grhe2r", "123grhe4r"],
+
+            ["123grhe2r", "123grhe6r"],
+            ["123grhe1r", "123grhe6r"],
+            ["123grhe4r", "123grhe7r"],
+            ["123grhe3r", "123grhe7r"],
+            ["123grhe7r", "123grhe6r"],
+
+            ["123grhe6r", "123grhe3r"],
+            ["123grhe1r", "123grhe7r"],
+            ["123grhe2r", "123grhe7r"],
+            ["123grhe6r", "123grhe4r"],
+
+
+
+          ["123grhe1r", "123grhe5r"],
+          ["123grhe2r", "123grhe5r"],
+          ["123grhe3r", "123grhe5r"],
+          ["123grhe4r", "123grhe5r"],
+
+            ["123grhe6r", "123grhe5r"],
+            ["123grhe7r", "123grhe5r"],
+
+
+          //attach
+          {"deformLimitExpansion":""},
+          {"disableTriangleBreaking":true},
+          {"beamSpring":502101.6,"beamDamp":77.4},
+          {"beamDeform":1715.7,"beamStrength":10363},
+          {"breakGroup":"gheadlight_a_R"},
+
+
+          
+          ["123grhe1r", "rd1l"],
+          ["123grhe2r", "rd1r"],
+
+
+            ["123grhe1r", "h5l"],
+            ["123grhe1r", "h5"],
+            ["123grhe2r", "h5"],
+            ["123grhe2r", "h5r"],
+            ["123grhe4r", "f13rr"],
+            ["123grhe3r", "f13ll"],
+            ["123grhe3r", "f13"],
+            ["123grhe4r", "f13"],
+
+            ["123grhe5r", "h5"],
+            ["123grhe5r", "f13"],
+            ["123grhe5r", "f13ll"],
+            ["123grhe5r", "h5l"],
+            ["123grhe5r", "f13rr"],
+            ["123grhe5r", "h5r"],
+
+            ["123grhe1r", "f13ll"],
+            ["123grhe3r", "h5l"],
+            ["123grhe2r", "f13rr"],
+            ["123grhe4r", "h5r"],
+            ["h5r",       "123grhe1r"],
+            ["h5l",       "123grhe2r"],
+            ["123grhe4r", "f13ll"],
+            ["123grhe3r", "f13rr"],
+
+
+          {"beamDeform":7735.7,"beamStrength":10363},
+          {"breakGroup":"gheadlight_b_R"},
+
+          {"breakGroup":""},
+          {"deformGroup":""},
+
+          //headlight support beams
+          {"beamType":"|SUPPORT", "beamLongBound":4},
+          {"beamSpring":502101.6,"beamDamp":77.4},
+          {"beamDeform":10216.8,"beamStrength":255420},
+          {"optional":true},
+
+          //["123grhe4r","123grh4"],
+
+          {"optional":false},
+
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"deformLimitExpansion":1.1},
+    ],
+    "triangles": [
+            ["id1:",      "id2:",      "id3:"],
+            //right headlight
+            {"groundModel":"plastic"},
+            {"group":"2107tmv_resh_2107"},
+            {"dragCoef":3},
+            ["123grhe7r", "123grhe3r", "123grhe1r"],
+            ["123grhe1r", "123grhe6r", "123grhe7r"],
+            ["123grhe4r", "123grhe7r", "123grhe6r"],
+            ["123grhe6r", "123grhe2r", "123grhe4r"],
+
+            {"group":""},
+    ],
+},
+
+"v8_2107tmv_glasshandle_RL": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Лимузин — левый стеклоподъёмник",
+        "value":20,
+    },
+    "slotType" : "long23_2107tmv_glasshandle_RL",
+	"props": [
+        ["func",         "mesh",                  "idRef:", "idX:", "idY:", "baseRotation",           "rotation",                 "translation",        "min", "max", "offset", "multiplier"],
+        ["openRL", "v8_2107tmv_glasshandle_RL", "d19l","d17l","d20l", {"x":134.215, "y":2.951, "z":-81.517}, {"x":50, "y":0, "z":0}, {"x":0.0, "y":0, "z":0}, -2300, 0, 0, 20],    		 
+    ],
+    "triggers":[
+        ["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
+        ["steklofo_RL", "", "d19l","d17l","d20l", "sphere", 0.03, {"x":5, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.202, "y":0.115, "z":0.125}, {"deformGroup":"", "color": [0, 0, 0, 0]}],        
+    ],
+    "triggerEventLinks":[
+        ["triggerId:triggers", "action", "targetEventId:events"],
+        ["steklofo_RL", "action0", "openGlassRL"],
+		["steklofo_RL", "action2", "closeGlassRL"],
+    ],
+    "events":[
+        ["id", "title", "desc"],
+    	["openGlassRL", "openGlassRL.title", "openGlassRL.description", {"onChange":"custom_input.open_glass_RL(VALUE)"}],
+		["closeGlassRL", "closeGlassRL.title", "closeGlassRL.description", {"onChange":"custom_input.close_glass_RL(VALUE)"}],
+    ],
+},
+
+"v8_2107tmv_glasshandle_RR": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Лимузин — правый стеклоподъёмник",
+        "value":20,
+    },
+    "slotType" : "long23_2107tmv_glasshandle_RR",
+	"props": [
+        ["func",         "mesh",                  "idRef:", "idX:", "idY:", "baseRotation",           "rotation",                 "translation",        "min", "max", "offset", "multiplier"],
+        ["openRR", "v8_2107tmv_glasshandle_RR", "d19r","d17r","d20r", {"x":134.215, "y":2.951, "z":-97.517}, {"x":50, "y":0, "z":0}, {"x":0.0, "y":0, "z":0}, -2300, 0, 0, 20],    		 
+    ],
+    "triggers":[
+        ["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
+        ["steklofo_RR", "", "d19r","d17r","d20r", "sphere", 0.03, {"x":5, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.202, "y":0.115, "z":-0.125}, {"deformGroup":"", "color": [0, 0, 0, 0]}],        
+    ],
+    "triggerEventLinks":[
+        ["triggerId:triggers", "action", "targetEventId:events"],
+        ["steklofo_RR", "action0", "openGlassRR"],
+		["steklofo_RR", "action2", "closeGlassRR"],
+    ],
+    "events":[
+        ["id", "title", "desc"],
+    	["openGlassRR", "openGlassRR.title", "openGlassRR.description", {"onChange":"custom_input.open_glass_RR(VALUE)"}],
+		["closeGlassRR", "closeGlassRR.title", "closeGlassRR.description", {"onChange":"custom_input.close_glass_RR(VALUE)"}],
+    ],
+}
+}

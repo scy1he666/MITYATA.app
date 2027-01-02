@@ -1,0 +1,15 @@
+{"tmv_omp_purple": {
+    "information":{
+        "authors":"тимаев",
+        "name":"OMP Sport Purple 350 mm",
+        "value":330
+    },
+    "slotType" : "2107tmv_steer",
+    "props": [
+        ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
+        //steering wheel
+        ["steering", "2107tmv_steer_adapter", "f1l","f1r","c1l", {"x":-56.6207, "y":0, "z":180}, {"x":0, "y":0, "z":1}, {"x":0, "y":0, "z":0}, -1000, 1000, 0, 1],
+        ["steering", "tmv_omp_purple", "f1l","f1r","c1l", {"x":-56.6207, "y":0, "z":180}, {"x":0, "y":0, "z":1}, {"x":0, "y":0, "z":0}, -1000, 1000, 0, 1],
+    ]
+}
+}

@@ -1,0 +1,39 @@
+{
+    "header" : {
+        "version" : 1
+    },
+    "eventName" : "event:>Engine>mod_engine",
+    "samples" : 
+    [
+        [
+            ["art/sound/engine/vr6/750_P.wav",  718],
+            ["art/sound/engine/vr6/1300_P.wav",  1340],
+            ["art/sound/engine/vr6/1700_P.wav",  1672],
+            ["art/sound/engine/vr6/2000_P.wav", 1955],
+            ["art/sound/engine/vr6/2200_P.wav", 2190],
+            ["art/sound/engine/vr6/2400_P.wav", 2395],
+            ["art/sound/engine/vr6/2700_P.wav", 2560],
+            ["art/sound/engine/vr6/3000_P.wav", 2912],
+            ["art/sound/engine/vr6/3200_P.wav", 3070],
+            ["art/sound/engine/vr6/3400_P.wav", 3389],
+            ["art/sound/engine/vr6/3700_P.wav", 3604],
+            ["art/sound/engine/vr6/3900_P.wav", 3830],
+            ["art/sound/engine/vr6/4200_P.wav", 4116],
+            ["art/sound/engine/vr6/4500_P.wav", 4218],
+            ["art/sound/engine/vr6/4800_P.wav", 4670],
+            ["art/sound/engine/vr6/5600_P.wav", 5515]
+        ]
+        ,
+        [
+            ["art/sound/engine/2jzi/1000_P.wav", 1000],
+            ["art/sound/engine/2jzi/2500_P.wav", 2500],
+            ["art/sound/engine/2jzi/3000_P.wav", 3000],
+            ["art/sound/engine/2jzi/3500_P.wav", 3500],
+            ["art/sound/engine/2jzi/4000_P.wav", 4000],
+            ["art/sound/engine/2jzi/4500_P.wav", 4500],
+            ["art/sound/engine/2jzi/5000_P.wav", 5000],
+            ["art/sound/engine/2jzi/5500_P.wav", 5500],
+            ["art/sound/engine/2jzi/6000_P.wav", 6000]
+        ]
+    ]
+}

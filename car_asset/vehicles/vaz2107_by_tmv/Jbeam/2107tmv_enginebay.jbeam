@@ -1,0 +1,38 @@
+{
+  "2107tmv_engbay": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Carburetor Engine Bay",
+        "value":50,
+    }
+    "slotType" : "2107tmv_engbay",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_engbay", ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],
+         ["2107tmv_water_carb", ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],    
+         ["2107tmv_battery", ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],    
+         ["2107tmv_katushka", ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],
+         {"deformGroup":"enginemount_R", "deformMaterialBase":"1", "deformMaterialDamaged":"invis"},
+         ["2107tmv_battery_negative_wire", ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],           
+         {"deformGroup":"", "deformMaterialBase":"", "deformMaterialDamaged":""},
+        ],
+},
+"2107tmv_engbay_injector": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Injector Engine Bay",
+        "value":50,
+    }
+    "slotType" : "2107tmv_engbay",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_engbay", ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],
+         ["2107tmv_water_injector", ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],    
+         ["2107tmv_battery", ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],    
+         {"deformGroup":"enginemount_R", "deformMaterialBase":"1", "deformMaterialDamaged":"invis"},
+         ["2107tmv_battery_negative_wire", ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],           
+         {"deformGroup":"", "deformMaterialBase":"", "deformMaterialDamaged":""},
+         
+         ],
+}
+}

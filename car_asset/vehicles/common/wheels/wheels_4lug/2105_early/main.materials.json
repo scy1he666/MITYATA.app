@@ -1,0 +1,74 @@
+{
+  "vaz2107tmv_wheel_early_1": {
+    "name": "vaz2107tmv_wheel_early_1",
+    "mapTo": "vaz2107tmv_wheel_early_1",
+    "class": "Material",
+    "Stages": [
+      {
+        "ambientOcclusionMap": "/vehicles/common/wheels/wheels_4lug/2105_early/vaz2107tmv_wheel_early_1_ao.data.png",
+        "baseColorMap": "/vehicles/common/wheels/wheels_4lug/2105_early/vaz2107tmv_wheel_early_1_b.color.png",
+        "metallicFactor": 1,
+        "metallicMap": "/vehicles/common/wheels/wheels_4lug/2105_early/vaz2107tmv_wheel_early_1_m.data.png",
+        "normalMap": "/vehicles/common/wheels/wheels_4lug/2105_early/vaz2107tmv_wheel_early_1_n.normal.png",
+        "roughnessFactor": 0.856999993,
+        "roughnessMap": "/vehicles/common/wheels/wheels_4lug/2105_early/vaz2107tmv_wheel_early_1_r.data.png"
+      },
+      {
+        "metallicFactor": null,
+        "roughnessFactor": null
+      },
+      {
+        "metallicFactor": null,
+        "roughnessFactor": null
+      },
+      {
+        "metallicFactor": null,
+        "roughnessFactor": null
+      }
+    ],
+    "doubleSided": true,
+    "dynamicCubemap": true,
+    "translucentBlendOp": "None",
+    "version": 1.5
+  },
+  "vaz2107tmv_wheel_early_white": {
+    "name": "vaz2107tmv_wheel_early_white",
+    "mapTo": "vaz2107tmv_wheel_early_white",
+    "class": "Material",
+    "Stages": [
+      {
+        "ambientOcclusionMap": "/vehicles/common/wheels/wheels_4lug/2105_early/vaz2107tmv_wheel_early_1_ao.data.png",
+        "baseColorFactor": [
+          0.719345987,
+          0.719345987,
+          0.719345987,
+          1
+        ],
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0,
+        "metallicMap": "/vehicles/common/wheels/wheels_4lug/2105_early/vaz2107tmv_wheel_early_1_m.data.png",
+        "normalMap": "/vehicles/common/wheels/wheels_4lug/2105_early/vaz2107tmv_wheel_early_1_n.normal.png",
+        "roughnessMap": "/vehicles/common/wheels/wheels_4lug/2105_early/vaz2107tmv_wheel_early_1_r.data.png"
+      },
+      {
+        "baseColorFactor": null,
+        "clearCoatFactor": null,
+        "clearCoatRoughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "clearCoatFactor": null,
+        "clearCoatRoughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "clearCoatFactor": null,
+        "clearCoatRoughnessFactor": null
+      }
+    ],
+    "doubleSided": true,
+    "dynamicCubemap": true,
+    "translucentBlendOp": "None",
+    "version": 1.5
+  }
+}

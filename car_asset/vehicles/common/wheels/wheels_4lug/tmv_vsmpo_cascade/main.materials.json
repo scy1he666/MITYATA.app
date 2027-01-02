@@ -1,0 +1,28 @@
+{
+  "vaz2107tmv_VSMPO_cascade": {
+    "name": "vaz2107tmv_VSMPO_cascade",
+    "mapTo": "vaz2107tmv_VSMPO_cascade",
+    "class": "Material",
+    "Stages": [
+      {
+        "ambientOcclusionMap": "/vehicles/common/wheels/wheels_4lug/tmv_vsmpo_cascade/vaz2107tmv_VSMPO_cascade_AO.data.png",
+        "baseColorMap": "/vehicles/common/wheels/wheels_4lug/tmv_vsmpo_cascade/vaz2107tmv_VSMPO_cascade_BC.color.png",
+        "metallicFactor": 1,
+        "metallicMap": "/vehicles/common/wheels/wheels_4lug/tmv_vsmpo_cascade/vaz2107tmv_VSMPO_cascade_M.data.png",
+        "normalMap": "/vehicles/common/wheels/wheels_4lug/tmv_vsmpo_cascade/vaz2107tmv_VSMPO_cascade_N.normal.png",
+        "roughnessMap": "/vehicles/common/wheels/wheels_4lug/tmv_vsmpo_cascade/vaz2107tmv_VSMPO_cascade_R.data.png"
+      },
+      {
+        "metallicFactor": null
+      },
+      {
+        "metallicFactor": null
+      },
+      {
+        "metallicFactor": null
+      }
+    ],
+    "dynamicCubemap": true,
+    "version": 1.5
+  }
+}

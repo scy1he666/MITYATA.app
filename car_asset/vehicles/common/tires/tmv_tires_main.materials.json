@@ -1,0 +1,187 @@
+{
+  "vaz2107tmv_tire_kama205": {
+    "name": "vaz2107tmv_tire_kama205",
+    "mapTo": "vaz2107tmv_tire_kama205",
+    "class": "Material",
+    "Stages": [
+      {
+        "ambientOcclusionMap": "/vehicles/common/tires/kama205/dirty/vaz2107tmv_tire_mi166_ao.data.png",
+        "baseColorFactor": [
+          0.0492120013,
+          0.0492120013,
+          0.0492120013,
+          1
+        ],
+        "normalMap": "/vehicles/common/tires/kama205/vaz2107tmv_tire_mi166_n.normal.png",
+        "normalMapStrength": -1,
+        "roughnessFactor": 0.592999995
+      },
+      {
+        "baseColorFactor": null,
+        "normalMapStrength": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "normalMapStrength": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "normalMapStrength": null,
+        "roughnessFactor": null
+      }
+    ],
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_tire_kama205_dirt": {
+    "name": "vaz2107tmv_tire_kama205_dirt",
+    "mapTo": "vaz2107tmv_tire_kama205_dirt",
+    "class": "Material",
+    "Stages": [
+      {
+        "ambientOcclusionMap": "/vehicles/common/tires/kama205/dirty/vaz2107tmv_tire_mi166_ao.data.png",
+        "baseColorFactor": [
+          0.868264019,
+          0.868264019,
+          0.868264019,
+          1
+        ],
+        "baseColorMap": "/vehicles/common/tires/kama205/dirty/vaz2107tmv_tire_mi166_b.color.png",
+        "normalMap": "/vehicles/common/tires/kama205/dirty/vaz2107tmv_tire_mi166_n.normal.png",
+        "normalMapStrength": -1,
+        "roughnessFactor": 0.592999995
+      },
+      {
+        "baseColorFactor": null,
+        "normalMapStrength": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "normalMapStrength": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "normalMapStrength": null,
+        "roughnessFactor": null
+      }
+    ],
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_tire_kama205_snowy": {
+    "name": "vaz2107tmv_tire_kama205_snowy",
+    "mapTo": "vaz2107tmv_tire_kama205_snowy",
+    "class": "Material",
+    "Stages": [
+      {
+        "ambientOcclusionMap": "/vehicles/common/tires/kama205/dirty/vaz2107tmv_tire_mi166_ao.data.png",
+        "baseColorFactor": [
+          0.868264019,
+          0.868264019,
+          0.868264019,
+          1
+        ],
+        "baseColorMap": "/vehicles/common/tires/kama205/snowy/vaz2107tmv_tire_mi166_b.color.png",
+        "normalMap": "/vehicles/common/tires/kama205/snowy/vaz2107tmv_tire_mi166_n.normal.png",
+        "normalMapStrength": -1,
+        "roughnessFactor": 0.592999995
+      },
+      {
+        "baseColorFactor": null,
+        "normalMapStrength": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "normalMapStrength": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "normalMapStrength": null,
+        "roughnessFactor": null
+      }
+    ],
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_tire_kama205_dust": {
+    "name": "vaz2107tmv_tire_kama205_dust",
+    "mapTo": "vaz2107tmv_tire_kama205_dust",
+    "class": "Material",
+    "Stages": [
+      {
+        "ambientOcclusionMap": "/vehicles/common/tires/kama205/dirty/vaz2107tmv_tire_mi166_ao.data.png",
+        "baseColorFactor": [
+          0.868264019,
+          0.868264019,
+          0.868264019,
+          1
+        ],
+        "baseColorMap": "/vehicles/common/tires/kama205/dusty/vaz2107tmv_tire_mi166_b.color.png",
+        "normalMap": "/vehicles/common/tires/kama205/vaz2107tmv_tire_mi166_n.normal.png",
+        "normalMapStrength": -1,
+        "roughnessFactor": 0.592999995
+      },
+      {
+        "baseColorFactor": null,
+        "normalMapStrength": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "normalMapStrength": null,
+        "roughnessFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "normalMapStrength": null,
+        "roughnessFactor": null
+      }
+    ],
+    "dynamicCubemap": true,
+    "version": 1.5
+  },
+  "vaz2107tmv_tire_mi166": {
+    "name": "vaz2107tmv_tire_mi166",
+    "mapTo": "vaz2107tmv_tire_mi166",
+    "class": "Material",
+    "Stages": [
+      {
+        "ambientOcclusionMap": "/vehicles/common/tires/mi166/vaz2107tmv_tire_mi166_ao.data.png",
+        "baseColorFactor": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "metallicFactor": 0.702000022,
+        "normalMap": "/vehicles/common/tires/mi166/vaz2107tmv_tire_mi166_n.normal.png"
+      },
+      {
+        "ambientOcclusionMap": "/vehicles/common/tires/mi166/vaz2107tmv_tire_mi166_ao.data.png",
+        "baseColorFactor": null,
+        "baseColorMap": "/vehicles/common/tires/mi166/vaz2107tmv_tire_mi166_b.color.png",
+        "metallicFactor": null,
+        "normalMap": "/vehicles/common/tires/mi166/vaz2107tmv_tire_mi166_n.normal.png",
+        "opacityMap": "/vehicles/common/tires/mi166/vaz2107tmv_tire_mi166_ao.data.png",
+        "roughnessMap": "/vehicles/common/tires/mi166/vaz2107tmv_tire_mi166_r.data.png"
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null
+      },
+      {
+        "baseColorFactor": null,
+        "metallicFactor": null
+      }
+    ],
+    "activeLayers": 2,
+    "dynamicCubemap": true,
+    "version": 1.5
+  }
+}

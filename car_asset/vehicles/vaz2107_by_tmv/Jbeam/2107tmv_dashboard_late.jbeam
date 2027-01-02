@@ -1,0 +1,548 @@
+{
+  "2107tmv_dash_07": {
+    "information":{
+        "authors":"тимаев",
+        "name":"2107 Dashboard (LHD)",
+        "value":500,
+    },
+    "slotType" : "2107tmv_dash",
+  "slots": [
+      ["type",              "default",              "description"],
+      ["2107tmv_gauges",    "2107tmv_gauges",       "Gauges"],
+      ["2107tmv_steer",     "2107tmv_steer_05_lat",   "Steering Wheel"],
+      ["2107tmv_bard_07",   "2107tmv_bardach_2107", "Glovebox"],	
+      //["2107tmv_bard_load", "",                     "Glovebox Load"],	
+      ["2107tmv_boroda_07", "2107tmv_boroda_07",    "Center Colnsole"],
+      ["2107tmv_heater_07", "2107tmv_heater_07",    "Heater"],      
+      ["2107tmv_pedalbox",  "2107tmv_pedalbox_M",   "Pedals",          {"coreSlot":true}],
+  ],
+  "camerasInternal":[
+      ["type", "x", "y", "z", "fov", "id1:", "id2:", "id3:", "id4:", "id5:", "id6:"],
+      {"nodeWeight":1.0664},
+      {"selfCollision":true},
+      {"rightHandCamera":false},
+      {"collision":true},
+      {"beamSpring":275,"beamDamp":65},
+      //dash cam
+      ["dash", 0.343, 0.18, 1.185, 60, "f2l","f2rr","f3rr","f4rr","f4ll",{"rot":{"x":0,"y":52,"z":0},"beamDeform":4300860,"beamStrength":"FLT_MAX"}],
+      {"rightHandCamera":true},		
+      ["rider", -0.343, 0.18, 1.185, 60, "f2rr","f2l","f3rr","f4rr","f4ll", {"rot":{"x":0,"y":52,"z":0}, "beamDeform":4300860,"beamStrength":"FLT_MAX"}],
+    //     ["rider2", -0.343, 0.85, 1.14, 69, "f2rr","f2l","f3rr","f4rr","f4ll",[], {"beamDeform":5001000,"beamStrength":"FLT_MAX"}],
+    
+  ], 
+//  "glowMap":{
+//    "2107tmv_gauges_piterka":    {"simpleFunction":{"lowhighbeam":0.49}, "off":"2107tmv_gauges_piterka", "on":"2107tmv_gauges_piterka_on"},
+//    "2107tmv_plastic_onoff":    {"simpleFunction":{"lowhighbeam":0.49}, "off":"invis", "on":"tmv2107_plastic_onoff"},       "x":0.141, "y":-0.565, "z":0.759
+// 
+//},
+  "flexbodies": [
+      ["mesh", "[group]:", "nonFlexMaterials"],
+      ["2107tmv_dashboard_07", ["2107tmv_dashboard"]],
+      ["2107tmv_heater", ["2107tmv_dashboard"]],
+      ["2107tmv_heater_07", ["2107tmv_dashboard"]],
+      ["2107tmv_torpedo_05_pech.003", ["2107tmv_dashboard"]],
+      ["2107tmv_torpedo_07_pech.003", ["2107tmv_dashboard"]],
+      ["2107tmv_interior_steermetal", ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],
+      {"deformGroup":""},
+  ],
+  "components": {
+        "electrics": {
+            "customValues": [
+                ["electricsName", "electricsFunction"],
+                ["raisedIdle_fade","(electrics.choke or 0)"],
+                ["highbeamstalk_filament","(electrics.highbeam or 0)"],
+            ]
+            "smoothers": [
+                ["electricsName", "smootherType", "params", "autoCenterRate"],
+                ["raisedIdle_fade","temporal", [2]],
+                ["highbeamstalk_filament","temporalNonLinear", [10,10]],
+            ]
+        }
+    }
+     "props": [
+      ["func",         "mesh",                  "idRef:", "idX:", "idY:", "baseRotation",           "rotation",                 "translation",        "min", "max", "offset", "multiplier"],
+      ["turnsignal",   "2107tmv_signalstalks",  "dsh","dshl","f1l", {"x":140.683, "y":-16.898, "z":20.915}, {"x":0, "y":0, "z":-10}, {"x":0, "y":0, "z":0},         -1,    1,    -2.5,  1],
+      ["highbeamstalk_filament",   "2107tmv_signalstalks.001",  "dsh","dshl","f1l", {"x":140.683, "y":-16.898, "z":20.915}, {"x":0, "y":0, "z":20}, {"x":0, "y":0, "z":0},         -1,    1,    1.5,  1],
+    ],
+},
+
+
+
+
+  "2107tmv_dash_05": {
+    "information":{
+        "authors":"тимаев",
+        "name":"2105 Dashboard (LHD)",
+        "value":500,
+    },
+    "slotType" : "2107tmv_dash",
+  "slots": [
+      ["type",              "default",              "description"],
+      ["2107tmv_gauges_05", "2107tmv_gauges_05",    "Gauges"],
+      ["2107tmv_steer",     "2107tmv_steer_05_lat",   "Steering Wheel"],
+      ["2107tmv_bard_05",   "2107tmv_bardach_2105", "Glovebox"],	
+      //["2107tmv_bard_load", "",                     "Load"],	
+      ["2107tmv_boroda_05", "2107tmv_boroda_05",    "Beard"],
+      ["2107tmv_heater_05", "2107tmv_heater_05",    "Heater"],      
+      ["2107tmv_pedalbox",  "2107tmv_pedalbox_M",   "Pedals",         {"coreSlot":true}],
+  ],
+  "camerasInternal":[
+      ["type", "x", "y", "z", "fov", "id1:", "id2:", "id3:", "id4:", "id5:", "id6:"],
+      {"nodeWeight":1.0664},
+      {"selfCollision":true},
+      {"rightHandCamera":false},
+      {"collision":true},
+      {"beamSpring":275,"beamDamp":65},
+      //dash cam
+      ["dash", 0.343, 0.18, 1.185, 60, "f2l","f2rr","f3rr","f4rr","f4ll",{"rot":{"x":0,"y":52,"z":0},"beamDeform":4300860,"beamStrength":"FLT_MAX"}],
+      {"rightHandCamera":true},		
+      ["rider", -0.343, 0.18, 1.185, 60, "f2rr","f2l","f3rr","f4rr","f4ll", {"rot":{"x":0,"y":52,"z":0}, "beamDeform":4300860,"beamStrength":"FLT_MAX"}],
+    //     ["rider2", -0.343, 0.85, 1.14, 69, "f2rr","f2l","f3rr","f4rr","f4ll",[], {"beamDeform":5001000,"beamStrength":"FLT_MAX"}],
+    
+  ], 
+  "components": {
+        "electrics": {
+            "customValues": [
+                ["electricsName", "electricsFunction"],
+                ["raisedIdle_fade","(electrics.choke or 0)"],
+                ["highbeamstalk_filament","(electrics.highbeam or 0)"],
+            ]
+            "smoothers": [
+                ["electricsName", "smootherType", "params", "autoCenterRate"],
+                ["raisedIdle_fade","temporal", [2]],
+                ["highbeamstalk_filament","temporalNonLinear", [10,10]],
+            ]
+        }
+    }
+  "flexbodies": [
+      ["mesh", "[group]:", "nonFlexMaterials"],
+      ["2107tmv_dashboard_05", ["2107tmv_dashboard"]],
+      ["2107tmv_torpedo_05_pech.003", ["2107tmv_dashboard"]],
+      //["lada2107_dash2105.003", ["2107tmv_dashboard"]],
+
+      ["2107tmv_heater", ["2107tmv_dashboard"]],
+
+            ["2107tmv_interior_steermetal", ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],
+
+      ["2107tmv_gaugepanel_05", ["2107tmv_dashboard"]],
+
+
+
+      {"deformGroup":""},
+  ],
+"props": [
+      ["func",         "mesh",                  "idRef:", "idX:", "idY:", "baseRotation",           "rotation",                 "translation",        "min", "max", "offset", "multiplier"],
+      ["turnsignal",   "2107tmv_signalstalks",  "dsh","dshl","f1l", {"x":140.683, "y":-16.898, "z":20.915}, {"x":0, "y":0, "z":-10}, {"x":0, "y":0, "z":0},         -1,    1,    -2.5,  1],
+      ["highbeamstalk_filament",   "2107tmv_signalstalks.001",  "dsh","dshl","f1l", {"x":140.683, "y":-16.898, "z":20.915}, {"x":0, "y":0, "z":20}, {"x":0, "y":0, "z":0},         -1,    1,    1.5,  1],
+    ],
+},
+
+"2107tmv_dash_e": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Empty",
+        "value":500,
+    },
+    "slotType" : "2107tmv_dash",
+  "slots": [
+      ["type",              "default",            "description"],
+      ["2107tmv_gauges_sp", "",                   "Gauges"],
+      ["2107tmv_steer",     "2107tmv_steer_late", "Steering Wheel"],
+
+  ],
+  "camerasInternal":[
+      ["type", "x", "y", "z", "fov", "id1:", "id2:", "id3:", "id4:", "id5:", "id6:"],
+      {"nodeWeight":1.0664},
+      {"selfCollision":true},
+      {"rightHandCamera":false},
+      {"collision":true},
+      {"beamSpring":275,"beamDamp":65},
+      //dash cam
+      ["dash", 0.343, 0.18, 1.185, 60, "f2l","f2rr","f3rr","f4rr","f4ll",{"rot":{"x":0,"y":52,"z":0},"beamDeform":4300860,"beamStrength":"FLT_MAX"}],
+      {"rightHandCamera":true},		
+      ["rider", -0.343, 0.18, 1.185, 60, "f2rr","f2l","f3rr","f4rr","f4ll", {"rot":{"x":0,"y":52,"z":0}, "beamDeform":4300860,"beamStrength":"FLT_MAX"}],
+    //     ["rider2", -0.343, 0.85, 1.14, 69, "f2rr","f2l","f3rr","f4rr","f4ll",[], {"beamDeform":5001000,"beamStrength":"FLT_MAX"}],
+    
+  ], 
+  "flexbodies": [
+      ["mesh", "[group]:", "nonFlexMaterials"],
+
+      //["lada2107_dash2105.003", ["2107tmv_dashboard"]],
+
+
+
+      ["2107tmv_interior_steermetal", ["2107tmv_body","2107tmv_floor","2107tmv_bulkhead_R","2107tmv_radsupport","2107tmv_leafmounts_F","2107tmv_shocktop_R"]],
+
+
+
+
+
+      {"deformGroup":""},
+  ],
+},
+  
+  //------------------------------------------2107 spidak-------------------------------------------------------
+  
+  
+  "2107tmv_gauges": {
+      "information":{
+          "authors":"тимаев",
+          "name":"2107 Gauges",
+          "value":300,
+      },
+      "slotType" : "2107tmv_gauges",
+      "flexbodies": [
+          ["mesh", "[group]:", "nonFlexMaterials"],
+
+          ["2107tmv_gaugepanel_07", ["2107tmv_dashboard"]],
+          ["2107tmv_gauges_07", ["2107tmv_dashboard"]],
+          {"deformGroup":"gaugeglass_break", "deformMaterialBase":"vaz2107tmv_glass", "deformMaterialDamaged":"vaz2107tmv_glass_dmg"},
+        ["2107tmv_gaugeglass_07", ["2107tmv_dashboard"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound5", "deformVolume":0.8}],
+        {"deformGroup":""},
+    ],
+    "components": {
+        "electrics": {
+            "customValues": [
+                ["electricsName", "electricsFunction"],
+                ["rpm_filament","electrics.rpm"],
+            ]
+            "smoothers": [
+                ["electricsName", "smootherType", "params"],
+                ["rpm_filament","temporalNonLinear", [40,20]],            ]
+        }
+    }
+    "glowMap":{
+            "vaz2107tmv_torpedo_early":    {"simpleFunction":{"lowhighbeam_filament":0.49},                   "off":"vaz2107tmv_torpedo_early", "on":"vaz2107tmv_torpedo_early_on", "on_intense":"vaz2107tmv_torpedo_early_on",        "materialEmissiveScaling":{"on_max":0.49}},
+        },
+     "props": [
+        ["func",         "mesh",                  "idRef:", "idX:", "idY:", "baseRotation",           "rotation",                 "translation",        "min", "max", "offset", "multiplier"],
+        //needles
+        //needles
+        ["wheelspeed",  "2107tmv_speed_07", "f1l","f1r","c1l",          {"x":-70, "y":0, "z":180},     {"x":0, "y":0, "z":-5.43},  {"x":0, "y":0, "z":0}, 0,     180,     -25,   1],
+        ["fuel",         "2107tmv_fuel_07",  "f1l","f1r","c1l",          {"x":-70, "y":0, "z":180},    {"x":0, "y":0, "z":87},     {"x":0, "y":0, "z":0}, 0,     0.75,       -0.5,    1],
+        ["volts",        "2107tmv_acc_07", "f1l","f1r","c1l",          {"x":-70, "y":0, "z":180},    {"x":0, "y":0, "z":0},        {"x":0, "y":0, "z":0}, 26, 115, -75, 1],
+        ["watertemp",         "2107tmv_temp_07",  "f1l","f1r","c1l",       {"x":64.382, "y":0, "z":0}, {"x":0, "y":0, "z":-1.0},    {"x":0, "y":0, "z":0},   60, 120, 90, 1],
+        ["rpm_filament",         "2107tmv_rpm",  "f1l","f1r","c1l",          {"x":-70, "y":0, "z":180},     {"x":0, "y":0, "z":-0.0332}, {"x":0, "y":0, "z":0}, 0,     8000,  -4275,  1],
+        ["rpm_filament",         "2107tmv_econ",  "f1l","f1r","c1l",          {"x":86.979, "y":72.753, "z":22.749},    {"x":0, "y":0, "z":-0.0332},     {"x":0, "y":0, "z":0}, 700,     2700,  -4875,  0.445],
+      ],
+  },
+
+
+
+  //---------------------------------------------------------2105 spidak--------------------------------------------
+  "2107tmv_gauges_05": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Gauges 2105",
+        "value":300,
+    },
+    "slotType" : "2107tmv_gauges_05",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_gauges_05", ["2107tmv_dashboard"]],
+        ["2107tmv_odometer_05", ["2107tmv_dashboard"]],
+        ["2107tmv_gauges_05_panel", ["2107tmv_dashboard"]],
+        {"deformGroup":"gaugeglass_break", "deformMaterialBase":"vaz2107tmv_glass", "deformMaterialDamaged":"vaz2107tmv_glass_dmg"},
+        ["2107tmv_gaugeglass_05", ["2107tmv_dashboard"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound5", "deformVolume":0.8}],
+        {"deformGroup":""},
+  ],
+  "components": {
+        "electrics": {
+            "customValues": [
+                ["electricsName", "electricsFunction"],
+                ["buttonhead_fade","(electrics.lowhighbeam or 0)"],
+                ["buttonfog_fade","(electrics.fog or 0)"],
+            ]
+            "smoothers": [
+                ["electricsName", "smootherType", "params", "autoCenterRate"],
+                ["buttonhead_fade","temporal", [50]],
+                ["buttonfog_fade","temporal", [50]],
+            ]
+        }
+    },
+    "triggers":[
+        ["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
+        ["buttonhead", "", "dshl","dsh","c1l", "box", {"x":0.0245, "y":0.0224, "z":0.0381}, {"x":32.545, "y":0.000, "z":0.000}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":-0.1870, "y":0.0172, "z":-0.0856}, {"color": [0.0, 0.00, 0.00, 0]}],
+        ["buttonfog", "", "dshl","dsh","c1l", "box", {"x":0.0245, "y":0.0224, "z":0.0381}, {"x":32.545, "y":0.000, "z":0.000}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":-0.2051, "y":0.0776, "z":-0.1224}, {"color": [0.0, 0.00, 0.00, 0]}],
+    ],
+    "triggerEventLinks":[
+        ["triggerId:triggers", "action", "targetEventId:events"],
+        ["buttonhead", "action0", "lowhighbeam"],
+        ["buttonfog", "action0", "fog"],
+    ],
+    "events":[
+        ["id", "title", "desc"],
+        ["lowhighbeam", "", "", {"onDown"  :"electrics.toggle_lights()"}],
+        ["fog", "", "", {"onDown"  :"electrics.toggle_fog_lights(); if electrics.values.fog == 1 then sounds.playSoundOnceAtNode('event:>Vehicle>Interior>Indicator>BM1_V2_Clack', 385, 1.0) else sounds.playSoundOnceAtNode('event:>Vehicle>Interior>Indicator>BM1_V2_Click', 385, 1.0) end"}],
+    ],
+    "glowMap":{
+            "vaz2107tmv_torpedo_early":    {"simpleFunction":{"lowhighbeam_filament":0.49},                   "off":"vaz2107tmv_torpedo_early", "on":"vaz2107tmv_torpedo_early_on", "on_intense":"vaz2107tmv_torpedo_early_on",        "materialEmissiveScaling":{"on_max":0.49}},
+        },
+   "props": [
+      ["func",         "mesh",                  "idRef:", "idX:", "idY:", "baseRotation",           "rotation",                 "translation",        "min", "max", "offset", "multiplier"],
+      //needles
+      //needles
+      ["wheelspeed",  "2107tmv_speed_05", "f1l","f1r","c1l",          {"x":-61.923, "y":0, "z":180},     {"x":0, "y":0, "z":-5.43},  {"x":0, "y":0, "z":0}, 0,     180,     -23,   1],
+      ["fuel",         "2107tmv_fuel_05",  "f1l","f1r","c1l",          {"x":-60.007, "y":0, "z":180},    {"x":0, "y":0, "z":87},     {"x":0, "y":0, "z":0}, 0,     0.75,       -0.5,    1],
+      ["volts",        "2107tmv_acc_05", "f1l","f1r","c1l",          {"x":-66.079, "y":0, "z":180},    {"x":0, "y":0, "z":0},        {"x":0, "y":0, "z":0}, 0,     1,        0,       1],
+      ["watertemp",         "2107tmv_temp_05",  "f1l","f1r","c1l",       {"x":-118.185, "y":-180, "z":180}, {"x":0, "y":0, "z":-1.0},    {"x":0, "y":0, "z":0},   60, 120, 90, 1],
+
+      ["buttonhead_fade",   "2107tmv_05_button_headlights",  "dshl","dsh","c1l", {"x":-54.986, "y":0, "z":180}, {"x":-20.652, "y":0, "z":0}, {"x":0, "y":0, "z":0},         -1,    1,    0.0,  1],
+      ["buttonfog_fade",   "2107tmv_05_button_fog",  "dshl","dsh","c1l", {"x":-54.986, "y":0, "z":180}, {"x":-20.652, "y":0, "z":0}, {"x":0, "y":0, "z":0},         -1,    1,    0.0,  1],
+
+    ],
+},
+
+
+
+  "2107tmv_gauges_rpm_late": {
+      "information":{
+          "authors":"тимаев",
+          "name":"RPM Gauge",
+          "value":500,
+      },
+      "slotType" : "2107tmv_gauges_late",
+      "flexbodies": [
+          ["mesh", "[group]:", "nonFlexMaterials"],
+          ["2107tmv_gauges_rpm_late", ["2107tmv_dashboard"]],
+          {"deformGroup":""},
+    ],
+     "props": [
+        ["func",         "mesh",                  "idRef:", "idX:", "idY:", "baseRotation",           "rotation",                 "translation",        "min", "max", "offset", "multiplier"],
+        //needles
+        //needles
+        ["wheelspeed",  "2107tmv_needle_speedo_late", "f1l","f1r","c1l",          {"x":-85, "y":0, "z":180},     {"x":0, "y":0, "z":-5.43},  {"x":0, "y":0, "z":0}, 0,     180,     -25,   1],
+        ["fuel",         "2107tmv_needle_fuel_late",  "f1l","f1r","c1l",          {"x":-85, "y":0, "z":180},    {"x":0, "y":0, "z":-90},     {"x":0, "y":0, "z":0}, 0,     1,       -0.5,    1],
+        ["volts",        "2107tmv_needle_volts_late", "f1l","f1r","c1l",          {"x":-85, "y":0, "z":180},    {"x":0, "y":0, "z":0},        {"x":0, "y":0, "z":0}, 0,     1,        0,       1],
+        ["rpm",         "2107tmv_needle_tacho_late",  "f1l","f1r","c1l",          {"x":-85, "y":0, "z":180},     {"x":0, "y":0, "z":-0.0332}, {"x":0, "y":0, "z":0}, 0,     8000,  -4275,  1],
+        ["watertemp",         "2107tmv_needle_temp_late",  "f1l","f1r","c1l",       {"x":-85, "y":-180, "z":180}, {"x":0, "y":0, "z":-1.0},    {"x":0, "y":0, "z":0},   60, 120, 90, 1],
+
+      ],
+  },
+
+
+//////////////sport
+
+
+
+"2107tmv_gauges_sport": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Race\Sport\Drift Gauges",
+        "value":500,
+    },
+    "slotType" : "2107tmv_gauges_sport",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_gauges_sport", ["2107tmv_dashboard"]],
+        {"deformGroup":""},
+  ],
+   "props": [
+      ["func",         "mesh",                  "idRef:", "idX:", "idY:", "baseRotation",           "rotation",                 "translation",        "min", "max", "offset", "multiplier"],
+      //needles        2107tmv_needle_PSI_sport
+      //needles
+      ["wheelspeed",  "2107tmv_needle_speedo_sport", "f1l","f1r","c1l",          {"x":-73.602, "y":0, "z":180},     {"x":0, "y":0, "z":-5.43},  {"x":0, "y":0, "z":0}, 0,     180,     -25,   1],
+      ["fuel",         "2107tmv_needle_RPM2_sport",  "f1l","f1r","c1l",          {"x":-73.602, "y":0, "z":180},    {"x":0, "y":0, "z":-90},     {"x":0, "y":0, "z":0}, 0,     1,       -0.5,    1],
+      ["volts",        "2107tmv_needle_akum_sport", "f1l","f1r","c1l",          {"x":-73.602, "y":0, "z":180},    {"x":0, "y":0, "z":0},        {"x":0, "y":0, "z":0}, 0,     1,        0,       1],
+      ["rpm",         "2107tmv_needle_RPM_sport",  "f1l","f1r","c1l",          {"x":-73.602, "y":0, "z":180},     {"x":0, "y":0, "z":-0.0332}, {"x":0, "y":0, "z":0}, 0,     8000,  -4275,  1],
+      ["watertemp",         "2107tmv_needle_watertemp_sport",  "f1l","f1r","c1l",       {"x":-105.338, "y":-180, "z":180}, {"x":0, "y":0, "z":-1.0},    {"x":0, "y":0, "z":0},   0, 260, 0, 1],
+      ["oiltemp",         "2107tmv_needle_OILTEMP_sport",  "f1l","f1r","c1l",       {"x":-105.338, "y":-180, "z":180}, {"x":0, "y":0, "z":-1.0},    {"x":0, "y":0, "z":0},   60, 120, 90, 1],
+      ["rpm",         "2107tmv_needle_PSI_sport",  "f1l","f1r","c1l",          {"x":-73.602, "y":0, "z":180},     {"x":0, "y":0, "z":-0.0332}, {"x":0, "y":0, "z":0}, 0,     8000,  -1275,  1],
+
+    ],
+},
+
+
+
+
+
+
+
+
+
+
+///////////////prochee
+
+
+
+
+
+
+
+
+
+
+
+"2107tmv_boroda_05": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Beard 2105",
+        "value":50,
+    }
+    "slotType" : "2107tmv_boroda_05",
+	"slots": [
+        ["type", "default", "description"]
+			],
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_console_05", ["2107tmv_dashboard"]],
+         ["2107tmv_shelf", ["2107tmv_dashboard"]],
+		 ],
+},
+
+
+
+"2107tmv_boroda_07": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Beard 2107",
+        "value":50,
+    }
+    "slotType" : "2107tmv_boroda_07",
+	"slots": [
+        ["type", "default", "description"]
+			],
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_console_07", ["2107tmv_dashboard"]],
+         ["2107tmv_clocks", ["2107tmv_dashboard"]],
+         ["2107tmv_heater_05.001", ["2107tmv_dashboard"]],
+         ["2107tmv_shelf", ["2107tmv_dashboard"]],
+		 ],
+         "components": {
+        "electrics": {
+            "customValues": [
+                ["electricsName", "electricsFunction"],
+                ["buttonhead_fade","(electrics.lowhighbeam or 0)"],
+                ["buttonfog_fade","(electrics.fog or 0)"],
+            ]
+            "smoothers": [
+                ["electricsName", "smootherType", "params", "autoCenterRate"],
+                ["buttonhead_fade","temporal", [50]],
+                ["buttonfog_fade","temporal", [50]],
+            ]
+        }
+    },
+         "props": [
+        ["func",         "mesh",                  "idRef:", "idX:", "idY:", "baseRotation",           "rotation",                 "translation",        "min", "max", "offset", "multiplier"],
+        ["buttonhead_fade",   "2107tmv_07_button_headlights",  "fi2l","fi2r","fi3r", {"x":-64.986, "y":0, "z":0}, {"x":-20.652, "y":0, "z":0}, {"x":0, "y":0, "z":0},         -1,    1,    0.0,  1],
+        ["buttonfog_fade",   "2107tmv_07_button_fog",  "fi2l","fi2r","fi3r", {"x":-64.986, "y":0, "z":0}, {"x":-20.652, "y":0, "z":0}, {"x":0, "y":0, "z":0},         -1,    1,    0.0,  1],
+        //clock
+        ["clockh",    "2107tmv_hour",   "f1r","f1l","c1r", {"x":-70.3274, "y":0, "z":0}, {"x":0, "y":0, "z":-1},  {"x":0, "y":0, "z":0},         0,     360,  -360,  1],
+        ["clockmin",  "2107tmv_min", "f1r","f1l","c1r", {"x":-70.3274, "y":0, "z":0}, {"x":0, "y":0, "z":-1},  {"x":0, "y":0, "z":0},         0,     360,  -360,  1],
+    ],
+    "triggers":[
+        ["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
+        ["buttonhead", "", "fi2l","fi2r","fi3r", "box", {"x":0.0245, "y":0.0224, "z":0.0381}, {"x":5, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.6043, "y":-0.3939, "z":0.1454}, {"color": [0.0, 0.00, 0.00, 0]}],
+        ["buttonfog", "", "fi2l","fi2r","fi3r", "box", {"x":0.0245, "y":0.0224, "z":0.0381}, {"x":5, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.5691, "y":-0.3939, "z":0.1454}, {"color": [0.0, 0.00, 0.00, 0]}],
+    ],
+    "triggerEventLinks":[
+        ["triggerId:triggers", "action", "targetEventId:events"],
+        ["buttonhead", "action0", "lowhighbeam"],
+        ["buttonfog", "action0", "fog"],
+    ],
+    "events":[
+        ["id", "title", "desc"],
+        ["lowhighbeam", "", "", {"onDown"  :"electrics.toggle_lights()"}],
+        ["fog", "", "", {"onDown"  :"electrics.toggle_fog_lights(); if electrics.values.fog == 1 then sounds.playSoundOnceAtNode('event:>Vehicle>Interior>Indicator>BM1_V2_Clack', 385, 1.0) else sounds.playSoundOnceAtNode('event:>Vehicle>Interior>Indicator>BM1_V2_Click', 385, 1.0) end"}],
+    ],
+},
+
+
+
+"2107tmv_heater_05": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Heater 2105",
+        "value":50,
+    }
+    "slotType" : "2107tmv_heater_05",
+	"slots": [
+        ["type", "default", "description"]
+			],
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_heater_05", ["2107tmv_dashboard"]],
+		 ],
+},
+
+
+"2107tmv_heater_07": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Heater 2107",
+        "value":50,
+    }
+    "slotType" : "2107tmv_heater_07",
+	"slots": [
+        ["type", "default", "description"]
+			],
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_pechka_07", ["2107tmv_dashboard"]],
+		 ],
+},
+
+
+
+
+
+
+
+
+
+//////////v bardachok:
+
+"2107tmv_stvol_05": {
+    "information":{
+        "authors":"тимаев",
+        "name":"ПМ",
+        "value":50,
+    }
+    "slotType" : "2107tmv_bard_load",
+	"slots": [
+        ["type", "default", "description"]
+			],
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["2107tmv_makarov", ["2107tmv_dashboard"]],
+		 ],
+},
+
+
+
+
+
+//pedals
+"2107tmv_pedals_lhd_M": {
+    "information":{
+        "authors":"BeamNG",
+        "name":"Manual Pedals",
+        "value":150,
+    },
+    "slotType" : "2107tmv_pedals_lhd",
+  "components": {
+        "electrics": {
+            "customValues": [
+                ["electricsName", "electricsFunction"],
+                ["brake_smooth","(electrics.brake or 0)"],
+                ["throttle_smooth","(electrics.throttle or 0)"],
+                ["throttle_smooth2","(electrics.throttle or 0)"],
+            ]
+            "smoothers": [
+                ["electricsName", "smootherType", "params", "autoCenterRate"],
+                ["brake_smooth","temporal", [6]],
+                ["throttle_smooth","temporal", [3.5]],
+                ["throttle_smooth2","temporalNonLinear", [3.5]],
+            ]
+        }
+    }
+   "props": [
+       ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
+       //pedals
+       ["brake_smooth",        "2107tmv_brakepedal",   "f1r","f1l","c1r", {"x":20, "y":0, "z":0}, {"x":-20, "y":0, "z":0}, {"x":0, "y":0, "z":0},         0,     1,     0,    1, {"baseTranslationGlobal":{"x":0.296698, "y":-0.872827, "z":0.680358}}],
+       ["throttle_smooth",     "2107tmv_gaspedal",     "f1r","f1l","c1r", {"x":15, "y":0, "z":0}, {"x":-15, "y":0, "z":0}, {"x":0, "y":0, "z":0},         0,     1,     0,    1, {"baseTranslationGlobal":{"x":0.296698, "y":-0.872827, "z":0.680358}}],
+       ["clutch",       "2107tmv_clutchpedal",  "f1r","f1l","c1r", {"x":20, "y":0, "z":0}, {"x":-18, "y":0, "z":0}, {"x":0, "y":0, "z":0},         0,     1,     0,    1, {"baseTranslationGlobal":{"x":0.296698, "y":-0.872827, "z":0.680358}}],
+    ],
+},
+}

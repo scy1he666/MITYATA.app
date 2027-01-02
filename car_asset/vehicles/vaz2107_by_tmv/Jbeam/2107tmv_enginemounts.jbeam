@@ -1,0 +1,192 @@
+{
+"2107tmv_enginemounts": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Stock Engine Mounts",
+        "value":50,
+    },
+    "slotType" : "2107tmv_enginemounts",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["2107tmv_enginemounts", ["2107tmv_engine","2107tmv_subframe_F"]],
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+
+          //engine soft mount
+          {"optional":true},
+          {"deformLimitExpansion":""},
+
+          {"beamPrecompression":1, "beamType":"|BOUNDED", "beamLongBound":0, "beamShortBound":0},
+          {"beamSpring":76076,"beamDamp":8.6},
+          {"beamLimitSpring":1000,"beamLimitDamp":4},
+          {"beamDeform":25800,"beamStrength":25800},
+          {"dampCutoffHz":1},
+          {"boundZone":1},
+
+          {"breakGroup":"enginemount_R"},
+          ["e1r",  "f11rr"],
+          ["e1r",  "f10rr"],
+          ["e1r",  "c3r"],
+          ["e1r",  "f1r"],
+
+          ["e2r",  "f11rr"],
+          ["e2r",  "f10rr"],
+          ["e2r",  "c3r"],
+          ["e2r",  "f1r"],
+
+          {"breakGroup":"enginemount_L"},
+          ["e1l",  "f11ll"],
+          ["e1l",  "f10ll"],
+          ["e1l",  "c3l"],
+          ["e1l",  "f1l"],
+
+          ["e2l",  "f11ll"],
+          ["e2l",  "f10ll"],
+          ["e2l",  "c3l"],
+          ["e2l",  "f1l"],
+          //transmission mount
+          {"beamSpring":284240, "beamDamp":2322},
+          {"beamLimitSpring":1001000, "beamLimitDamp":500},
+          {"beamDeform":17200, "beamStrength":137600},
+          {"boundZone":0.13},
+
+          {"breakGroup":"transmissionmount"},
+          ["tra1", "f7r"],
+          ["tra1", "f7l"],
+          ["tra1", "f2r"],
+          ["tra1", "f2l"],
+          {"boundZone":""},
+          {"breakGroup":""},
+
+          //damper
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamDeform":12900,"beamStrength":51600},
+          {"beamSpring":34276,"beamDamp":86},
+          ["e4l",  "f17rr"],
+          ["e3l",  "f17rr"],
+          ["e4r",  "f17ll"],
+          ["e3r",  "f17ll"],
+          {"dampCutoffHz":""},
+          {"optional":false},
+
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"2107tmv_enginemounts_heavy": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Heavy Duty Engine Mounts",
+        "value":220,
+    },
+    "slotType" : "2107tmv_enginemounts",
+    "beams": [
+          ["id1:", "id2:"],
+
+          //engine soft mounts
+          {"breakGroupType":0},
+          {"optional":true},
+          {"deformLimitExpansion":""},
+          {"beamPrecompression":1, "beamType":"|BOUNDED", "beamLongBound":0, "beamShortBound":0},
+          {"beamSpring":251636,"beamDamp":860},
+          {"beamLimitSpring":1001000,"beamLimitDamp":500},
+          {"beamDeform":25800,"beamStrength":94600},
+          {"dampCutoffHz":500},
+          {"boundZone":0.02},
+
+          {"breakGroup":"enginemount_R"},
+          ["em1r", "f11rr"],
+          ["em1r", "f10rr"],
+          ["em1r", "c3r"],
+          ["em1r", "f1r"],
+
+          {"breakGroup":"enginemount_L"},
+          ["em1l", "f11ll"],
+          ["em1l", "f10ll"],
+          ["em1l", "c3l"],
+          ["em1l", "f1l"],
+
+          //transmission mount
+          {"beamSpring":117040, "beamDamp":2322},
+          {"beamLimitSpring":1001000, "beamLimitDamp":500},
+          {"beamDeform":34400, "beamStrength":163400},
+          {"boundZone":0.03},
+
+          {"breakGroup":"transmissionmount"},
+          ["tra1", "f7r"],
+          ["tra1", "f7l"],
+          ["tra1", "f2r"],
+          ["tra1", "f2l"],
+          {"boundZone":""},
+          {"breakGroup":""},
+
+          //damper
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamDeform":12900,"beamStrength":51600},
+          {"beamSpring":42636,"beamDamp":860},
+          ["e4l",  "f17rr"],
+          ["e3l",  "f17rr"],
+          ["e4r",  "f17ll"],
+          ["e3r",  "f17ll"],
+          {"dampCutoffHz":""},
+          {"optional":false},
+
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"2107tmv_enginemounts_ultra": {
+    "information":{
+        "authors":"тимаев",
+        "name":"Ultra Heavy Duty Engine Mounts",
+        "value":500,
+    },
+    "slotType" : "2107tmv_enginemounts",
+    "beams": [
+          ["id1:", "id2:"],
+
+          //engine solid mounts
+          {"optional":true},
+          {"deformLimitExpansion":""},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":3344836,"beamDamp":172},
+          {"beamDeform":43000,"beamStrength":129000},
+          {"dampCutoffHz":500},
+
+          {"breakGroup":"enginemount_R"},
+          ["em1r", "f11rr"],
+          ["em1r", "f10rr"],
+          ["em1r", "c3r"],
+          ["em1r", "f1r"],
+
+          {"breakGroup":"enginemount_L"},
+          ["em1l", "f11ll"],
+          ["em1l", "f10ll"],
+          ["em1l", "c3l"],
+          ["em1l", "f1l"],
+
+          //transmission mount
+          {"beamSpring":2508836,"beamDamp":172},
+          {"beamDeform":60200, "beamStrength":215000},
+
+          {"breakGroup":"transmissionmount"},
+          ["tra1", "f7r"],
+          ["tra1", "f7l"],
+          ["tra1", "f2r"],
+          ["tra1", "f2l"],
+          {"boundZone":""},
+          {"breakGroup":""},
+
+          //damper
+          {"beamDeform":12900,"beamStrength":51600},
+          {"beamSpring":42636,"beamDamp":860},
+          ["e4l",  "f17rr"],
+          ["e3l",  "f17rr"],
+          ["e4r",  "f17ll"],
+          ["e3r",  "f17ll"],
+          {"dampCutoffHz":""},
+          {"optional":false},
+
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+}
