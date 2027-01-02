@@ -5,6 +5,10 @@ signal action_requested(action: String)
 const RED := UiTokens.DANGER
 const RIGHT_W := 400.0
 const CARD_FILL := UiTokens.GLASS_PRIMARY
+## Hot pink neon of the garage reference (NFS-style), plus the near-black panel.
+const PINK := Color("#ff2e63")
+const PANEL_DARK := Color("#0b0e13")
+const TILE_DARK := Color("#151a21")
 const ROWS := [
 	["play", "На трассу", ""],
 	["garage", "Гараж", "Выбор машины и тюнинг"],
@@ -212,22 +216,56 @@ func _hit_button(point: Vector2) -> int:
 
 
 func _carousel_y() -> float:
-	return area.y - 190.0
+	return area.y - 208.0
+
+
+func _tab_rect(which: String) -> Rect2:
+	return Rect2(24.0 if which == "tab_cars" else 182.0, 24.0, 150.0, 40.0)
+
+
+## Bottom hint/action strip: key cap plus label, spread across the left of the screen.
+const BAR_CHIPS := [
+	["ЛКМ", "Вращать", ""],
+	["← →", "Машины", ""],
+	["ENTER", "Выбрать", "play"],
+	["T", "Тюнинг", "tune"],
+	["ESC", "Назад", "back"],
+]
+
+
+func _bar_layout() -> Dictionary:
+	var out := {}
+	var x := 24.0
+	for i in BAR_CHIPS.size():
+		var chip: Array = BAR_CHIPS[i]
+		var key: String = chip[2] if chip[2] != "" else "hint%d" % i
+		var kw := heavy.get_string_size(chip[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 22.0
+		var lw := heavy.get_string_size(chip[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+		out[key] = Rect2(x, area.y - 38.0, kw + 12.0 + lw, 26.0)
+		x += kw + 12.0 + lw + 36.0
+	return out
 
 
 func _garage_buttons() -> Dictionary:
-	var cy := _carousel_y()
-	var x0 := area.x - RIGHT_W
+	var top := _carousel_y()
 	var buttons := {
-		"previous": Rect2(64, cy - 64, 40, 40),
-		"next": Rect2(112, cy - 64, 40, 40),
-		"back": Rect2(x0 + 32, area.y - 86, 100, 50),
-		"tune": Rect2(x0 + 140, area.y - 86, 100, 50),
-		"play": Rect2(x0 + 248, area.y - 86, 120, 50),
+		"tab_cars": _tab_rect("tab_cars"),
+		"tab_parts": _tab_rect("tab_parts"),
+		"previous": Rect2(24, top - 44, 34, 34),
+		"next": Rect2(64, top - 44, 34, 34),
 	}
 	for i in _roster.size():
-		buttons["pick:%d" % i] = Rect2(64 + i * 196, cy, 180, 112)
+		buttons["pick:%d" % i] = _card_rect(i)
+	for key in _bar_layout():
+		buttons[key] = _bar_layout()[key]
 	return buttons
+
+
+func _card_rect(i: int) -> Rect2:
+	const W := 188.0
+	const H := 152.0
+	const GAP := 12.0
+	return Rect2(24.0 + i * (W + GAP), area.y - 216.0, W, H)
 
 
 func _garage_hit(point: Vector2) -> String:
@@ -292,7 +330,9 @@ func _click(point: Vector2) -> void:
 					"previous": _adjust(-1)
 					"next": _adjust(1)
 					"back": _back()
-					"tune":
+					"tab_cars":
+						pass
+					"tab_parts", "tune":
 						_play("confirm")
 						action_requested.emit("tune")
 					"play": _activate()
@@ -380,14 +420,14 @@ func _draw() -> void:
 	if not _spec:
 		return
 	begin()
-	_header()
-	if _tab == "main":
-		_main()
-	elif in_garage():
-		if not keyboard_locked:
-			_garage_panel(_tab_anim)
+	if in_garage() and not keyboard_locked:
+		_garage_panel(_tab_anim)
 	else:
-		_tab_overlay()
+		_header()
+		if _tab == "main":
+			_main()
+		else:
+			_tab_overlay()
 	_footer()
 
 
@@ -495,8 +535,6 @@ func _car_card() -> void:
 func _footer() -> void:
 	if _tab=="main":
 		text("↑   ↓    Выбор      ·      ←   →    Сменить карту",LEFT,area.y-64,16,MUTED,heavy)
-	if in_garage():
-		text("ЛКМ   /   Вращать машину", (area.x - RIGHT_W) * 0.5, area.y - 40.0, 16, WHITE, heavy, HORIZONTAL_ALIGNMENT_CENTER)
 	text("MITYATA  ·  v0.2", area.x - LEFT, area.y - 34.0, 12, Color(MUTED, 0.85), heavy, HORIZONTAL_ALIGNMENT_RIGHT)
 
 
@@ -514,9 +552,25 @@ func _tab_overlay() -> void:
 
 func _garage_panel(a: float) -> void:
 	var buttons := _garage_buttons()
+	_garage_tabs(a)
 	_garage_info(a)
 	_garage_carousel(_ease(a), buttons)
-	_garage_actions(a, buttons)
+	_garage_bar(_ease(a))
+
+
+## Top-left CARS/PARTS tabs, like the reference garage. PARTS opens the tuning panel.
+func _garage_tabs(a: float) -> void:
+	keycap("LB", 24.0, 32.0, 34.0)
+	var cars := _tab_rect("tab_cars")
+	var parts := _tab_rect("tab_parts")
+	var cars_hot: bool = _hot == "tab_cars"
+	card(cars, Color(PINK, a).lightened(0.1 if cars_hot else 0.0), 8.0)
+	text("МАШИНЫ", cars.get_center().x, cars.get_center().y + 6.0, 15, Color(WHITE, a), heavy, HORIZONTAL_ALIGNMENT_CENTER)
+	var hot: bool = _hot == "tab_parts"
+	card(parts, Color(TILE_DARK, 0.92 * a).lightened(0.1 if hot else 0.0), 8.0)
+	rounded_outline(parts, 8.0, Color(1, 1, 1, 0.14 * a))
+	text("ЗАПЧАСТИ", parts.get_center().x, parts.get_center().y + 6.0, 15, Color(WHITE, a), heavy, HORIZONTAL_ALIGNMENT_CENTER)
+	keycap("RB", 340.0, 32.0, 34.0)
 
 
 func _garage_info(a: float) -> void:
@@ -524,29 +578,35 @@ func _garage_info(a: float) -> void:
 	var x0 := area.x - RIGHT_W
 	var lx := x0 + 32.0
 	var w := RIGHT_W - 64.0
-	draw_rect(Rect2(x0, 0.0, RIGHT_W, area.y), Color(INK, 0.9 * a))
-	draw_rect(Rect2(x0, 0.0, 1.0, area.y), Color(HAIRLINE, HAIRLINE.a * a))
+	draw_rect(Rect2(x0, 0.0, RIGHT_W, area.y), Color(PANEL_DARK, 0.95 * a))
+	draw_rect(Rect2(x0, 0.0, 1.0, area.y), Color(PINK, 0.55 * a))
 	logo(Vector2(lx, 38.0), 1.0)
-	text(_spec.brand.to_upper(), lx, 112.0, 14, Color(MUTED, k), heavy)
-	text(_spec.title, lx, 164.0, 34, Color(WHITE, k), racing)
-	text(_spec.body_style.to_upper(), lx, 194.0, 14, Color(AMBER, k), heavy)
-	card(Rect2(lx, 212.0, w, 38.0), Color(AMBER, k), 10.0)
-	text("ВЫБРАННАЯ МАШИНА", lx + w * 0.5, 237.0, 15, Color(INK, k), heavy, HORIZONTAL_ALIGNMENT_CENTER)
+	text(_spec.brand.to_upper(), lx + w * 0.5, 108.0, 15, Color(WHITE, k), heavy, HORIZONTAL_ALIGNMENT_CENTER)
+	# Installed status bar with a check mark, like the reference.
+	var bar := Rect2(lx, 124.0, w, 38.0)
+	card(bar, Color(PINK, k), 8.0)
+	text("УСТАНОВЛЕНА", lx + 16.0, bar.get_center().y + 5.0, 14, Color(WHITE, k), heavy)
+	var cc := Vector2(bar.end.x - 24.0, bar.get_center().y)
+	draw_polyline(PackedVector2Array([cc + Vector2(-6, 0), cc + Vector2(-2, 5), cc + Vector2(7, -6)]), Color(WHITE, k), 3.0, true)
+	text(_spec.title, lx, 212.0, 34, Color(WHITE, k), racing)
+	text(_spec.body_style.to_upper(), lx, 240.0, 13, Color(MUTED, k), heavy)
 	var fields: Array = []
 	if _spec.horsepower > 0:
-		fields.append(["power", "МОЩНОСТЬ", "%d Л.С." % _spec.horsepower])
-	fields.append(["torque", "ПИКОВЫЙ МОМЕНТ", "%d Н·М" % _spec.peak_torque()])
-	fields.append(["mass", "МАССА", "%d КГ" % _spec.mass_kg])
+		fields.append(["power", "МОЩНОСТЬ", "%d" % _spec.horsepower, "Л.С.", 300])
+	fields.append(["torque", "ПИКОВЫЙ МОМЕНТ", "%d" % _spec.peak_torque(), "Н·М", 450])
+	fields.append(["mass", "МАССА", "%d" % _spec.mass_kg, "КГ", 2000])
 	var y := 276.0
 	for field in fields:
 		text(field[1], lx, y + 14.0, 13, Color(MUTED, k), heavy)
-		text(field[2], lx + w, y + 16.0, 18, Color(WHITE, k), heavy, HORIZONTAL_ALIGNMENT_RIGHT)
-		draw_rect(Rect2(lx, y + 28.0, w, 4.0), Color(HAIRLINE, HAIRLINE.a * k))
+		text(field[3], lx + w, y + 15.0, 12, Color(MUTED, k), heavy, HORIZONTAL_ALIGNMENT_RIGHT)
+		text(field[2], lx + w - 36.0, y + 17.0, 20, Color(WHITE, k), heavy, HORIZONTAL_ALIGNMENT_RIGHT)
+		draw_rect(Rect2(lx, y + 28.0, w, 4.0), Color(1, 1, 1, 0.12 * k))
 		var fill: float = _bars.get(field[0], 0.0)
 		if fill > 0.01:
-			card(Rect2(lx, y + 28.0, w * fill, 4.0), Color(AMBER, k), 2.0)
-		y += 54.0
-	y += 10.0
+			card(Rect2(lx, y + 28.0, w * fill, 4.0), Color(PINK, k), 2.0)
+		text("/ %d" % int(field[4]), lx + w, y + 46.0, 11, Color(MUTED, 0.8 * k), heavy, HORIZONTAL_ALIGNMENT_RIGHT)
+		y += 62.0
+	y += 8.0
 	var tiles: Array = []
 	if _spec.top_speed_kmh > 0:
 		tiles.append(["СКОРОСТЬ", "%d КМ/Ч" % _spec.top_speed_kmh])
@@ -558,9 +618,9 @@ func _garage_info(a: float) -> void:
 		var tw: float = (w - 8.0 * (tiles.size() - 1)) / float(tiles.size())
 		for i in tiles.size():
 			var tx := lx + i * (tw + 8.0)
-			card(Rect2(tx, y, tw, 62.0), Color(CARD_FILL, 0.9 * k), 10.0)
+			card(Rect2(tx, y, tw, 62.0), Color(TILE_DARK, 0.9 * k), 10.0)
 			text(tiles[i][0], tx + 12.0, y + 22.0, 11, Color(MUTED, k), heavy)
-			text(tiles[i][1], tx + 12.0, y + 48.0, 17, Color(WHITE, k), heavy)
+			text(tiles[i][1], tx + 12.0, y + 48.0, 17, Color(PINK, k), heavy)
 		y += 78.0
 	if _spec.description != "":
 		for line in _wrap(_spec.description, w, 15).slice(0, 5):
@@ -584,55 +644,71 @@ func _wrap(value: String, width: float, px: int) -> Array:
 
 
 func _garage_carousel(a: float, buttons: Dictionary) -> void:
-	var cy := _carousel_y()
+	var top := _carousel_y()
 	for key in ["previous", "next"]:
 		var rect: Rect2 = buttons[key]
 		var hot: bool = _hot == key
-		card(rect, Color(CARD_FILL, a).lightened(0.18 if hot else 0.0), 10.0)
+		card(rect, Color(CARD_FILL, a).lightened(0.18 if hot else 0.0), 8.0)
 		var c := rect.get_center()
 		var dx := 5.0 if key == "previous" else -5.0
-		draw_polyline(PackedVector2Array([c + Vector2(dx, -8), c - Vector2(dx, 0), c + Vector2(dx, 8)]), Color(WHITE, a), 2.5, true)
-	text("%02d / %02d" % [_index + 1, _count], 170.0, cy - 38.0, 20, Color(AMBER, a), heavy)
+		draw_polyline(PackedVector2Array([c + Vector2(dx, -7), c - Vector2(dx, 0), c + Vector2(dx, 7)]), Color(WHITE, a), 2.5, true)
+	text("%02d / %02d" % [_index + 1, _count], 112.0, top - 18.0, 18, Color(AMBER, a), heavy)
+	var limit := area.x - RIGHT_W - 16.0
 	for i in _roster.size():
 		var rect: Rect2 = buttons["pick:%d" % i]
+		if rect.end.x > limit:
+			break
 		var selected: bool = i == _index
 		var hot: bool = _hot == "pick:%d" % i
-		var fill := Color(CARD_FILL, 0.92 * a)
+		var fill := Color(TILE_DARK, 0.94 * a)
 		if hot:
-			fill = fill.lightened(0.1)
-		card(rect, fill, 14.0)
+			fill = fill.lightened(0.08)
+		card(rect, fill, 10.0)
+		# Picture fills the card above the name band.
+		var pic := Rect2(rect.position + Vector2(1.5, 1.5), rect.size - Vector2(3.0, 37.0))
 		if i < roster_art.size() and roster_art[i] is Texture2D:
-			_card_art(rect.grow(-1.0), roster_art[i], a)
+			_card_art(pic, roster_art[i], a)
+		# Name band along the bottom, like the reference cards.
+		var band := Rect2(rect.position.x + 1.5, rect.end.y - 35.5, rect.size.x - 3.0, 34.0)
+		rounded(band, 8.0, Color(INK, 0.9 * a))
+		text(_roster[i], band.position.x + 10.0, band.get_center().y + 6.0, 14, Color(WHITE, a), heavy)
+		# Owned badge over the picture, bottom left.
+		var badge := Rect2(rect.position.x + 8.0, band.position.y - 26.0, 84.0, 20.0)
+		rounded(badge, 4.0, Color(INK, 0.78 * a))
+		text("В НАЛИЧИИ", badge.get_center().x, badge.get_center().y + 5.0, 10, Color(WHITE, a), heavy, HORIZONTAL_ALIGNMENT_CENTER)
 		if selected:
-			rounded_outline(rect, 14.0, Color(AMBER, a))
-		text("%02d" % (i + 1), rect.position.x + 14.0, rect.position.y + 24.0, 13, Color(AMBER if selected else MUTED, a), heavy)
-		text(_roster[i], rect.position.x + 14.0, rect.end.y - 22.0, 16, Color(WHITE, a), heavy)
+			rounded_outline(rect, 10.0, Color(PINK, a))
+			var chip := Rect2(rect.position.x + 8.0, rect.position.y + 8.0, 24.0, 24.0)
+			rounded(chip, 4.0, Color(PINK, a))
+			var cc := chip.get_center()
+			draw_polyline(PackedVector2Array([cc + Vector2(-5, 0), cc + Vector2(-1, 4), cc + Vector2(6, -5)]), Color(WHITE, a), 2.5, true)
 
 
-## Fills the card with the car picture, cropped to cover, with a dark band under the name.
+## Fills the card with the car picture, cropped to cover.
 func _card_art(rect: Rect2, tex: Texture2D, a: float) -> void:
 	var size := tex.get_size()
 	var scale_factor := maxf(rect.size.x / size.x, rect.size.y / size.y)
 	var src_size := rect.size / scale_factor
 	draw_texture_rect_region(tex, rect, Rect2((size - src_size) * 0.5, src_size), Color(1, 1, 1, a))
-	var clear := Color(CARD_FILL, 0.0)
-	var dark := Color(CARD_FILL, 0.95 * a)
-	var top := rect.end.y - 50.0
-	draw_polygon(PackedVector2Array([Vector2(rect.position.x, top), Vector2(rect.end.x, top), rect.end, Vector2(rect.position.x, rect.end.y)]),
-		PackedColorArray([clear, clear, dark, dark]))
 
 
-func _garage_actions(a: float, buttons: Dictionary) -> void:
-	for key in ["back", "tune", "play"]:
-		var rect: Rect2 = buttons[key]
-		var primary: bool = key == "play"
-		var fill := Color(AMBER, a) if primary else Color(CARD_FILL, a)
-		if _hot == key:
-			fill = fill.lightened(0.18)
-		card(rect, fill, 12.0)
-		var tint := Color(INK, a) if primary else Color(WHITE, a)
-		var label := "ВЫБРАТЬ" if primary else ("ТЮНИНГ" if key == "tune" else "НАЗАД")
-		text(label, rect.get_center().x, rect.get_center().y + 6.0, 17, tint, heavy, HORIZONTAL_ALIGNMENT_CENTER)
+## Bottom strip: key hints on the left, actions (ВЫБРАТЬ / ТЮНИНГ / НАЗАД) as clickable chips.
+func _garage_bar(a: float) -> void:
+	var x0 := area.x - RIGHT_W
+	draw_rect(Rect2(0.0, area.y - 52.0, x0, 52.0), Color(INK, 0.8 * a))
+	draw_rect(Rect2(0.0, area.y - 52.0, x0, 1.0), Color(HAIRLINE, HAIRLINE.a * a))
+	var bar := _bar_layout()
+	for i in BAR_CHIPS.size():
+		var chip: Array = BAR_CHIPS[i]
+		var key: String = chip[2] if chip[2] != "" else "hint%d" % i
+		var rect: Rect2 = bar[key]
+		var hot: bool = _hot == key
+		var kw := rect.size.x - heavy.get_string_size(chip[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x - 12.0
+		var cap := Rect2(rect.position.x, rect.position.y, kw, 26.0)
+		rounded(cap, 7.0, Color(0.04, 0.05, 0.07, 0.7 * a))
+		rounded_outline(cap, 7.0, Color((PINK if hot else Color(1, 1, 1)), (0.85 if hot else 0.4) * a))
+		text(chip[0], cap.get_center().x, cap.get_center().y + 5.0, 13, Color(WHITE, a), heavy, HORIZONTAL_ALIGNMENT_CENTER)
+		text(chip[1], rect.position.x + kw + 12.0, rect.position.y + 18.0, 14, Color(WHITE if hot or key != "" else MUTED, a), heavy)
 
 
 func _settings_panel(a: float) -> void:

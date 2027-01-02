@@ -24,13 +24,15 @@ var _rubber: StandardMaterial3D
 var _rim: StandardMaterial3D
 var _oil: StandardMaterial3D
 var _lamp: StandardMaterial3D
+var _neon: StandardMaterial3D
 
 
 func _ready() -> void:
 	if DisplayServer.get_name() == "headless":
 		return
-	_concrete = _pbr("concrete", Color.WHITE, 0.92, 0.0, 4.0)
-	_wall = _pbr("plaster", Color.WHITE, 0.85, 0.0, 4.0)
+	# Dark, moody shell so the pink neon reads like the garage reference.
+	_concrete = _pbr("concrete", Color(0.52, 0.55, 0.6), 0.92, 0.0, 4.0)
+	_wall = _pbr("plaster", Color(0.4, 0.42, 0.48), 0.85, 0.0, 4.0)
 	_skirting = _pbr("steel", Color(0.55, 0.66, 0.9), 0.6, 0.3, 2.0)
 	_steel = _pbr("steel", Color.WHITE, 0.55, 0.5, 2.0)
 	_paint_red = _material(Color("b3262e"), 0.45, 0.2)
@@ -44,12 +46,17 @@ func _ready() -> void:
 	_lamp = _material(Color.WHITE, 0.4)
 	_lamp.emission_enabled = true
 	_lamp.emission = Color("fff4e0")
-	_lamp.emission_energy_multiplier = 2.2
+	_lamp.emission_energy_multiplier = 1.6
+	_neon = _material(Color("20030c"), 0.4)
+	_neon.emission_enabled = true
+	_neon.emission = Color("ff2e63")
+	_neon.emission_energy_multiplier = 3.2
 
 	_build_shell()
 	_build_contact_shadow()
 	_build_floor_lines()
 	_build_props()
+	_build_neon()
 	_build_lights()
 
 
@@ -206,8 +213,29 @@ func _build_props() -> void:
 	# Red oil drum near the front-left corner.
 	_cylinder(0.3, 0.9, Vector3(-6.2, 0.45, 40.5), _paint_red)
 
-	# Orange sign board above the back wall.
-	_box(Vector3(3.2, 0.5, 0.05), Vector3(0.0, 4.6, BACK - 0.2), _paint_yellow)
+	# Pink neon sign board above the back wall, like the reference banners.
+	_box(Vector3(3.2, 0.5, 0.05), Vector3(0.0, 4.6, BACK - 0.2), _neon)
+
+
+## Pink neon strips along the walls, matching the garage reference lighting.
+func _build_neon() -> void:
+	var depth := BACK - FRONT
+	var mid_z := (BACK + FRONT) * 0.5
+	var mid_x := (LEFT + RIGHT) * 0.5
+	# Side wall strips.
+	_box(Vector3(0.06, 0.14, depth * 0.82), Vector3(LEFT + 0.32, 3.4, mid_z), _neon)
+	_box(Vector3(0.06, 0.14, depth * 0.82), Vector3(RIGHT - 0.32, 3.4, mid_z), _neon)
+	# Back wall strip under the sign.
+	_box(Vector3((RIGHT - LEFT) * 0.7, 0.14, 0.06), Vector3(mid_x, 3.7, BACK - 0.32), _neon)
+	# Real pink light so the glow lands on the concrete.
+	for light_at in [Vector3(LEFT + 1.2, 3.2, 42.0), Vector3(RIGHT - 1.2, 3.2, 42.0), Vector3(mid_x, 3.4, BACK - 1.2)]:
+		var light := OmniLight3D.new()
+		light.position = light_at
+		light.light_color = Color("ff2e63")
+		light.light_energy = 0.45
+		light.omni_range = 9.0
+		light.shadow_enabled = false
+		add_child(light)
 
 
 func _build_lights() -> void:
@@ -219,7 +247,7 @@ func _build_lights() -> void:
 		var light := OmniLight3D.new()
 		light.position = Vector3(spot.x, 5.2, spot.z)
 		light.light_color = Color("fff1dd")
-		light.light_energy = 0.9
+		light.light_energy = 0.55
 		light.omni_range = 12.0
 		light.shadow_enabled = false
 		add_child(light)
@@ -227,7 +255,7 @@ func _build_lights() -> void:
 	var over_car := OmniLight3D.new()
 	over_car.position = Vector3(0.0, 4.2, CENTER.z)
 	over_car.light_color = Color("fff8ee")
-	over_car.light_energy = 0.7
+	over_car.light_energy = 0.45
 	over_car.omni_range = 10.0
 	over_car.shadow_enabled = false
 	add_child(over_car)
