@@ -66,16 +66,16 @@ func _ready() -> void:
 
 ## Smoothly moves the marker to a new rpm. Use from code: torque.animate_rpm(6000.0).
 func animate_rpm(target: float, duration: float = 0.3) -> void:
-	var tw := create_tween()
-	tw.tween_property(self, "rpm", clampf(target, idle_rpm, redline_rpm), duration) \
-		.set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
+	var goal := clampf(target, idle_rpm, redline_rpm)
+	UiTween.replace(self, &"rpm", func(tw: Tween) -> void:
+		tw.tween_property(self, "rpm", goal, duration).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT))
 
 
 ## Smoothly changes torque_mult. Use from code: torque.animate_mult(1.2).
 func animate_mult(target: float, duration: float = 0.4) -> void:
-	var tw := create_tween()
-	tw.tween_property(self, "torque_mult", maxf(target, 0.0), duration) \
-		.set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	var goal := maxf(target, 0.0)
+	UiTween.replace(self, &"torque_mult", func(tw: Tween) -> void:
+		tw.tween_property(self, "torque_mult", goal, duration).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT))
 
 
 func _font(f: Font) -> Font:

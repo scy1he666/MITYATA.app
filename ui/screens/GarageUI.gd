@@ -346,10 +346,10 @@ func _set_gauge(i: int, cur: float, max_value: float, stock: float, unit: String
 	var label := _arc_values[i]
 	var fmt := "%d/%d " + unit
 	if animated:
-		var tw := create_tween()
-		tw.tween_method(func(v: float) -> void: label.text = fmt % [roundi(v), roundi(max_value)],
-			float(roundi(float(label.get_meta("shown", cur)))), cur, 0.6) \
-			.set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+		var start := float(label.get_meta("shown", cur))
+		UiTween.replace(self, StringName("gauge_%d" % i), func(tw: Tween) -> void:
+			tw.tween_method(func(v: float) -> void: label.text = fmt % [roundi(v), roundi(max_value)],
+				start, cur, 0.6).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT))
 		label.set_meta("shown", cur)
 	else:
 		label.text = fmt % [roundi(cur), roundi(max_value)]
