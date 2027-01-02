@@ -6,7 +6,7 @@ const CATALOG := "res://resources/vehicles/"
 
 var cars := {}
 var ids: Array[String] = []
-var selected := "s1"
+var selected := "lada"
 var _path: String
 var _config := ConfigFile.new()
 var _read_error := OK
@@ -27,16 +27,16 @@ func _init(path := PATH) -> void:
 		cars[id] = spec
 		ids.append(id)
 	ids.sort()
-	if ids.has("s1"):
-		ids.erase("s1")
-		ids.push_front("s1")
+	if ids.has("lada"):
+		ids.erase("lada")
+		ids.push_front("lada")
 	if ids.is_empty():
 		push_error("В гараже нет доступных машин")
 		return
 	_read_error = _config.load(_path)
 	if _read_error != OK:
 		_config.clear()
-	var last := str(_config.get_value("garage", "car", "s1"))
+	var last := str(_config.get_value("garage", "car", "lada"))
 	selected = last if cars.has(last) else ids[0]
 
 func select(id: String) -> bool:

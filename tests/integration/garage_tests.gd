@@ -6,7 +6,7 @@ const Tuning = preload("res://scripts/vehicle/tuning.gd")
 const Menu = preload("res://scenes/menu.tscn")
 const Game = preload("res://scenes/main.tscn")
 const Track = preload("res://scenes/world/test_ground.tscn")
-const Car = preload("res://scenes/vehicles/mityata_s1.tscn")
+const Car = preload("res://scenes/vehicles/player_car.tscn")
 
 var path := "user://garage_test_%d_%d.cfg" % [OS.get_process_id(), Time.get_ticks_usec()]
 var verify: Callable
@@ -14,8 +14,8 @@ var verify: Callable
 func run(check: Callable) -> void:
 	verify = check
 	var settings := Settings.new(path)
-	verify.call(settings.ids.has("s1") and settings.ids.has("lada") and settings.ids.has("lada_2106") and settings.ids.has("toyota_mark2"), "All bundled cars")
-	verify.call(settings.selected == "s1" and not settings.select("unknown"), "Default and unknown car")
+	verify.call(settings.ids == ["lada"], "Only the LADA 2107 is bundled")
+	verify.call(settings.selected == "lada" and not settings.select("unknown"), "Default and unknown car")
 	_test_specs(settings)
 	_test_storage(settings)
 	_test_menu()
@@ -66,15 +66,14 @@ func _test_specs(settings: Settings) -> void:
 		verify.call(not t.dirty() and t.spec.torque_nm == original, "Undo restores torque")
 
 func _test_storage(settings: Settings) -> void:
-	settings.select("s1")
+	settings.select("lada")
 	var t := Tuning.new(settings)
 	t.edit(0, 115)
 	t.edit(0, 110)
 	t.edit(t.index_of("steering"), 65)
-	verify.call(t.spec.peak_torque() == 462 and t.save(), "Non-compounding torque and save S1")
-	settings.select("lada")
+	verify.call(is_equal_approx(t.spec.peak_torque(), 132.0) and t.save(), "Non-compounding torque and save Lada")
 	var l := Tuning.new(settings)
-	verify.call(l.spec.peak_torque() == 120 and l.spec.max_lock_deg == 52, "Independent Lada defaults")
+	verify.call(is_equal_approx(l.spec.peak_torque(), 132.0) and l.spec.max_lock_deg == 65, "Saved Lada values reload")
 	l.edit(1, 4.52)
 	l.edit(l.index_of("grip_r"), 80)
 	verify.call(l.save(), "Save Lada")
@@ -91,9 +90,8 @@ func _test_storage(settings: Settings) -> void:
 	verify.call(is_equal_approx(limits.values["ride"], limits.rows[limits.index_of("ride")].lo)
 		and is_equal_approx(limits.values["gear_0"], limits.rows[limits.index_of("gear_0")].lo), "Limit values survive reload")
 	verify.call(restored.reset_factory() and Settings.new(path).load_tuning().is_empty(), "Persistent factory reset")
-	reloaded.select("s1")
-	var s1 := Tuning.new(Settings.new(path))
-	verify.call(s1.spec.peak_torque() == 462 and s1.spec.max_lock_deg == 65, "Reset kept S1 saved values")
+	var factory_again := Tuning.new(Settings.new(path))
+	verify.call(is_equal_approx(factory_again.spec.peak_torque(), 120.0) and factory_again.spec.max_lock_deg == 52, "Reset returns Lada to factory")
 	reloaded.save_tuning("lada", {"steering": -7, "torque": "bad", "mass_kg": 4000, "grip_r": 96})
 	reloaded.select("lada")
 	var safe := Tuning.new(Settings.new(path))
@@ -101,7 +99,7 @@ func _test_storage(settings: Settings) -> void:
 		and is_equal_approx(safe.spec.tire_grip.y, 0.96), "Reject invalid settings and unknown keys")
 	safe.reset_factory()
 	reloaded = Settings.new(path)
-	reloaded.select("s1")
+	reloaded.select("lada")
 	var unavailable := Settings.new("user://missing_%d/garage.cfg" % Time.get_ticks_usec())
 	var unsaved := Tuning.new(unavailable)
 	unsaved.edit(0, 107)
@@ -121,7 +119,7 @@ func _test_menu() -> void:
 	var menu = Menu.instantiate()
 	menu.settings_path = path
 	add_child(menu)
-	verify.call(menu.ui._spec.peak_torque() == 462, "Menu shows saved torque")
+	verify.call(is_equal_approx(menu.ui._spec.peak_torque(), 132.0), "Menu shows saved torque")
 	_key(KEY_RIGHT)
 	verify.call(Maps.selected()==1,"Select Winter Drift without a mouse")
 	_key(KEY_LEFT)
@@ -133,7 +131,7 @@ func _test_menu() -> void:
 	_key(KEY_T)
 	_key(KEY_RIGHT)
 	_key(KEY_D)
-	verify.call(menu.tuning.setup.dirty() and menu.settings.selected=="s1","Tuning captures input")
+	verify.call(menu.tuning.setup.dirty() and menu.settings.selected=="lada","Tuning captures input")
 	_key(KEY_ESCAPE)
 	verify.call(menu.tuning._closing_dirty and menu.ui.keyboard_locked,"Prompt on dirty close")
 	_key(KEY_ESCAPE)
@@ -150,7 +148,7 @@ func _test_menu() -> void:
 	verify.call(previous.get_ref()==null,"Switching releases preview settings")
 	verify.call(menu.settings.selected == menu.settings.ids.back(), "Previous wraps")
 	_key(KEY_RIGHT)
-	verify.call(menu.settings.selected == "s1", "Next wraps")
+	verify.call(menu.settings.selected == "lada", "Next wraps")
 	for i in menu.settings.ids.find("lada"):
 		_key(KEY_D)
 	verify.call(menu.model.name == "Lada" and menu.ui._spec.title == "LADA 2107"

@@ -39,7 +39,7 @@ func _rest() -> void:
 	print("Rest 60s: load %.1f N, front %.2f%%, displacement %.5f m" % [total, 100.0 * front / total, car.position.length()])
 	verify.call(car.position.length() < 0.02 and car.linear_velocity.length() < 0.02, "Stable at rest 60s")
 	verify.call(absf(total - 14224.5) < 70.0, "Curb weight")
-	verify.call(absf(front / total - 0.52) < 0.004, "Front weight")
+	verify.call(absf(front / total - 0.53) < 0.004, "Front weight")
 	verify.call(car.wheels[0].compression > 0.08 and car.wheels[0].compression < 0.11, "Ride height")
 
 func _braking() -> void:

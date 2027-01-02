@@ -18,8 +18,8 @@ const Tuning = preload("res://scripts/vehicle/tuning.gd")
 @export var use_garage := false
 var settings_path := Settings.PATH
 var tuning: Tuning
-var car_id := "s1"
-@export var spec: Spec = load("res://resources/vehicles/s1.tres")
+var car_id := "lada"
+@export var spec: Spec = load("res://resources/vehicles/lada.tres")
 var wheels: Array[Wheel] = []
 var drivetrain: Drivetrain
 var steering := Steering.new()

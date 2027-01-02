@@ -11,8 +11,8 @@ const Surfaces = preload("res://scripts/world/surface_manager.gd")
 const DT := 1.0 / 120.0
 
 func run(check: Callable) -> void:
-	var spec: Spec = load("res://resources/vehicles/s1.tres")
-	check.call(spec.validation_error().is_empty(), "S1 config")
+	var spec: Spec = load("res://resources/vehicles/lada.tres")
+	check.call(spec.validation_error().is_empty(), "LADA config")
 	var invalid := Spec.new()
 	invalid.wheel_radius = 0.0
 	check.call(not invalid.validation_error().is_empty(), "Reject zero radius")
@@ -22,7 +22,7 @@ func run(check: Callable) -> void:
 	for axle in 2:
 		var compression := spec.static_sag(axle)
 		var force := Suspension.spring_force(spec, axle, compression, 0)
-		var target := (0.52 if axle == 0 else 0.48) * 1450 * 9.81 / 2
+		var target := (0.53 if axle == 0 else 0.47) * 1050 * 9.81 / 2
 		check.call(absf(force - target) < 0.1, "Static spring load %d" % axle)
 		check.call(Suspension.spring_force(spec, axle, compression, 0.2) > force, "Compression %d" % axle)
 		check.call(Suspension.spring_force(spec, axle, compression, -0.2) < force, "Rebound %d" % axle)
