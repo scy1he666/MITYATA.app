@@ -33,6 +33,7 @@ func _ready() -> void:
 	ui.action_requested.connect(_on_action)
 	tuning = TuningPanel.new()
 	tuning.in_garage = true
+	tuning.available = true
 	tuning.hide()
 	tuning.expansion_changed.connect(_tuning_visibility)
 	$UI.add_child(tuning)

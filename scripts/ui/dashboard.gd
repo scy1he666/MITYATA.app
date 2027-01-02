@@ -17,6 +17,8 @@ var _toast_animation: Tween
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 10
+	# Setup is only offered in the garage, not during a run.
+	tuning.available = false
 	for panel in [_cockpit, _instruments, _score, _telemetry, _notice, tuning, _menu]:
 		add_child(panel)
 	_menu.hide()

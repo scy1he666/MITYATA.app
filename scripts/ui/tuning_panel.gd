@@ -17,6 +17,8 @@ const DARK := Color("#23354a")
 const GREEN := Color("#82e9bc")
 
 var in_garage := false
+## The garage turns this on. On the track the panel stays hidden and ignores input.
+var available := false
 var _closing_dirty := false
 var _open := 1.0
 var setup: Tuning
@@ -40,6 +42,8 @@ func bind(tuning: Tuning) -> void:
 	queue_redraw()
 
 func toggle() -> void:
+	if not available:
+		return
 	if expanded and in_garage and setup.dirty():
 		_closing_dirty = true
 		_confirm = false
@@ -209,7 +213,7 @@ func _keyboard(event: InputEventKey) -> bool:
 	return true
 
 func _input(event: InputEvent) -> void:
-	if not is_visible_in_tree() or not setup:
+	if not available or not is_visible_in_tree() or not setup:
 		return
 	if event is InputEventKey and expanded and event.pressed:
 		if (not event.echo or event.physical_keycode in [KEY_LEFT, KEY_RIGHT]) and _keyboard(event):
@@ -255,7 +259,7 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _draw() -> void:
-	if not setup:
+	if not setup or not available:
 		return
 	begin()
 	origin(_corner())
