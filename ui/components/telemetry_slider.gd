@@ -13,7 +13,8 @@ const TEXT_PRIMARY := Color("#F2F5F8")
 const NOTCHES := 20
 const FILL_STEPS := 48
 const TRACK_PAD := 14.0
-const READOUT_W := 72.0
+## Width reserved on the right for the numeric readout.
+@export var readout_width: float = 72.0
 const THUMB_SKEW := 3.0
 
 @export var label: String = "":
@@ -40,6 +41,8 @@ const THUMB_SKEW := 3.0
 		queue_redraw()
 @export var font_label: Font
 @export var font_value: Font
+## Optional text formatter for the readout: Callable(value: float) -> String.
+var format_value: Callable
 
 var glow_t: float = 0.0:
 	set(v):
@@ -90,7 +93,7 @@ func _track_x0() -> float:
 
 
 func _track_x1() -> float:
-	return maxf(size.x - READOUT_W, _track_x0() + 1.0)
+	return maxf(size.x - readout_width, _track_x0() + 1.0)
 
 
 func _set_user_value(v: float) -> void:
@@ -181,6 +184,6 @@ func _draw() -> void:
 	if has_focus():
 		draw_rect(Rect2(Vector2.ZERO, size), Color(ACCENT, 0.5), false, 1.0)
 
-	var readout := "%.2f" % value
+	var readout := str(format_value.call(value)) if format_value.is_valid() else "%.2f" % value
 	draw_string(_font(font_value), Vector2(x1 + 12.0, y + 6.0), readout, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 18,
 		TEXT_PRIMARY)

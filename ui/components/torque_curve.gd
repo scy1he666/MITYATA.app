@@ -44,6 +44,18 @@ const CURVE_K := 1.4
 		queue_redraw()
 @export var font_label: Font
 @export var font_value: Font
+## Caption above the plot.
+@export var caption: String = "КРУТЯЩИЙ МОМЕНТ, Н·м"
+## Fixed vertical ceiling in N·m. 0 = automatic from peak_torque.
+@export var y_max_override: float = 0.0
+
+## Optional curve source: Callable(rpm: float) -> float in N·m. When valid it replaces the built-in parabola.
+var curve_fn: Callable
+
+
+func set_curve_fn(fn: Callable) -> void:
+	curve_fn = fn
+	queue_redraw()
 
 
 func _ready() -> void:
@@ -72,6 +84,8 @@ func _font(f: Font) -> Font:
 
 ## Torque in N·m at a given rpm, with torque_mult applied.
 func torque_at(r: float) -> float:
+	if curve_fn.is_valid():
+		return float(curve_fn.call(r))
 	var x := (r - peak_rpm) / (redline_rpm - idle_rpm)
 	var shape := maxf(0.0, 1.0 - CURVE_K * x * x)
 	return peak_torque * shape * torque_mult
@@ -84,7 +98,7 @@ func _draw() -> void:
 	var py1 := size.y - PLOT_BOTTOM
 	if px1 <= px0 or py1 <= py0:
 		return
-	var y_max := peak_torque * 1.25
+	var y_max := y_max_override if y_max_override > 0.0 else peak_torque * 1.25
 
 	# Horizontal grid.
 	for i in range(1, 4):
@@ -119,7 +133,7 @@ func _draw() -> void:
 	draw_circle(Vector2(mx, my), 4.0, ACCENT)
 
 	# Labels.
-	draw_string(_font(font_label), Vector2(px0, 16.0), "КРУТЯЩИЙ МОМЕНТ, Н·м", HORIZONTAL_ALIGNMENT_LEFT, -1.0,
+	draw_string(_font(font_label), Vector2(px0, 16.0), caption, HORIZONTAL_ALIGNMENT_LEFT, -1.0,
 		12, TEXT_SECONDARY)
 	draw_string(_font(font_value), Vector2(px1 - 120.0, 18.0), "%d Н·м" % roundi(torque_at(rpm)),
 		HORIZONTAL_ALIGNMENT_RIGHT, 120.0, 18, TEXT_PRIMARY)
