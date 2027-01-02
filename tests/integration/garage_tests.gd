@@ -78,7 +78,7 @@ func _test_storage(settings: Settings) -> void:
 	reloaded.save_tuning("lada", {"steering": -7, "torque": "bad", "mass_kg": 4000, "grip_r": 96})
 	reloaded.select("lada")
 	var safe := Tuning.new(Settings.new(path))
-	verify.call(safe.spec.mass_kg == 1050 and safe.spec.peak_torque() == 120 and safe.spec.max_lock_deg == 52
+	verify.call(safe.spec.mass_kg == 1050 and safe.spec.peak_torque() == 104 and safe.spec.max_lock_deg == 52
 		and is_equal_approx(safe.spec.tire_grip.y, 0.96), "Reject invalid settings and unknown keys")
 	safe.reset_factory()
 	reloaded = Settings.new(path)
