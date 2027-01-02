@@ -282,7 +282,11 @@ func _draw() -> void:
 		card(rect, DARK if active or rect.has_point(_hover) else UiTokens.GLASS_PRIMARY, 12.0)
 		if active:
 			card(Rect2(rect.position.x + 14, rect.end.y - 3, rect.size.x - 28, 3), AMBER, 1.5)
-		text(Tuning.TABS[i], rect.get_center().x, 97, 13, WHITE if active else MUTED, heavy, HORIZONTAL_ALIGNMENT_CENTER)
+		# Long captions shrink until they fit inside their tab.
+		var px := 13
+		while px > 10 and heavy.get_string_size(Tuning.TABS[i], HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > rect.size.x - 10.0:
+			px -= 1
+		text(Tuning.TABS[i], rect.get_center().x, 97, px, WHITE if active else MUTED, heavy, HORIZONTAL_ALIGNMENT_CENTER)
 	for i in _count():
 		_draw_slider(i)
 	_draw_actions()

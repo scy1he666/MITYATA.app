@@ -51,6 +51,8 @@ var selection_error := false
 var _sound_on := true
 var _parallax := true
 var _panel_origin := Vector2.ZERO
+# Space on the left taken by the open tuning panel; the settings card moves right of it.
+var left_inset := 0.0
 var _panel_size := Vector2.ZERO
 var _click_player: AudioStreamPlayer
 var _hover_stream: AudioStreamWAV
@@ -544,6 +546,8 @@ func _tab_overlay() -> void:
 	draw_rect(Rect2(0, 0, area.x, area.y), Color(UiTokens.SCRIM, UiTokens.SCRIM.a * e))
 	_panel_size = Vector2(640, 400)
 	_panel_origin = ((area - _panel_size) * 0.5).round()
+	_panel_origin.x = maxf(_panel_origin.x, left_inset)
+	_panel_origin.x = minf(_panel_origin.x, area.x - _panel_size.x - 16.0)
 	_panel_origin.x += (1.0 - e) * 24.0
 	card(Rect2(_panel_origin, _panel_size), Color(INK, 0.97 * e), 20.0)
 	card(Rect2(_panel_origin.x + 20, _panel_origin.y, _panel_size.x - 40, 4), Color(AMBER, e), 2.0)

@@ -113,6 +113,7 @@ func _process(delta: float) -> void:
 		_mouse = _mouse.lerp(target.clamp(-Vector2.ONE,Vector2.ONE),1.0-exp(-delta*11.0))
 	_garage = lerpf(_garage, float(ui.in_garage()), 1.0 - exp(-delta * 10.0))
 	_tuning_mix = lerpf(_tuning_mix, float(tuning.expanded), 1.0 - exp(-delta * 8.0))
+	ui.left_inset = _tuning_mix * (64.0 + tuning.SIZE.x + 16.0)
 	if not ui.in_garage():
 		_dragging = false
 		_orbit = 0.0
