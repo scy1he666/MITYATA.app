@@ -26,6 +26,8 @@ var _roster: Array = []
 ## Extra orbit while switching cars, so the turntable swings into the next model.
 var _turn := 0.0
 var _car_base_y := 0.0
+## 1 while the tuning panel covers the left side; the car moves into the free middle strip.
+var _tuning_mix := 0.0
 
 
 func _ready() -> void:
@@ -110,6 +112,7 @@ func _process(delta: float) -> void:
 		var target := (mouse / view - Vector2(0.5, 0.5)) * 2.0
 		_mouse = _mouse.lerp(target.clamp(-Vector2.ONE,Vector2.ONE),1.0-exp(-delta*11.0))
 	_garage = lerpf(_garage, float(ui.in_garage()), 1.0 - exp(-delta * 10.0))
+	_tuning_mix = lerpf(_tuning_mix, float(tuning.expanded), 1.0 - exp(-delta * 8.0))
 	if not ui.in_garage():
 		_dragging = false
 		_orbit = 0.0
@@ -133,7 +136,7 @@ func _update_camera() -> void:
 	camera.position = p + back*radius + Vector3.UP*lift
 	var right := Vector3(back.z,0,-back.x)
 	# In the garage the car faces the lens and sits left of centre, clear of the right-hand panel.
-	var aim := lerpf(-1.72, 1.2, _garage)
+	var aim := lerpf(-1.72, lerpf(1.2, -0.5, _tuning_mix), _garage)
 	camera.look_at(p + right*aim + Vector3.UP*lerpf(0.69,0.78,_garage))
 
 func _on_action(action: String) -> void:
