@@ -8,8 +8,9 @@ const GLASS_PRIMARY := Color("#182838")
 const GLASS_SECONDARY := Color("#26394A")
 const TEXT_PRIMARY := Color("#F2F6FA")
 const TEXT_SECONDARY := Color("#9EADBC")
-const ACCENT := Color("#A7D5FF")
-const ACTIVE := Color("#D5E9FF")
+# Main accent is the garage neon pink; every accent in the UI (selection, focus, primary buttons) uses it.
+const ACCENT := Color("#ff2e63")
+const ACTIVE := Color("#ff6c8c")
 
 # Status colours kept for warnings and dangerous actions only.
 const DANGER := Color("#ff5848")
