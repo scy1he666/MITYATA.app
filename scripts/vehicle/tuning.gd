@@ -9,6 +9,8 @@ const DriftScore = preload("res://scripts/effects/drift_score.gd")
 const TABS := ["Двигатель", "Передачи", "Подвеска", "Шины и тормоза", "Очки"]
 ## Rows with this prefix belong to the shared drift score balance, not the car.
 const SCORE_PREFIX := "score_"
+## Allowed float error when a saved value is read back against its limits.
+const ROUND_SLACK := 1e-6
 
 var factory: Spec
 var spec: Spec
@@ -78,8 +80,11 @@ func _init(settings: Settings) -> void:
 	for row in rows:
 		var source: Dictionary = score_overrides if row.key.begins_with(SCORE_PREFIX) else overrides
 		var value = source.get(row.key, row.base)
-		if (value is float or value is int) and is_finite(value) and value >= row.lo and value <= row.hi:
-			values[row.key] = float(value)
+		# Bounds such as 0.7 × gear ratio are not round numbers. Saved text can lose their last digits,
+		# so a value at the limit is pulled back inside instead of being thrown away.
+		var slack := ROUND_SLACK * maxf(1.0, absf(row.hi))
+		if (value is float or value is int) and is_finite(value) and value >= row.lo - slack and value <= row.hi + slack:
+			values[row.key] = clampf(float(value), row.lo, row.hi)
 		else:
 			values[row.key] = row.base
 	saved = values.duplicate()
