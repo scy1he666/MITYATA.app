@@ -1,7 +1,7 @@
 extends Camera3D
 
 const Vehicle = preload("res://scripts/vehicle/vehicle_controller.gd")
-const NAMES := ["Дрифт", "Погоня", "Капот", "Свободная"]
+const NAMES := ["Дрифт", "Погоня", "Капот", "Свободная", "Салон"]
 var mode := 0
 var car: Vehicle
 var yaw := 0.0
@@ -44,7 +44,7 @@ func cycle(direction := 1) -> String:
 	mode = posmod(mode + direction, NAMES.size())
 	# Cut directly to the bonnet. A world-space blend would fly through the
 	# cabin. Exterior cameras interpolate in an arc about the moving car.
-	_transition = 1.0 if previous==2 or mode==2 else 0.0
+	_transition = 1.0 if previous==2 or mode==2 or previous==4 or mode==4 else 0.0
 	_from_pose = global_transform
 	_from_pose.origin -= car.global_position
 	_from_fov = fov
@@ -52,7 +52,7 @@ func cycle(direction := 1) -> String:
 		orbit_yaw = yaw
 		pan = Vector3.ZERO
 	else:
-		if previous == 2 or previous == 3:
+		if previous == 2 or previous == 3 or previous == 4:
 			yaw = atan2(car.global_transform.basis.z.x,car.global_transform.basis.z.z)
 			height = car.global_position.y
 		intro = 0.0
@@ -79,7 +79,7 @@ func _process(delta: float) -> void:
 
 func _update(dt: float) -> void:
 	_target(dt)
-	if mode==2:
+	if mode==2 or mode==4:
 		return
 	var anchor := car.global_position+Vector3.UP*0.68
 	if _transition<1.0:
@@ -112,6 +112,11 @@ func _target(dt: float) -> void:
 	if mode == 2:
 		fov = 70.0
 		global_transform = pose * Transform3D(Basis(Vector3.RIGHT, -0.055), Vector3(0, 1.05, -0.91))
+		return
+	if mode == 4:
+		# Driver's eye. The outer shell is single-sided, so from inside only the cabin is drawn.
+		fov = 70.0
+		global_transform = pose * Transform3D(Basis.IDENTITY, car.spec.eye_offset)
 		return
 	if mode == 3:
 		fov = 54.0
