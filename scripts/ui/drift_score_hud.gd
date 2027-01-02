@@ -1,13 +1,19 @@
 extends "res://scripts/ui/hud_canvas.gd"
-## Drift score readout: the open chain and combo under the top centre, the run
-## total and the map record in the top-right corner, and a short "+N" flash
-## when a chain is banked.
+## Drift score readout. The run total and the map record sit in the top-right
+## corner, the open chain and its combo under the top centre. Both are drawn
+## without a backdrop. Numbers count up toward the real values, and the total
+## pulses when a chain is banked.
 
 const DriftScore = preload("res://scripts/effects/drift_score.gd")
 
-const TOTALS_SIZE := Vector2(196, 64)
-const CHAIN_HEIGHT := 78.0
+## Totals block moved 30% of the logical screen height down from the top edge.
+const TOTALS_TOP := 16.0 + 0.3 * 810.0
+const CHAIN_TOP := 16.0
 const FLASH_TIME := 1.4
+const PULSE_TIME := 0.5
+## Higher is faster. Numbers close 95% of the gap in about 0.4 s.
+const EASE_RATE := 7.0
+const SHADOW := Color(0.0, 0.0, 0.0, 0.55)
 
 var _chain := -1
 var _combo := -1.0
@@ -16,6 +22,9 @@ var _best := -1
 var _active := false
 var _flash := 0.0
 var _flash_text := ""
+var _pulse := 0.0
+var _shown_total := 0.0
+var _shown_chain := 0.0
 
 
 func refresh(snapshot: Dictionary) -> void:
@@ -28,8 +37,10 @@ func refresh(snapshot: Dictionary) -> void:
 	if _total >= 0 and total > _total:
 		_flash = FLASH_TIME
 		_flash_text = "+" + DriftScore.format(total - _total)
-	if chain == _chain and is_equal_approx(combo, _combo) and total == _total and best == _best and active == _active and _flash <= 0.0:
-		return
+		_pulse = PULSE_TIME
+	if _total < 0:
+		_shown_total = total
+		_shown_chain = chain
 	_chain = chain
 	_combo = combo
 	_total = total
@@ -39,9 +50,21 @@ func refresh(snapshot: Dictionary) -> void:
 
 
 func _process(dt: float) -> void:
-	if _flash > 0.0:
-		_flash = maxf(0.0, _flash - dt)
+	if _total < 0:
+		return
+	_shown_total = _ease(_shown_total, _total, dt)
+	_shown_chain = _ease(_shown_chain, _chain, dt)
+	_flash = maxf(0.0, _flash - dt)
+	_pulse = maxf(0.0, _pulse - dt)
+	if not is_equal_approx(_shown_total, _total) or not is_equal_approx(_shown_chain, _chain) or _flash > 0.0 or _pulse > 0.0:
 		queue_redraw()
+
+
+## Moves `current` toward `target` and snaps once the gap is under half a point.
+static func _ease(current: float, target: float, dt: float) -> float:
+	if absf(target - current) < 0.5:
+		return target
+	return lerpf(current, target, 1.0 - exp(-EASE_RATE * dt))
 
 
 func _draw() -> void:
@@ -53,24 +76,27 @@ func _draw() -> void:
 	if _active and _chain >= 1:
 		_draw_chain()
 	elif _flash > 0.0:
-		origin(Vector2(area.x * 0.5, 16.0))
-		text(_flash_text, 0.0, 34.0, 28, Color(AMBER, _flash / FLASH_TIME), heavy, HORIZONTAL_ALIGNMENT_CENTER)
+		origin(Vector2(area.x * 0.5, CHAIN_TOP))
+		_label(_flash_text, 0.0, 34.0, 28, Color(AMBER, _flash / FLASH_TIME), heavy, HORIZONTAL_ALIGNMENT_CENTER)
 	origin(Vector2.ZERO)
 
 
 func _draw_totals() -> void:
-	origin(Vector2(area.x - TOTALS_SIZE.x - 24.0, 16.0))
-	card(Rect2(Vector2.ZERO, TOTALS_SIZE), PANEL, 12.0)
-	text("ОЧКИ", 16.0, 22.0, 12, MUTED, heavy)
-	text(DriftScore.format(_total), 16.0, 48.0, 22, WHITE, heavy)
-	text("РЕКОРД", 110.0, 22.0, 12, MUTED, heavy)
-	text(DriftScore.format(_best), 110.0, 48.0, 18, AMBER, heavy)
+	origin(Vector2(area.x - 24.0, TOTALS_TOP))
+	# The total grows by up to 6 px right after a bank and settles back.
+	var size := 22 + roundi(6.0 * _pulse / PULSE_TIME)
+	_label("ОЧКИ", 0.0, 14.0, 12, MUTED, heavy, HORIZONTAL_ALIGNMENT_RIGHT)
+	_label(DriftScore.format(roundi(_shown_total)), 0.0, 40.0, size, WHITE, heavy, HORIZONTAL_ALIGNMENT_RIGHT)
+	_label("РЕКОРД  " + DriftScore.format(_best), 0.0, 64.0, 14, AMBER, heavy, HORIZONTAL_ALIGNMENT_RIGHT)
 
 
 func _draw_chain() -> void:
-	origin(Vector2(area.x * 0.5, 16.0))
-	var label := "ДРИФТ   ·   x%.1f" % _combo
-	var width := heavy.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 44.0
-	card(Rect2(-width * 0.5, 0.0, width, CHAIN_HEIGHT), PANEL, 12.0)
-	text(label, 0.0, 22.0, 16, AMBER, heavy, HORIZONTAL_ALIGNMENT_CENTER)
-	text("+" + DriftScore.format(_chain), 0.0, 60.0, 34, WHITE, racing, HORIZONTAL_ALIGNMENT_CENTER)
+	origin(Vector2(area.x * 0.5, CHAIN_TOP))
+	_label("ДРИФТ   ·   x%.1f" % _combo, 0.0, 22.0, 16, AMBER, heavy, HORIZONTAL_ALIGNMENT_CENTER)
+	_label("+" + DriftScore.format(roundi(_shown_chain)), 0.0, 60.0, 34, WHITE, racing, HORIZONTAL_ALIGNMENT_CENTER)
+
+
+## Text with a soft dark shadow instead of a backdrop, so it stays readable on snow.
+func _label(value: String, x: float, y: float, px: int, color: Color, face: Font, align: HorizontalAlignment) -> void:
+	text(value, x + 1.5, y + 1.5, px, SHADOW, face, align)
+	text(value, x, y, px, color, face, align)
