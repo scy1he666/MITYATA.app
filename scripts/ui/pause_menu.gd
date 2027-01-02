@@ -4,7 +4,7 @@ signal action_requested(action: String)
 
 const MENU_SIZE := Vector2(1020, 690)
 const MENU_KEYS := ["car", "surface_id", "surface", "profile", "manual", "camera", "markings", "bumps", "winter"]
-const DANGER := Color("#ff5848")
+const DANGER := UiTokens.DANGER
 const ROW_TOP := 104.0
 const ROW_PITCH := 44.0
 const HEADER_H := 30.0
@@ -215,7 +215,7 @@ func _draw() -> void:
 	begin()
 	var e := 1.0 - pow(1.0 - _open_t, 3.0)
 	_panel_pos = ((area - MENU_SIZE) * 0.5).round() + Vector2(0, 24.0 * (1.0 - e))
-	draw_rect(Rect2(Vector2.ZERO, area), Color(0.01, 0.03, 0.06, 0.49 * e))
+	draw_rect(Rect2(Vector2.ZERO, area), Color(UiTokens.SCRIM, UiTokens.SCRIM.a * e * 0.9))
 	origin(_panel_pos)
 	rounded(Rect2(Vector2.ZERO, MENU_SIZE), 22.0, Color(INK, 0.98))
 	draw_rect(Rect2(517, 33, 1, MENU_SIZE.y - 66), HAIRLINE)
@@ -227,7 +227,7 @@ func _draw() -> void:
 			text(GROUP_TITLES[ROWS[i][2]], 38, rect.position.y - 12.0, 13, MUTED, heavy)
 		var focus := i == _selected
 		var tint := INK if focus else WHITE
-		rounded(rect, 12.0, AMBER if focus else Color(0.1, 0.16, 0.23, 0.85))
+		rounded(rect, 12.0, AMBER if focus else Color(UiTokens.GLASS_SECONDARY, UiTokens.SURFACE_ALPHA_MID))
 		var y := rect.position.y + 25.0
 		var value := _value(ROWS[i][0])
 		if data.winter and ROWS[i][0]=="bumps":
@@ -254,8 +254,8 @@ func _draw() -> void:
 
 
 func _draw_dialog() -> void:
-	draw_rect(Rect2(Vector2.ZERO, MENU_SIZE), Color(0.01, 0.03, 0.06, 0.62))
-	rounded(DIALOG_RECT, 20.0, Color(0.06, 0.10, 0.16, 1.0))
+	draw_rect(Rect2(Vector2.ZERO, MENU_SIZE), UiTokens.SCRIM)
+	rounded(DIALOG_RECT, 20.0, Color(UiTokens.GLASS_PRIMARY, 1.0))
 	var d: Dictionary = DIALOGS[_dialog]
 	text(d.title, 220, 282, 24, WHITE, heavy)
 	text(d.body, 220, 318, 16, MUTED)
@@ -264,7 +264,7 @@ func _draw_dialog() -> void:
 
 
 func _dialog_button(rect: Rect2, label: String, focus: bool, danger: bool) -> void:
-	var fill := Color(0.1, 0.16, 0.23, 0.85)
+	var fill := Color(UiTokens.GLASS_SECONDARY, UiTokens.SURFACE_ALPHA_MID)
 	if focus:
 		fill = DANGER if danger else AMBER
 	rounded(rect, rect.size.y * 0.5, fill)

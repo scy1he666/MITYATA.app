@@ -53,7 +53,7 @@ func _draw() -> void:
 		return
 	begin()
 	# Soft vignette keeps the readouts legible on snow or in the free camera.
-	var dark := Color(0.018, 0.041, 0.085, 0.82)
+	var dark := Color(0.018, 0.041, 0.085, 0.82)  # kept: matches the instrument cluster
 	var clear := Color(dark, 0.0)
 	draw_polygon(PackedVector2Array([
 		Vector2(0, area.y - 215), Vector2(area.x, area.y - 215), area, Vector2(0, area.y)

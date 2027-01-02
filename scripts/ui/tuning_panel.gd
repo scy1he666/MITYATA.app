@@ -12,9 +12,9 @@ const CLOSE := Rect2(370, 10, 52, 50)
 const SAVE := Rect2(22, 596, 218, 48)
 const UNDO := Rect2(250, 596, 160, 48)
 const RESET := Rect2(22, 650, 388, 40)
-const RED := Color("#ff806d")
-const DARK := Color("#23354a")
-const GREEN := Color("#82e9bc")
+const RED := UiTokens.DANGER_SOFT
+const DARK := UiTokens.GLASS_SECONDARY
+const GREEN := UiTokens.SUCCESS
 
 var in_garage := false
 ## The garage turns this on. On the track the panel stays hidden and ignores input.
@@ -279,7 +279,7 @@ func _draw() -> void:
 	for i in Tuning.TABS.size():
 		var rect := _tab_rect(i)
 		var active := tab == i
-		card(rect, DARK if active or rect.has_point(_hover) else Color("#142336"), 12.0)
+		card(rect, DARK if active or rect.has_point(_hover) else UiTokens.GLASS_PRIMARY, 12.0)
 		if active:
 			card(Rect2(rect.position.x + 14, rect.end.y - 3, rect.size.x - 28, 3), AMBER, 1.5)
 		text(Tuning.TABS[i], rect.get_center().x, 97, 13, WHITE if active else MUTED, heavy, HORIZONTAL_ALIGNMENT_CENTER)

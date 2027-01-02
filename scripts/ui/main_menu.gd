@@ -2,9 +2,9 @@ extends "res://scripts/ui/hud_canvas.gd"
 
 signal action_requested(action: String)
 
-const RED := Color("#ff5848")
+const RED := UiTokens.DANGER
 const RIGHT_W := 400.0
-const CARD_FILL := Color("#142336")
+const CARD_FILL := UiTokens.GLASS_PRIMARY
 const ROWS := [
 	["play", "На трассу", ""],
 	["garage", "Гараж", "Выбор машины и тюнинг"],
@@ -487,7 +487,7 @@ func _footer() -> void:
 func _tab_overlay() -> void:
 	var a := _tab_anim
 	var e := _ease(a)
-	draw_rect(Rect2(0, 0, area.x, area.y), Color(0.01, 0.03, 0.06, 0.55 * e))
+	draw_rect(Rect2(0, 0, area.x, area.y), Color(UiTokens.SCRIM, UiTokens.SCRIM.a * e))
 	_panel_size = Vector2(640, 400)
 	_panel_origin = ((area - _panel_size) * 0.5).round()
 	_panel_origin.x += (1.0 - e) * 24.0
@@ -627,7 +627,7 @@ func _settings_panel(a: float) -> void:
 	for i in SETTINGS.size() + 1:
 		var rect := _setting_rect(i)
 		var focus := i == _setting_sel
-		var bg := Color(0.1, 0.16, 0.23, 0.85 * a).lerp(Color(AMBER, 0.94 * a), 1.0 if focus else 0.0)
+		var bg := Color(UiTokens.GLASS_SECONDARY, UiTokens.SURFACE_ALPHA_MID * a).lerp(Color(AMBER, 0.94 * a), 1.0 if focus else 0.0)
 		wedge(rect.position.x, rect.position.y, rect.size.x, rect.size.y, 12.0, bg)
 		var tint := Color(WHITE, a).lerp(Color(INK, a), 1.0 if focus else 0.0)
 		if i < SETTINGS.size():

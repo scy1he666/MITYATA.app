@@ -1,6 +1,6 @@
 extends "res://scripts/ui/hud_canvas.gd"
 
-const REDLINE := Color("#ff5848")
+const REDLINE := Color("#ff5848")  # kept: redline is a warning colour
 const SCALE_MAX := 8000.0
 var _red_zone := 7000.0
 const START_DEG := 140.0

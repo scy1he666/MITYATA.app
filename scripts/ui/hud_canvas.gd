@@ -1,11 +1,13 @@
 extends Control
 
-const AMBER := Color("#ffbc32")
-const WHITE := Color("#f8fbff")
-const MUTED := Color("#bbcad9")
-const INK := Color("#0c1726")
-const PANEL := Color(0.034, 0.070, 0.121, 0.92)
-const HAIRLINE := Color(0.75, 0.85, 1.0, 0.2)
+const UiTokens := preload("res://scripts/ui/glass/ui_tokens.gd")
+# Names below are kept for the screens; their values come from the shared tokens.
+const AMBER := UiTokens.ACCENT      # accent (was amber)
+const WHITE := UiTokens.TEXT_PRIMARY
+const MUTED := UiTokens.TEXT_SECONDARY
+const INK := UiTokens.BACKGROUND
+const PANEL := Color(UiTokens.GLASS_PRIMARY, UiTokens.SURFACE_ALPHA_HIGH)
+const HAIRLINE := UiTokens.HAIRLINE
 
 var data: Dictionary
 var area: Vector2
@@ -58,7 +60,11 @@ func rounded(rect: Rect2, radius: float, color: Color) -> void:
 
 # Card: rounded rectangle whose radius never exceeds half of its shorter side.
 func card(rect: Rect2, color: Color, radius: float = 12.0) -> void:
-	rounded(rect, minf(radius, minf(rect.size.x, rect.size.y) * 0.5), color)
+	var r := minf(radius, minf(rect.size.x, rect.size.y) * 0.5)
+	rounded(rect, r, color)
+	# Thin light edge makes the surface read as glass rather than a flat block.
+	# The edge fades with the fill, so a card that is fading in or out never shows a bare outline.
+	rounded_outline(rect, r, Color(HAIRLINE, HAIRLINE.a * color.a))
 
 
 func wedge(x: float, y: float, w: float, h: float, _rake: float, color: Color) -> void:
