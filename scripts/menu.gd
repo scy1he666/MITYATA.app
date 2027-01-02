@@ -164,6 +164,10 @@ func _on_action(action: String) -> void:
 			else:
 				ui.selection_error = true
 		"play":
+			# The garage applies tuning live, so unsaved edits must be written before the track loads them.
+			if tuning.setup.dirty() and not tuning.setup.save():
+				ui.selection_error = true
+				return
 			_leaving = true
 			get_tree().change_scene_to_file(GAME_SCENE)
 		"exit":
