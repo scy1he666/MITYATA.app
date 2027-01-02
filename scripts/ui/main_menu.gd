@@ -52,7 +52,11 @@ var _sound_on := true
 var _parallax := true
 var _panel_origin := Vector2.ZERO
 # Space on the left taken by the open tuning panel; the settings card moves right of it.
-var left_inset := 0.0
+var left_inset := 0.0:
+	set(value):
+		if value != left_inset:
+			left_inset = value
+			queue_redraw()
 var _panel_size := Vector2.ZERO
 var _click_player: AudioStreamPlayer
 var _hover_stream: AudioStreamWAV
