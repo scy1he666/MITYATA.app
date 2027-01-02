@@ -1,0 +1,657 @@
+{
+  "id": "my_car",
+  "name": "amgeshnik_vaz_2107",
+  "kind": "car",
+  "glb": "car.glb",
+  "source_kn5": [
+    "vaz2107.kn5"
+  ],
+  "wheels": {
+    "WHEEL_LF": [
+      -0.6705,
+      0.3,
+      -1.1883
+    ],
+    "WHEEL_RF": [
+      0.6689,
+      0.3,
+      -1.1883
+    ],
+    "WHEEL_LR": [
+      -0.6705,
+      0.279,
+      1.2534
+    ],
+    "WHEEL_RR": [
+      0.6689,
+      0.279,
+      1.2534
+    ]
+  },
+  "wheel_layout": {
+    "WHEEL_LF": "ok",
+    "WHEEL_RF": "ok",
+    "WHEEL_LR": "ok",
+    "WHEEL_RR": "ok"
+  },
+  "steer_node": "STEER_HR",
+  "ground_offset": -0.00375,
+  "materials": {
+    "akb": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "2107nsd_dnishe.001": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "ext_plastic": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "ext_glass": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelReflection"
+    },
+    "int_glass": {
+      "alpha": "BLEND",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksWindscreen"
+    },
+    "2107nsd_plastic.002": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "ext_body": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": true,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "2107nsd_main": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "pod_resh": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "ebanaya_hueeta": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "ext_plastic.002": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "int_2": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "int_chrome": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "2107nsd_doors_int_d": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "na_lob": {
+      "alpha": "MASK",
+      "double_sided": true,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "mirror": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "int_plastic": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "2107nsd_kardan": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "shesnar": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "ebaa": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "2107nsd_poddon": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "ahuet": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "drosellyaeba": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "bochki": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "chrome_zam": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "cherny_provoda": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "ext_chrome": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "FARAPL": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "FARACHROMEemissive": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap_emissive"
+    },
+    "FARACHROME": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "2107nsd_povorotnik_f_R": {
+      "alpha": "BLEND",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelNM"
+    },
+    "ORANGE": {
+      "alpha": "BLEND",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelReflection"
+    },
+    "2107nsd_fara_f": {
+      "alpha": "BLEND",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelNM"
+    },
+    "VRAY": {
+      "alpha": "BLEND",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelAlpha"
+    },
+    "2107nsd_pol_tex_strip2_07": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "nsd2107_kapot_niz": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "2107nsd_124shesnar": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "2107nsd_taillights": {
+      "alpha": "BLEND",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelNM"
+    },
+    "RED": {
+      "alpha": "BLEND",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelReflection"
+    },
+    "NULLGLREAR": {
+      "alpha": "BLEND",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelReflection"
+    },
+    "2107nsd_exh_2": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "kuzov.002": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "EXT_PLATE_plastic": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelNM"
+    },
+    "Podramnik.0": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "2107nsd_dnishe": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "misc": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelNM"
+    },
+    "jzx90_tread__spec_": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "Material #219": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksTyres"
+    },
+    "1__spec_": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksTyres"
+    },
+    "ext_brizg": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "guba": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "white_huila": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "nsd2107_2_main": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "2107nsd_bagaz_nizz": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "stoyki_int": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "int_potolok": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "2107nsd_farIdecal": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "2107nsd_handbr_decal": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "2107nsd_decal_1": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "2107nsd_farIdecal_2": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "2107nsd_povdecal_prav": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "2107nsd_povdecal_lev": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "2107nsd_plastic_ruch": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "int_ruchki": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "2107nsd_benzobak_n": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "2107nsd_glass_priborka": {
+      "alpha": "BLEND",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelReflection"
+    },
+    "2107nsd_null_black": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "carpet": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "kovriki": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "int_seats": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap_NMDetail"
+    },
+    "int_torpeda": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap_NMDetail"
+    },
+    "Material #17": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelReflection"
+    },
+    "2107_pribory01": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "2107_plastic": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap_NMDetail"
+    },
+    "material_228": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "8888_torpedo_leather": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelReflection"
+    },
+    "mafon": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "Pioneer_sub2": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "Pioneer_sub5": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelReflection"
+    },
+    "Pioneer_sub7": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "Pioneer_sub8": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "kovriki.007": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "kovriki.005": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "int_steer": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap_NMDetail"
+    },
+    "remni": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelNM"
+    },
+    "seatbelt": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelNM"
+    },
+    "nsd2107_strelki_osn": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "right rear light": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "2107_pribory01.001": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "Material #20102": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "int_plastic.008": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "int_plastic.007": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "int_plastic.009": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "int_plastic.012": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "int_plastic.010": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "int_plastic.011": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "int_plastic.013": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixel"
+    },
+    "int_karta": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    },
+    "int_pisunchiki": {
+      "alpha": "OPAQUE",
+      "double_sided": false,
+      "clearcoat": false,
+      "shader": "ksPerPixelMultiMap"
+    }
+  },
+  "stats": {
+    "file": "sim\\assets\\cars\\my_car\\car.glb",
+    "bytes": 27266104,
+    "nodes": 776,
+    "meshes": 329,
+    "materials": 99,
+    "textures": 62,
+    "vertices": 309968,
+    "triangles": 409132,
+    "min_y": -0.0,
+    "max_y": 1.4612,
+    "winding_ok": 0.9948,
+    "root_det": 1.0,
+    "problems": [],
+    "glb_bytes": 27806104
+  },
+  "texture_errors": [],
+  "skipped_nodes": [
+    "COCKPIT_LR"
+  ],
+  "imported_at": "2027-01-02T20:08:24",
+  "seconds": 28.84
+}
