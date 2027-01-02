@@ -15,6 +15,7 @@ const Surfaces = preload("res://scripts/world/surface_manager.gd")
 const Settings = preload("res://scripts/game_settings.gd")
 const Tuning = preload("res://scripts/vehicle/tuning.gd")
 const Paint = preload("res://scripts/vehicle/paint.gd")
+const DriverCockpit = preload("res://scripts/visuals/driver_cockpit.gd")
 
 @export var use_garage := false
 var settings_path := Settings.PATH
@@ -36,6 +37,7 @@ var start: Transform3D
 var last_step_us := 0
 var initialized := false
 var model: Node3D
+var cockpit: DriverCockpit
 
 func _ready() -> void:
 	if use_garage:
@@ -50,6 +52,8 @@ func _ready() -> void:
 		model = spec.mount_visual(self)
 		if model and model.has_method("set_body_color"):
 			model.set_body_color(Paint.color(settings.paint_for(car_id)))
+		cockpit = DriverCockpit.new()
+		add_child(cockpit)
 	var error := spec.validation_error() if spec else "Отсутствует конфигурация автомобиля"
 	if not error.is_empty() or not surfaces.select(0):
 		push_error(car_id + ": " + error + " Проверьте конфигурацию.")
@@ -168,3 +172,5 @@ func _process(_delta: float) -> void:
 		var steer := lerpf(w.previous_steer,w.steer,alpha)
 		model.set_wheel(i,center,steer,lerp_angle(w.previous_spin,w.spin,alpha))
 	model.set_brakes(controls.handbrake or drivetrain.brake > 0.05)
+	if cockpit:
+		cockpit.set_wheel_angle(lerpf(wheels[0].previous_steer, wheels[0].steer, alpha))

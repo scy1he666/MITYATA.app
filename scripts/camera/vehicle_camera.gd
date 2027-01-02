@@ -1,6 +1,7 @@
 extends Camera3D
 
 const Vehicle = preload("res://scripts/vehicle/vehicle_controller.gd")
+const DriverCockpit = preload("res://scripts/visuals/driver_cockpit.gd")
 const NAMES := ["Дрифт", "Погоня", "Капот", "Свободная", "Салон"]
 var mode := 0
 var car: Vehicle
@@ -109,6 +110,8 @@ func _avoid_obstacles(anchor: Vector3,dt: float) -> void:
 
 func _target(dt: float) -> void:
 	var pose := car.global_transform
+	# The driver's own head and torso are not drawn from the driver's eye.
+	cull_mask = 0xFFFFF & ~DriverCockpit.HEAD_LAYER if mode == 4 else 0xFFFFF
 	if mode == 2:
 		fov = 70.0
 		global_transform = pose * Transform3D(Basis(Vector3.RIGHT, -0.055), Vector3(0, 1.05, -0.91))
