@@ -92,12 +92,24 @@ func _copy_config() -> ConfigFile:
 	return result
 
 func _commit(next: ConfigFile) -> bool:
-	# Leave the previous file and in-memory values intact on an I/O failure.
-	if _read_error != OK and _read_error != ERR_FILE_NOT_FOUND:
+	# A file that exists but cannot be read (I/O, permissions) is never overwritten.
+	# A corrupt file would otherwise block saving forever, so it is kept as .bad and replaced.
+	if _read_error != OK and _read_error != ERR_FILE_NOT_FOUND and _read_error != ERR_PARSE_ERROR:
 		return false
 	var dest := ProjectSettings.globalize_path(_path)
 	var temp := dest + ".tmp"
-	if next.save(temp) != OK or DirAccess.rename_absolute(temp, dest) != OK:
+	if _read_error == ERR_PARSE_ERROR:
+		DirAccess.copy_absolute(dest, dest + ".bad")
+	if next.save(temp) != OK:
+		return false
+	# Some platforms refuse to rename over an existing file; fall back to a direct write.
+	if DirAccess.rename_absolute(temp, dest) != OK:
+		if next.save(dest) != OK:
+			return false
+		DirAccess.remove_absolute(temp)
+	# Read back what reached the disk, so a silent write failure is reported as one.
+	var check := ConfigFile.new()
+	if check.load(dest) != OK:
 		return false
 	_config = next
 	_read_error = OK
